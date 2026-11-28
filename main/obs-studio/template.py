@@ -1,6 +1,6 @@
 pkgname = "obs-studio"
-pkgver = "32.0.2"
-pkgrel = 9
+pkgver = "33.0.3"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF",
@@ -69,7 +69,7 @@ pkgdesc = "Live streaming and screen recording software"
 license = "GPL-2.0-or-later"
 url = "https://obsproject.com"
 source = f"https://github.com/obsproject/obs-studio/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "39e99b9fbdc77e7e87cfd9c7e8709d1d427627bad5b21b791019c887c8598d13"
+sha256 = "b0eff217a972e1dd9951ce24d66595c723dde847461b16de07eb33d75ec34659"
 hardening = ["vis", "!cfi"]
 # don't build with lto
 options = ["!check"]
