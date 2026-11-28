@@ -1,6 +1,6 @@
 pkgname = "libqtxdg"
 pkgver = "4.4.0"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 hostmakedepends = [
     "cmake",

@@ -1,6 +1,6 @@
 pkgname = "kirigami"
 pkgver = "6.32.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 hostmakedepends = [

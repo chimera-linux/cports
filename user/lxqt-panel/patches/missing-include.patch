@@ -1,0 +1,12 @@
+diff --git a/plugin-quicklaunch/quicklaunchaction.cpp b/plugin-quicklaunch/quicklaunchaction.cpp
+index 2601c64..f520fc5 100644
+--- a/plugin-quicklaunch/quicklaunchaction.cpp
++++ b/plugin-quicklaunch/quicklaunchaction.cpp
+@@ -28,6 +28,7 @@
+ #include "quicklaunchaction.h"
+ #include <QDesktopServices>
+ #include <QFileIconProvider>
++#include <QFileInfo>
+ #include <QMimeDatabase>
+ #include <QMessageBox>
+ #include <QProcess>

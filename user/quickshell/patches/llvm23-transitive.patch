@@ -1,0 +1,12 @@
+diff --git a/src/services/polkit/listener.hpp b/src/services/polkit/listener.hpp
+index 996fa23..c6c2da0 100644
+--- a/src/services/polkit/listener.hpp
++++ b/src/services/polkit/listener.hpp
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <vector>
++
+ #include <qstring.h>
+ 
+ #define POLKIT_AGENT_I_KNOW_API_IS_SUBJECT_TO_CHANGE

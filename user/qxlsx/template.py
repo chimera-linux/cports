@@ -1,6 +1,6 @@
 pkgname = "qxlsx"
 pkgver = "1.5.1.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DBUILD_SHARED_LIBS=ON"]
 cmake_dir = "QXlsx"

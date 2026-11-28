@@ -1,6 +1,6 @@
 pkgname = "plasma-workspace"
 pkgver = "6.8.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DGLIBC_LOCALE_GEN=OFF",

@@ -1,0 +1,24 @@
+diff --git a/tests/testlibs/testhttpserver.h b/tests/testlibs/testhttpserver.h
+index 21a9393..7d4cef3 100644
+--- a/tests/testlibs/testhttpserver.h
++++ b/tests/testlibs/testhttpserver.h
+@@ -11,6 +11,7 @@
+ #include <condition_variable>
+ #include <mutex>
+ #include <atomic>
++#include <thread>
+ 
+ class QTcpServer;
+ class QTcpSocket;
+diff --git a/tests/testlibs/testwsserver.cpp b/tests/testlibs/testwsserver.cpp
+index 14d1c6f..c52ea5a 100644
+--- a/tests/testlibs/testwsserver.cpp
++++ b/tests/testlibs/testwsserver.cpp
+@@ -13,6 +13,7 @@
+ 
+ #include <chrono>
+ #include <cstring>
++#include <thread>
+ 
+ using namespace std::chrono_literals;
+ 
