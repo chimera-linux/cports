@@ -1,5 +1,5 @@
 pkgname = "python-pyqt6"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "makefile"
 make_dir = "build"
@@ -28,10 +28,8 @@ depends = ["python-pyqt6_sip"]
 pkgdesc = "Python Qt6 bindings"
 license = "GPL-3.0-only"
 url = "https://www.riverbankcomputing.com/software/pyqt"
-# at the time of 6.12.0 update it doesn't have a stable pypi version
 source = f"$(PYPI_SITE)/P/PyQt6/pyqt6-{pkgver}.tar.gz"
-# source = f"https://www.riverbankcomputing.com/pypi/packages/pyqt6/pyqt6-{pkgver}.tar.gz"
-sha256 = "d3e021b716bae880224422f9d1b894d2d53de7e60e60dbc43f860723f9cc300b"
+sha256 = "17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58"
 # qmake needs a lot of setup to cross anything
 options = ["!cross"]
 

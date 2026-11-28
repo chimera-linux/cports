@@ -1,5 +1,5 @@
 pkgname = "qt6-qtspeech"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -19,7 +19,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtspeech-everywhere-src-{pkgver}.tar.xz"
-sha256 = "9a60ce5bee54a9343740feab2582bffb996812f43d6c5585aade26dbd04933db"
+sha256 = "9df7bab664597abf09d5f3a012a487545125e2a2f8b585681ccfd184d9eacdbd"
 # FIXME?
 hardening = ["!int"]
 # cross: TODO

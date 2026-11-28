@@ -1,5 +1,5 @@
 pkgname = "qt6-qtwayland"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DQT_BUILD_TESTS=ON"]
@@ -24,7 +24,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtwayland-everywhere-src-{pkgver}.tar.xz"
-sha256 = "ae14d9bcf1bb3c300a3ab2e6a53f50284e5c6c966a4ac4cc5aedcb1bc74e4d02"
+sha256 = "226cafcfd3b8c009f178d157d0772f902f6ee693ee39d219aba50eef0473c143"
 # FIXME
 hardening = ["!int"]
 # TODO

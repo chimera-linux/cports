@@ -1,5 +1,5 @@
 pkgname = "qt6-qtnetworkauth"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-E", "module_includes"]
@@ -15,7 +15,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtnetworkauth-everywhere-src-{pkgver}.tar.xz"
-sha256 = "17d47be1a724d21775daa873ac7a52c30fd5c4935ba377af48d9b37b39765ed8"
+sha256 = "796fce05afe25a7100e74192567f90ac08f677a02abedbfd436b52efdaed7487"
 # cross: TODO
 options = ["!cross"]
 

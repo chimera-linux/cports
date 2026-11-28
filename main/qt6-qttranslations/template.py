@@ -1,5 +1,5 @@
 pkgname = "qt6-qttranslations"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -14,6 +14,6 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qttranslations-everywhere-src-{pkgver}.tar.xz"
-sha256 = "85929c0c30d6f273f23bd879bb69803ea17b010ab73cab2f8abf95357f6f6bbb"
+sha256 = "5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a"
 # locale files belong here
 options = ["!autosplit"]

@@ -1,5 +1,5 @@
 pkgname = "qt6-qtquicktimeline"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -18,7 +18,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtquicktimeline-everywhere-src-{pkgver}.tar.xz"
-sha256 = "6919153c841478c113f0ad20526f40e606590968334762ec6ccbc96002f8da19"
+sha256 = "2dea872fa020f7f0b12a340127c88108cff00439e54f6bfe61853507e8f01617"
 # cross: TODO
 # check: fails to find simpletest.qml
 options = ["!cross", "!check"]

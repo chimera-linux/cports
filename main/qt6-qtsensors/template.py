@@ -1,5 +1,5 @@
 pkgname = "qt6-qtsensors"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -15,7 +15,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtsensors-everywhere-src-{pkgver}.tar.xz"
-sha256 = "861df58be8808cef777a1b531d7bec804d25733ec34e8ebbdafbe27040319090"
+sha256 = "68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb"
 # TODO
 options = ["!cross"]
 

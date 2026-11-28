@@ -1,12 +1,12 @@
 pkgname = "qt6-qtwebengine"
 pkgver = "6.140.0"
-pkgrel = 6
+pkgrel = 7
 # latest from https://github.com/qt/qtwebengine-chromium/commits/140-based
 # check CHROMIUM_VERSION on qt majors
 # note that like half the chromium patches are probably unneeded but
 # they are taken directly from chromium patches/ for that major for
 # ease of maintenance
-_qtwebengine_gitrev = "e8d4bb541d347440f2407b31cdf49e727c006edf"
+_qtwebengine_gitrev = "853695aaa7d1d588733b64f24ff7510c67200261"
 archs = ["aarch64", "ppc64le", "x86_64"]
 build_style = "cmake"
 configure_args = [
@@ -99,7 +99,7 @@ source = [
 source_paths = [".", "+src/3rdparty"]
 sha256 = [
     "82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3",
-    "ef90effbb9d089c393e8e94fd3bf386481855335a6fa519a476bf36bd98276ba",
+    "ab5ecf56c43ad0ebc3f01f23204be595b8a1a326875a1da2e1efe533341f9567",
 ]
 debug_level = 1  # defatten, especially with LTO
 tool_flags = {

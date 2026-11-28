@@ -1,5 +1,5 @@
 pkgname = "qt6-qtquick3d"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DQT_FEATURE_system_assimp=ON"]
@@ -22,7 +22,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtquick3d-everywhere-src-{pkgver}.tar.xz"
-sha256 = "6ced6edbd25fb5a632fe770ae820b376bf50233e8d62002c79a69a505a2e429e"
+sha256 = "32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843"
 # cross: TODO
 options = ["!cross"]
 

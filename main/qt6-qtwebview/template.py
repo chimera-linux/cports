@@ -1,5 +1,5 @@
 pkgname = "qt6-qtwebview"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 # hangs for 2 minutes then fails on initing gl
@@ -16,7 +16,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtwebview-everywhere-src-{pkgver}.tar.xz"
-sha256 = "bee0642225614d7fc9486a2ca6db7d2c82a28c311404d1503185a360792c504e"
+sha256 = "4b42a261247b0c6188216d026754c2c779f622a1e5cca5b863339e36c1332798"
 # cross: TODO
 options = ["!cross"]
 

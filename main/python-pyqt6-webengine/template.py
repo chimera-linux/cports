@@ -1,5 +1,5 @@
 pkgname = "python-pyqt6-webengine"
-pkgver = "6.140.0"
+pkgver = "6.140.1"
 pkgrel = 0
 build_style = "makefile"
 make_dir = "build"
@@ -23,10 +23,8 @@ depends = ["python-pyqt6"]
 pkgdesc = "Python bindings for QtWebengine"
 license = "GPL-2.0-or-later"
 url = "https://pypi.org/project/PyQt6-WebEngine"
-# no stable version yet for 6.140.0
-# source = f"$(PYPI_SITE)/P/PyQt6_WebEngine/pyqt6_webengine-{pkgver}.tar.gz"
-source = f"https://www.riverbankcomputing.com/pypi/packages/pyqt6-webengine/pyqt6_webengine-{pkgver}.tar.gz"
-sha256 = "6c9090d470e3f5de30d17ce34a3002d4897079263a688dd02603b4ee8e7199a7"
+source = f"$(PYPI_SITE)/P/PyQt6_WebEngine/pyqt6_webengine-{pkgver}.tar.gz"
+sha256 = "7e8b228d2f35806b50135b8fdc7572f3deea09263d2fe878d2fcae8c47c30f72"
 
 
 def configure(self):
