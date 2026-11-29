@@ -1,5 +1,5 @@
 pkgname = "fastfetch"
-pkgver = "2.69.0"
+pkgver = "2.72.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -12,10 +12,9 @@ makedepends = [
     "chafa-devel",
     "dbus-devel",
     "dconf-devel",
-    "ddcutil-devel",
     "elfutils-devel",
     "imagemagick-devel",
-    "libpulse-devel",
+    "libdrm-devel",
     "libxrandr-devel",
     "ocl-icd-devel",
     "vulkan-headers",
@@ -29,7 +28,7 @@ pkgdesc = "Neofetch-like system information fetching tool"
 license = "MIT"
 url = "https://github.com/fastfetch-cli/fastfetch"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "d0e42faf307e39e7b531d632745a56e4eb558a6545f557280099c622562355ee"
+sha256 = "7d5964e7e91a2bc04725cf8fb7f4b0481d528e797dbf2ef60a095cc1b82123e7"
 tool_flags = {"CFLAGS": ["-DNDEBUG"]}
 # CFI: dies immediately (ffPlatformPathAddHome at FFlist.c:31:12)
 hardening = ["vis", "!cfi"]
