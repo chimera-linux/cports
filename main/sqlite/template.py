@@ -1,7 +1,7 @@
 # apply useful changes to user/sqlcipher
 pkgname = "sqlite"
 pkgver = "3.54.1"
-_amalg = "%d%02d%02d00" % tuple(map(int, pkgver.split(".")))
+_sver = [int(v) for v in pkgver.split(".")]
 pkgrel = 0
 build_style = "configure"
 configure_args = [
@@ -20,7 +20,7 @@ makedepends = ["libedit-readline-devel", "zlib-ng-compat-devel"]
 pkgdesc = "SQL Database Engine in a C library"
 license = "blessing"
 url = "https://sqlite.org"
-source = f"https://sqlite.org/2026/sqlite-autoconf-{_amalg}.tar.gz"
+source = f"https://sqlite.org/2026/sqlite-autoconf-{_sver[0]}{_sver[1]:02d}{_sver[2]:02d}00.tar.gz"
 sha256 = "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
 # no tests
 options = ["!parallel", "!check"]

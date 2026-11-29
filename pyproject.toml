@@ -22,8 +22,6 @@ ignore = [
     'E501',
     # unsorted imports, don't care
     'I001',
-    # percent format: fuck you i won't do what you tell me
-    'UP031',
     # edontcare
     'RUF012',
     'RUF015',
