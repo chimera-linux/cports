@@ -1,6 +1,6 @@
 pkgname = "niri"
 pkgver = "26.04"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -15,7 +15,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "cairo-devel",
-    "glib-devel",
+    "dinit-dbus-dinit",
     "libdisplay-info-devel",
     "libinput-devel",
     "libseat-devel",
@@ -27,8 +27,12 @@ makedepends = [
     "rust-std",
     "udev-devel",
 ]
-depends = ["so:libEGL.so.1!mesa-egl-libs", "xwayland-satellite"]
-checkdepends = ["xkeyboard-config"]
+depends = [
+    "dinit-dbus",
+    "so:libEGL.so.1!libglvnd",
+    "xwayland-satellite",
+]
+checkdepends = ["dbus", "xkeyboard-config"]
 pkgdesc = "Scrollable-tiling wayland compositor"
 license = "GPL-3.0-or-later"
 url = "https://github.com/niri-wm/niri"
@@ -42,7 +46,11 @@ if self.profile.wordsize == 32:
     # broken libspa_sys::timespec and pipewire_sys::timespec
     broken = "weird pipewire api stuff"
 
-# TODO: dinit graphical user session service, --notify-fd, etc
+
+def post_patch(self):
+    # .user suffix so install_service lands them in usr/lib/dinit.d/user
+    self.cp("resources/dinit/niri", "resources/dinit/niri.user")
+    self.cp("resources/dinit/niri.target", "resources/dinit/niri.target.user")
 
 
 def post_build(self):
@@ -66,5 +74,10 @@ def install(self):
     self.install_file(
         "resources/niri-portals.conf", "usr/share/xdg-desktop-portal"
     )
+
+    self.install_bin("resources/niri-session")
+    self.install_service("resources/dinit/niri.user")
+    self.install_service("resources/dinit/niri.target.user")
+
     for shell in ["bash", "fish", "zsh"]:
         self.install_completion(f"niri.{shell}", shell, "niri")
