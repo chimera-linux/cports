@@ -18,8 +18,6 @@ extend-select = [
     'ISC002',
 ]
 ignore = [
-    # no
-    'C417',
     # long source lines
     'E501',
     # unsorted imports, don't care

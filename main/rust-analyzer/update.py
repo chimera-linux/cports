@@ -5,4 +5,4 @@ ignore = ["nightly"]
 
 
 def fetch_versions(self, src):
-    return map(lambda v: v.replace("-", "."), self.fetch_versions(src))
+    return [v.replace("-", ".") for v in self.fetch_versions(src)]

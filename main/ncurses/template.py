@@ -279,8 +279,7 @@ def _(self):
     ]
     self.options = ["hardlinks"]
 
-    return [*map(lambda v: f"usr/share/terminfo/{v}", _base_tinfos)]
-
+    return [f"usr/share/terminfo/{v}" for v in _base_tinfos]
 
 @split("term")
 def _(self):

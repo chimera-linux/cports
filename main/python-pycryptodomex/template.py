@@ -29,12 +29,7 @@ def post_extract(self):
 
 # this is identical to the default check, we just have to call a different entrypoint
 def check(self):
-    whl = list(
-        map(
-            lambda p: str(p.relative_to(self.cwd)),
-            self.cwd.glob("dist/*.whl"),
-        )
-    )
+    whl = [str(p.relative_to(self.cwd)) for p in self.cwd.glob("dist/*.whl")]
 
     self.rm(".cbuild-checkenv", recursive=True, force=True)
     self.do(

@@ -3,4 +3,4 @@ url = "https://mirrors.edge.kernel.org/pub/linux/docs/man-pages/man-pages-posix"
 
 
 def fetch_versions(self, src):
-    return map(lambda v: v.replace("-", ""), self.fetch_versions(src))
+    return [v.replace("-", "") for v in self.fetch_versions(src)]

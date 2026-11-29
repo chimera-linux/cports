@@ -24,7 +24,7 @@ def _replf(m):
     if len(mstr) == 0:
         cols = []
     else:
-        cols = [*map(lambda v: _colorstr[v], mstr.split(","))]
+        cols = [_colorstr[v] for v in mstr.split(",")]
     return f"\033[{';'.join(cols)}m"
 
 

@@ -30,12 +30,7 @@ sha256 = "d911297f22322d39e85144900cccdb5b376492a92e17d1680611344451df4fbb"
 
 # this is identical to the default check, we just have to change the pytest invocation
 def check(self):
-    whl = list(
-        map(
-            lambda p: str(p.relative_to(self.cwd)),
-            self.cwd.glob("dist/*.whl"),
-        )
-    )
+    whl = [str(p.relative_to(self.cwd)) for p in self.cwd.glob("dist/*.whl")]
 
     self.rm(".cbuild-checkenv", recursive=True, force=True)
     self.do(

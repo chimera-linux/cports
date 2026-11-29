@@ -82,12 +82,10 @@ def install(self):
 
     (self.cwd / self.make_dir).mkdir(parents=True, exist_ok=True)
 
-    whl = list(
-        map(
-            lambda p: str(p.relative_to(self.cwd)),
-            self.cwd.glob(self.make_install_target),
-        )
-    )
+    whl = [
+        str(p.relative_to(self.cwd))
+        for p in self.cwd.glob(self.make_install_target)
+    ]
 
     self.do(
         *self.make_wrapper,

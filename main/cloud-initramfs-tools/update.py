@@ -3,4 +3,4 @@ pattern = r"debian/([0-9.]+.debian[0-9]+)<"
 
 
 def fetch_versions(self, src):
-    return map(lambda v: v.replace(".debian", "_p"), self.fetch_versions(src))
+    return [v.replace(".debian", "_p") for v in self.fetch_versions(src)]

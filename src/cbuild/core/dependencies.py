@@ -342,16 +342,14 @@ def install(pkg, origpkg, step, depmap, hostdep, update_check):
     if cross:
         tsys = tsys / pprof.sysroot.relative_to("/")
 
-    hvers, hrepos = _get_vers(map(lambda v: v[1], ihdeps), pkg, hsys, None)
-    tvers, trepos = _get_vers(map(lambda v: v[1], itdeps), pkg, tsys, tarch)
+    hvers, hrepos = _get_vers([v[1] for v in ihdeps], pkg, hsys, None)
+    tvers, trepos = _get_vers([v[1] for v in itdeps], pkg, tsys, tarch)
     rvers, rrepos = _get_vers(
-        map(
-            lambda v: v[0],
-            filter(
-                lambda v: v[0],
-                [autil.split_pkg_name(dep) for origin, dep in irdeps],
-            ),
-        ),
+        [
+            v[0]
+            for v in [autil.split_pkg_name(dep) for origin, dep in irdeps]
+            if v[0]
+        ],
         pkg,
         tsys,
         tarch,

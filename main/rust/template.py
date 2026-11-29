@@ -194,7 +194,7 @@ vendor = true
 
 extended = {_extended}
 
-tools = [{", ".join(map(lambda v: '"' + v + '"', _tools))}]
+tools = [{", ".join(('"' + v + '"') for v in _tools)}]
 
 profiler = {_profiler}
 

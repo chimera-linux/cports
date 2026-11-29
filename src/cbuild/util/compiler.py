@@ -28,7 +28,7 @@ class GnuLike:
     ):
         pkg = self.template
         # default flags + inputs are always passed
-        argsbase = self.flags + list(map(lambda v: str(v), inputs))
+        argsbase = self.flags + [str(v) for v in inputs]
         # default linker flags if linking an executable
         if not obj_file:
             argsbase += self.ldflags
@@ -46,7 +46,7 @@ class GnuLike:
         # fire
         if not quiet:
             logger.get().out_plain(
-                self.cexec + " " + shlex.join(map(lambda v: str(v), argsbase))
+                self.cexec + " " + shlex.join([str(v) for v in argsbase])
             )
         return self.template.do(self.cexec, *argsbase)
 

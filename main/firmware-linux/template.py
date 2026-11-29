@@ -565,7 +565,7 @@ def _gen_pkg(name, desc, iifcond, iifpkg, cont):
         if (iifcond is None or iifcond) and iifpkg:
             self.install_if = [self.with_pkgver(f"firmware-linux-{iifpkg}")]
 
-        return list(map(lambda p: f"usr/lib/firmware/{p}", cont))
+        return [f"usr/lib/firmware/{p}" for p in cont]
 
 
 # generate subpackages

@@ -822,9 +822,7 @@ def _build_locked(
         # make it all phony targets
         mkf.write(f".PHONY: gen {' '.join(tgts)}\n\n")
         # central rule for all packages
-        mkf.write(
-            f"gen: {' '.join(map(lambda v: v.pkgname, pkg.subpkg_all))}\n"
-        )
+        mkf.write(f"gen: {' '.join([v.pkgname for v in pkg.subpkg_all])}\n")
         mkf.close()
         pkg.log("generating packages...")
         mkcmd = [

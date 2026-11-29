@@ -25,12 +25,7 @@ sha256 = "5a905f0f4237b79aefee47f3e04568db2ecb70c55dd7cb118974c5260aa9e285"
 
 # this is identical to the default check, we just have to call a different entrypoint
 def check(self):
-    whl = list(
-        map(
-            lambda p: str(p.relative_to(self.cwd)),
-            self.cwd.glob("dist/*.whl"),
-        )
-    )
+    whl = [str(p.relative_to(self.cwd)) for p in self.cwd.glob("dist/*.whl")]
 
     self.rm(".cbuild-checkenv", recursive=True, force=True)
     self.do(

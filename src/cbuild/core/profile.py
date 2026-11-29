@@ -221,7 +221,7 @@ def _get_gencflags(self, tmpl, name, extra_flags, debug, hardening, shell):
     if debug >= 0:
         ret.append(f"-g{debug}")
 
-    return _flags_ret(map(lambda v: str(v), ret), shell)
+    return _flags_ret([str(v) for v in ret], shell)
 
 
 def _get_ldflags(self, tmpl, name, extra_flags, debug, hardening, shell):
@@ -242,7 +242,7 @@ def _get_ldflags(self, tmpl, name, extra_flags, debug, hardening, shell):
 
     ret = hflags + self._flags["LDFLAGS"] + bflags + (extra_flags or [])
 
-    return _flags_ret(map(lambda v: str(v), ret), shell)
+    return _flags_ret([str(v) for v in ret], shell)
 
 
 def _get_rustflags(self, tmpl, name, extra_flags, debug, hardening, shell):
@@ -274,7 +274,7 @@ def _get_rustflags(self, tmpl, name, extra_flags, debug, hardening, shell):
 
     ret = self._flags["RUSTFLAGS"] + bflags + (extra_flags or [])
 
-    return _flags_ret(map(lambda v: str(v), ret), shell)
+    return _flags_ret([str(v) for v in ret], shell)
 
 
 def _get_goflags(self, tmpl, name, extra_flags, debug, hardening, shell):
@@ -286,7 +286,7 @@ def _get_goflags(self, tmpl, name, extra_flags, debug, hardening, shell):
 
     ret = self._flags["GOFLAGS"] + bflags + (extra_flags or [])
 
-    return _flags_ret(map(lambda v: str(v), ret), shell)
+    return _flags_ret([str(v) for v in ret], shell)
 
 
 _flag_handlers = {

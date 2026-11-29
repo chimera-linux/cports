@@ -615,7 +615,8 @@ def short_traceback(e, log):
             # for bwrap commands, skip all the pointless parts of the cmdline
             fcmd = []
             in_bwrap = False
-            for ce in map(lambda v: str(v), e.cmd):
+            for v in e.cmd:
+                ce = str(v)
                 if ce == "bwrap":
                     in_bwrap = True
                     fcmd += ["bwrap", "..."]
@@ -2256,10 +2257,10 @@ def _collect_blist(pkgs):
         # status files
         if pkg.startswith("status:"):
             if pkg == "status:unbuilt":
-                rpkgs += list(map(lambda v: v[0], _get_unbuilt()))
+                rpkgs += [v[0] for v in _get_unbuilt()]
                 continue
             if pkg == "status:outdated":
-                rpkgs += list(map(lambda v: v[0], _get_unbuilt(True)))
+                rpkgs += [v[0] for v in _get_unbuilt(True)]
                 continue
             with open(pkg.removeprefix("status:")) as inf:
                 rpkgs += _collect_status(inf)
@@ -2562,7 +2563,7 @@ def do_commit(tgt):
         raise errors.CbuildException("failed to resolve git changes")
 
     # mew mew
-    cats = list(map(lambda v: f"{v}/", opt_allowcat.strip().split()))
+    cats = [f"{v}/" for v in opt_allowcat.strip().split()]
 
     chtmpls = {}
 
@@ -2664,7 +2665,7 @@ def do_commit(tgt):
 
     # commit in topologically sorted order where possible, for that
     # we need a sorted list of templates (reuse the bulk build code)
-    itmpls = list(map(lambda v: v[0].full_pkgname, tmplos))
+    itmpls = [v[0].full_pkgname for v in tmplos]
     stmpls = []
     sout = open(os.devnull, "w")
     _bulkpkg(itmpls, sout, stmpls, False, False)

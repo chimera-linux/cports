@@ -20,12 +20,7 @@ def precompile(pkg, path):
 
 
 def setup_wheel_venv(pkg, dest, target="dist/*.whl", args=None, wrapper=None):
-    whl = list(
-        map(
-            lambda p: str(p.relative_to(pkg.cwd)),
-            pkg.cwd.glob(target),
-        )
-    )
+    whl = [str(p.relative_to(pkg.cwd)) for p in pkg.cwd.glob(target)]
 
     pkg.rm(dest, recursive=True, force=True)
     pkg.do(
