@@ -1,0 +1,12 @@
+diff --git a/src/dinit-dbus.cc b/src/dinit-dbus.cc
+index a919eec..7d99838 100644
+--- a/src/dinit-dbus.cc
++++ b/src/dinit-dbus.cc
+@@ -39,6 +39,7 @@
+ #include <cstring>
+ #include <cstdint>
+ #include <cassert>
++#include <cerrno>
+ #include <ctime>
+ #include <vector>
+ #include <string>

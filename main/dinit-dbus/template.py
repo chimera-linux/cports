@@ -1,6 +1,6 @@
 pkgname = "dinit-dbus"
 pkgver = "0_git20260624"
-pkgrel = 0
+pkgrel = 1
 _gitrev = "5662aa890b08e7daec58942fdaae5b105cb881af"
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
