@@ -281,6 +281,7 @@ def _(self):
 
     return [f"usr/share/terminfo/{v}" for v in _base_tinfos]
 
+
 @split("term")
 def _(self):
     self.subdesc = "full terminal descriptions"
