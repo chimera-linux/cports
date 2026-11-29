@@ -22,10 +22,6 @@ ignore = [
     'E501',
     # unsorted imports, don't care
     'I001',
-    # edontcare
-    'RUF012',
-    'RUF015',
-    'RUF059',
     # unlogged exception, shut up
     'S110',
     # they dislike nested if/with statements
@@ -40,13 +36,9 @@ ignore = [
     # datetime without tz; we only use it in the logger and it's fine
     'DTZ005',
     'DTZ006',
-    # use f-string instead of string join: unimportant, subjective
-    'FLY002',
     # for loop .write()
     'FURB122',
     # they dislike 'return None'
     'RET501',
     'PLR1711',
-    # i will not create my own exception
-    'TRY002',
 ]

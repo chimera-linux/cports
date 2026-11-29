@@ -27,7 +27,7 @@ def configure(self):
 
 
 def check(self):
-    libn = list((self.cwd / "build").glob("lib.*"))[0].name
+    libn = next((self.cwd / "build").glob("lib.*")).name
     self.do(
         "make",
         "-C",

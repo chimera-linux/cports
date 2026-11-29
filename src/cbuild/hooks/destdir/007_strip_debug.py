@@ -76,7 +76,7 @@ def invoke(pkg):
             # in any case continue
             continue
 
-        soname, needed, opkg, static, etype, interp, foreign = vt
+        _, _, _, static, etype, interp, _ = vt
 
         # strip static executable
         if static:

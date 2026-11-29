@@ -67,7 +67,7 @@ def _subst_in(pat, rep, src, dest=None):
     if dest:
         outf = open(dest, "w")
     else:
-        fd, nm = mkstemp()
+        _, nm = mkstemp()
         outf = open(nm, "w")
 
     for line in inf:

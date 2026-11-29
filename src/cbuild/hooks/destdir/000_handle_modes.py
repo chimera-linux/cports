@@ -43,7 +43,7 @@ def invoke(pkg):
 
         if not isinstance(uname, str):
             pkg.error("file_modes owner value must be a user name")
-        if not isinstance(uname, str):
+        if not isinstance(gname, str):
             pkg.error("file_modes group value must be a group name")
         if not isinstance(fmode, int):
             pkg.error("file_modes mode must be an integer")

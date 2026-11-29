@@ -4,6 +4,16 @@ pkgver = "4.23.3"
 pkgrel = 3
 build_style = "waf"
 configure_script = "buildtools/bin/waf"
+# idmap_ad should go here if active directory is enabled
+_shared_mods = [
+    "idmap_ad",
+    "idmap_rid",
+    "idmap_adex",
+    "idmap_hash",
+    "idmap_ldap",
+    "idmap_tdb2",
+    "vfs_nfs4acl_xattr",
+]
 configure_args = [
     "--enable-fhs",
     "--sbindir=/usr/bin",
@@ -28,6 +38,7 @@ configure_args = [
     "--disable-fault-handling",
     "--without-systemd",
     "--bundled-libraries=libquic,NONE",
+    f"--with-shared-modules={','.join(_shared_mods)}",
     "--with-system-heimdalkrb5",
     "--with-cluster-support",
     "--with-automount",
@@ -100,22 +111,6 @@ tool_flags = {"CFLAGS": ["-D_BSD_SOURCE"]}
 env = {"PYTHONHASHSEED": "1"}
 # check needs --enable-selftest, which needs extra system dependencies
 options = ["etcfiles", "!cross", "!check", "!installroot", "linkundefver"]
-
-# idmap_ad should go here if active directory is enabled
-configure_args.append(
-    "--with-shared-modules="
-    + ",".join(
-        [
-            "idmap_ad",
-            "idmap_rid",
-            "idmap_adex",
-            "idmap_hash",
-            "idmap_ldap",
-            "idmap_tdb2",
-            "vfs_nfs4acl_xattr",
-        ]
-    )
-)
 
 
 def post_install(self):

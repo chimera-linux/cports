@@ -310,7 +310,7 @@ def scan(pkg, somap):
             if fparts[0] != "boot":
                 elf_badpath.append(fpath)
         # expand
-        mtype, etype, is_static, interp, textrel, xstk, needed, soname = scanned
+        _, etype, is_static, interp, textrel, xstk, needed, soname = scanned
         # has textrels
         if textrel and not pkg.options["textrels"]:
             elf_textrels.append(fpath)

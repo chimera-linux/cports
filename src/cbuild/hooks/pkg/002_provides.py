@@ -193,7 +193,7 @@ def _invoke_so(pkg):
     for fp, finfo in curelf.items():
         fp = pathlib.Path(fp)
 
-        soname, needed, opkg, static, etype, interp, foreign = finfo
+        soname, _, opkg, _, _, _, foreign = finfo
 
         # we only care about our own
         if opkg.pkgname != pkg.pkgname:

@@ -1801,7 +1801,7 @@ def do_print_mismatched(tgt):
 
 
 def do_print_broken(tgt):
-    pl, skipmap = _get_unbuilt(False, True)
+    _, skipmap = _get_unbuilt(False, True)
 
     for pkgn, pkgr in skipmap.items():
         print(f"{pkgn}: {pkgr}")
@@ -3182,7 +3182,6 @@ def do_compare(tgt):
             return False
         # now dump the information
         for cp in pathlist:
-            a, b = pathmap[cp]
             _compare_path(*pathmap[cp])
         return True
 
@@ -3488,10 +3487,12 @@ def fire():
         )
         sys.exit(1)
 
-    build.register_hooks()
+    if not build.register_hooks():
+        sys.exit(1)
+
     template.register_cats(opt_allowcat.strip().split())
 
-    ret, failed, retcode = fire_cmd()
+    _, failed, retcode = fire_cmd()
 
     if failed:
         sys.exit(1)

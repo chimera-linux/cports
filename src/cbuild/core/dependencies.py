@@ -104,7 +104,7 @@ def setup_depends(pkg, only_names=False):
         if dep.startswith("!"):
             continue
 
-        pn, pv, pop = autil.split_pkg_name(dep)
+        pn, _, _ = autil.split_pkg_name(dep)
 
         # virtual dependencies are checked for their specified provider
         if not _is_rdep(dep):
@@ -120,7 +120,7 @@ def setup_depends(pkg, only_names=False):
                 dep = f"{dep[4:ppos]}-{dep[ppos + 1 :]}-default"
             else:
                 dep = dep[ppos + 1 :]
-            pn, pv, pop = autil.split_pkg_name(dep)
+            pn, _, _ = autil.split_pkg_name(dep)
 
         if only_names:
             if pn:

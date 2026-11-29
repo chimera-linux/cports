@@ -338,9 +338,9 @@ def gen_mkpkg(pkg, repo, arch, binpkg, mkf, adesc=None):
         fpath = pkg.chroot_destdir / f
         recursive = False
         if len(pkg.file_modes[f]) == 4:
-            uname, gname, fmode, recursive = pkg.file_modes[f]
+            uname, gname, _, recursive = pkg.file_modes[f]
         else:
-            uname, gname, fmode = pkg.file_modes[f]
+            uname, gname, _ = pkg.file_modes[f]
         # avoid noops (except when xattring, then we need to re-chown)
         if (uname == "root" or uname == 0) and (gname == "root" or gname == 0):
             if f not in pkg.file_xattrs:

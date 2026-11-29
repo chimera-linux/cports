@@ -720,9 +720,10 @@ class AstValidatorVisitor(ast.NodeVisitor):
         ast.NodeVisitor.generic_visit(self, node)
 
 
-class Template(Package):
-    _tmpl_dict = {}
+_tmpl_dict = {}
 
+
+class Template(Package):
     def __init__(
         self,
         tmplp,
@@ -872,7 +873,7 @@ class Template(Package):
                 self.init_from_mod()
             return
 
-        modh, modspec = Template._tmpl_dict.get(self.full_pkgname, (None, None))
+        modh, modspec = _tmpl_dict.get(self.full_pkgname, (None, None))
         if modh:
             # found in cache, gonna need to clear the module handle
             # and then reexec it to populate it with fresh contents
@@ -888,7 +889,7 @@ class Template(Package):
             )
             modh = importlib.util.module_from_spec(modspec)
             # cache
-            Template._tmpl_dict[self.full_pkgname] = (modh, modspec)
+            _tmpl_dict[self.full_pkgname] = (modh, modspec)
 
         self._mod_handle = modh
         modspec.loader.exec_module(modh)

@@ -5,22 +5,17 @@ pkgrel = 0
 build_wrksrc = "cli"
 build_style = "cargo"
 prepare_after_patch = True
-make_build_args = [
-    "--no-default-features",
-    "--features="
-    + ",".join(
-        [
-            "alias",
-            "backend-gpgme",
-            "clipboard",
-            "notify",
-            "select-fzf-bin",
-            "select-skim",
-            "tomb",
-            "totp",
-        ]
-    ),
+_feat = [
+    "alias",
+    "backend-gpgme",
+    "clipboard",
+    "notify",
+    "select-fzf-bin",
+    "select-skim",
+    "tomb",
+    "totp",
 ]
+make_build_args = ["--no-default-features", f"--features={','.join(_feat)}"]
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = ["gpgme-devel", "libgpg-error-devel", "rust-std"]
 pkgdesc = "Password manager CLI inspired by pass"

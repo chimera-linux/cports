@@ -29,7 +29,7 @@ def _scan_so(pkg):
     for fp, finfo in curelf.items():
         fp = pathlib.Path(fp)
 
-        soname, needed, opkg, static, etype, interp, foreign = finfo
+        soname, needed, opkg, _, _, _, foreign = finfo
 
         if soname:
             curso[soname] = opkg

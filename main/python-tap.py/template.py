@@ -16,7 +16,7 @@ sha256 = "d03c9e6af0a56fad994f1c69f14041e676811d73eeeef20bf4077c43d621d608"
 
 
 def check(self):
-    whl = list(self.cwd.glob("dist/*.whl"))[0].name
+    whl = next(self.cwd.glob("dist/*.whl")).name
     self.do(
         "python",
         "-m",

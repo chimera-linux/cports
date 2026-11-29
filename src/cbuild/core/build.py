@@ -145,13 +145,14 @@ def register_hooks():
                     logger.get().out(
                         f"\f[red]Hook '{stepn}/{f.stem}' does not have an entry point."
                     )
-                    raise Exception()
+                    return False
                 if hasattr(modh, "redir_log"):
                     do_redir = modh.redir_log()
                 else:
                     do_redir = True
                 harr.append((modh.invoke, f.stem, do_redir))
             harr.sort(key=lambda v: v[1])
+    return True
 
 
 def _restricted_importer(name, globals=None, locals=None, fromlist=(), level=0):
@@ -460,9 +461,9 @@ def _split_auto(pkg, done):
             continue
         rec = False
         if len(pkg.file_modes[k]) == 4:
-            uname, gname, fmode, rec = pkg.file_modes[k]
+            _, _, fmode, rec = pkg.file_modes[k]
         else:
-            uname, gname, fmode = pkg.file_modes[k]
+            _, _, fmode = pkg.file_modes[k]
         (pkg.destdir / k[1:]).mkdir(parents=rec, exist_ok=True, mode=fmode)
 
 
