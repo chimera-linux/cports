@@ -1,6 +1,6 @@
 pkgname = "opentimelineio"
-pkgver = "0.17.0"
-pkgrel = 1
+pkgver = "0.18.1"
+pkgrel = 0
 build_style = "cmake"
 # no python bindings because it wants bundled pybind and
 # literally noone except kdenlive even uses this thing at all
@@ -25,18 +25,12 @@ source = [
 ]
 source_paths = [".", "src/deps/rapidjson"]
 sha256 = [
-    "cdf8281c6091a18a4147295b660e13b610a6d58919a79608bf03e5359c1c2d24",
+    "bcb516a43a962dac0cde3e1f9da634c1fd409915d499ff8f3ce6f738a4637d72",
     "2d2601a82d2d3b7e143a3c8d43ef616671391034bc46891a9816b79cf2d3e7a8",
 ]
 
 
 @split("devel")
 def _(self):
-    # sigh, unversioned .sos
-    self.depends += [self.parent, *makedepends]
-    self.file_modes = {
-        # cmake targets :/
-        "+usr/include/opentimelineio/deps": ("root", "root", 0o755),
-    }
-
+    self.depends += makedepends
     return self.default_devel()
