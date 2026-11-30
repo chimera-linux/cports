@@ -1,12 +1,12 @@
 pkgname = "opentabletdriver-udev"
-pkgver = "0.6.7"
+pkgver = "0.6.8.1"
 pkgrel = 0
 hostmakedepends = ["bash", "jq"]
 pkgdesc = "Udev rules for OpenTabletDriver"
 license = "LGPL-3.0-or-later"
 url = "https://opentabletdriver.net"
 source = f"https://github.com/OpenTabletDriver/OpenTabletDriver/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "95e8fe646ccfcee97da5477f2432ce3265ec6c0c5356a23b1b2f41a0b738796f"
+sha256 = "a5e05d3a07e40edf9cf085a0e5c32e4c356a2e588c3d47105ca6585876f47584"
 
 
 def build(self):
@@ -19,4 +19,12 @@ def install(self):
     self.install_file(
         "eng/bash/Generic/usr/lib/modprobe.d/99-opentabletdriver.conf",
         "usr/lib/modprobe.d",
+    )
+    self.install_file(
+        "eng/bash/Generic/usr/lib/modules-load.d/opentabletdriver.conf",
+        "usr/lib/modules-load.d",
+    )
+    self.install_file(
+        "eng/bash/Generic/usr/share/libinput/30-vendor-opentabletdriver.quirks",
+        "usr/share/libinput",
     )
