@@ -1,27 +1,28 @@
---- a/yt-dlp.1
-+++ b/yt-dlp.1
-@@ -118,21 +118,21 @@ Use \[dq]default\[dq] to search the default plugin directories (default)
- Clear plugin directories to search, including defaults and those
- provided by previous --plugin-dirs
- .TP
- --js-runtimes \f[I]RUNTIME[:PATH]\f[R]
- Additional JavaScript runtime to enable, with an optional location for
+diff -urN a/yt-dlp.1 b/yt-dlp.1
+--- a/yt-dlp.1	2026-11-23 23:33:08.000000000 +0000
++++ b/yt-dlp.1	2026-11-30 12:15:47.082627531 +0000
+@@ -111,11 +111,11 @@
  the runtime (either the path to the binary or its containing directory).
  This option can be used multiple times to enable multiple runtimes.
  Supported runtimes are (in order of priority, from highest to lowest):
 -deno, node, quickjs, bun.
--Only \[dq]deno\[dq] is enabled by default.
-+node, deno, quickjs, bun.
-+Only \[dq]node\[dq] is enabled by default.
+-Only \(dqdeno\(dq is enabled by default.
++node, quickjs, bun.
++Only \(dqnode\(dq is enabled by default.
  The highest priority runtime that is both enabled and available will be
  used.
--In order to use a lower priority runtime when \[dq]deno\[dq] is
-+In order to use a lower priority runtime when \[dq]node\[dq] is
- available, --no-js- runtimes needs to be passed before enabling other
- runtimes
+-In order to use a lower priority runtime when \(dqdeno\(dq is available,
++In order to use a lower priority runtime when \(dqnode\(dq is available,
+ \-\-no\-js\- runtimes needs to be passed before enabling other runtimes
  .TP
- --no-js-runtimes
- Clear JavaScript runtimes to enable, including defaults and those
- provided by previous --js-runtimes
- .TP
- --remote-components \f[I]COMPONENT\f[R]
+ \-\-no\-js\-runtimes
+@@ -2884,8 +2884,7 @@
+ .SS youtube\-ejs
+ .IP \(bu 2
+ \f[CR]jitless\f[R]: Run supported Javascript engines in JIT\-less mode.
+-Supported runtimes are \f[CR]deno\f[R], \f[CR]node\f[R] and
+-\f[CR]bun\f[R].
++Supported runtimes are \f[CR]node\f[R] and \f[CR]bun\f[R].
+ Provides better security at the cost of performance/speed.
+ Do note that \f[CR]node\f[R] and \f[CR]bun\f[R] are still considered
+ insecure.
