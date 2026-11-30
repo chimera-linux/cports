@@ -1,21 +1,20 @@
 pkgname = "bat"
-pkgver = "0.26.1"
+pkgver = "0.27.0"
 pkgrel = 0
 build_style = "cargo"
 prepare_after_patch = True
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
-    "libgit2-devel",
     "oniguruma-devel",
     "rust-std",
     "zlib-ng-compat-devel",
 ]
-checkdepends = ["bash"]
+checkdepends = ["bash", "git"]
 pkgdesc = "Cat with syntax highlighting"
 license = "MIT OR Apache-2.0"
 url = "https://github.com/sharkdp/bat"
 source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "4474de87e084953eefc1120cf905a79f72bbbf85091e30cf37c9214eafcaa9c9"
+sha256 = "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc"
 
 
 def init_build(self):
