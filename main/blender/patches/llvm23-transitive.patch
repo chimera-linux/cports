@@ -1,25 +1,12 @@
-diff --git a/extern/draco/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_encoder.h b/extern/draco/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_encoder.h
-index 44c1b3d..395c7d2 100644
---- a/extern/draco/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_encoder.h
-+++ b/extern/draco/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_encoder.h
-@@ -15,6 +15,7 @@
- #ifndef DRACO_COMPRESSION_POINT_CLOUD_ALGORITHMS_FLOAT_POINTS_TREE_ENCODER_H_
- #define DRACO_COMPRESSION_POINT_CLOUD_ALGORITHMS_FLOAT_POINTS_TREE_ENCODER_H_
+diff --git a/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc b/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
+index 56730f4860a..d6cd9cea779 100644
+--- a/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
++++ b/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
+@@ -6,6 +6,7 @@
+  * \ingroup edasset
+  */
  
-+#include <iterator>
- #include <memory>
- #include <vector>
++#include <charconv>
+ #include <fmt/format.h>
  
-diff --git a/source/blender/gpu/shader_tool/token_stream.hh b/source/blender/gpu/shader_tool/token_stream.hh
-index 8f9a26d..921242c 100644
---- a/source/blender/gpu/shader_tool/token_stream.hh
-+++ b/source/blender/gpu/shader_tool/token_stream.hh
-@@ -9,6 +9,8 @@
- 
- #pragma once
- 
-+#include <vector>
-+
- #include "enums.hh"
- #include "utils.hh"
- 
+ #include "BLI_assert.hh"
