@@ -1,0 +1,201 @@
+diff --git a/build_files/build_environment/patches/opentimelineio_shared.diff b/build_files/build_environment/patches/opentimelineio_shared.diff
+index 97f1b5d8967..df5fb34f27b 100644
+--- a/build_files/build_environment/patches/opentimelineio_shared.diff
++++ b/build_files/build_environment/patches/opentimelineio_shared.diff
+@@ -323,7 +323,7 @@ index 25df4d8..5dc4567 100644
+ +    OTIO_API virtual ~FreezeFrame();
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/gap.h b/src/opentimelineio/gap.h
+ index 071ceb9..f294e1e 100644
+ --- a/src/opentimelineio/gap.h
+@@ -345,7 +345,7 @@ index 071ceb9..f294e1e 100644
+ +    OTIO_API void write_to(Writer&) const override;
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/generatorReference.h b/src/opentimelineio/generatorReference.h
+ index 15f78d6..277f88c 100644
+ --- a/src/opentimelineio/generatorReference.h
+@@ -416,7 +416,7 @@ index 007a9f6..28fd7be 100644
+ +    OTIO_API RationalTime frame_duration() const noexcept;
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/item.h b/src/opentimelineio/item.h
+ index 5a7a06a..e95e120 100644
+ --- a/src/opentimelineio/item.h
+@@ -544,7 +544,7 @@ index 093e6d9..00e7903 100644
+ +    OTIO_API void write_to(Writer&) const override;
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/safely_typed_any.h b/src/opentimelineio/safely_typed_any.h
+ index f9586b9..905d466 100644
+ --- a/src/opentimelineio/safely_typed_any.h
+@@ -557,7 +557,7 @@ index f9586b9..905d466 100644
+  #include "opentimelineio/serializableObject.h"
+  #include "opentimelineio/version.h"
+  
+-@@ -31,48 +32,49 @@ namespace opentimelineio { namespace OPENTIMELINEIO_VERSION_NS {
++@@ -31,48 +32,49 @@ namespace opentimelineio { namespace OPENTIMELINEIO_VERSION {
+  /// @name Any Create
+  ///@{
+  
+@@ -969,7 +969,7 @@ index 26a0f67..ab7e043 100644
+ +    OTIO_API void write_to(Writer&) const override;
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/stringUtils.cpp b/src/opentimelineio/stringUtils.cpp
+ index 20ac2c2..c6b6051 100644
+ --- a/src/opentimelineio/stringUtils.cpp
+@@ -995,7 +995,7 @@ index 709b5c1..bd2a047 100644
+  #include "opentimelineio/version.h"
+  using opentime::string_printf;
+  
+-@@ -15,11 +16,12 @@ namespace opentimelineio { namespace OPENTIMELINEIO_VERSION_NS {
++@@ -15,11 +16,12 @@ namespace opentimelineio { namespace OPENTIMELINEIO_VERSION {
+  /// @name String Utilities
+  ///@{
+  
+@@ -1033,7 +1033,7 @@ index 437135b..c1ae72f 100644
+ +    OTIO_API virtual ~TimeEffect();
+  };
+  
+- }} // namespace opentimelineio::OPENTIMELINEIO_VERSION_NS
++ }} // namespace opentimelineio::OPENTIMELINEIO_VERSION
+ diff --git a/src/opentimelineio/timeline.h b/src/opentimelineio/timeline.h
+ index 9273ad5..53a0962 100644
+ --- a/src/opentimelineio/timeline.h
+diff --git a/source/blender/io/otio/exporter/otio_export.cc b/source/blender/io/otio/exporter/otio_export.cc
+index d769e9a85e7..48e3dc21549 100644
+--- a/source/blender/io/otio/exporter/otio_export.cc
++++ b/source/blender/io/otio/exporter/otio_export.cc
+@@ -554,7 +554,7 @@ static void export_markers(const StripExportContext &ctx, const int origin, Stac
+ {
+   for (const TimeMarker &marker : ctx.scene->markers) {
+     stack.markers().push_back(
+-        new Marker(marker.name, frame_range(ctx, marker.frame - origin, 1), Color::white));
++        new Marker(marker.name, frame_range(ctx, marker.frame - origin, 1), Marker::Color::white));
+   }
+ }
+ 
+@@ -593,7 +593,7 @@ void exporter_main(bContext *C, const OTIOExportParams &params)
+     resolve_add_timeline_metadata(*timeline);
+   }
+ 
+-  opentimelineio::OPENTIMELINEIO_VERSION_NS::ErrorStatus error_status;
++  opentimelineio::OPENTIMELINEIO_VERSION::ErrorStatus error_status;
+   /* Some versions of editors like DaVinci Resolve will abort import of the entire timeline if
+    * there is at least one newer Marker.3 object; for better compatibility, write older schema
+    * instead. */
+diff --git a/source/blender/io/otio/exporter/otio_export_resolve.hh b/source/blender/io/otio/exporter/otio_export_resolve.hh
+index a42d9e652a1..cfecb6093d0 100644
+--- a/source/blender/io/otio/exporter/otio_export_resolve.hh
++++ b/source/blender/io/otio/exporter/otio_export_resolve.hh
+@@ -23,7 +23,7 @@ struct Scene;
+ }  // namespace blender
+ 
+ namespace blender::io::otio {
+-using namespace opentimelineio::OPENTIMELINEIO_VERSION_NS;
++using namespace opentimelineio::OPENTIMELINEIO_VERSION;
+ 
+ GeneratorReference *resolve_generator_reference(const Strip &strip,
+                                                 const TimeRange &available_range);
+diff --git a/source/blender/io/otio/importer/otio_import.cc b/source/blender/io/otio/importer/otio_import.cc
+index ff50a84f6da..6781c3ae689 100644
+--- a/source/blender/io/otio/importer/otio_import.cc
++++ b/source/blender/io/otio/importer/otio_import.cc
+@@ -531,7 +531,7 @@ static void workaround_marker_v2_upgrade(serialize::Value &value)
+  * reading it directly when Blender's JSON parser can't handle the file.
+  */
+ SerializableObject *read_otio_file_with_workarounds(
+-    const char *filepath, opentimelineio::OPENTIMELINEIO_VERSION_NS::ErrorStatus *error_status)
++    const char *filepath, opentimelineio::OPENTIMELINEIO_VERSION::ErrorStatus *error_status)
+ {
+   const std::shared_ptr<serialize::Value> value = serialize::read_json_file(filepath);
+   if (!value) {
+@@ -556,7 +556,7 @@ static Scene *import_scene(bContext *C, const std::string &name)
+ 
+ Scene *importer_main(bContext *C, const OTIOImportParams &params)
+ {
+-  opentimelineio::OPENTIMELINEIO_VERSION_NS::ErrorStatus error_status;
++  opentimelineio::OPENTIMELINEIO_VERSION::ErrorStatus error_status;
+   SerializableObject::Retainer<SerializableObject> object(
+       read_otio_file_with_workarounds(params.filepath, &error_status));
+   auto *timeline = dynamic_cast<Timeline *>(object.value);
+diff --git a/source/blender/io/otio/importer/otio_import.hh b/source/blender/io/otio/importer/otio_import.hh
+index 39c9e32f958..186dd7626ce 100644
+--- a/source/blender/io/otio/importer/otio_import.hh
++++ b/source/blender/io/otio/importer/otio_import.hh
+@@ -20,9 +20,9 @@ struct Scene;
+ namespace io::otio {
+ 
+ Scene *importer_main(bContext *C, const OTIOImportParams &params);
+-opentimelineio::OPENTIMELINEIO_VERSION_NS::SerializableObject *read_otio_file_with_workarounds(
++opentimelineio::OPENTIMELINEIO_VERSION::SerializableObject *read_otio_file_with_workarounds(
+     const char *filepath,
+-    opentimelineio::OPENTIMELINEIO_VERSION_NS::ErrorStatus *error_status = nullptr);
++    opentimelineio::OPENTIMELINEIO_VERSION::ErrorStatus *error_status = nullptr);
+ 
+ }  // namespace io::otio
+ }  // namespace blender
+diff --git a/source/blender/io/otio/importer/otio_import_kdenlive.hh b/source/blender/io/otio/importer/otio_import_kdenlive.hh
+index c6bd3a175aa..774d0311cfe 100644
+--- a/source/blender/io/otio/importer/otio_import_kdenlive.hh
++++ b/source/blender/io/otio/importer/otio_import_kdenlive.hh
+@@ -15,7 +15,7 @@
+ #include "opentimelineio/generatorReference.h"
+ 
+ namespace blender::io::otio {
+-using namespace opentimelineio::OPENTIMELINEIO_VERSION_NS;
++using namespace opentimelineio::OPENTIMELINEIO_VERSION;
+ 
+ std::optional<StripType> kdenlive_generator_type(const GeneratorReference &generator);
+ AnyDictionary kdenlive_strip_properties(SerializableObjectWithMetadata &object);
+diff --git a/source/blender/io/otio/importer/otio_import_resolve.hh b/source/blender/io/otio/importer/otio_import_resolve.hh
+index 32b86f14db4..92eb1ee3903 100644
+--- a/source/blender/io/otio/importer/otio_import_resolve.hh
++++ b/source/blender/io/otio/importer/otio_import_resolve.hh
+@@ -27,7 +27,7 @@ struct Scene;
+ }  // namespace blender
+ 
+ namespace blender::io::otio {
+-using namespace opentimelineio::OPENTIMELINEIO_VERSION_NS;
++using namespace opentimelineio::OPENTIMELINEIO_VERSION;
+ 
+ std::optional<StripType> resolve_generator_type(const GeneratorReference &generator);
+ bool resolve_is_adjustment_clip(Clip &clip);
+diff --git a/source/blender/io/otio/intern/otio_metadata.hh b/source/blender/io/otio/intern/otio_metadata.hh
+index 1a580df9b20..20279f6b70f 100644
+--- a/source/blender/io/otio/intern/otio_metadata.hh
++++ b/source/blender/io/otio/intern/otio_metadata.hh
+@@ -18,7 +18,7 @@ struct PointerRNA;
+ }  // namespace blender
+ 
+ namespace blender::io::otio {
+-using namespace opentimelineio::OPENTIMELINEIO_VERSION_NS;
++using namespace opentimelineio::OPENTIMELINEIO_VERSION;
+ 
+ std::optional<double> to_number(const std::any &value);
+ const std::any *find(const AnyDictionary &dictionary, const std::string &key);
+diff --git a/source/blender/io/otio/intern/otio_resolve.hh b/source/blender/io/otio/intern/otio_resolve.hh
+index f59f08681b6..b3670523396 100644
+--- a/source/blender/io/otio/intern/otio_resolve.hh
++++ b/source/blender/io/otio/intern/otio_resolve.hh
+@@ -22,7 +22,7 @@ struct Strip;
+ }  // namespace blender
+ 
+ namespace blender::io::otio {
+-using namespace opentimelineio::OPENTIMELINEIO_VERSION_NS;
++using namespace opentimelineio::OPENTIMELINEIO_VERSION;
+ 
+ enum class ResolveUnit {
+   None,

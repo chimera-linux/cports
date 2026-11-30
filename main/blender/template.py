@@ -1,6 +1,6 @@
 pkgname = "blender"
-pkgver = "5.1.2"
-pkgrel = 6
+pkgver = "5.3.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_BUILD_TYPE=Release",
@@ -59,6 +59,7 @@ makedepends = [
     "openjpeg-devel",
     "openshadinglanguage-devel",
     "opensubdiv-devel",
+    "opentimelineio-devel",
     "openvdb-devel",
     "pipewire-devel",
     "pipewire-jack-devel",
@@ -66,7 +67,9 @@ makedepends = [
     "pugixml-devel",
     "python-devel",
     "python-numpy-devel",
+    "rubberband-devel",
     "shaderc-devel",
+    "spirv-headers",
     "vulkan-loader-devel",
     "wayland-devel",
     "wayland-protocols",
@@ -81,7 +84,7 @@ pkgdesc = "3D creation suite"
 license = "GPL-2.0-or-later"
 url = "https://www.blender.org"
 source = f"https://download.blender.org/source/blender-{pkgver}.tar.xz"
-sha256 = "aedfd030231979b629b18049d93b92fd2794952ca0cf39ebde54e84438bed05a"
+sha256 = "a8faedaef3e8bcf1465ec3f672733b94854ff75b8c1755dcf43424af8bcacab2"
 tool_flags = {
     "CFLAGS": ["-D_GNU_SOURCE"],
     # guilty until proven innocent
@@ -123,16 +126,5 @@ def init_configure(self):
 
 def post_install(self):
     from cbuild.util import python
-
-    # we don't allow elfs in usr/share, but this solib is loaded from
-    # this location as it's relative to the io_scene_gltf2 module path
-    draco_path = f"usr/share/blender/{pkgver[:-2]}/scripts/addons_core/io_scene_gltf2/libextern_draco.so"
-    self.install_dir("usr/lib/blender")
-    self.rename(
-        draco_path, "usr/lib/blender/libextern_draco.so", relative=False
-    )
-    self.install_link(
-        draco_path, "../../../../../../lib/blender/libextern_draco.so"
-    )
 
     python.precompile(self, "usr/share/blender")

@@ -1,0 +1,13 @@
+diff --git a/source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc b/source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc
+index 7a64c806c7d..77db3d6bc81 100644
+--- a/source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc
++++ b/source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc
+@@ -26,7 +26,7 @@
+ 
+ #include "WM_api.hh"
+ 
+-#include "fmt/core.h"
++#include <fmt/format.h>
+ 
+ namespace blender {
+ 
