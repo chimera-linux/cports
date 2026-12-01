@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/powerpc 6.18.62 Kernel Configuration
+# Linux/powerpc 6.18.66 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="clang version 23.1.6"
 CONFIG_GCC_VERSION=0
@@ -286,6 +286,11 @@ CONFIG_KEXEC_CORE=y
 CONFIG_KEXEC=y
 # CONFIG_CRASH_DUMP is not set
 # end of Kexec and crash features
+
+#
+# Live Update and Kexec HandOver
+#
+# end of Live Update and Kexec HandOver
 # end of General setup
 
 CONFIG_PPC32=y
@@ -2278,7 +2283,6 @@ CONFIG_SATA_MOBILE_LPM_POLICY=3
 # CONFIG_SATA_AHCI_PLATFORM is not set
 CONFIG_AHCI_DWC=m
 # CONFIG_AHCI_CEVA is not set
-# CONFIG_SATA_INIC162X is not set
 CONFIG_SATA_ACARD_AHCI=m
 CONFIG_SATA_SIL24=m
 CONFIG_ATA_SFF=y
@@ -7254,6 +7258,7 @@ CONFIG_RTC_LIB=y
 CONFIG_RTC_MC146818_LIB=y
 CONFIG_RTC_CLASS=y
 CONFIG_RTC_HCTOSYS=y
+CONFIG_RTC_HCTOSYS_TIME32_LIMIT=y
 CONFIG_RTC_HCTOSYS_DEVICE="rtc0"
 CONFIG_RTC_SYSTOHC=y
 CONFIG_RTC_SYSTOHC_DEVICE="rtc0"
