@@ -17,6 +17,19 @@ source = f"{url}/archive/v{pkgver}.tar.gz"
 sha256 = "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc"
 
 
+def pre_prepare(self):
+    # 1.1.4 has ppc64le libc mismatch for statx
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "rustix",
+        "--precise",
+        "1.1.6",
+        allow_network=True,
+    )
+
+
 def init_build(self):
     self.make_build_env["BAT_ASSETS_GEN_DIR"] = f"{self.chroot_cwd}/gen"
 
