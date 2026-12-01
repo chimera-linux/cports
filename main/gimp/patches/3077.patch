@@ -1,0 +1,319 @@
+from q66: added missed bit for introspection in libgimp
+
+From 5cbed9bf000e2ac35ef5f69a6af3bba92af07636 Mon Sep 17 00:00:00 2001
+From: Jacob Boerema <jgboerema@gmail.com>
+Date: Wed, 4 Nov 2026 14:06:34 -0500
+Subject: [PATCH] meson.build, libgimpbase, plug-ins: fix #16435 support gexiv2
+ 0.16
+
+Detects gexiv2 0.16 with new API and falls back to the old (0.14)
+API if not found.
+
+If 0.16 (or higher) is present redefines the gexiv2_metadata_try_*
+functions to the non-try versions.
+
+We define new functions for handling get_gps functions because they
+also changed parameters and return value.
+---
+ INSTALL.in                          |  5 +-
+ app/core/gimpimage-rotate.c         |  2 +
+ libgimpbase/gimpmetadata.h          | 29 ++++++++++
+ meson.build                         | 15 +++--
+ plug-ins/metadata/metadata-editor.c |  6 +-
+ plug-ins/metadata/metadata-tags.c   | 86 +++++++++++++++++++++++++++++
+ plug-ins/metadata/metadata-tags.h   | 20 +++++--
+ plug-ins/metadata/metadata-viewer.c | 12 ++--
+ 8 files changed, 154 insertions(+), 21 deletions(-)
+
+diff --git a/app/core/gimpimage-rotate.c b/app/core/gimpimage-rotate.c
+index 8ef2730fe7c..e608a7e8488 100644
+--- a/app/core/gimpimage-rotate.c
++++ b/app/core/gimpimage-rotate.c
+@@ -21,6 +21,8 @@
+ #include <gegl.h>
+ #include <gexiv2/gexiv2.h>
+ 
++#include "libgimpbase/gimpbase.h"
++
+ #include "core-types.h"
+ 
+ #include "config/gimpdialogconfig.h"
+diff --git a/libgimpbase/gimpmetadata.h b/libgimpbase/gimpmetadata.h
+index 06d9890e22b..b756ed70aaa 100644
+--- a/libgimpbase/gimpmetadata.h
++++ b/libgimpbase/gimpmetadata.h
+@@ -26,6 +26,35 @@ G_BEGIN_DECLS
+ 
+ #include <gexiv2/gexiv2.h>
+ 
++#if GEXIV2_CHECK_VERSION (0, 16, 0)
++#define gexiv2_metadata_try_register_xmp_namespace      gexiv2_metadata_register_xmp_namespace
++#define gexiv2_metadata_try_get_xmp_namespace_for_tag   gexiv2_metadata_get_xmp_namespace_for_tag
++#define gexiv2_metadata_try_get_tag_string              gexiv2_metadata_get_tag_string
++#define gexiv2_metadata_try_set_tag_string              gexiv2_metadata_set_tag_string
++#define gexiv2_metadata_try_get_tag_interpreted_string  gexiv2_metadata_get_tag_interpreted_string
++#define gexiv2_metadata_try_set_xmp_tag_struct          gexiv2_metadata_set_xmp_tag_struct
++#define gexiv2_metadata_try_has_tag                     gexiv2_metadata_has_tag
++#define gexiv2_metadata_try_get_tag_multiple            gexiv2_metadata_get_tag_multiple
++#define gexiv2_metadata_try_set_tag_multiple            gexiv2_metadata_set_tag_multiple
++#define gexiv2_metadata_try_get_tag_type                gexiv2_metadata_get_tag_type
++#define gexiv2_metadata_try_get_exif_tag_rational       gexiv2_metadata_get_exif_tag_rational
++#define gexiv2_metadata_try_set_exif_tag_rational       gexiv2_metadata_set_exif_tag_rational
++#define gexiv2_metadata_try_get_tag_long                gexiv2_metadata_get_tag_long
++#define gexiv2_metadata_try_set_tag_long                gexiv2_metadata_set_tag_long
++#define gexiv2_metadata_try_clear_tag                   gexiv2_metadata_clear_tag
++#define gexiv2_metadata_try_get_tag_raw                 gexiv2_metadata_get_tag_raw
++#define gexiv2_metadata_try_get_orientation             gexiv2_metadata_get_orientation
++#define gexiv2_metadata_try_set_orientation             gexiv2_metadata_set_orientation
++#define gexiv2_metadata_try_erase_exif_thumbnail        gexiv2_metadata_erase_exif_thumbnail
++#define gexiv2_metadata_try_set_exif_thumbnail_from_buffer \
++                                                        gexiv2_metadata_set_exif_thumbnail_from_buffer
++#define gexiv2_metadata_try_get_metadata_pixel_width    gexiv2_metadata_get_metadata_pixel_width
++#define gexiv2_metadata_try_get_metadata_pixel_height   gexiv2_metadata_get_metadata_pixel_height
++#define gexiv2_metadata_try_set_metadata_pixel_width    gexiv2_metadata_set_metadata_pixel_width
++#define gexiv2_metadata_try_set_metadata_pixel_height   gexiv2_metadata_set_metadata_pixel_height
++#define gexiv2_metadata_try_generate_xmp_packet         gexiv2_metadata_generate_xmp_packet
++#endif
++
+ 
+ #define GIMP_TYPE_METADATA (gimp_metadata_get_type ())
+ G_DECLARE_FINAL_TYPE (GimpMetadata, gimp_metadata, GIMP, METADATA, GExiv2Metadata)
+diff --git a/meson.build b/meson.build
+index 2631a7649ff..2105927cdb8 100644
+--- a/meson.build
++++ b/meson.build
+@@ -469,9 +469,15 @@ gegl_minver       = '0.4.66'
+ gegl              = dependency('gegl-0.4',           version: '>='+gegl_minver)
+ exiv2_minver      = '0.27.4'
+ exiv2             = dependency('exiv2',              version: '>='+exiv2_minver)
+-gexiv2_minver     = '0.14.0'
+-gexiv2_maxver     = '0.15.0'
+-gexiv2            = dependency('gexiv2',             version: ['>='+gexiv2_minver, '<'+gexiv2_maxver])
++
++gexiv2_real_minver= '0.14.0'
++gexiv2_minver     = '0.16.0'
++gexiv2            = dependency('gexiv2-0.16',        version: '>='+gexiv2_minver, required: false)
++
++if not gexiv2.found()
++  gexiv2_maxver   = '0.15.0'
++  gexiv2          = dependency('gexiv2',             version: ['>='+gexiv2_real_minver, '<'+gexiv2_maxver])
++endif
+ 
+ gio               = dependency('gio-2.0')
+ gio_specific_name = platform_windows ? 'gio-windows-2.0' : 'gio-unix-2.0'
+@@ -1812,8 +1818,7 @@ install_conf.set('FRIBIDI_REQUIRED_VERSION',      fribidi_minver)
+ install_conf.set('GDK_PIXBUF_REQUIRED_VERSION',   gdk_pixbuf_minver)
+ install_conf.set('GEGL_REQUIRED_VERSION',         gegl_minver)
+ install_conf.set('EXIV2_REQUIRED_VERSION',        exiv2_minver)
+-install_conf.set('GEXIV2_REQUIRED_VERSION',       gexiv2_minver)
+-install_conf.set('GEXIV2_MAX_VERSION',            gexiv2_maxver)
++install_conf.set('GEXIV2_REQUIRED_VERSION',       gexiv2_real_minver)
+ install_conf.set('GLIB_REQUIRED_VERSION',         glib_minver)
+ install_conf.set('GTK_REQUIRED_VERSION',          gtk3_minver)
+ install_conf.set('HARFBUZZ_REQUIRED_VERSION',     harfbuzz_minver)
+--- a/libgimp/meson.build
++++ b/libgimp/meson.build
+@@ -389,7 +389,7 @@ libgimp_deps_table = [
+     { 'gir': 'cairo-1.0',         'vapi': 'cairo-1.0',       },
+     { 'gir': 'GdkPixbuf-2.0',     'vapi': 'gdk-pixbuf-2.0',  },
+     { 'gir': 'Gegl-0.4',          'vapi': 'gegl-0.4',        },
+-    { 'gir': 'GExiv2-0.10',       'vapi': 'gexiv2',          },
++    { 'gir': 'GExiv2-0.16',       'vapi': 'gexiv2-0.16',     },
+     { 'gir': 'Gio-2.0',           'vapi': 'gio-2.0',         },
+     { 'gir': gio_specific_gir,    'vapi': gio_specific_vapi, },
+     { 'gir': 'GLib-2.0',          'vapi': 'glib-2.0',        },
+diff --git a/plug-ins/metadata/metadata-editor.c b/plug-ins/metadata/metadata-editor.c
+index 7f2f3d3f873..ccbf0910334 100644
+--- a/plug-ins/metadata/metadata-editor.c
++++ b/plug-ins/metadata/metadata-editor.c
+@@ -2289,7 +2289,7 @@ metadata_dialog_editor_set_metadata (metadata_editor *meta_info)
+           gdouble  gps_value;
+           gchar   *str;
+ 
+-          if (gexiv2_metadata_try_get_gps_longitude (metadata, &gps_value, NULL))
++          if (metadata_get_gps_longitude (metadata, &gps_value, NULL))
+             {
+               str = metadata_format_gps_longitude_latitude (gps_value);
+               gtk_entry_set_text (GTK_ENTRY (widget), str);
+@@ -2305,7 +2305,7 @@ metadata_dialog_editor_set_metadata (metadata_editor *meta_info)
+           gdouble  gps_value;
+           gchar   *str;
+ 
+-          if (gexiv2_metadata_try_get_gps_latitude (metadata, &gps_value, NULL))
++          if (metadata_get_gps_latitude (metadata, &gps_value, NULL))
+             {
+               str = metadata_format_gps_longitude_latitude (gps_value);
+               gtk_entry_set_text (GTK_ENTRY (widget), str);
+@@ -2321,7 +2321,7 @@ metadata_dialog_editor_set_metadata (metadata_editor *meta_info)
+           gdouble  gps_value;
+           gchar   *str;
+ 
+-          if (gexiv2_metadata_try_get_gps_altitude (metadata, &gps_value, NULL))
++          if (metadata_get_gps_altitude (metadata, &gps_value, NULL))
+             {
+               str = metadata_format_gps_altitude (gps_value, TRUE, "");
+               gtk_entry_set_text (GTK_ENTRY (widget), str);
+diff --git a/plug-ins/metadata/metadata-tags.c b/plug-ins/metadata/metadata-tags.c
+index c8b8a836477..57b68632339 100644
+--- a/plug-ins/metadata/metadata-tags.c
++++ b/plug-ins/metadata/metadata-tags.c
+@@ -614,3 +614,89 @@ metadata_format_gps_altitude (const gdouble  value,
+ 
+   return g_strdup_printf ("%.2f%s", gps_value, measurement_symbol);
+ }
++
++gboolean
++metadata_get_gps_longitude (GExiv2Metadata  *self,
++                            gdouble         *longitude,
++                            GError         **error)
++{
++#if GEXIV2_CHECK_VERSION (0, 16, 0)
++  gdouble res;
++
++  g_return_val_if_fail (longitude != NULL, FALSE);
++
++  res = gexiv2_metadata_get_gps_longitude (self, error);
++
++  if (! isnan (res) && ! isinf (res))
++    {
++      *longitude = res;
++
++      return TRUE;
++    }
++  else
++    {
++      *longitude = 0.0;
++
++      return FALSE;
++    }
++#else
++    return gexiv2_metadata_try_get_gps_longitude (self, longitude, error);
++#endif
++}
++
++gboolean
++metadata_get_gps_latitude (GExiv2Metadata  *self,
++                           gdouble         *latitude,
++                           GError         **error)
++{
++#if GEXIV2_CHECK_VERSION (0, 16, 0)
++  gdouble res;
++
++  g_return_val_if_fail (latitude != NULL, FALSE);
++
++  res = gexiv2_metadata_get_gps_latitude (self, error);
++
++  if (! isnan (res) && ! isinf (res))
++    {
++      *latitude = res;
++
++      return TRUE;
++    }
++  else
++    {
++      *latitude = 0.0;
++
++      return FALSE;
++    }
++#else
++    return gexiv2_metadata_try_get_gps_latitude (self, latitude, error);
++#endif
++}
++
++gboolean
++metadata_get_gps_altitude (GExiv2Metadata  *self,
++                           gdouble         *altitude,
++                           GError         **error)
++{
++#if GEXIV2_CHECK_VERSION (0, 16, 0)
++  gdouble res;
++
++  g_return_val_if_fail (altitude != NULL, FALSE);
++
++  res = gexiv2_metadata_get_gps_altitude (self, error);
++  if (! isnan (res) && ! isinf (res))
++    {
++      *altitude = res;
++
++      return TRUE;
++    }
++  else
++    {
++      *altitude = 0.0;
++
++      return FALSE;
++    }
++#else
++    return gexiv2_metadata_try_get_gps_altitude (self, altitude, error);
++#endif
++}
+diff --git a/plug-ins/metadata/metadata-tags.h b/plug-ins/metadata/metadata-tags.h
+index 9017a2276a4..58e99629c76 100644
+--- a/plug-ins/metadata/metadata-tags.h
++++ b/plug-ins/metadata/metadata-tags.h
+@@ -360,9 +360,21 @@ extern const gint   n_locationcreated;
+ #endif
+ 
+ 
+-gchar * metadata_format_gps_longitude_latitude (const gdouble  value);
+-gchar * metadata_format_gps_altitude           (const gdouble  value,
+-                                                gboolean       use_meter,
+-                                                gchar         *measurement_symbol);
++gchar   * metadata_format_gps_longitude_latitude (const gdouble    value);
++gchar   * metadata_format_gps_altitude           (const gdouble    value,
++                                                  gboolean         use_meter,
++                                                  gchar           *measurement_symbol);
++
++gboolean  metadata_get_gps_longitude             (GExiv2Metadata  *self,
++                                                  gdouble         *longitude,
++                                                  GError         **error);
++
++gboolean  metadata_get_gps_latitude              (GExiv2Metadata  *self,
++                                                  gdouble         *latitude,
++                                                  GError         **error);
++
++gboolean  metadata_get_gps_altitude              (GExiv2Metadata  *self,
++                                                  gdouble         *altitude,
++                                                  GError         **error);
+ 
+ #endif /* __METADATA_TAGS_H__ */
+diff --git a/plug-ins/metadata/metadata-viewer.c b/plug-ins/metadata/metadata-viewer.c
+index 919068b4643..468bb52d2a8 100644
+--- a/plug-ins/metadata/metadata-viewer.c
++++ b/plug-ins/metadata/metadata-viewer.c
+@@ -603,8 +603,8 @@ metadata_dialog_append_tags (GExiv2Metadata  *metadata,
+               gchar  *value;
+               GError *error = NULL;
+ 
+-              if (gexiv2_metadata_try_get_gps_longitude (GEXIV2_METADATA (metadata),
+-                                                         &lng, &error))
++              if (metadata_get_gps_longitude (GEXIV2_METADATA (metadata),
++                                              &lng, &error))
+                 {
+                   str = metadata_format_gps_longitude_latitude (lng);
+                   metadata_dialog_add_tag (store,
+@@ -622,8 +622,8 @@ metadata_dialog_append_tags (GExiv2Metadata  *metadata,
+               metadata_dialog_add_translated_tag (metadata, store,
+                                                   "Exif.GPSInfo.GPSLongitudeRef");
+ 
+-              if (gexiv2_metadata_try_get_gps_latitude (GEXIV2_METADATA (metadata),
+-                                                        &lat, &error))
++              if (metadata_get_gps_latitude (GEXIV2_METADATA (metadata),
++                                             &lat, &error))
+                 {
+                   str = metadata_format_gps_longitude_latitude (lat);
+                   metadata_dialog_add_tag (store,
+@@ -641,8 +641,8 @@ metadata_dialog_append_tags (GExiv2Metadata  *metadata,
+               metadata_dialog_add_translated_tag (metadata, store,
+                                                   "Exif.GPSInfo.GPSLatitudeRef");
+ 
+-              if (gexiv2_metadata_try_get_gps_altitude (GEXIV2_METADATA (metadata),
+-                                                        &alt, &error))
++              if (metadata_get_gps_altitude (GEXIV2_METADATA (metadata),
++                                             &alt, &error))
+                 {
+                   gchar  *str2, *str3;
+                   GError *error = NULL;
+-- 
+GitLab
+
