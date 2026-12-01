@@ -1,22 +1,22 @@
 diff --git a/test/units/_internal/_encryption/test_crypt.py b/test/units/_internal/_encryption/test_crypt.py
-index 661e2c6..37aa4f7 100644
+index 70e63cc..8f2e759 100644
 --- a/test/units/_internal/_encryption/test_crypt.py
 +++ b/test/units/_internal/_encryption/test_crypt.py
-@@ -122,6 +122,7 @@ class TestCryptFacade:
+@@ -123,6 +123,7 @@ class TestCryptFacade:
          crypt_facade.crypt_gensalt(b'', 1, b'')
          mock_impl.assert_called_once_with(b'', 1, b'', 0)
  
 +    @pytest.mark.skip(reason='no libxcrypt')
      def test_crypt_gensalt_fail_errno(self, mocker: MockerFixture) -> None:
          """Test crypt_gensalt() setting failure errno raises OSError."""
-         mocker.patch('ctypes.get_errno', return_value=errno.EBADFD)
+         mocker.patch('ctypes.get_errno', return_value=errno.EBADF)
 diff --git a/test/units/utils/test_encrypt.py b/test/units/utils/test_encrypt.py
-index 3c48bf6..a4141b9 100644
+index 8d79a93..45f6359 100644
 --- a/test/units/utils/test_encrypt.py
 +++ b/test/units/utils/test_encrypt.py
-@@ -294,18 +295,3 @@ class TestCryptHash:
-         with pytest.raises(AnsibleError, match=r"crypt does not support 'sha256_crypt' algorithm"):
-             crypt_hash.hash("123", salt="12345678")
+@@ -298,18 +298,3 @@ class TestCryptHash:
+ 
+         assert saltstring == '$2b$05$1234567890123456789012'
  
 -
 -class TestPasslibHash:
