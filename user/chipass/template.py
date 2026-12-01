@@ -1,6 +1,6 @@
 pkgname = "chipass"
-pkgver = "2026.09.0"
-pkgrel = 1
+pkgver = "2026.11.1"
+pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DCHIPASS_WITH_UPDATE_CHECK=OFF"]
 # TODO: https://codeberg.org/ChiPass/ChiPass/issues/193
@@ -31,8 +31,8 @@ makedepends = [
     "qt6-qttools-devel",
     "qt6-qttranslations",
     "zlib-ng-compat-devel",
+    "zxcvbn-c-devel",
 ]
-# TODO: maybe make them optional?
 depends = [
     "cmd:wl-copy!wl-clipboard",
     "cmd:xclip!xclip",
@@ -42,7 +42,7 @@ pkgdesc = "Password manager"
 license = "GPL-2.0-only OR GPL-3.0-only"
 url = "https://codeberg.org/ChiPass/ChiPass"
 source = f"https://codeberg.org/ChiPass/ChiPass/releases/download/v{pkgver}/ChiPass-{pkgver}-source.tar.bz2"
-sha256 = "0e0fa8d3ccd3652c04bb82226fc85a6af505b60325a8f09ab94fcb4a6013f8a8"
+sha256 = "50cec79f391d096e2171cfc0b23fb79de9c6c527f660f8bd5208c226aaba6540"
 # check may be disabled
 options = []
 
