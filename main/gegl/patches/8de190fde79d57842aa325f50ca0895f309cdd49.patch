@@ -1,0 +1,201 @@
+From 8de190fde79d57842aa325f50ca0895f309cdd49 Mon Sep 17 00:00:00 2001
+From: Jacob Boerema <jgboerema@gmail.com>
+Date: Fri, 20 Nov 2026 11:48:30 -0500
+Subject: [PATCH] bin, examples, tools: add support for gexiv2-0.16
+
+Similar to https://gitlab.gnome.org/GNOME/gimp/-/merge_requests/3077
+
+However, in this case I opted to default to the new API and
+support the old API by way of defines.
+This is easier for GEGL because there were less function calls
+that needed updating.
+---
+ bin/ui-core.c         | 22 +++++++++++++++-------
+ examples/gegl-video.c | 16 ++++++++++++----
+ meson.build           | 15 +++++++++++----
+ tools/exp_combine.cpp | 14 ++++++++++----
+ 4 files changed, 48 insertions(+), 19 deletions(-)
+
+diff --git a/bin/ui-core.c b/bin/ui-core.c
+index 30f932699..4cda41e90 100644
+--- a/bin/ui-core.c
++++ b/bin/ui-core.c
+@@ -124,6 +124,14 @@ GeState *global_state;
+ 
+ G_DEFINE_TYPE (GeState, ge_state, G_TYPE_OBJECT)
+ 
++#if GEXIV2_CHECK_VERSION (0, 16, 0) != TRUE
++#define gexiv2_metadata_has_tag         gexiv2_metadata_try_has_tag
++#define gexiv2_metadata_clear_tag       gexiv2_metadata_try_clear_tag
++#define gexiv2_metadata_set_tag_string  gexiv2_metadata_try_set_tag_string
++#define gexiv2_metadata_get_tag_string  gexiv2_metadata_try_get_tag_string
++#define gexiv2_metadata_get_orientation gexiv2_metadata_try_get_orientation
++#endif
++
+ enum
+ {
+     PROP_0,
+@@ -611,8 +619,8 @@ static int order_exif_time (gconstpointer a, gconstpointer b)
+   gexiv2_metadata_open_path (e2m_a, a, &error);
+   gexiv2_metadata_open_path (e2m_b, b, &error);
+ 
+-  val_a = gexiv2_metadata_try_get_tag_string (e2m_a, "Exif.Photo.DateTimeOriginal", &error);
+-  val_b = gexiv2_metadata_try_get_tag_string (e2m_b, "Exif.Photo.DateTimeOriginal", &error);
++  val_a = gexiv2_metadata_get_tag_string (e2m_a, "Exif.Photo.DateTimeOriginal", &error);
++  val_b = gexiv2_metadata_get_tag_string (e2m_b, "Exif.Photo.DateTimeOriginal", &error);
+   if (error)
+     ret = 0;
+   else
+@@ -6987,10 +6995,10 @@ gegl_meta_set (const char *path,
+   }
+   else
+   {
+-    if (gexiv2_metadata_try_has_tag (e2m, "Xmp.xmp.GEGL", &error))
+-      gexiv2_metadata_try_clear_tag (e2m, "Xmp.xmp.GEGL", &error);
++    if (gexiv2_metadata_has_tag (e2m, "Xmp.xmp.GEGL", &error))
++      gexiv2_metadata_clear_tag (e2m, "Xmp.xmp.GEGL", &error);
+ 
+-    gexiv2_metadata_try_set_tag_string (e2m, "Xmp.xmp.GEGL", meta_data, &error);
++    gexiv2_metadata_set_tag_string (e2m, "Xmp.xmp.GEGL", meta_data, &error);
+     gexiv2_metadata_save_file (e2m, path, &error);
+     if (error)
+       g_warning ("%s", error->message);
+@@ -7006,7 +7014,7 @@ gegl_meta_get (const char *path)
+   GExiv2Metadata *e2m = gexiv2_metadata_new ();
+   gexiv2_metadata_open_path (e2m, path, &error);
+   if (!error)
+-    ret = gexiv2_metadata_try_get_tag_string (e2m, "Xmp.xmp.GEGL", &error);
++    ret = gexiv2_metadata_get_tag_string (e2m, "Xmp.xmp.GEGL", &error);
+   /*else
+     g_warning ("%s", error->message);*/
+   g_object_unref (e2m);
+@@ -7020,7 +7028,7 @@ GExiv2Orientation path_get_orientation (const char *path)
+   GExiv2Metadata *e2m = gexiv2_metadata_new ();
+   gexiv2_metadata_open_path (e2m, path, &error);
+   if (!error)
+-    ret = gexiv2_metadata_try_get_orientation (e2m, &error);
++    ret = gexiv2_metadata_get_orientation (e2m, &error);
+   /*else
+     g_warning ("%s", error->message);*/
+   g_object_unref (e2m);
+diff --git a/examples/gegl-video.c b/examples/gegl-video.c
+index 7d31e3af1..f9e3c246b 100644
+--- a/examples/gegl-video.c
++++ b/examples/gegl-video.c
+@@ -30,6 +30,14 @@
+ #include <math.h>
+ #include <sys/stat.h>
+ 
++
++#if GEXIV2_CHECK_VERSION (0, 16, 0) != TRUE
++#define gexiv2_metadata_has_tag        gexiv2_metadata_try_has_tag
++#define gexiv2_metadata_clear_tag      gexiv2_metadata_try_clear_tag
++#define gexiv2_metadata_set_tag_string gexiv2_metadata_try_set_tag_string
++#define gexiv2_metadata_get_tag_string gexiv2_metadata_try_get_tag_string
++#endif
++
+ int frame_start = 0;
+ int frame_end   = 0;
+ 
+@@ -265,8 +273,8 @@ gegl_meta_set_audio (const char        *path,
+     GString *str = g_string_new ("");
+     int sample_count = gegl_audio_fragment_get_sample_count (audio);
+     int channels = gegl_audio_fragment_get_channels (audio);
+-    if (gexiv2_metadata_try_has_tag (e2m, "Xmp.xmp.GEGL", &error))
+-      gexiv2_metadata_try_clear_tag (e2m, "Xmp.xmp.GEGL", &error);
++    if (gexiv2_metadata_has_tag (e2m, "Xmp.xmp.GEGL", &error))
++      gexiv2_metadata_clear_tag (e2m, "Xmp.xmp.GEGL", &error);
+ 
+     g_string_append_printf (str, "%i %i %i %i", 
+                               gegl_audio_fragment_get_sample_rate (audio),
+@@ -278,7 +286,7 @@ gegl_meta_set_audio (const char        *path,
+       for (c = 0; c < channels; c++)
+         g_string_append_printf (str, " %0.5f", audio->data[c][i]);
+ 
+-    gexiv2_metadata_try_set_tag_string (e2m, "Xmp.xmp.GeglAudio", str->str, &error);
++    gexiv2_metadata_set_tag_string (e2m, "Xmp.xmp.GeglAudio", str->str, &error);
+     gexiv2_metadata_save_file (e2m, path, &error);
+     if (error)
+       g_warning ("%s", error->message);
+@@ -297,7 +305,7 @@ gegl_meta_get_audio (const char        *path,
+   gexiv2_metadata_open_path (e2m, path, &error);
+   if (!error)
+   {
+-    gchar *ret = gexiv2_metadata_try_get_tag_string (e2m, "Xmp.xmp.GeglAudio", &error);
++    gchar *ret = gexiv2_metadata_get_tag_string (e2m, "Xmp.xmp.GeglAudio", &error);
+     fprintf (stderr, "should parse audio\n");
+     g_free (ret);
+   }
+diff --git a/meson.build b/meson.build
+index 64fbc7d39..750c6c2e5 100644
+--- a/meson.build
++++ b/meson.build
+@@ -66,6 +66,7 @@ dep_ver += {
+ # GEGL binary - optional
+ dep_ver += {
+   'gexiv2'          : '>=0.14.0',
++  'gexiv2-0.16'     : '>=0.16.0',
+   'luajit'          : '>=2.0.4',
+   'mrg'             : '>=0.0.0',
+ }
+@@ -453,10 +454,16 @@ if g_ir.found() and get_option('default_library') == 'static'
+ endif
+ 
+ # GEGL binary
+-gexiv2    = dependency('gexiv2',
+-  version: dep_ver.get('gexiv2'),
+-  required: get_option('gexiv2')
+-)
++gexiv2    = dependency('gexiv2-0.16',
++  version: dep_ver.get('gexiv2-0.16'),
++  required: false
++)
++if not gexiv2.found()
++  gexiv2    = dependency('gexiv2',
++    version: [dep_ver.get('gexiv2'), '<0.15.0'],
++    required: get_option('gexiv2')
++  )
++endif
+ config.set('HAVE_GEXIV2', gexiv2.found())
+ lua       = dependency('luajit',
+   version: dep_ver.get('luajit'),
+diff --git a/tools/exp_combine.cpp b/tools/exp_combine.cpp
+index 6e27202d7..99b31849a 100644
+--- a/tools/exp_combine.cpp
++++ b/tools/exp_combine.cpp
+@@ -23,6 +23,12 @@ enum
+ 
+ #define  COMBINER_INPUT_PREFIX  "exposure-"
+ 
++#if GEXIV2_CHECK_VERSION (0, 16, 0) != TRUE
++#define gexiv2_metadata_get_exposure_time gexiv2_metadata_try_get_exposure_time
++#define gexiv2_metadata_get_fnumber       gexiv2_metadata_try_get_fnumber
++#define gexiv2_metadata_has_tag           gexiv2_metadata_try_has_tag
++#define gexiv2_metadata_get_iso_speed     gexiv2_metadata_try_get_iso_speed
++#endif
+ 
+ static void
+ check_usage (gint argc, gchar **argv)
+@@ -66,15 +72,15 @@ expcombine_get_file_ev (const gchar *path)
+ 
+   {
+     gint nom, den;
+-    gexiv2_metadata_try_get_exposure_time (e2m, &nom, &den, &error);
++    gexiv2_metadata_get_exposure_time (e2m, &nom, &den, &error);
+     time = nom * 1.0f / den;
+   }
+-  aperture = gexiv2_metadata_try_get_fnumber (e2m, &error);
++  aperture = gexiv2_metadata_get_fnumber (e2m, &error);
+ 
+   /* iso */
+-  if (gexiv2_metadata_try_has_tag (e2m, "Exif.Image.ISOSpeedRatings", &error))
++  if (gexiv2_metadata_has_tag (e2m, "Exif.Image.ISOSpeedRatings", &error))
+     {
+-      gain = gexiv2_metadata_try_get_iso_speed (e2m, &error) / 100.0f;
++      gain = gexiv2_metadata_get_iso_speed (e2m, &error) / 100.0f;
+     }
+   else
+     {
+-- 
+GitLab
+
