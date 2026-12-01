@@ -6,8 +6,6 @@ archs = [
     "aarch64",
     "loongarch64",
     "ppc64le",
-    "ppc64",
-    "ppc",
     "riscv64",
     "x86_64",
 ]
