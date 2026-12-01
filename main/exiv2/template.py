@@ -1,6 +1,6 @@
 pkgname = "exiv2"
-pkgver = "0.28.7"
-pkgrel = 1
+pkgver = "0.28.9"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DEXIV2_BUILD_SAMPLES=OFF",
@@ -19,7 +19,7 @@ pkgdesc = "Image metadata manipulation"
 license = "GPL-2.0-or-later"
 url = "https://exiv2.org"
 source = f"https://github.com/Exiv2/exiv2/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "5e292b02614dbc0cee40fe1116db2f42f63ef6b2ba430c77b614e17b8d61a638"
+sha256 = "700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef"
 # check may be disabled
 options = []
 
