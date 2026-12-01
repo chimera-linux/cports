@@ -35,8 +35,8 @@ index 1abbdd4..2e78a90 100644
 --- a/drivers/gpu/drm/i915/display/intel_quirks.c
 +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
 @@ -269,6 +269,14 @@
- 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
- 		.hook = quirk_disable_edp_panel_replay,
+ 		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
+ 		.hook = quirk_enable_dpcd_backlight,
  	},
 +	/* ASUS ExpertBook Ultra B9406CAA */
 +	{
