@@ -1,5 +1,5 @@
 pkgname = "podman"
-pkgver = "6.2.0"
+pkgver = "6.2.1"
 pkgrel = 0
 build_style = "go"
 # for install.bin compat
@@ -27,6 +27,7 @@ makedepends = [
     "lvm2-devel",
     "sqlite-devel",
 ]
+checkdepends = ["perl"]
 depends = [
     "aardvark-dns",
     "catatonit",
@@ -50,7 +51,7 @@ pkgdesc = "Container and image management tool"
 license = "Apache-2.0"
 url = "https://podman.io"
 source = f"https://github.com/containers/podman/archive/v{pkgver}.tar.gz"
-sha256 = "cb182273c5c5e3ea079f8f88a9a30a574d247f80e0b9dd9c02df1d2e6f6f3705"
+sha256 = "10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb"
 # nah
 options = ["!check"]
 
