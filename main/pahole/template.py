@@ -1,5 +1,5 @@
 pkgname = "pahole"
-pkgver = "1.31"
+pkgver = "1.32"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -23,7 +23,7 @@ pkgdesc = "Debug information utilities"
 license = "GPL-2.0-only"
 url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git"
 source = f"https://fedorapeople.org/~acme/dwarves/dwarves-{pkgver}.tar.xz"
-sha256 = "0a7f255ccacf8cc7f8cd119099eb327179b4b3c67cb015af646af6d0cb03054d"
+sha256 = "319cbf319e9fc92065a5407ce47eb868d73566f3d4840a56832734e4579df947"
 tool_flags = {
     # see libbpf comment about bpf headers
     "CFLAGS": ["-I/usr/include/bpf/uapi"],
