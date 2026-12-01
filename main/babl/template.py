@@ -1,5 +1,5 @@
 pkgname = "babl"
-pkgver = "0.1.126"
+pkgver = "0.1.128"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Denable-gir=true", "-Dwith-docs=false"]
@@ -18,7 +18,7 @@ url = "https://gegl.org/babl"
 source = (
     f"https://download.gimp.org/pub/babl/{pkgver[:-4]}/babl-{pkgver}.tar.xz"
 )
-sha256 = "3f090f4b2a61fecf7c8dc60a5804bbc77cefd8d778af2ded059f0e367a52930e"
+sha256 = "e676507b421d414d49db8627415dc1eadbd787536baa7d6fe94a1f1971cbe73e"
 # FIXME all tests fail
 hardening = ["!int"]
 
