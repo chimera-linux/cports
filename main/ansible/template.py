@@ -1,5 +1,5 @@
 pkgname = "ansible"
-pkgver = "13.7.0"
+pkgver = "15.1.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "Configuration management and multinode orchestration framework"
 license = "GPL-3.0-or-later"
 url = "https://ansible.com"
 source = f"$(PYPI_SITE)/a/ansible/ansible-{pkgver}.tar.gz"
-sha256 = "ebca5898346963691915bfea19048f5019b4e46f57e856dc1b790bcde3769224"
+sha256 = "17d608b6d4e6f6425f0cd1f53dd055fd24f2ea5928e405cf32dcf4b922902fbf"
 # many collections either require additional Python modules, or the tests
 # require dependencies that aren't in the tarball, or they're just broken
 # (possibly due to Python version compat issues)
