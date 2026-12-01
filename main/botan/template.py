@@ -1,6 +1,6 @@
 pkgname = "botan"
-pkgver = "3.11.1"
-pkgrel = 1
+pkgver = "3.14.1"
+pkgrel = 0
 build_style = "configure"
 configure_script = "./configure.py"
 configure_args = [
@@ -27,7 +27,7 @@ pkgdesc = "Crypto and TLS for C++"
 license = "BSD-2-Clause"
 url = "https://botan.randombit.net"
 source = f"{url}/releases/Botan-{pkgver}.tar.xz"
-sha256 = "c1cd7152519f4188591fa4f6ddeb116bc1004491f5f3c58aa99b00582eb8a137"
+sha256 = "5b85cba0f014d344eb8e9919aee0a3bdc31e16acb05816410025be9bee1e0930"
 hardening = ["vis", "!cfi"]
 # see below
 options = []
