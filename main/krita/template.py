@@ -1,6 +1,6 @@
 pkgname = "krita"
-pkgver = "6.0.4"
-pkgrel = 1
+pkgver = "6.0.5.1"
+pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DALLOW_UNSTABLE=QT6", "-DBUILD_WITH_QT6=ON"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -69,8 +69,8 @@ makedepends = [
 pkgdesc = "Digital painting program"
 license = "GPL-2.0-or-later"
 url = "https://krita.org"
-source = f"$(KDE_SITE)/krita/{pkgver}/krita-{pkgver}.tar.xz"
-sha256 = "ef73e57fe20fa5bd896d53d4af6eb254e5ade83e6a39b47273dd320f9823ab4b"
+source = f"$(KDE_SITE)/krita/{pkgver[:-2]}/krita-{pkgver}.tar.xz"
+sha256 = "1b51add796777b2821de7bab5877aba098ae3eaff78165f7d3f7853a2ee3ef7d"
 hardening = ["!int"]
 # 1/3 of tests just crash
 options = ["!check"]

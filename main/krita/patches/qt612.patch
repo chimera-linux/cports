@@ -1,16 +1,3 @@
-diff --git a/plugins/assistants/Assistants/AssistantsToolOptions.ui b/plugins/assistants/Assistants/AssistantsToolOptions.ui
-index 5d048fe..848f4a1 100644
---- a/plugins/assistants/Assistants/AssistantsToolOptions.ui
-+++ b/plugins/assistants/Assistants/AssistantsToolOptions.ui
-@@ -284,7 +284,7 @@
-       </layout>
-      </item>
-    <item>
--    <widget class=" QWidget" name="showDockerOptionsPanel">
-+    <widget class="QWidget" name="showDockerOptionsPanel">
-       <property name="visible">
-           <bool>false</bool>
-         </property>
 diff --git a/sdk/tests/kistest.h b/sdk/tests/kistest.h
 index 2c813ac..e18f2a3 100644
 --- a/sdk/tests/kistest.h
