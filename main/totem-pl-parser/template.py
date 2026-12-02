@@ -1,6 +1,6 @@
 pkgname = "totem-pl-parser"
 pkgver = "3.26.7"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Denable-libarchive=yes",
@@ -22,8 +22,7 @@ makedepends = [
     "libxml2-devel",
     "uchardet-devel",
 ]
-# transitional
-provides = [self.with_pkgver("libtotem-plparser-mini")]
+renames = ["libtotem-plparser-mini"]
 pkgdesc = "Totem playlist parser library"
 license = "LGPL-2.0-or-later"
 url = "https://gitlab.gnome.org/GNOME/totem-pl-parser"
