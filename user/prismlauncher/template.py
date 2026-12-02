@@ -1,5 +1,5 @@
 pkgname = "prismlauncher"
-pkgver = "11.1.1"
+pkgver = "12.0.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -30,7 +30,7 @@ pkgdesc = "Minecraft launcher with multiple instances support"
 license = "GPL-3.0-or-later"
 url = "https://github.com/PrismLauncher/PrismLauncher"
 source = f"{url}/releases/download/{pkgver}/prismlauncher-{pkgver}.tar.gz"
-sha256 = "9ea53f93714cd2a59dc0f38153690a59a3f06f439934d1410ec364cc7f363eb5"
+sha256 = "b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05"
 
 
 @split("natives")
@@ -41,6 +41,7 @@ def _(self):
         "so:libglfw.so.3!glfw",
         "so:libjemalloc.so.2!jemalloc",
         "so:libopenal.so.1!openal-soft",
+        "so:libSDL3.so.0.so.1!sdl3",
     ]
     self.options = ["empty"]
 

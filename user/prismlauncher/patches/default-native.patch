@@ -1,52 +1,54 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 3923a80a6..66d55a09f 100644
+index 6a82bc688..2449994bc 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -240,12 +240,15 @@ option(Launcher_ENABLE_JAVA_DOWNLOADER "Build the java downloader feature" ${Lau
- if(UNIX AND APPLE)
+@@ -252,14 +252,17 @@ if(UNIX AND APPLE)
      set(Launcher_GLFW_LIBRARY_NAME "libglfw.dylib" CACHE STRING "Name of native glfw library")
      set(Launcher_OPENAL_LIBRARY_NAME "libopenal.dylib" CACHE STRING "Name of native openal library")
+     set(Launcher_SDL_LIBRARY_NAME "libSDL3.dylib" CACHE STRING "Name of native sdl library")
 +    set(Launcher_JEMALLOC_LIBRARY_NAME "libjemalloc.dylib" CACHE STRING "Name of native jemalloc library")
  elseif(UNIX)
      set(Launcher_GLFW_LIBRARY_NAME "libglfw.so" CACHE STRING "Name of native glfw library")
      set(Launcher_OPENAL_LIBRARY_NAME "libopenal.so" CACHE STRING "Name of native openal library")
+     set(Launcher_SDL_LIBRARY_NAME "libSDL3.so" CACHE STRING "Name of native sdl library")
 +    set(Launcher_JEMALLOC_LIBRARY_NAME "libjemalloc.so" CACHE STRING "Name of native jemalloc library")
  elseif(WIN32)
      set(Launcher_GLFW_LIBRARY_NAME "glfw.dll" CACHE STRING "Name of native glfw library")
      set(Launcher_OPENAL_LIBRARY_NAME "OpenAL.dll" CACHE STRING "Name of native openal library")
+     set(Launcher_SDL_LIBRARY_NAME "SDL3.dll" CACHE STRING "Name of native sdl library")
 +    set(Launcher_JEMALLOC_LIBRARY_NAME "jemalloc.dll" CACHE STRING "Name of native jemalloc library")
  endif()
  
  # API Keys
 diff --git a/buildconfig/BuildConfig.cpp.in b/buildconfig/BuildConfig.cpp.in
-index 14d8236d8..535583d71 100644
+index 81e2f9795..022013a5f 100644
 --- a/buildconfig/BuildConfig.cpp.in
 +++ b/buildconfig/BuildConfig.cpp.in
-@@ -117,6 +117,7 @@ Config::Config()
- 
+@@ -118,6 +118,7 @@ Config::Config()
      GLFW_LIBRARY_NAME = "@Launcher_GLFW_LIBRARY_NAME@";
      OPENAL_LIBRARY_NAME = "@Launcher_OPENAL_LIBRARY_NAME@";
+     SDL_LIBRARY_NAME = "@Launcher_SDL_LIBRARY_NAME@";
 +    JEMALLOC_LIBRARY_NAME = "@Launcher_JEMALLOC_LIBRARY_NAME@";
  
      BUG_TRACKER_URL = "@Launcher_BUG_TRACKER_URL@";
      TRANSLATIONS_URL = "@Launcher_TRANSLATIONS_URL@";
 diff --git a/buildconfig/BuildConfig.h b/buildconfig/BuildConfig.h
-index a5851bfba..fd2add9f9 100644
+index 4b3494a8f..82e8d0fe0 100644
 --- a/buildconfig/BuildConfig.h
 +++ b/buildconfig/BuildConfig.h
-@@ -165,6 +165,7 @@ class Config {
- 
+@@ -166,6 +166,7 @@ class Config {
      QString GLFW_LIBRARY_NAME;
      QString OPENAL_LIBRARY_NAME;
+     QString SDL_LIBRARY_NAME;
 +    QString JEMALLOC_LIBRARY_NAME;
  
      QString BUG_TRACKER_URL;
      QString TRANSLATIONS_URL;
 diff --git a/launcher/Application.cpp b/launcher/Application.cpp
-index 2b9433ae0..f9aa43dab 100644
+index eb41735e2..2d05e0111 100644
 --- a/launcher/Application.cpp
 +++ b/launcher/Application.cpp
-@@ -757,10 +757,12 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
+@@ -772,12 +772,15 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
          m_settings->registerSetting("OnlineFixes", false);
  
          // Native library workarounds
@@ -56,58 +58,63 @@ index 2b9433ae0..f9aa43dab 100644
 +        m_settings->registerSetting("CustomOpenALPath", "/usr/lib/libopenal.so.1");
          m_settings->registerSetting("UseNativeGLFW", false);
 -        m_settings->registerSetting("CustomGLFWPath", "");
+-        m_settings->registerSetting("UseNativeSDL", false);
+-        m_settings->registerSetting("CustomSDLPath", "");
++        m_settings->registerSetting("CustomGLFWPath", "/usr/lib/libglfw.so.3");
++        m_settings->registerSetting("UseNativeSDL", true);
++        m_settings->registerSetting("CustomSDLPath", "/usr/lib/libSDL3.so.0");
 +        m_settings->registerSetting("CustomGLFWPath", "/usr/lib/libglfw.so.3");
 +        m_settings->registerSetting("UseNativeJemalloc", true);
 +        m_settings->registerSetting("CustomJemallocPath", "/usr/lib/libjemalloc.so.2");
  
          // Performance related options
          m_settings->registerSetting("EnableFeralGamemode", false);
-@@ -1841,7 +1843,8 @@ void Application::detectLibraries()
- #ifdef Q_OS_LINUX
+@@ -1889,7 +1892,8 @@ void Application::detectLibraries()
      m_detectedGLFWPath = LibraryUtils::find(BuildConfig.GLFW_LIBRARY_NAME);
      m_detectedOpenALPath = LibraryUtils::find(BuildConfig.OPENAL_LIBRARY_NAME);
--    qDebug() << "Detected native libraries:" << m_detectedGLFWPath << m_detectedOpenALPath;
+     m_detectedSDLPath = LibraryUtils::find(BuildConfig.SDL_LIBRARY_NAME);
+-    qDebug() << "Detected native libraries:" << m_detectedGLFWPath << m_detectedOpenALPath << m_detectedSDLPath;
 +    m_detectedJemallocPath = LibraryUtils::find(BuildConfig.JEMALLOC_LIBRARY_NAME);
-+    qDebug() << "Detected native libraries:" << m_detectedGLFWPath << m_detectedOpenALPath << m_detectedJemallocPath;
++    qDebug() << "Detected native libraries:" << m_detectedGLFWPath << m_detectedOpenALPath << m_detectedSDLPath<<m_detectedJemallocPath;
  #endif
  }
  
 diff --git a/launcher/Application.h b/launcher/Application.h
-index 936e13d71..acb8f657f 100644
+index 0b8d939d1..233e70460 100644
 --- a/launcher/Application.h
 +++ b/launcher/Application.h
-@@ -305,6 +305,7 @@ class Application : public QApplication {
-    public:
+@@ -286,6 +286,7 @@ class Application : public QApplication {
      QString m_detectedGLFWPath;
      QString m_detectedOpenALPath;
+     QString m_detectedSDLPath;
 +    QString m_detectedJemallocPath;
      QString m_instanceIdToLaunch;
      QString m_serverToJoin;
      QString m_worldToJoin;
 diff --git a/launcher/minecraft/MinecraftInstance.cpp b/launcher/minecraft/MinecraftInstance.cpp
-index c92e924c7..ebe0d7407 100644
+index 94389e163..57ca98011 100644
 --- a/launcher/minecraft/MinecraftInstance.cpp
 +++ b/launcher/minecraft/MinecraftInstance.cpp
-@@ -218,6 +218,8 @@ void MinecraftInstance::loadSpecificSettings()
-         m_settings->registerOverride(global_settings->getSetting("CustomOpenALPath"), nativeLibraryWorkaroundsOverride);
-         m_settings->registerOverride(global_settings->getSetting("UseNativeGLFW"), nativeLibraryWorkaroundsOverride);
+@@ -227,6 +227,8 @@ void MinecraftInstance::loadSpecificSettings()
          m_settings->registerOverride(global_settings->getSetting("CustomGLFWPath"), nativeLibraryWorkaroundsOverride);
+         m_settings->registerOverride(global_settings->getSetting("UseNativeSDL"), nativeLibraryWorkaroundsOverride);
+         m_settings->registerOverride(global_settings->getSetting("CustomSDLPath"), nativeLibraryWorkaroundsOverride);
 +        m_settings->registerOverride(global_settings->getSetting("UseNativeJemalloc"), nativeLibraryWorkaroundsOverride);
 +        m_settings->registerOverride(global_settings->getSetting("CustomJemallocPath"), nativeLibraryWorkaroundsOverride);
  
          // Performance related options
          auto performanceOverride = m_settings->registerSetting("OverridePerformance", false);
-@@ -543,6 +545,7 @@ QStringList MinecraftInstance::extraArguments()
-     {
+@@ -554,6 +556,7 @@ QStringList MinecraftInstance::extraArguments()
          QString openALPath;
          QString glfwPath;
+         QString sdlPath;
 +        QString jemallocPath;
  
          if (settings()->get("UseNativeOpenAL").toBool()) {
              openALPath = APPLICATION->m_detectedOpenALPath;
-@@ -556,14 +559,23 @@ QStringList MinecraftInstance::extraArguments()
+@@ -573,10 +576,17 @@ QStringList MinecraftInstance::extraArguments()
              if (!customPath.isEmpty())
-                 glfwPath = customPath;
+                 sdlPath = customPath;
          }
 +        if (settings()->get("UseNativeJemalloc").toBool()) {
 +            jemallocPath = APPLICATION->m_detectedJemallocPath;
@@ -118,48 +125,53 @@ index c92e924c7..ebe0d7407 100644
  
          QFileInfo openALInfo(openALPath);
          QFileInfo glfwInfo(glfwPath);
+         QFileInfo sdlInfo(sdlPath);
 +        QFileInfo jemallocInfo(jemallocPath);
  
          if (!openALPath.isEmpty() && openALInfo.exists())
              list.append("-Dorg.lwjgl.openal.libname=" + openALInfo.absoluteFilePath());
-         if (!glfwPath.isEmpty() && glfwInfo.exists())
+@@ -584,6 +594,8 @@ QStringList MinecraftInstance::extraArguments()
              list.append("-Dorg.lwjgl.glfw.libname=" + glfwInfo.absoluteFilePath());
+         if (!sdlPath.isEmpty() && sdlInfo.exists())
+             list.append("-Dorg.lwjgl.sdl.libname=" + sdlInfo.absoluteFilePath());
 +        if (!jemallocPath.isEmpty() && jemallocInfo.exists())
 +            list.append("-Dorg.lwjgl.system.jemalloc.libname=" + jemallocInfo.absoluteFilePath());
      }
  
      return list;
-@@ -967,11 +979,14 @@ QStringList MinecraftInstance::verboseDescription(AuthSessionPtr session, Minecr
-     auto settings = this->settings();
+@@ -983,13 +995,16 @@ QStringList MinecraftInstance::verboseDescription(AuthSessionPtr session, Minecr
      bool nativeOpenAL = settings->get("UseNativeOpenAL").toBool();
      bool nativeGLFW = settings->get("UseNativeGLFW").toBool();
--    if (nativeOpenAL || nativeGLFW) {
+     bool nativeSDL = settings->get("UseNativeSDL").toBool();
+-    if (nativeOpenAL || nativeGLFW || nativeSDL) {
 +    bool nativeJemalloc = settings->get("UseNativeJemalloc").toBool();
-+    if (nativeOpenAL || nativeGLFW || nativeJemalloc) {
++    if (nativeOpenAL || nativeGLFW || nativeSDL || nativeJemalloc) {
          if (nativeOpenAL)
              out << "Using system OpenAL.";
          if (nativeGLFW)
              out << "Using system GLFW.";
+         if (nativeSDL)
+             out << "Using system SDL.";
 +        if (nativeJemalloc)
 +            out << "Using system Jemalloc.";
          out << emptyLine;
      }
  
 diff --git a/launcher/ui/widgets/MinecraftSettingsWidget.cpp b/launcher/ui/widgets/MinecraftSettingsWidget.cpp
-index 80798a08f..0f4c31fcd 100644
+index 0d7f959dd..582a06b7e 100644
 --- a/launcher/ui/widgets/MinecraftSettingsWidget.cpp
 +++ b/launcher/ui/widgets/MinecraftSettingsWidget.cpp
-@@ -143,6 +143,7 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
- 
+@@ -152,6 +152,7 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
      connect(m_ui->useNativeOpenALCheck, &QAbstractButton::toggled, m_ui->lineEditOpenALPath, &QWidget::setEnabled);
      connect(m_ui->useNativeGLFWCheck, &QAbstractButton::toggled, m_ui->lineEditGLFWPath, &QWidget::setEnabled);
+     connect(m_ui->useNativeSDLCheck, &QAbstractButton::toggled, m_ui->lineEditSDLPath, &QWidget::setEnabled);
 +    connect(m_ui->useNativeJemallocCheck, &QAbstractButton::toggled, m_ui->lineEditJemallocPath, &QWidget::setEnabled);
  
      loadSettings();
  }
-@@ -215,6 +216,13 @@ void MinecraftSettingsWidget::loadSettings()
+@@ -234,6 +235,13 @@ void MinecraftSettingsWidget::loadSettings()
  #else
-     m_ui->lineEditOpenALPath->setPlaceholderText(tr("Path to %1 library file").arg(BuildConfig.OPENAL_LIBRARY_NAME));
+     m_ui->lineEditSDLPath->setPlaceholderText(tr("Path to %1 library file").arg(BuildConfig.SDL_LIBRARY_NAME));
  #endif
 +    m_ui->useNativeJemallocCheck->setChecked(settings->get("UseNativeJemalloc").toBool());
 +    m_ui->lineEditJemallocPath->setText(settings->get("CustomJemallocPath").toString());
@@ -171,56 +183,43 @@ index 80798a08f..0f4c31fcd 100644
  
      // Performance
      m_ui->perfomanceGroupBox->setChecked(m_instance == nullptr || settings->get("OverridePerformance").toBool());
-@@ -391,11 +399,15 @@ void MinecraftSettingsWidget::saveSettings()
-         settings->set("CustomGLFWPath", m_ui->lineEditGLFWPath->text());
-         settings->set("UseNativeOpenAL", m_ui->useNativeOpenALCheck->isChecked());
+@@ -425,6 +433,8 @@ void MinecraftSettingsWidget::saveSettings()
          settings->set("CustomOpenALPath", m_ui->lineEditOpenALPath->text());
+         settings->set("UseNativeSDL", m_ui->useNativeSDLCheck->isChecked());
+         settings->set("CustomSDLPath", m_ui->lineEditSDLPath->text());
 +        settings->set("UseNativeJemalloc", m_ui->useNativeJemallocCheck->isChecked());
 +        settings->set("CustomJemallocPath", m_ui->lineEditJemallocPath->text());
      } else {
          settings->reset("UseNativeGLFW");
          settings->reset("CustomGLFWPath");
-         settings->reset("UseNativeOpenAL");
+@@ -432,6 +442,8 @@ void MinecraftSettingsWidget::saveSettings()
          settings->reset("CustomOpenALPath");
+         settings->reset("UseNativeSDL");
+         settings->reset("CustomSDLPath");
 +        settings->reset("UseNativeJemalloc");
 +        settings->reset("CustomJemallocPath");
      }
  
      // Performance
 diff --git a/launcher/ui/widgets/MinecraftSettingsWidget.ui b/launcher/ui/widgets/MinecraftSettingsWidget.ui
-index a063f9660..a3027f33b 100644
+index 96af04d56..fa73bc4a8 100644
 --- a/launcher/ui/widgets/MinecraftSettingsWidget.ui
 +++ b/launcher/ui/widgets/MinecraftSettingsWidget.ui
-@@ -660,6 +660,7 @@ It is most likely you will need to change the path - please refer to the mod's w
-               <property name="labelAlignment">
-                <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-               </property>
-+
-               <item row="2" column="0">
-                <widget class="QLabel" name="labelGLFWPath">
-                 <property name="text">
-@@ -670,6 +671,7 @@ It is most likely you will need to change the path - please refer to the mod's w
+@@ -766,7 +766,7 @@ It is most likely you will need to change the path - please refer to the mod's w
                  </property>
                 </widget>
                </item>
+-              
 +
-               <item row="4" column="0">
-                <spacer name="verticalSpacer_6">
+               <item row="8" column="0">
+                <spacer name="verticalSpacer_7">
                  <property name="orientation">
-@@ -686,6 +688,7 @@ It is most likely you will need to change the path - please refer to the mod's w
-                 </property>
-                </spacer>
-               </item>
-+
-               <item row="6" column="0">
-                <widget class="QLabel" name="labelOpenALPath">
-                 <property name="text">
-@@ -696,6 +699,35 @@ It is most likely you will need to change the path - please refer to the mod's w
+@@ -808,6 +808,49 @@ It is most likely you will need to change the path - please refer to the mod's w
                  </property>
                 </widget>
                </item>
 +
-+              <item row="8" column="0">
++              <item row="12" column="0">
 +               <spacer name="verticalSpacer_5">
 +                <property name="orientation">
 +                 <enum>Qt::Vertical</enum>
@@ -237,7 +236,14 @@ index a063f9660..a3027f33b 100644
 +               </spacer>
 +              </item>
 +
-+              <item row="10" column="0">
++              <item row="13" column="0" colspan="2">
++               <widget class="QCheckBox" name="useNativeJemallocCheck">
++                <property name="text">
++                 <string>Use system installation of Jemalloc</string>
++                </property>
++               </widget>
++              </item>
++              <item row="14" column="0">
 +               <widget class="QLabel" name="labelJemallocPath">
 +                <property name="text">
 +                 <string>&amp;Jemalloc library path:</string>
@@ -247,48 +253,7 @@ index a063f9660..a3027f33b 100644
 +                </property>
 +               </widget>
 +              </item>
-+
-               <item row="2" column="1">
-                <widget class="QLineEdit" name="lineEditGLFWPath">
-                 <property name="enabled">
-@@ -703,6 +735,7 @@ It is most likely you will need to change the path - please refer to the mod's w
-                 </property>
-                </widget>
-               </item>
-+
-               <item row="1" column="0" colspan="2">
-                <widget class="QCheckBox" name="useNativeGLFWCheck">
-                 <property name="text">
-@@ -710,6 +743,7 @@ It is most likely you will need to change the path - please refer to the mod's w
-                 </property>
-                </widget>
-               </item>
-+
-               <item row="5" column="0" colspan="2">
-                <widget class="QCheckBox" name="useNativeOpenALCheck">
-                 <property name="text">
-@@ -717,6 +751,7 @@ It is most likely you will need to change the path - please refer to the mod's w
-                 </property>
-                </widget>
-               </item>
-+
-               <item row="6" column="1">
-                <widget class="QLineEdit" name="lineEditOpenALPath">
-                 <property name="enabled">
-@@ -724,6 +759,23 @@ It is most likely you will need to change the path - please refer to the mod's w
-                 </property>
-                </widget>
-               </item>
-+
-+              <item row="9" column="0" colspan="2">
-+               <widget class="QCheckBox" name="useNativeJemallocCheck">
-+                <property name="text">
-+                 <string>Use system installation of Jemalloc</string>
-+                </property>
-+               </widget>
-+              </item>
-+
-+              <item row="10" column="1">
++              <item row="14" column="1">
 +               <widget class="QLineEdit" name="lineEditJemallocPath">
 +                <property name="enabled">
 +                 <bool>false</bool>
@@ -299,12 +264,11 @@ index a063f9660..a3027f33b 100644
               </layout>
              </widget>
             </item>
-@@ -922,7 +974,10 @@ It is most likely you will need to change the path - please refer to the mod's w
-   <tabstop>lineEditGLFWPath</tabstop>
-   <tabstop>useNativeOpenALCheck</tabstop>
+@@ -1008,7 +1051,9 @@ It is most likely you will need to change the path - please refer to the mod's w
    <tabstop>lineEditOpenALPath</tabstop>
+   <tabstop>useNativeSDLCheck</tabstop>
+   <tabstop>lineEditSDLPath</tabstop>
 -  
-+
 +  <tabstop>useNativeJemallocCheck</tabstop>
 +  <tabstop>lineEditJemallocPath</tabstop>
 +
