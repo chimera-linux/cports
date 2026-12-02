@@ -1,6 +1,6 @@
 pkgname = "opencolorio"
-pkgver = "2.5.1"
-pkgrel = 2
+pkgver = "2.6.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_BUILD_TYPE=Release",
@@ -35,7 +35,7 @@ pkgdesc = "Color management framework"
 license = "BSD-3-Clause"
 url = "https://opencolorio.org"
 source = f"https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "08cb6213ea4edee550ab050509d38204004bee6742c658166b1cf825d0a9381b"
+sha256 = "784ac37bde5b9c6e5dc15f23d1235bd1452d376cdc03627d6d6dd310f375a735"
 
 
 def post_install(self):
@@ -56,7 +56,6 @@ def _(self):
 def _(self):
     self.pkgdesc = "Python bindings for opencolorio"
     self.depends += ["python"]
-    # transitional
-    self.provides = [self.with_pkgver("python-opencolorio")]
+    self.renames = ["python-opencolorio"]
 
     return ["usr/lib/python*"]
