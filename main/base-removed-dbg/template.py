@@ -1,6 +1,6 @@
 pkgname = "base-removed-dbg"
 pkgver = "1.0"
-pkgrel = 28
+pkgrel = 29
 build_style = "meta"
 provides = []
 pkgdesc = "Removed debug packages"
@@ -9,7 +9,6 @@ url = "https://chimera-linux.org"
 options = ["empty"]
 
 for _pkg in [
-    "libasn1",
     "libbtrfs",
     "libbtrfsutil",
     "libbzip3",
@@ -21,35 +20,19 @@ for _pkg in [
     "libgdm",
     "libgirepository",
     "libgs",
-    "libgssapi",
-    "libhcrypto",
-    "libhdb",
-    "libheimbase",
-    "libheimntlm",
-    "libhx509",
     "libibus",
-    "libiptc",
-    "libkadm5clnt",
-    "libkadm5srv",
-    "libkafs",
-    "libkdc",
-    "libkrb5",
     "libldns",
-    "libmagic",
     "libmagick",
     "libmagick-perl",
-    "libnftables",
     "libnss_winbind",
     "libnuma",
     "libpkgconf",
     "libplist++",
     "libpq",
     "libpytalloc-util",
-    "libroken",
     "librtmp",
     "libsane",
     "libsensors",
-    "libsl",
     "libsmbclient",
     "libsquashfs",
     "libsysfs",
@@ -57,12 +40,6 @@ for _pkg in [
     "libtspi",
     "libwbclient",
     "libwget",
-    "libwind",
-    "libwoff2common",
-    "libwoff2dec",
-    "libwoff2enc",
-    "libxtables",
-    "lidb-progs",
     "nfs-server",
     "pam_cgroup",
     "pam_elogind",
