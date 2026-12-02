@@ -1,6 +1,6 @@
 pkgname = "base-files"
 pkgver = "0.2"
-pkgrel = 1
+pkgrel = 2
 _netbase_ver = "6.5"
 replaces = ["dinit-chimera<0.99.11-r2", "gcompat<1.1.0-r2"]
 # highest priority dir owner
@@ -111,10 +111,9 @@ def install(self):
         self.install_file(f, "usr/lib/profile.d")
 
     # Install common licenses
-    self.install_dir("usr/share/licenses")
-
-    for f in (self.files_path / "licenses").iterdir():
-        self.install_file(f, "usr/share/licenses")
+    self.install_files(
+        self.files_path / "licenses", "usr/share/licenses", name="base-files"
+    )
 
     self.install_bin(self.files_path / "lsb_release")
 
