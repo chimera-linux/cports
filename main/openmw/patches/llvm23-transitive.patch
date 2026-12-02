@@ -1,0 +1,36 @@
+diff --git a/components/settings/settings.cpp b/components/settings/settings.cpp
+index f53ec30..bdc84e0 100644
+--- a/components/settings/settings.cpp
++++ b/components/settings/settings.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include <charconv>
+ #include <filesystem>
++#include <iterator>
+ #include <sstream>
+ #include <system_error>
+ 
+diff --git a/components/terrain/world.hpp b/components/terrain/world.hpp
+index cfe9634..a41d455 100644
+--- a/components/terrain/world.hpp
++++ b/components/terrain/world.hpp
+@@ -5,6 +5,7 @@
+ #include <osg/Vec3f>
+ #include <osg/ref_ptr>
+ 
++#include <atomic>
+ #include <memory>
+ #include <set>
+ 
+diff --git a/components/vfs/manager.hpp b/components/vfs/manager.hpp
+index bbe03d2..56bac2b 100644
+--- a/components/vfs/manager.hpp
++++ b/components/vfs/manager.hpp
+@@ -4,6 +4,7 @@
+ #include <components/files/istreamptr.hpp>
+ 
+ #include <filesystem>
++#include <istream>
+ #include <memory>
+ #include <string>
+ #include <string_view>

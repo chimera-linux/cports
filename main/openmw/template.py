@@ -1,6 +1,6 @@
 pkgname = "openmw"
 pkgver = "0.51.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -72,7 +72,11 @@ else:
 @split("cs")
 def _(self):
     self.pkgdesc = "Open implementation of Morrowind Creation Set"
-    self.depends = [self.parent]
+    self.depends = [
+        self.parent,
+        self.with_pkgver("openmw-bsatool"),
+        self.with_pkgver("openmw-esmtool"),
+    ]
 
     return [
         "usr/bin/openmw-cs",
@@ -85,8 +89,7 @@ def _(self):
 @split("esmtool")
 def _(self):
     self.pkgdesc = "Tool for inspecting and extracitng Morrowind ESM files"
-    # transitional
-    self.provides = [self.with_pkgver("esmtool")]
+    self.renames = ["esmtool"]
 
     return ["usr/bin/esmtool"]
 
@@ -94,7 +97,6 @@ def _(self):
 @split("bsatool")
 def _(self):
     self.pkgdesc = "Tool for inspecting Bethesda BSA archives"
-    # transitional
-    self.provides = [self.with_pkgver("esmtool")]
+    self.renames = ["bsatool"]
 
     return ["usr/bin/bsatool"]
