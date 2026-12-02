@@ -1,6 +1,6 @@
 pkgname = "gmp"
 pkgver = "6.3.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = ["--enable-cxx"]
 configure_gen = []
@@ -16,8 +16,7 @@ sha256 = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
 @split("gmpxx")
 def _(self):
     self.subdesc = "C++ support"
-    # transitional
-    self.provides = [self.with_pkgver("gmpxx")]
+    self.renames = ["gmpxx"]
 
     return ["usr/lib/libgmpxx.so.*"]
 
@@ -25,8 +24,7 @@ def _(self):
 @split("gmpxx-devel")
 def _(self):
     self.subdesc = "C++ development files"
-    # transitional
-    self.provides = [self.with_pkgver("gmpxx-devel")]
+    self.renames = ["gmpxx-devel"]
 
     return [
         "usr/include/gmpxx.h",
