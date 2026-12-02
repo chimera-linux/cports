@@ -1,6 +1,6 @@
 pkgname = "libexpat"
 pkgver = "2.11.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--without-examples"]
 configure_gen = []
@@ -26,7 +26,6 @@ def _(self):
 
 @split("progs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("xmlwf")]
+    self.renames = ["xmlwf"]
 
     return self.default_progs()
