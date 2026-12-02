@@ -1,6 +1,6 @@
 pkgname = "wget2"
 pkgver = "2.3.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-lzma",
@@ -45,8 +45,7 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libwget")]
+    self.renames = ["libwget"]
 
     return self.default_libs()
 
