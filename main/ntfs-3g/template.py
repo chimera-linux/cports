@@ -1,5 +1,5 @@
 pkgname = "ntfs-3g"
-pkgver = "2026.7.7"
+pkgver = "2026.11.30"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -25,7 +25,7 @@ pkgdesc = "NTFS FUSE driver and tools"
 license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
 url = "https://github.com/tuxera/ntfs-3g"
 source = f"https://tuxera.com/opensource/ntfs-3g_ntfsprogs-{pkgver}.tgz"
-sha256 = "d67b769025d32860549d35c2147e45024d172f81c540d750390ce3602c059dab"
+sha256 = "ef7162b8a94dc1a718d6e1e035345ae5ab96e8fa662b08ffccf06dd46baded43"
 
 
 def pre_install(self):
@@ -40,15 +40,13 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libntfs-3g")]
+    self.renames = ["libntfs-3g"]
 
     return self.default_libs()
 
 
 @split("devel")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libntfs-3g-devel")]
+    self.renames = ["libntfs-3g-devel"]
 
     return self.default_devel()
