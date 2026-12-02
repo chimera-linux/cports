@@ -1,6 +1,6 @@
 pkgname = "bzip3"
 pkgver = "1.5.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",
@@ -16,13 +16,11 @@ sha256 = "26e0eaf81668219727cc25529337277e87df989174b555a8ecc5ce61b95e76e0"
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libbzip3")]
+    self.renames = ["libbzip3"]
     return self.default_libs()
 
 
 @split("devel")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libbzip3-devel")]
+    self.renames = ["libbzip3-devel"]
     return self.default_devel()
