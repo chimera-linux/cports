@@ -77,8 +77,8 @@ index 2d4eebd..83e0211 100755
 --- a/tests/run-compress-test.sh
 +++ b/tests/run-compress-test.sh
 @@ -17,6 +17,9 @@
- 
- . $srcdir/test-subr.sh
+ # This test just takes way too long under valgrind
+ unset VALGRIND_CMD
  
 +# not sure
 +exit 77
@@ -279,8 +279,8 @@ index 8108cb4..077ec25 100755
 --- a/tests/run-large-elf-file.sh
 +++ b/tests/run-large-elf-file.sh
 @@ -18,6 +18,9 @@
- 
- . $srcdir/test-subr.sh
+ # This test just takes way too long under valgrind
+ unset VALGRIND_CMD
  
 +# weird space availability check + needs too much space
 +exit 77
@@ -528,3 +528,37 @@ index 1dc079c..41082c9 100755
  tmpdir="$(mktemp -d)"
  trap "rm -rf -- ${tmpdir}" EXIT
  
+diff --git a/tests/run-ar.sh b/tests/run-ar.sh
+index 3389035..0d4ad36 100755
+--- a/tests/run-ar.sh
++++ b/tests/run-ar.sh
+@@ -66,7 +66,7 @@ EOF
+ # Compile the source files.
+ for src in *.c; do
+   obj=$(echo "$src" | sed 's/\.c$/.o/')
+-  gcc -O0 -fno-pic -fno-pie -fno-plt -c "$src" -o "$obj"
++  cc -O0 -fno-pic -fno-pie -fno-plt -c "$src" -o "$obj"
+ done
+ 
+ echo Create nested archives.
+diff --git a/tests/varlocs.c b/tests/varlocs.c
+index 1004f96..9969fed 100644
+--- a/tests/varlocs.c
++++ b/tests/varlocs.c
+@@ -37,7 +37,6 @@
+ // The Dwarf, Dwarf_CFIs and address bias of
+ // cfi table to adjust DWARF addresses against.
+ // Needed for DW_OP_call_frame_cfa.
+-static Dwarf *dw;
+ Dwarf_CFI *cfi_debug;
+ Dwarf_Addr cfi_debug_bias;
+ Dwarf_CFI *cfi_eh;
+@@ -1106,7 +1105,7 @@ main (int argc, char *argv[])
+ 
+ 	  Dwfl_Module *mod = dwfl_cumodule (cu);
+ 	  Dwarf_Addr modbias;
+-	  dw = dwfl_module_getdwarf (mod, &modbias);
++	  (void)dwfl_module_getdwarf (mod, &modbias);
+ 	  assert (dwbias == modbias);
+ 
+ 	  const char *mainfile;

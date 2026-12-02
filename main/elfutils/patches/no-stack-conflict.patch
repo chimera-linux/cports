@@ -12,8 +12,8 @@ index 943b74c..ae59f40 100644
 -	stack$(EXEEXT) elfcompress$(EXEEXT) elfclassify$(EXEEXT) \
 +	eustack$(EXEEXT) elfcompress$(EXEEXT) elfclassify$(EXEEXT) \
  	srcfiles$(EXEEXT) $(am__EXEEXT_1)
- @ENABLE_STACKTRACE_TRUE@am__append_2 = stacktrace
- subdir = src
+ @ENABLE_STACKPROF_TRUE@am__append_2 = stackprof
+ @USE_LOCKS_TRUE@am__append_3 = libthread.a
 @@ -761,7 +761,7 @@ srcfiles$(EXEEXT): $(srcfiles_OBJECTS) $(srcfiles_DEPENDENCIES) $(EXTRA_srcfiles
  	@rm -f srcfiles$(EXEEXT)
  	$(AM_V_CXXLD)$(CXXLINK) $(srcfiles_OBJECTS) $(srcfiles_LDADD) $(LIBS)
