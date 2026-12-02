@@ -1,0 +1,13 @@
+diff --git a/utils/nfsdctl/nfsdctl.c b/utils/nfsdctl/nfsdctl.c
+index 505b38d..5695f3b 100644
+--- a/utils/nfsdctl/nfsdctl.c
++++ b/utils/nfsdctl/nfsdctl.c
+@@ -44,6 +44,8 @@
+ #include "lockd_netlink.h"
+ #endif
+ 
++#define basename(src) (strrchr((src),'/') ? strrchr((src),'/')+1 : (src))
++
+ #include "nfslib.h"
+ #include "nfsdctl.h"
+ #include "rpcbind.h"

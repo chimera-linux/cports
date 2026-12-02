@@ -1,10 +1,11 @@
 pkgname = "nfs-utils"
-pkgver = "2.8.2"
-pkgrel = 3
+pkgver = "3.2.1"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--disable-sbin-override",
     "--disable-static",
+    "--enable-blkmapd",
     "--enable-junction",
     "--enable-libmount-mount",
     "--enable-nfsdcltrack",
@@ -40,9 +41,12 @@ pkgdesc = "Utilities for managing NFS"
 license = "GPL-2.0-or-later"
 url = "https://linux-nfs.org"
 source = f"https://cdn.kernel.org/pub/linux/utils/nfs-utils/{pkgver}/nfs-utils-{pkgver}.tar.gz"
-sha256 = "c9d99d0c797035570fee0dc153773ad27fded677069068ced3b76be4dcb64915"
+sha256 = "e8413350e44dff59962792ad4470dfaa95c288896dc10f275593bcc04cc58234"
 # FIXME
-tool_flags = {"CFLAGS": ["-Wno-format-nonliteral", "-Wno-strict-prototypes"]}
+tool_flags = {
+    "CFLAGS": ["-Wno-format-nonliteral", "-Wno-strict-prototypes"],
+    "LDFLAGS": ["-lcom_err"],
+}
 file_modes = {"usr/bin/mount.nfs": ("root", "root", 0o4755)}
 # tests require a running nfsd
 options = ["etcfiles", "!check"]
@@ -80,8 +84,7 @@ def post_install(self):
 def _(self):
     self.subdesc = "server components"
     self.depends = [self.parent]
-    # transitional
-    self.provides = [self.with_pkgver("nfs-server")]
+    self.renames = ["nfs-server"]
 
     return [
         "usr/bin/nfsdcld",
@@ -91,6 +94,8 @@ def _(self):
         "usr/bin/blkmapd",
         "usr/bin/nfsdclddb",
         "usr/bin/nfsdctl",
+        "usr/bin/nfs-fh-verify",
+        "usr/bin/nfsd-iomode-advisor",
         "usr/bin/rpc.svcgssd",
         "usr/bin/nfsdclnts",
         "usr/bin/nfsref",
@@ -109,6 +114,8 @@ def _(self):
         "usr/share/man/man8/*mountd.8",
         "usr/share/man/man8/*nfsd.8",
         "usr/share/man/man8/blkmapd.8",
+        "usr/share/man/man8/nfs-fh-verify.8",
+        "usr/share/man/man8/nfsd-iomode-advisor.8",
         "usr/share/man/man8/nfsdclddb.8",
         "usr/share/man/man8/nfsdctl.8",
         "usr/share/man/man8/*svcgssd.8",
