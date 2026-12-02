@@ -5,20 +5,7 @@ _opprec = {
     "AND": 2,
 }
 
-_license_inst = {
-    "BSL-1.0": True,
-    "ISC": True,
-    "NCSA": True,
-    "X11": True,
-    "X11-distribute-modifications-variant": True,
-}
-
-
-# not exhaustive but should catch common cases
-def _license_install(lic):
-    if lic in _license_inst:
-        return True
-    return lic.startswith(("AGPL-", "BSD-", "MIT", "OFL"))
+_license_noinst = {}
 
 
 class SPDXParser:
@@ -148,7 +135,7 @@ class SPDXParser:
             # not a custom license
             if tok not in self.ldict:
                 raise RuntimeError("license id expected, got: " + tok)
-            if _license_install(tok):
+            if tok not in _license_noinst:
                 self.need_install = True
         # check for exception
         self.token = self.lex()
@@ -167,6 +154,8 @@ class SPDXParser:
                 return
             if tok not in self.edict:
                 raise RuntimeError("exception id expected, got: " + tok)
+            if tok not in _license_noinst:
+                self.need_install = True
             self.token = self.lex()
 
     def parse_expr(self, mprec=1):
@@ -210,6 +199,10 @@ _parser = None
 
 def init():
     from cbuild.core import paths
+
+    # collect licenses we don't need to install
+    for f in (paths.distdir() / "main/base-files/files/licenses").iterdir():
+        _license_noinst[str(f.name)] = True
 
     global _parser
     _parser = SPDXParser(paths.cbuild() / "spdx")
