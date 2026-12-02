@@ -1,6 +1,6 @@
 pkgname = "numactl"
 pkgver = "2.0.19"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf"]
 makedepends = ["linux-headers"]
@@ -20,15 +20,13 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libnuma")]
+    self.renames = ["libnuma"]
 
     return self.default_libs()
 
 
 @split("devel")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libnuma-devel")]
+    self.renames = ["libnuma-devel"]
 
     return self.default_devel()
