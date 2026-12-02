@@ -1,14 +1,8 @@
-commit b50e8c5698be34c39b3ab4cdf4b4daef6d8a87e3
-Author: q66 <q66@chimera-linux.org>
-Date:   Thu Jun 1 03:13:52 2023 +0200
-
-    use prebuilt manpages
-
 diff --git a/meson.build b/meson.build
-index d7e5352..205db27 100644
+index 3c754ef..2c8ebcb 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -3345,33 +3345,9 @@ if build_libuuid
+@@ -4137,32 +4137,9 @@ if build_libuuid
    }
  endif
  
@@ -16,10 +10,9 @@ index d7e5352..205db27 100644
 -if asciidoctor.found()
 +if true
    foreach adoc : manadocs
--    name = adoc.split('/')[-1]
--    page = name.split('.adoc')[0]
+-    page = fs.stem(adoc)
 -    section = page.split('.')[-1]
--    mandirn = join_paths(mandir, 'man' + section)
+-    mandirn = mandir / 'man' + section
 -    input = adoc
 -
 -    custom_target(
@@ -40,7 +33,16 @@ index d7e5352..205db27 100644
 -      depfile : page + '.deps',
 -      install: true,
 -      install_dir : mandirn)
-+    install_man(adoc.split('.adoc')[0])
++    install_man(fs.parent(adoc) / fs.stem(adoc))
    endforeach
  
    foreach link_name, target : manlinks
+@@ -4172,8 +4149,6 @@ if asciidoctor.found()
+       'man' + target_section / target,
+       mandir / 'man' + link_section / link_name)
+   endforeach
+-
+-  subdir('po-man')
+ endif
+ 
+ if bash_completion.found()

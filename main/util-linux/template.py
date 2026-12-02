@@ -1,6 +1,6 @@
 pkgname = "util-linux"
-pkgver = "2.40.4"
-pkgrel = 1
+pkgver = "2.42.4"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     "--auto-feature=enabled",
@@ -17,7 +17,9 @@ configure_args = [
     "-Dfs-search-path-extra=/usr/sbin:/usr/bin",
     "-Dbuild-agetty=disabled",
     "-Dbuild-cal=disabled",
+    "-Dbuild-col=disabled",
     "-Dbuild-fallocate=disabled",
+    "-Dbuild-getino=disabled",
     "-Dbuild-kill=disabled",
     "-Dbuild-liblastlog2=disabled",
     "-Dbuild-logger=disabled",
@@ -35,6 +37,7 @@ configure_args = [
     "-Dbuild-su=disabled",
     "-Dbuild-ul=disabled",
     "-Dbuild-vipw=disabled",
+    "-Dbuild-waitpid=disabled",
     "-Dbuild-wall=disabled",
     "-Dbuild-write=disabled",
     "-Dbuild-python=disabled",
@@ -66,7 +69,7 @@ url = "https://www.kernel.org/pub/linux/utils/util-linux"
 source = (
     f"$(KERNEL_SITE)/utils/util-linux/v{pkgver[:-2]}/util-linux-{pkgver}.tar.xz"
 )
-sha256 = "5c1daf733b04e9859afdc3bd87cc481180ee0f88b5c0946b16fdec931975fb79"
+sha256 = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec"
 tool_flags = {"CFLAGS": ["-D_DIRENT_HAVE_D_TYPE"]}
 # checkdepends are missing
 options = ["!check"]
@@ -97,7 +100,6 @@ def post_install(self):
     for f in [
         "addpart",
         "cal",
-        "col",
         "colrm",
         "column",
         "ctrlaltdel",
@@ -149,8 +151,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Utility for kernel ring buffer manipulation"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("dmesg")]
+    self.renames = ["dmesg"]
 
     return [
         "usr/bin/dmesg",
@@ -167,8 +168,7 @@ def _(self):
         "usr/bin/mount": ("root", "root", 0o4755),
         "usr/bin/umount": ("root", "root", 0o4755),
     }
-    # transitional
-    self.provides = [self.with_pkgver("mount")]
+    self.renames = ["mount"]
 
     return [
         "usr/bin/blkid",
@@ -218,8 +218,7 @@ def _(self):
 @split("mount-libs")
 def _(self):
     self.pkgdesc = "Library for mount(8)"
-    # transitional
-    self.provides = [self.with_pkgver("libmount")]
+    self.renames = ["libmount"]
 
     return ["usr/lib/libmount.so.*"]
 
@@ -227,8 +226,7 @@ def _(self):
 @split("mount-devel")
 def _(self):
     self.pkgdesc = "Library for mount(8)"
-    # transitional
-    self.provides = [self.with_pkgver("libmount-devel")]
+    self.renames = ["libmount-devel"]
 
     return [
         "usr/lib/libmount.*",
@@ -241,8 +239,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "The fdisk(8) program and related utilities"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("fdisk")]
+    self.renames = ["fdisk"]
 
     return [
         "usr/bin/*fdisk",
@@ -254,8 +251,7 @@ def _(self):
 @split("fdisk-libs")
 def _(self):
     self.pkgdesc = "Library for fdisk(8)"
-    # transitional
-    self.provides = [self.with_pkgver("libfdisk")]
+    self.renames = ["libfdisk"]
 
     return ["usr/lib/libfdisk.so.*"]
 
@@ -263,8 +259,7 @@ def _(self):
 @split("fdisk-devel")
 def _(self):
     self.pkgdesc = "Library for fdisk(8)"
-    # transitional
-    self.provides = [self.with_pkgver("libfdisk-devel")]
+    self.renames = ["libfdisk-devel"]
 
     return [
         "usr/lib/libfdisk.*",
@@ -277,8 +272,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Utilities for filesystem manipulation"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("mkfs")]
+    self.renames = ["mkfs"]
 
     return [
         "usr/bin/mkfs*",
@@ -300,8 +294,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "SSD trimming utilities"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("fstrim")]
+    self.renames = ["fstrim"]
 
     return [
         "usr/bin/fstrim",
@@ -317,8 +310,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Tool for enabling and disabling wireless devices"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("rfkill")]
+    self.renames = ["rfkill"]
 
     return [
         "usr/bin/rfkill",
@@ -331,8 +323,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Utility to display kernel interrupt information"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("irqtop")]
+    self.renames = ["irqtop"]
 
     return [
         "usr/bin/irqtop",
@@ -345,8 +336,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Utility to display CPU information"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("lscpu")]
+    self.renames = ["lscpu"]
 
     return [
         "usr/bin/lscpu",
@@ -359,8 +349,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Bulk rename utility"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("rename")]
+    self.renames = ["rename"]  # yo dawg
 
     return [
         "usr/bin/rename",
@@ -373,8 +362,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Utilities to run commands with different privileges"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("runuser")]
+    self.renames = ["runuser"]
 
     return [
         "usr/bin/runuser",
@@ -390,8 +378,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Set up and control zram devices"
     self.depends = [self.with_pkgver("util-linux-common")]
-    # transitional
-    self.provides = [self.with_pkgver("zramctl")]
+    self.renames = ["zramctl"]
 
     return [
         "usr/bin/zramctl",
@@ -451,8 +438,7 @@ def _(self):
 @split("blkid-libs")
 def _(self):
     self.pkgdesc = "Library to handle device identification"
-    # transitional
-    self.provides = [self.with_pkgver("libblkid")]
+    self.renames = ["libblkid"]
 
     return ["usr/lib/libblkid.so.*"]
 
@@ -461,8 +447,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "Library to handle device identification"
     self.depends += [self.with_pkgver("util-linux-uuid-devel")]
-    # transitional
-    self.provides = [self.with_pkgver("libblkid-devel")]
+    self.renames = ["libblkid-devel"]
 
     return [
         "usr/lib/libblkid.*",
@@ -476,8 +461,7 @@ def _(self):
 def _(self):
     self.pkgdesc = "UUID library from util-linux"
     self.license = "BSD-3-Clause"
-    # transitional
-    self.provides = [self.with_pkgver("libuuid")]
+    self.renames = ["libuuid"]
 
     return ["usr/lib/libuuid.so.*"]
 
@@ -487,8 +471,7 @@ def _(self):
     self.pkgdesc = "UUID library from util-linux"
     self.license = "BSD-3-Clause"
     self.options = ["!distlicense"]
-    # transitional
-    self.provides = [self.with_pkgver("libuuid-devel")]
+    self.renames = ["libuuid-devel"]
 
     return [
         "usr/lib/libuuid.*",
@@ -503,8 +486,7 @@ def _(self):
     self.pkgdecs = "Runtime components for the UUID library"
     self.depends = [self.with_pkgver("util-linux-common"), "shadow"]
     self.install_if = [self.with_pkgver("util-linux-uuid-libs")]
-    # transitional
-    self.provides = [self.with_pkgver("libuuid-progs")]
+    self.renames = ["libuuid-progs"]
     # skip depscan to avoid cycle
     self.skip_dependencies = ["usr/lib/dinit.d/*"]
 
@@ -521,8 +503,7 @@ def _(self):
 @split("smartcols-libs")
 def _(self):
     self.pkgdesc = "Table or Tree library from util-linux"
-    # transitional
-    self.provides = [self.with_pkgver("libsmartcols")]
+    self.renames = ["libsmartcols"]
 
     return ["usr/lib/libsmartcols.so.*"]
 
@@ -530,8 +511,7 @@ def _(self):
 @split("smartcols-devel")
 def _(self):
     self.pkgdesc = "Table or Tree library from util-linux"
-    # transitional
-    self.provides = [self.with_pkgver("libsmartcols-devel")]
+    self.renames = ["libsmartcols-devel"]
 
     return [
         "usr/lib/libsmartcols.*",
