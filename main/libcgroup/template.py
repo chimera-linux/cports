@@ -1,6 +1,6 @@
 pkgname = "libcgroup"
 pkgver = "3.2.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-static",
@@ -49,8 +49,7 @@ def _(self):
     self.subdesc = "PAM"
     self.depends = [self.parent, "linux-pam"]
     self.install_if = [self.parent, "linux-pam"]
-    # transitional
-    self.provides = [self.with_pkgver("pam_cgroup")]
+    self.renames = ["pam_cgroup"]
     return [
         "usr/lib/security",
     ]
