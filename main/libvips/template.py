@@ -1,5 +1,5 @@
 pkgname = "libvips"
-pkgver = "8.18.7"
+pkgver = "8.19.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Db_ndebug=true"]
@@ -37,7 +37,7 @@ pkgdesc = "Image processing library"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/libvips/libvips"
 source = f"https://github.com/libvips/libvips/releases/download/v{pkgver}/vips-{pkgver}.tar.xz"
-sha256 = "5baaead3b0bb20ffdb9e9ff09aa9fda08620923df77b63b436654cb5e0b3bf94"
+sha256 = "a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
 # broken
 options = ["!cross"]
 
