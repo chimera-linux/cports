@@ -1,6 +1,6 @@
 pkgname = "base-removed-dbg"
 pkgver = "1.0"
-pkgrel = 30
+pkgrel = 31
 build_style = "meta"
 provides = []
 pkgdesc = "Removed debug packages"
@@ -22,7 +22,6 @@ for _pkg in [
     "libmagick",
     "libmagick-perl",
     "libnss_winbind",
-    "libnuma",
     "libpkgconf",
     "libplist++",
     "libpq",
@@ -33,12 +32,8 @@ for _pkg in [
     "libsmbclient",
     "libsquashfs",
     "libsysfs",
-    "libtotem-plparser-mini",
     "libtspi",
     "libwbclient",
-    "libwget",
-    "nfs-server",
-    "pam_cgroup",
     "pam_elogind",
     "pam_winbind",
 ]:
