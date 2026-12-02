@@ -1,6 +1,6 @@
 pkgname = "base-removed-dbg"
 pkgver = "1.0"
-pkgrel = 26
+pkgrel = 27
 build_style = "meta"
 provides = []
 pkgdesc = "Removed debug packages"
@@ -9,18 +9,8 @@ url = "https://chimera-linux.org"
 options = ["empty"]
 
 for _pkg in [
-    "bsatool",
-    "debuginfod",
-    "debuginfod-libs",
-    "dmesg",
-    "esmtool",
-    "fdisk",
-    "fstrim",
-    "fuse2fs",
     "gmpxx",
-    "irqtop",
     "libasn1",
-    "libblkid",
     "libbtrfs",
     "libbtrfsutil",
     "libbzip3",
@@ -28,7 +18,6 @@ for _pkg in [
     "libcryptsetup",
     "libecpg",
     "libelogind",
-    "libfdisk",
     "libflac",
     "libgdm",
     "libgirepository",
@@ -51,10 +40,8 @@ for _pkg in [
     "libmagic",
     "libmagick",
     "libmagick-perl",
-    "libmount",
     "libnftables",
     "libnss_winbind",
-    "libntfs-3g",
     "libnuma",
     "libpkgconf",
     "libplist++",
@@ -65,14 +52,11 @@ for _pkg in [
     "libsane",
     "libsensors",
     "libsl",
-    "libsmartcols",
     "libsmbclient",
     "libsquashfs",
     "libsysfs",
     "libtotem-plparser-mini",
     "libtspi",
-    "libuuid",
-    "libuuid-progs",
     "libwbclient",
     "libwget",
     "libwind",
@@ -81,21 +65,14 @@ for _pkg in [
     "libwoff2enc",
     "libxtables",
     "lidb-progs",
-    "lscpu",
-    "mkfs",
-    "mount",
     "nfs-server",
     "pam_cgroup",
     "pam_elogind",
     "pam_winbind",
     "projucer",
     "python-opencolorio",
-    "rename",
-    "rfkill",
-    "runuser",
     "sdl",
     "tzutils",
     "xmlwf",
-    "zramctl",
 ]:
     provides += [f"{_pkg}-dbg=9999"]
