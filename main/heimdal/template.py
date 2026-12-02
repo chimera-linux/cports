@@ -1,6 +1,6 @@
 pkgname = "heimdal"
 pkgver = "7.8.0"
-pkgrel = 3
+pkgrel = 4
 build_style = "gnu_configure"
 configure_args = [
     "--enable-kcm",
@@ -89,8 +89,7 @@ def _genlib(pkgn, desc):
     @split(f"{pkgn}-libs")
     def _(self):
         self.pkgdesc = f"{desc} library from Heimdal Kerberos"
-        # transitional
-        self.provides = [self.with_pkgver(f"lib{pkgn}")]
+        self.renames = [f"lib{pkgn}"]
 
         return [f"usr/lib/lib{pkgn}.so.*"]
 
