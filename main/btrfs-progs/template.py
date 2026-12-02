@@ -1,6 +1,6 @@
 pkgname = "btrfs-progs"
 pkgver = "7.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--disable-backtrace", "--enable-python"]
 # build system assumes . is the root right off the bat
@@ -47,22 +47,14 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libbtrfs"),
-        self.with_pkgver("libbtrfsutil"),
-    ]
+    self.renames = ["libbtrfs", "libbtrfsutil"]
 
     return self.default_libs()
 
 
 @split("devel")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libbtrfs-devel"),
-        self.with_pkgver("libbtrfsutil-devel"),
-    ]
+    self.renames = ["libbtrfs-devel", "libbtrfsutil-devel"]
 
     return self.default_devel()
 
@@ -70,8 +62,7 @@ def _(self):
 @split("python")
 def _(self):
     self.subdesc = "python module"
-    # transitional
-    self.provides = [self.with_pkgver("python-btrfsutil")]
+    self.renames = ["python-btrfsutil"]
     self.depends += ["python"]
 
     return ["usr/lib/python*"]
