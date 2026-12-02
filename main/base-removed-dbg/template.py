@@ -1,6 +1,6 @@
 pkgname = "base-removed-dbg"
 pkgver = "1.0"
-pkgrel = 29
+pkgrel = 30
 build_style = "meta"
 provides = []
 pkgdesc = "Removed debug packages"
@@ -9,9 +9,6 @@ url = "https://chimera-linux.org"
 options = ["empty"]
 
 for _pkg in [
-    "libbtrfs",
-    "libbtrfsutil",
-    "libbzip3",
     "libcdparanoia",
     "libcryptsetup",
     "libecpg",
@@ -44,7 +41,5 @@ for _pkg in [
     "pam_cgroup",
     "pam_elogind",
     "pam_winbind",
-    "projucer",
-    "python-opencolorio",
 ]:
     provides += [f"{_pkg}-dbg=9999"]
