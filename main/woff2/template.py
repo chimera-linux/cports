@@ -1,8 +1,11 @@
 pkgname = "woff2"
 pkgver = "1.0.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
-configure_args = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
+configure_args = [
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+    "-DCANONICAL_PREFIXES=ON",
+]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = ["brotli-devel"]
 pkgdesc = "Web Open Font Format 2 reference implementation"
@@ -20,12 +23,7 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libwoff2common"),
-        self.with_pkgver("libwoff2dec"),
-        self.with_pkgver("libwoff2enc"),
-    ]
+    self.renames = ["libwoff2common", "libwoff2dec", "libwoff2enc"]
     return self.default_libs()
 
 
