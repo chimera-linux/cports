@@ -1,6 +1,6 @@
 pkgname = "iptables"
 pkgver = "1.8.13"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-devel",
@@ -38,22 +38,14 @@ options = ["etcfiles", "!check"]
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libiptc"),
-        self.with_pkgver("libxtables"),
-    ]
+    self.renames = ["libiptc", "libxtables"]
 
     return self.default_libs()
 
 
 @split("devel")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libiptc-devel"),
-        self.with_pkgver("libxtables-devel"),
-    ]
+    self.renames = ["libiptc-devel", "libxtables-devel"]
 
     return self.default_devel()
 
