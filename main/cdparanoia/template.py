@@ -1,6 +1,6 @@
 pkgname = "cdparanoia"
 pkgver = "10.2"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 # messy build system
 make_dir = "."
@@ -19,8 +19,7 @@ options = ["!check", "!parallel"]
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libcdparanoia")]
+    self.renames = ["libcdparanoia"]
 
     return self.default_libs()
 
