@@ -1,11 +1,13 @@
 pkgname = "apr-util"
-pkgver = "1.6.3"
+pkgver = "1.6.6"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--with-apr=/usr",
     "--with-crypto",
+    "--with-pgsql",
     "--with-openssl",
+    "--with-sqlite3",
     "--without-ldap",
     "--without-gdbm",
     "--without-berkeley-db",
@@ -16,6 +18,7 @@ makedepends = [
     "apr-devel",
     "libexpat-devel",
     "openssl3-devel",
+    "postgresql16-client-devel",
     "sqlite-devel",
     "unixodbc-devel",
     "zlib-ng-compat-devel",
@@ -24,7 +27,7 @@ pkgdesc = "Apache Portable Runtime utility library"
 license = "Apache-2.0"
 url = "https://apr.apache.org"
 source = f"https://archive.apache.org/dist/apr/apr-util-{pkgver}.tar.gz"
-sha256 = "2b74d8932703826862ca305b094eef2983c27b39d5c9414442e9976a9acf1983"
+sha256 = "acd5f38440eda830e40c4fe35c2a6b8119493cfdba9c9d73d985c317beb4e4f8"
 # not even once
 options = ["!cross"]
 
@@ -47,6 +50,7 @@ def _gen_subp(name, desc, iif):
 
 for _pname, _pdesc, _piif in [
     ("odbc", "ODBC", "unixodbc-libs"),
+    ("pgsql", "PostgreSQL", "postgresql-runtime"),
     ("sqlite", "SQLite", "sqlite"),
 ]:
     _gen_subp(_pname, _pdesc, _piif)
