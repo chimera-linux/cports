@@ -1,6 +1,6 @@
 pkgname = "talloc"
 pkgver = "2.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "waf"
 configure_script = "buildtools/bin/waf"
 configure_args = [
@@ -48,8 +48,7 @@ def _(self):
 @split("python-libs")
 def _(self):
     self.subdesc = "Python utility library"
-    # transitional
-    self.provides = [self.with_pkgver("libpytalloc-util")]
+    self.renames = ["libpytalloc-util"]
 
     return ["usr/lib/libpytalloc-util.so.*"]
 
