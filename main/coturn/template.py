@@ -1,5 +1,5 @@
 pkgname = "coturn"
-pkgver = "4.7.0"
+pkgver = "4.19.2"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--turndbdir=/var/lib/coturn"]
@@ -13,13 +13,14 @@ makedepends = [
     "libevent-devel",
     "linux-headers",
     "openssl3-devel",
+    "postgresql16-client-devel",
     "sqlite-devel",
 ]
 pkgdesc = "VoIP media traffic NAT traversal server and gateway"
 license = "BSD-3-Clause"
 url = "https://github.com/coturn/coturn"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "adbc90550d326e1b0fef4ccf9955c0ea32e63792acedcbc9cdbe9f71f380e622"
+sha256 = "2c80e4dffd0eb410951ba469f5cf8bd9b4a0658afc72d816f5c519c0c988d75c"
 options = ["etcfiles"]
 
 
