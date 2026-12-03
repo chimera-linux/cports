@@ -1,6 +1,6 @@
 pkgname = "prismlauncher"
 pkgver = "12.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DLauncher_BUILD_PLATFORM=chimeralinux",
@@ -41,7 +41,7 @@ def _(self):
         "so:libglfw.so.3!glfw",
         "so:libjemalloc.so.2!jemalloc",
         "so:libopenal.so.1!openal-soft",
-        "so:libSDL3.so.0.so.1!sdl3",
+        "so:libSDL3.so.0!sdl3",
     ]
     self.options = ["empty"]
 
