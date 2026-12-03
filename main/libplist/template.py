@@ -1,6 +1,6 @@
 pkgname = "libplist"
 pkgver = "2.7.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = ["--disable-static"]  # prevent building python binding .a
 hostmakedepends = [
@@ -12,8 +12,7 @@ hostmakedepends = [
     "python-setuptools",
 ]
 makedepends = ["python-devel", "glib-devel", "libxml2-devel"]
-# transitional
-provides = ["libplist++"]
+renames = ["libplist++"]
 pkgdesc = "Apple Property List library"
 license = "LGPL-2.1-only"
 url = "https://libimobiledevice.org"
