@@ -1,6 +1,6 @@
 pkgname = "flac"
 pkgver = "1.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-rpath",
@@ -37,8 +37,7 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libflac")]
+    self.renames = ["libflac"]
 
     return self.default_libs()
 
