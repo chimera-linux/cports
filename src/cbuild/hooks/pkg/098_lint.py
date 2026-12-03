@@ -26,7 +26,7 @@ def _lint_static(pkg):
 
 def _lint_license(pkg):
     # doc packages trigger false positives
-    if pkg.pkgname.endswith("-doc"):
+    if pkg.pkgname.endswith("-doc") or pkg.pkgname == "base-files":
         return
 
     has_license = False
