@@ -1,6 +1,6 @@
 pkgname = "squashfs-tools-ng"
 pkgver = "1.3.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",
@@ -24,8 +24,7 @@ sha256 = "0d907ac3e735c351e47c867fb51d94bffa3b05fb95bec01f31e848b7c44215a9"
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libsquashfs")]
+    self.renames = ["libsquashfs"]
 
     return self.default_libs()
 
