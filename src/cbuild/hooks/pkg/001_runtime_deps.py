@@ -46,7 +46,10 @@ def _scan_so(pkg):
             continue
 
         for n in needed:
-            verify_deps[n] = True
+            verify_deps[n] = False
+
+    for dyn in pkg.dynamic_shlibs:
+        verify_deps[dyn] = True
 
     broken = False
     log = logger.get()
@@ -105,7 +108,7 @@ def _scan_so(pkg):
             pkg.depends[didx] = f"so:{soname}{prov}"
 
     # FIXME: also emit dependencies for proper version constraints
-    for dep in verify_deps:
+    for dep, dyn in verify_deps.items():
         if dep in pkg.ignore_shlibs:
             log.out_plain(
                 f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (\f[orange]ignored\f[], \f[green]explicit\f[])"
@@ -121,13 +124,19 @@ def _scan_so(pkg):
                 )
             else:
                 # subpackage: add
-                log.out_plain(
-                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{odep.pkgname}\f[])"
-                )
+                prov = [f"\f[green]{odep.pkgname}\f[]"]
+                # dynamically resolved
+                if dyn:
+                    prov.append("\f[bold,orange]dynamic\f[]")
+                # handle loose dependencies
                 if odep.options["looseshlibs"]:
+                    prov.append("\f[bold,green]loose\f[]")
                     pkg.so_requires.append(dep)
                 else:
                     subpkg_deps[odep.pkgname] = True
+                log.out_plain(
+                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: {', '.join(prov)})"
+                )
             continue
         # otherwise, check if it came from an installed dependency
         bp = pkg.rparent.profile
@@ -160,9 +169,14 @@ def _scan_so(pkg):
             continue
 
         # we found a package
-        log.out_plain(
-            f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[])"
-        )
+        if dyn:
+            log.out_plain(
+                f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[], \f[bold,orange]dynamic\f[])"
+            )
+        else:
+            log.out_plain(
+                f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[])"
+            )
         pkg.so_requires.append(dep)
 
     for k in subpkg_deps:

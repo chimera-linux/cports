@@ -904,6 +904,10 @@ Keep in mind that default values may be overridden by build styles.
   installed in the build container itself rather than target sysroot,
   even if cross compiling. Typically contains runnable tools. This is
   not installed during stage 0 bootstrap, since they come from the host.
+* `dynamic_shlibs` *(list)* A list of shared libraries (`NEEDED` values)
+  to consider in runtime dependency scan on top of the ones resolved from
+  ELF files, typically for libraries loaded at runtime that should still
+  become real package dependencies.
 * `ignore_shlibs` *(list)* A list of shared libraries (`NEEDED` values)
   to ignore in runtime dependency scan.
 * `install_if` *(list)* A list of package names or version constraints that
