@@ -1,6 +1,6 @@
 pkgname = "rtmpdump"
 pkgver = "2.4.20210219"
-pkgrel = 3
+pkgrel = 4
 build_style = "makefile"
 make_build_args = ["CRYPTO=OPENSSL"]
 make_install_args = ["prefix=/usr", "sbindir=/usr/bin", "mandir=/usr/share/man"]
@@ -38,8 +38,7 @@ def init_configure(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("librtmp")]
+    self.renames = ["librtmp"]
 
     return self.default_libs()
 
@@ -47,7 +46,6 @@ def _(self):
 @split("devel")
 def _(self):
     self.depends += ["zlib-ng-compat-devel"]
-    # transitional
-    self.provides = [self.with_pkgver("librtmp-devel")]
+    self.renames = ["librtmp-devel"]
 
     return self.default_devel()
