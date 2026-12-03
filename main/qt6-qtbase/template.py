@@ -1,7 +1,7 @@
 # rebuild qt6-qtbase-private-devel consumers on upgrades
 pkgname = "qt6-qtbase"
 pkgver = "6.12.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DBUILD_WITH_PCH=OFF",
@@ -56,6 +56,7 @@ makedepends = [
     "mesa-gbm-devel",
     "mtdev-devel",
     "pcre2-devel",
+    "postgresql16-client-devel",
     "sqlite-devel",
     "tslib-devel",
     "vulkan-headers",
@@ -188,6 +189,7 @@ def init_check(self):
 
 
 def post_install(self):
+    self.install_license("LICENSES/Qt-GPL-exception-1.0.txt")
     # remove installed checks files (because of "-DQT_BUILD_TESTS=ON")
     self.uninstall("usr/tests")
     self.uninstall("usr/lib/qt6/tests")
