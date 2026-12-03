@@ -1,4 +1,4 @@
-pattern = r">([\d.-]+)<"
+pattern = r"refs/tags/([\d.-]+)"
 ignore = ["1*", ".", "[6789][0-9]"]
 
 

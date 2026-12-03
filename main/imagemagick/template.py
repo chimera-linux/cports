@@ -1,6 +1,6 @@
 pkgname = "imagemagick"
-pkgver = "7.1.2.28"
-pkgrel = 3
+pkgver = "7.1.2.36"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--disable-static",
@@ -72,7 +72,7 @@ pkgdesc = "Create, edit, compose, or convert digital images"
 license = "ImageMagick"
 url = "https://www.imagemagick.org"
 source = f"https://github.com/ImageMagick/ImageMagick/archive/{'-'.join(pkgver.rsplit('.', 1))}.tar.gz"
-sha256 = "b4a5ec023644fd345f1e22b1ab92af3fb6762dceb56de805dde53b0ce515c481"
+sha256 = "5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167"
 # runs out of file descriptors
 options = ["etcfiles", "!cross", "!check"]
 
@@ -96,8 +96,7 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libmagick")]
+    self.renames = ["libmagick"]
 
     return [
         "usr/lib/libMagick*.so.*",
@@ -108,8 +107,7 @@ def _(self):
 
 @split("perl")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libmagick-perl")]
+    self.renames = ["libmagick-perl"]
 
     return [
         "usr/lib/perl5",
@@ -121,7 +119,6 @@ def _(self):
 def _(self):
     # buildsystem is stupid and does not emit deps
     self.depends += makedepends
-    # transitional
-    self.provides = [self.with_pkgver("libmagick-devel")]
+    self.renames = ["libmagick-devel"]
 
     return self.default_devel()
