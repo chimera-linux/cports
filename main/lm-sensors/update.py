@@ -1,4 +1,4 @@
-pattern = r"tag/V(\d-\d-\d)\""
+pattern = r"refs/tags/V(\d-\d-\d)"
 
 
 def fetch_versions(self, src):
