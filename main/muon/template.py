@@ -1,6 +1,6 @@
 pkgname = "muon"
 pkgver = "0.7.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 _docs_commit = "589bc119dfc06bb678fb1688488e508ec51a87b8"
 configure_args = [
