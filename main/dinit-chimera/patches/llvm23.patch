@@ -1,0 +1,46 @@
+commit da21507fb617b4ac13cffd0912f3ccf48067c2b0
+Author: q66 <q66@chimera-linux.org>
+Date:   Thu Dec 3 15:53:09 2026 +0100
+
+    fix missing transitive includes found with llvm23
+
+diff --git a/early/helpers/mnt.cc b/early/helpers/mnt.cc
+index 720c6ca..a5c77ba 100644
+--- a/early/helpers/mnt.cc
++++ b/early/helpers/mnt.cc
+@@ -34,6 +34,7 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <cerrno>
+ #include <string>
+ #include <vector>
+ #include <mntent.h>
+diff --git a/early/helpers/sysctl.cc b/early/helpers/sysctl.cc
+index 24c9db9..16e3a0a 100644
+--- a/early/helpers/sysctl.cc
++++ b/early/helpers/sysctl.cc
+@@ -31,6 +31,7 @@
+  */
+ 
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <cerrno>
+ #include <vector>
+diff --git a/early/helpers/zram.cc b/early/helpers/zram.cc
+index d3b27b2..9864946 100644
+--- a/early/helpers/zram.cc
++++ b/early/helpers/zram.cc
+@@ -30,8 +30,11 @@
+  */
+ 
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
++#include <clocale>
+ #include <cerrno>
++#include <cmath>
+ #include <vector>
+ #include <string>
+ #include <unordered_map>

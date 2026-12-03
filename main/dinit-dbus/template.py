@@ -1,7 +1,7 @@
 pkgname = "dinit-dbus"
-pkgver = "0_git20260624"
+pkgver = "0_git20261203"
 pkgrel = 0
-_gitrev = "5662aa890b08e7daec58942fdaae5b105cb881af"
+_gitrev = "830c399fa1327bf7b2eb314f62bc6d62316062c4"
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
 makedepends = ["dinit-chimera", "dbus-devel", "libdinitctl-devel"]
@@ -12,7 +12,7 @@ pkgdesc = "DBus interface to dinit"
 license = "BSD-2-Clause"
 url = "https://github.com/chimera-linux/dinit-dbus"
 source = f"{url}/archive/{_gitrev}.tar.gz"
-sha256 = "c6dc3dfa504326867481c38b09fb78353431e9467180646217161cbe0a9f6df3"
+sha256 = "ef8158388b9bc33550f1740ae74b7b0d6a249c9e73040811629c005431bca61e"
 
 
 def post_install(self):
