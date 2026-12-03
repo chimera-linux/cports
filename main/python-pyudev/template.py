@@ -8,8 +8,9 @@ hostmakedepends = [
     "python-setuptools",
     "python-wheel",
 ]
-depends = ["python", "so:libudev.so.1!udev-libs"]
+depends = ["python"]
 checkdepends = ["python-pytest", "udev-libs"]
+dynamic_shlibs = ["libudev.so.1"]
 pkgdesc = "Python bindings to libudev"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/pyudev/pyudev"

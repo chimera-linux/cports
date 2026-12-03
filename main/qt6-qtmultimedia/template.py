@@ -32,12 +32,7 @@ checkdepends = [
     "gst-plugins-good",
     "xwayland-run",
 ]
-depends = [
-    # dlopen
-    "so:libva-drm.so.2!libva",
-    "so:libva-x11.so.2!libva",
-    "so:libva.so.2!libva",
-]
+dynamic_shlibs = ["libva-drm.so.2", "libva-x11.so.2", "libva.so.2"]
 pkgdesc = "Qt6 Multimedia component"
 license = (
     "LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only WITH Qt-GPL-exception-1.0"

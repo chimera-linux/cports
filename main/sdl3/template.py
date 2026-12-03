@@ -44,11 +44,7 @@ makedepends = [
     "pipewire-jack-devel",
     "wayland-devel",
 ]
-depends = [
-    # dynamically loaded
-    "soname:libGL.so!libglvnd",
-    "soname:libGLESv2.so!libglvnd",
-]
+dynamic_shlibs = ["libGL.so.1", "libGLESv2.so.2"]
 pkgdesc = "Simple DirectMedia Layer version 3"
 license = "Zlib"
 url = "https://libsdl.org"

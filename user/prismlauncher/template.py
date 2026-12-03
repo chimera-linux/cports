@@ -18,11 +18,15 @@ hostmakedepends = [
 makedepends = [
     "cmark-devel",
     "gamemode-devel",
+    "glfw-devel",
+    "jemalloc-devel",
     "libarchive-devel",
+    "openal-soft-devel",
     "qrencode-devel",
     "qt6-qtbase-devel",
     "qt6-qtnetworkauth-devel",
     "qt6-qtsvg-devel",
+    "sdl3-devel",
     "tomlplusplus-devel",
     "zlib-ng-compat-devel",
 ]
@@ -37,11 +41,11 @@ sha256 = "b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05"
 def _(self):
     self.subdesc = "native default libs"
     self.install_if = [self.parent]
-    self.depends += [
-        "so:libglfw.so.3!glfw",
-        "so:libjemalloc.so.2!jemalloc",
-        "so:libopenal.so.1!openal-soft",
-        "so:libSDL3.so.0!sdl3",
+    self.dynamic_shlibs = [
+        "libglfw.so.3",
+        "libjemalloc.so.2",
+        "libopenal.so.1",
+        "libSDL3.so.0",
     ]
     self.options = ["empty"]
 

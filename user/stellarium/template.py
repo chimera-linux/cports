@@ -32,10 +32,7 @@ makedepends = [
     "qxlsx-devel",
     "zlib-ng-compat-devel",
 ]
-depends = [
-    # dlopened
-    "soname:libShowMySky-Qt6.so!calcmysky",
-]
+dynamic_shlibs = ["libShowMySky-Qt6.so.15"]
 pkgdesc = "Desktop planetarium"
 license = "GPL-2.0-or-later"
 url = "https://stellarium.org"

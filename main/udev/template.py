@@ -115,7 +115,7 @@ makedepends = [
     "util-linux-mount-devel",
 ]
 checkdepends = ["xz", "perl"]
-depends = ["so:libkmod.so.2!kmod-libs"]
+dynamic_shlibs = ["libkmod.so.2"]
 triggers = ["/usr/lib/udev/rules.d", "/usr/lib/udev/hwdb.d", "/etc/udev/hwdb.d"]
 pkgdesc = "Standalone build of systemd-udev"
 license = "LGPL-2.1-or-later"

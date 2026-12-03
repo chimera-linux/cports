@@ -18,12 +18,7 @@ makedepends = [
     "lm-sensors-devel",
     "ncurses-devel",
 ]
-depends = [
-    # dlopened
-    "so:libnl-3.so.200!libnl",
-    "so:libnl-genl-3.so.200!libnl",
-    "so:libsensors.so.5!lm-sensors-libs",
-]
+dynamic_shlibs = ["libnl-3.so.200", "libnl-genl-3.so.200", "libsensors.so.5"]
 pkgdesc = "Interactive process viewer"
 license = "GPL-2.0-only"
 url = "https://htop.dev"

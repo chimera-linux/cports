@@ -27,8 +27,9 @@ makedepends = [
     "rust-std",
     "udev-devel",
 ]
-depends = ["so:libEGL.so.1!libglvnd", "xwayland-satellite"]
+depends = ["xwayland-satellite"]
 checkdepends = ["xkeyboard-config"]
+dynamic_shlibs = ["libEGL.so.1"]
 pkgdesc = "Scrollable-tiling wayland compositor"
 license = "GPL-3.0-or-later"
 url = "https://github.com/niri-wm/niri"

@@ -31,11 +31,7 @@ makedepends = [
     "wayland-protocols",
     "zstd-devel",
 ]
-# dynamically loaded
-depends = [
-    "so:libavcodec.so.62!ffmpeg-avcodec-libs",
-    "so:libgbm.so.1!mesa-gbm-libs",
-]
+dynamic_shlibs = ["libavcodec.so.62", "libgbm.so.1"]
 pkgdesc = "Proxy for wayland clients"
 license = "GPL-3.0-or-later"
 url = "https://gitlab.freedesktop.org/mstoeckl/waypipe"

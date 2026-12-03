@@ -4,14 +4,17 @@ pkgrel = 1
 build_style = "cmake"
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = ["sdl3-devel"]
-# is dlopen'ed
-depends = ["so:libSDL3.so.0!sdl3"]
 renames = ["sdl2", "sdl"]
+dynamic_shlibs = ["libSDL3.so.0"]
 pkgdesc = "Compatibility layer for SDL 2"
 license = "Zlib"
 url = "https://github.com/libsdl-org/sdl2-compat"
 source = f"{url}/releases/download/release-{pkgver}/sdl2-compat-{pkgver}.tar.gz"
 sha256 = "ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588"
+
+
+def post_install(self):
+    self.install_license("LICENSE.txt")
 
 
 @split("devel-static")

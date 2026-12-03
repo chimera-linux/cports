@@ -161,7 +161,6 @@ def _(self):
     self.subdesc = "default server"
     # check if this needs to be updated when updating
     self.depends += [
-        "so:libEGL.so.1!libglvnd",
         "xserver-xorg-protocol>=20180227",
         "xkeyboard-config",
     ]
@@ -170,6 +169,7 @@ def _(self):
         "xserver-abi-input=24.4",
         "xserver-abi-video=25.2",
     ]
+    self.dynamic_shlibs = ["libEGL.so.1"]
     self.file_modes = {"usr/lib/Xorg.wrap": ("root", "root", 0o4755)}
 
     return [
