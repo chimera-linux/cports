@@ -1,6 +1,6 @@
 pkgname = "postgresql-common"
 pkgver = "1.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meta"
 # technically a cycle, but we don't want this to be installable without having
 # some postgresql provider around, so hack around it anyway

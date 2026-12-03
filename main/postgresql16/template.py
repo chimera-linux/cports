@@ -1,6 +1,6 @@
 pkgname = "postgresql16"
 pkgver = "16.16"
-pkgrel = 1
+pkgrel = 2
 # NOTE: version 16 doesn't work with meson + tarball
 # switch to meson for version 17
 build_style = "gnu_configure"
@@ -124,6 +124,7 @@ _extra_cmds = {
 
 
 def post_install(self):
+    self.install_license("COPYRIGHT")
     self.install_file(
         self.files_path / "pltcl_create_tables.sql",
         f"usr/share/{pkgname}",
@@ -286,8 +287,7 @@ def _(self):
 @split("client-libs", _default_ver)
 def _(self):
     self.subdesc = "client library"
-    # transitional
-    self.provides = [self.with_pkgver("libpq")]
+    self.renames = ["libpq"]
 
     return [
         "usr/lib/libpq.so.*",
@@ -297,8 +297,7 @@ def _(self):
 @split("client-devel", _default_ver)
 def _(self):
     self.subdesc = "client library development files"
-    # transitional
-    self.provides = [self.with_pkgver("libpq-devel")]
+    self.renames = ["libpq-devel"]
 
     return [
         "usr/bin/pg_config",
@@ -317,8 +316,7 @@ def _(self):
 @split("ecpg-libs", _default_ver)
 def _(self):
     self.subdesc = "embedded PostgreSQL for C"
-    # transitional
-    self.provides = [self.with_pkgver("libecpg")]
+    self.renames = ["libecpg"]
 
     return ["usr/lib/libecpg.so.*", "usr/lib/libpgtypes.so*"]
 
@@ -326,8 +324,7 @@ def _(self):
 @split("ecpg-devel", _default_ver)
 def _(self):
     self.subdesc = "embedded PostgreSQL for C development files"
-    # transitional
-    self.provides = [self.with_pkgver("libecpg-devel")]
+    self.renames = ["libecpg-devel"]
 
     return [
         f"usr/lib/{pkgname}/ecpg",

@@ -1,6 +1,6 @@
 pkgname = "postgresql"
 pkgver = "1.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meta"
 depends = ["alt:postgresql!postgresql16"]
 pkgdesc = "Shared metapackage for PostgreSQL"
