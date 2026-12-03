@@ -27,7 +27,7 @@ makedepends = [
     "rust-std",
     "udev-devel",
 ]
-depends = ["so:libEGL.so.1!mesa-egl-libs", "xwayland-satellite"]
+depends = ["so:libEGL.so.1!libglvnd", "xwayland-satellite"]
 checkdepends = ["xkeyboard-config"]
 pkgdesc = "Scrollable-tiling wayland compositor"
 license = "GPL-3.0-or-later"
