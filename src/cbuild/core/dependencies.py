@@ -79,8 +79,6 @@ def _is_rdep(pn):
         return False
     elif pn.startswith("virtual:"):
         return False
-    elif pn.startswith("soname:"):
-        return False
 
     return True
 
