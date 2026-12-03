@@ -1,0 +1,12 @@
+diff --git a/backend/genesys/device.cpp b/backend/genesys/device.cpp
+index 5411d7b..e8029a3 100644
+--- a/backend/genesys/device.cpp
++++ b/backend/genesys/device.cpp
+@@ -20,6 +20,7 @@
+ 
+ #define DEBUG_DECLARE_ONLY
+ 
++#include <iterator>
+ #include "device.h"
+ #include "command_set.h"
+ #include "low.h"

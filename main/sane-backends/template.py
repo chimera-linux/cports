@@ -1,6 +1,6 @@
 pkgname = "sane-backends"
-pkgver = "1.3.1"
-pkgrel = 3
+pkgver = "1.4.0"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--disable-locking",
@@ -35,9 +35,9 @@ makedepends = [
 pkgdesc = "Scanner Access Now Easy"
 license = "GPL-2.0-or-later WITH custom:sane-exception"
 url = "http://sane-project.org"
-_rhash = "83bdbb6c9a115184c2d48f1fdc6847db"
-source = f"https://gitlab.com/sane-project/backends/uploads/{_rhash}/sane-backends-{pkgver}.tar.gz"
-sha256 = "aa82f76f409b88f8ea9793d4771fce01254d9b6549ec84d6295b8f59a3879a0c"
+# weird source
+source = f"https://gitlab.com/-/project/429008/uploads/843c156420e211859e974f78f64c3ea3/sane-backends-{pkgver}.tar.gz"
+sha256 = "f99205c903dfe2fb8990f0c531232c9a00ec9c2c66ac7cb0ce50b4af9f407a72"
 # FIXME int (fails tests)
 hardening = ["!int"]
 # otherwise we get conflicting providers because all the
@@ -62,8 +62,7 @@ def post_install(self):
 
 @split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libsane")]
+    self.renames = ["libsane"]
 
     return self.default_libs()
 
