@@ -1,15 +1,14 @@
 pkgname = "pkgconf"
 pkgver = "3.0.11"
-pkgrel = 0
-build_style = "gnu_configure"
-configure_gen = []
+pkgrel = 1
+build_style = "meson"
+hostmakedepends = ["meson"]
 pkgdesc = "Provides compiler and linker configuration"
 license = "MIT"
 url = "http://pkgconf.org"
 source = f"https://distfiles.dereferenced.org/pkgconf/pkgconf-{pkgver}.tar.xz"
 sha256 = "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
 hardening = ["!vis", "!cfi"]
-options = ["bootstrap"]
 
 
 def post_install(self):
