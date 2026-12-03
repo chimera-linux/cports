@@ -2,7 +2,7 @@ pkgname = "bzip2"
 # update bzip2.pc if the version changes (and check if upstreamed)
 pkgver = "1.0.8"
 pkgrel = 3
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 provides = [self.with_pkgver("libbz2")]
 pkgdesc = "Freely available, patent free, high-quality data compressor"
 license = "custom:bzip2"

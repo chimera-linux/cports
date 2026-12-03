@@ -46,7 +46,7 @@ make_check_args = [
 hostmakedepends = [
     "autoconf-archive",
     "automake",
-    "pkgconf",
+    "pkgconf-lite",
 ]
 makedepends = [
     "bluez-headers",

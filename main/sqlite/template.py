@@ -15,7 +15,7 @@ configure_args = [
     "--soname=legacy",
 ]
 make_build_args = ["libsqlite3.so", "libsqlite3.a"]
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 makedepends = ["libedit-readline-devel", "zlib-ng-compat-devel"]
 pkgdesc = "SQL Database Engine in a C library"
 license = "blessing"

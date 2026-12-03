@@ -24,7 +24,7 @@ configure_args = [
 # 0000000000001568 R ffi_type_double
 #
 configure_gen = []
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 # actually only on x86 and arm (tramp.c code) but it does not hurt
 makedepends = ["linux-headers"]
 pkgdesc = "Library supporting Foreign Function Interfaces"

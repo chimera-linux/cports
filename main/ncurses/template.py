@@ -23,7 +23,7 @@ configure_args = [
 configure_env = {"PKG_CONFIG_LIBDIR": "/usr/lib/pkgconfig"}
 # reconf is broken
 configure_gen = []
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 depends = [self.with_pkgver("ncurses-base")]
 # we generally want this in a proper system as a soft dep
 install_if = [self.with_pkgver("ncurses-libs"), "chimerautils"]

@@ -24,7 +24,7 @@ make_check_args = [
     + " -test_sslrecords"
     + " -test_sslsigalgs"
 ]
-hostmakedepends = ["pkgconf", "perl"]
+hostmakedepends = ["pkgconf-lite", "perl"]
 provides = [self.with_pkgver("openssl")]
 pkgdesc = "Toolkit for Secure Sockets Layer and Transport Layer Security"
 license = "Apache-2.0"
