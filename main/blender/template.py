@@ -17,11 +17,9 @@ configure_args = [
     "-DWITH_PYTHON_INSTALL_NUMPY=OFF",
     "-DWITH_PYTHON_INSTALL_REQUESTS=OFF",
     "-DWITH_PYTHON_INSTALL_ZSTANDARD=OFF",
-    "-DWITH_SYSTEM_EIGEN3=ON",
     "-DWITH_SYSTEM_GFLAGS=ON",
     "-DWITH_SYSTEM_GLOG=ON",
     "-DWITH_SYSTEM_FREETYPE=ON",
-    "-DWITH_SYSTEM_LZO=ON",
 ]
 hostmakedepends = [
     "cmake",
@@ -34,7 +32,6 @@ makedepends = [
     "alembic-devel",
     "boost-devel",
     "ceres-devel",
-    "eigen",
     "ffmpeg-devel",
     "fftw-devel",
     "fmt-devel",
@@ -111,12 +108,11 @@ if self.profile.arch in ["aarch64", "x86_64"]:
         "embree-devel",
         "openpgl-devel",
     ]
-    configure_args += ["-DWITH_CYCLES_EMBREE=ON", "-DWITH_PATH_GUIDING=ON"]
+    configure_args += ["-DWITH_EMBREE=ON"]
 else:
     configure_args += [
         "-DWITH_CYCLES=OFF",
-        "-DWITH_CYCLES_EMBREE=OFF",
-        "-DWITH_PATH_GUIDING=OFF",
+        "-DWITH_EMBREE=OFF",
     ]
 
 
