@@ -1,7 +1,7 @@
 pkgname = "php8.3"
 pkgver = "8.3.37"
 _majver = pkgver[0 : pkgver.rfind(".")]
-pkgrel = 0
+pkgrel = 1
 _apiver = "20230831"
 build_style = "gnu_configure"
 configure_args = [
@@ -65,8 +65,10 @@ configure_args = [
     "--with-mhash",
     "--with-openssl=shared",
     "--with-password-argon2",
+    "--with-pdo-pgsql=shared",
     "--with-pdo-sqlite=shared",
     "--with-pear",
+    "--with-pgsql=shared",
     "--with-sodium=shared",
     "--with-sqlite3=shared",
     "--with-unixODBC=shared",
@@ -123,6 +125,7 @@ makedepends = [
     "openldap-devel",
     "openssl3-devel",
     "pcre2-devel",
+    "postgresql16-client-devel",
     "sqlite-devel",
     "unixodbc-devel",
     "zlib-ng-compat-devel",
@@ -319,6 +322,7 @@ for _extn, _iif in [
     ("openssl", False),
     ("pcntl", False),
     ("pdo", True),
+    ("pdo_pgsql", True),
     ("pdo_sqlite", True),
     ("phar", True),
     ("posix", True),
