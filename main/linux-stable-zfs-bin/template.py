@@ -12,6 +12,9 @@ license = "CDDL-1.0"
 url = "https://openzfs.github.io/openzfs-docs"
 options = ["!cross"]
 
+if self.profile.arch == "riscv64":
+    broken = "compiler ICE building zstd code"
+
 
 def init_configure(self):
     from cbuild.util import linux
