@@ -1,0 +1,27 @@
+diff --git a/pcsx2-qt/QtUtils.cpp b/pcsx2-qt/QtUtils.cpp
+index 58f98f4a0..f4d772e31 100644
+--- a/pcsx2-qt/QtUtils.cpp
++++ b/pcsx2-qt/QtUtils.cpp
+@@ -32,10 +32,6 @@
+ 
+ #include <fmt/format.h>
+ 
+-#ifdef Q_OS_LINUX
+-#include <QtGui/private/qtx11extras_p.h>
+-#endif
+-
+ #include <algorithm>
+ #include <array>
+ #include <cstdlib>
+@@ -464,11 +460,6 @@ namespace QtUtils
+ 		if (qEnvironmentVariableIsSet("PCSX2_NO_COMPOSITING"))
+ 			return false;
+ 
+-#ifdef Q_OS_LINUX
+-		if (QX11Info::isPlatformX11() && !QX11Info::isCompositingManagerRunning())
+-			return false;
+-#endif
+-
+ 		return true;
+ 	}
+ 
