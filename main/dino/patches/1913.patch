@@ -1,0 +1,31 @@
+From f6831d4394b5499394b30dc6e8f4e9774bc209b1 Mon Sep 17 00:00:00 2001
+From: Artur Manuel <amadaluzia@disroot.org>
+Date: Sat, 5 Dec 2026 11:43:54 +0000
+Subject: [PATCH] xmpp-vala: use int64.parse for metadata length
+
+This commit replaces the `int.parse()` used for fetching the metadata
+length and replaces it with `int64.parse()`, as metadata.length is
+itself a 64-bit integer. This change was made as `int.parse()` does not
+check the input to see if it is bigger than 2^31-1, and uses `atoi()`
+which is known to cause undefined behaviour. `int64.parse()` does check
+for a valid input however, and also uses `strtol()` which is not prone
+to the same issues as `atoi()`. This would not be logical in the moment
+that metadata.length was a 32-bit integer, but as mentioned,
+metadata.length is 64-bit so this isn't a worry.
+---
+ xmpp-vala/src/module/xep/0446_file_metadata_element.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xmpp-vala/src/module/xep/0446_file_metadata_element.vala b/xmpp-vala/src/module/xep/0446_file_metadata_element.vala
+index b4c4367c1..1a22ae172 100644
+--- a/xmpp-vala/src/module/xep/0446_file_metadata_element.vala
++++ b/xmpp-vala/src/module/xep/0446_file_metadata_element.vala
+@@ -96,7 +96,7 @@ namespace Xmpp.Xep.FileMetadataElement {
+         }
+         StanzaNode? length_node = file_node.get_subnode("length");
+         if (length_node != null && length_node.get_string_content() != null) {
+-            metadata.length = int.parse(length_node.get_string_content());
++            metadata.length = int64.parse(length_node.get_string_content());
+         }
+         metadata.thumbnails = Xep.JingleContentThumbnails.get_thumbnails(file_node);
+         metadata.hashes = CryptographicHashes.get_hashes(file_node);
