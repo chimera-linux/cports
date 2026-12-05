@@ -33,7 +33,7 @@ _nvcompat_so = "libnvcompat.so.0"
 match self.profile.arch:
     case "aarch64":
         sha256 = (
-            "5b7d2319a1e5228cb47a67e07733a5abfb614cd8d4350a750211022343d27eed"
+            "3849a8b4cb73a2f27f8e318beb3f839bd0a5a5b56ac92f3dcb29329a0bc6cc04"
         )
         _ldso = "ld-linux-aarch64.so.1"
     case "x86_64":
