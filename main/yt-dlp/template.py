@@ -1,5 +1,5 @@
 pkgname = "yt-dlp"
-pkgver = "2026.10.26"
+pkgver = "2026.12.12"
 pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
@@ -28,7 +28,11 @@ url = "https://github.com/yt-dlp/yt-dlp"
 source = (
     f"{url}/releases/download/{pkgver}/yt-dlp.tar.gz>yt-dlp-{pkgver}.tar.gz"
 )
-sha256 = "21f942d258d25cc4e60b4982a25c423460f0bebb835f38e6dfd1fcb140087f95"
+sha256 = "8376e3b29d340851a8e17fe1d061dc78c9e9ff137f0e3bc21581105039acec25"
+
+
+def post_install(self):
+    self.install_license("LICENSE")
 
 
 @split("recommends")
