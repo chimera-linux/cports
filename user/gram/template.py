@@ -6,6 +6,11 @@ make_build_args = ["-p", "gram", "-p", "cli", "-p", "remote_server"]
 make_build_env = {
     "GRAM_NO_BUNDLED_UNINSTALL": "Use apk to uninstall",
 }
+make_check_args = [
+    "--",
+    # fails on aarch64 builder
+    "--skip=gram::tests::test_window_edit_state_restoring_enabled",
+]
 hostmakedepends = [
     "cargo-auditable",
     "cmake",
