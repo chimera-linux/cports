@@ -1,5 +1,5 @@
 pkgname = "openvpn"
-pkgver = "2.7.9"
+pkgver = "2.7.10"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -36,7 +36,7 @@ url = "https://openvpn.net"
 source = (
     f"https://github.com/OpenVPN/openvpn/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "727d574df8d2628d7363751e326f32ae5b798353f17040c1642f2a5c7f131ae2"
+sha256 = "27c9fd1a8cadbd39de8e0922f804955fe077c272eb86b06ebf2df45f5cb4afb0"
 options = ["etcfiles"]
 
 
