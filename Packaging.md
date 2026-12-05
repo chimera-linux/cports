@@ -1966,7 +1966,6 @@ Several others are available that are not on by default:
 
 * `vis` Build with `-fvisibility=hidden` in default flags.
 * `cfi` Enables Clang Control Flow Integrity (needs `vis`, `x86_64` and `aarch64`)
-* `sst` Enables Clang SafeStack (`x86_64`, `aarch64`)
 
 Hardening options that are not supported on a platform are silently disabled,
 but their dependency relationships are always checked.

@@ -14,7 +14,6 @@ hardening_fields = {
     "bti": False,  # aarch64 bti, need dynlinker support and world rebuild
     "pac": False,  # aarch64 pointer authentication, see above
     "cet": False,  # intel CET on x86, needs musl support and world rebuild
-    "sst": False,  # safestack, not for DSOs
     "pie": True,
     "ssp": True,  # this should really be compiler default
     "scp": True,  # stack-clash-protection
@@ -29,7 +28,6 @@ hardening_fields = {
 supported_fields = {
     "int": {"x86_64", "ppc64le", "ppc64", "riscv64", "aarch64", "loongarch64"},
     "scp": {"x86_64", "ppc64le", "ppc64"},
-    "sst": {"x86_64", "aarch64"},
     "cfi": {"x86_64", "aarch64"},
     "cet": {"x86_64"},
     "pac": {"aarch64"},
@@ -83,9 +81,6 @@ def _get_archflags(prof, tmpl, hard, name):
 
     if tmpl.options["framepointer"]:
         sflags.append("-fno-omit-frame-pointer")
-
-    if hard["sst"]:
-        sflags.append("-fsanitize=safe-stack")
 
     # we cannot deploy cross-dso cfi yet, as doing so properly would require
     # support in the musl ldso, and llvm upstream does not recommend using
