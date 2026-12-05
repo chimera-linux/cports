@@ -19,7 +19,7 @@ syms = subprocess.run(
 if syms.returncode != 0:
     sys.exit(1)
 
-symset = set(map(lambda s: s.split(b"@")[0], syms.stdout.strip().split()))
+symset = {s.split(b"@")[0] for s in syms.stdout.strip().split()}
 needsyms = [
     b"pthread_mutex_lock",
     b"pthread_mutex_timedlock",
