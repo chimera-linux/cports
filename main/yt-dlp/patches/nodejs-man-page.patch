@@ -1,0 +1,24 @@
+--- yt-dlp-original/yt-dlp.1	2026-12-05 14:26:27.968561762 +0000
++++ yt-dlp/yt-dlp.1	2026-12-05 14:41:59.422762052 +0000
+@@ -111,7 +111,7 @@
+ the runtime (either the path to the binary or its containing directory).
+ This option can be used multiple times to enable multiple runtimes.
+ Supported runtimes are (in order of priority, from highest to lowest):
+-deno, node, quickjs, bun.
++node, deno, quickjs, bun.
+ Only \(dqdeno\(dq is enabled by default.
+ The highest priority runtime that is both enabled and available will be
+ used.
+@@ -2884,11 +2884,8 @@
+ .SS youtube\-ejs
+ .IP \(bu 2
+ \f[CR]jitless\f[R]: Run supported Javascript engines in JIT\-less mode.
+-Supported runtimes are \f[CR]deno\f[R], \f[CR]node\f[R] and
++Supported runtimes are \f[CR]node\f[R], \f[CR]deno\f[R] and
+ \f[CR]bun\f[R].
+-Provides better security at the cost of performance/speed.
+-Do note that \f[CR]node\f[R] and \f[CR]bun\f[R] are still considered
+-insecure.
+ Either \f[CR]true\f[R] or \f[CR]false\f[R] (default)
+ .SS youtubepot\-webpo
+ .IP \(bu 2

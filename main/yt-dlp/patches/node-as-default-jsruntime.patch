@@ -1,0 +1,61 @@
+diff --color=auto -ur yt-dlp-original/yt_dlp/YoutubeDL.py yt-dlp/yt_dlp/YoutubeDL.py
+--- yt-dlp-original/yt_dlp/YoutubeDL.py	2026-12-05 14:26:27.970561752 +0000
++++ yt-dlp/yt_dlp/YoutubeDL.py	2026-12-05 14:33:46.187296980 +0000
+@@ -543,11 +543,11 @@
+                        E.g. {'youtube': {'skip': ['dash', 'hls']}}
+     js_runtimes:       A dictionary of JavaScript runtime keys (in lower case) to enable
+                        and a dictionary of additional configuration for the runtime.
+-                       Currently supported runtimes are 'deno', 'node', 'bun', and 'quickjs'.
+-                       If None, the default runtime of "deno" will be enabled.
++                       Currently supported runtimes are 'node', 'deno', 'bun', and 'quickjs'.
++                       If None, the default runtime of "node" will be enabled.
+                        The runtime configuration dictionary can have the following keys:
+                         - path: Path to the executable (optional)
+-                       E.g. {'deno': {'path': '/path/to/deno'}
++                       E.g. {'node': {'path': '/path/to/node'}
+     remote_components: A list of remote components that are allowed to be fetched when required.
+                        Supported components:
+                        - ejs:npm (external JavaScript components from npm)
+@@ -737,7 +737,7 @@
+                     raise
+ 
+         # Note: this must be after plugins are loaded
+-        self.params['js_runtimes'] = self.params.get('js_runtimes', {'deno': {}})
++        self.params['js_runtimes'] = self.params.get('js_runtimes', {'node': {}})
+         self._clean_js_runtimes(self.params['js_runtimes'])
+ 
+         self.params['remote_components'] = set(self.params.get('remote_components', ()))
+diff --color=auto -ur yt-dlp-original/yt_dlp/extractor/youtube/_video.py yt-dlp/yt_dlp/extractor/youtube/_video.py
+--- yt-dlp-original/yt_dlp/extractor/youtube/_video.py	2026-12-05 14:26:28.004561576 +0000
++++ yt-dlp/yt_dlp/extractor/youtube/_video.py	2026-12-05 14:27:54.741112460 +0000
+@@ -3004,7 +3004,7 @@
+ 
+         if not (requested_clients or excluded_clients) and default_clients == self._DEFAULT_JSLESS_CLIENTS:
+             self.report_warning(
+-                f'No supported JavaScript runtime could be found. Only deno is enabled by default; '
++                f'No supported JavaScript runtime could be found. Only node is enabled by default; '
+                 f'to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. '
+                 f'YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. '
+                 f'See  {_EJS_WIKI_URL}  for details on installing one', only_once=True)
+diff --color=auto -ur yt-dlp-original/yt_dlp/options.py yt-dlp/yt_dlp/options.py
+--- yt-dlp-original/yt_dlp/options.py	2026-12-05 14:26:27.970561752 +0000
++++ yt-dlp/yt_dlp/options.py	2026-12-05 14:28:34.581906168 +0000
+@@ -464,14 +464,14 @@
+         callback=_list_from_options_callback,
+         type='str',
+         callback_kwargs={'delim': None},
+-        default=['deno'],
++        default=['node'],
+         help=(
+             'Additional JavaScript runtime to enable, with an optional location for the runtime '
+             '(either the path to the binary or its containing directory). '
+             'This option can be used multiple times to enable multiple runtimes. '
+-            'Supported runtimes are (in order of priority, from highest to lowest): deno, node, quickjs, bun. '
+-            'Only "deno" is enabled by default. The highest priority runtime that is both enabled and '
+-            'available will be used. In order to use a lower priority runtime when "deno" is available, '
++            'Supported runtimes are (in order of priority, from highest to lowest): node, deno, quickjs, bun. '
++            'Only "node" is enabled by default. The highest priority runtime that is both enabled and '
++            'available will be used. In order to use a lower priority runtime when "node" is available, '
+             '--no-js-runtimes needs to be passed before enabling other runtimes'))
+     general.add_option(
+         '--no-js-runtimes',
