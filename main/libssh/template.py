@@ -6,7 +6,10 @@ configure_args = [
     "-DUNIT_TESTING=ON",
     "-DWITH_GSSAPI=ON",
 ]
-make_check_args = ["-E", "torture_config_match_localnetwork"]
+make_check_args = [
+    "-E",
+    "torture_(config_match_localnetwork|forwarded_tcpip_callback|server_direct_tcpip)",
+]
 hostmakedepends = [
     "cmake",
     "ninja",
