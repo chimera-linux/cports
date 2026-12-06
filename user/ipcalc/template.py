@@ -1,5 +1,5 @@
 pkgname = "ipcalc"
-pkgver = "1.2.0"
+pkgver = "1.2.1"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = ["meson", "ninja"]
@@ -8,4 +8,4 @@ pkgdesc = "Network address calculations for IPv4 and IPv6"
 license = "GPL-2.0-or-later"
 url = "https://gitlab.com/ipcalc/ipcalc"
 source = f"{url}/-/archive/{pkgver}/ipcalc-{pkgver}.tar.gz"
-sha256 = "f6fc9076d3f1a64d1e050e1d6edd3fd61b91db71d0dfa1d9d184618e81865747"
+sha256 = "59d6d96340a0bc4e06509a60995a126a10417c5dd4065b010f69f052a0a5c6ba"
