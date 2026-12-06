@@ -1,5 +1,5 @@
 pkgname = "astyle"
-pkgver = "3.6.18"
+pkgver = "3.6.29"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DINSTALL_DOC=ON"]
@@ -8,7 +8,7 @@ pkgdesc = "Source code formatter"
 license = "MIT"
 url = "https://gitlab.com/saalen/astyle"
 source = f"{url}/-/archive/{pkgver}/astyle-{pkgver}.tar.gz"
-sha256 = "3cf671a726e9b14e75fd9ad862dc6b5500f948a12700bc842e9bd4bc3a9a9915"
+sha256 = "c1e62d849d48dcb23f4691c84f342b088c0dbf9fd2d1c94e49877073318c8062"
 
 
 def post_install(self):
