@@ -1,5 +1,5 @@
 pkgname = "tor"
-pkgver = "0.4.9.14"
+pkgver = "0.4.9.18"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = [
@@ -21,7 +21,7 @@ pkgdesc = "Anonymizing overlay network"
 license = "BSD-3-Clause"
 url = "https://gitlab.com/torproject/tor"
 source = f"{url}/-/archive/tor-{pkgver}/tor-tor-{pkgver}.tar.gz"
-sha256 = "1eca189920bc14316e2f2c5e662916e4fc90eae898705d1374af870bde7d8d5d"
+sha256 = "881e6f1f1c81a84f0bf24f431a13eb259cab85379883e0ca29cc9649e8ce177c"
 
 
 def post_install(self):
