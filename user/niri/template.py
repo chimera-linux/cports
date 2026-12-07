@@ -1,6 +1,6 @@
 pkgname = "niri"
 pkgver = "26.04"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -15,6 +15,8 @@ hostmakedepends = [
 ]
 makedepends = [
     "cairo-devel",
+    "dinit-chimera",
+    "dinit-dbus",
     "glib-devel",
     "libdisplay-info-devel",
     "libinput-devel",
@@ -43,8 +45,6 @@ if self.profile.wordsize == 32:
     # broken libspa_sys::timespec and pipewire_sys::timespec
     broken = "weird pipewire api stuff"
 
-# TODO: dinit graphical user session service, --notify-fd, etc
-
 
 def post_build(self):
     from cbuild.util import cargo
@@ -63,6 +63,9 @@ def install(self):
     from cbuild.util import cargo
 
     self.install_bin(cargo.target_path(self, "niri"))
+    self.install_bin("resources/niri-session")
+    self.install_file("resources/dinit/niri", "usr/lib/dinit.d/user")
+    self.install_file("resources/dinit/niri.target", "usr/lib/dinit.d/user")
     self.install_file("resources/niri.desktop", "usr/share/wayland-sessions")
     self.install_file(
         "resources/niri-portals.conf", "usr/share/xdg-desktop-portal"
