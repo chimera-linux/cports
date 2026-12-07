@@ -1,5 +1,5 @@
 pkgname = "papers"
-pkgver = "51.0"
+pkgver = "51.1"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -39,7 +39,7 @@ pkgdesc = "GNOME document viewer"
 license = "GPL-2.0-or-later"
 url = "https://gitlab.gnome.org/GNOME/papers"
 source = f"{url}/-/archive/{pkgver}.tar.gz"
-sha256 = "bfa9b800a5225eba48c060a14710f9f393a9447d587494870e86e82a388a0a9d"
+sha256 = "88e55dccb04999d4964edd186022df4523ab39643121c85e862983ede814f066"
 # needs thumbnailer copied etc, whatever don't care
 options = ["!check"]
 
