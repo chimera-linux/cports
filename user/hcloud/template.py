@@ -1,5 +1,5 @@
 pkgname = "hcloud"
-pkgver = "1.70.2"
+pkgver = "1.72.1"
 pkgrel = 0
 build_style = "go"
 make_build_args = [
@@ -15,7 +15,7 @@ url = "https://github.com/hetznercloud/cli"
 source = (
     f"https://github.com/hetznercloud/cli/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "0a1de1b3f2b6ee7a1cb45b482d4fde6d88d555fe5e93894d551910987e959542"
+sha256 = "cd56db106a191759d0c5dd0c5c6896b5dd80b7ee4582ed7939c36588bb600585"
 hardening = []
 # generates completions with host binary
 options = ["!cross"]
