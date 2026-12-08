@@ -1,0 +1,18 @@
+thirdparty/xatlas/xatlas.cpp:166:32: error: use of undeclared identifier 'realloc'
+  166 | static ReallocFunc s_realloc = realloc;
+      |                                ^~~~~~~
+thirdparty/xatlas/xatlas.cpp:4124:2: error: use of undeclared identifier 'qsort'
+ 4124 |         qsort(c->coeff, c->size, sizeof(NLCoeff), nlCoeffCompare);
+      |         ^~~~~
+
+diff -ruN a/thirdparty/xatlas/xatlas.cpp b/thirdparty/xatlas/xatlas.cpp
+--- a/thirdparty/xatlas/xatlas.cpp	2026-08-17 03:18:38.000000000 +0200
++++ b/thirdparty/xatlas/xatlas.cpp	2026-12-08 19:01:55.060701496 +0100
+@@ -52,6 +52,7 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <stdlib.h>
+ 
+ #ifndef XA_DEBUG
+ #ifdef NDEBUG
