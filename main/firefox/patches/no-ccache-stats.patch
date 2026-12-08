@@ -6,7 +6,7 @@ index bf7009a..011c012 100644
 @@ -570,6 +570,7 @@ class BuildMonitor(MozbuildObject):
              )
  
-     def ccache_stats(self, ccache=None):
+     def ccache_stats(self, ccache=None, ccache_dir=None):
 +        return None
          ccache_stats = None
  
