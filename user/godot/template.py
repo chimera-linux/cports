@@ -1,6 +1,6 @@
 pkgname = "godot"
-pkgver = "4.7.1"
-pkgrel = 2
+pkgver = "4.7.2"
+pkgrel = 0
 hostmakedepends = [
     "gettext",
     "pkgconf",
@@ -22,6 +22,7 @@ makedepends = [
     "libvorbis-devel",
     "libwebp-devel",
     "libxkbcommon-devel",
+    "linux-headers",
     "mbedtls-devel",
     "miniupnpc-devel",
     "pcre2-devel",
@@ -37,7 +38,7 @@ subdesc = "GUI editor"
 license = "MIT"
 url = "https://godotengine.org"
 source = f"https://github.com/godotengine/godot/releases/download/{pkgver}-stable/godot-{pkgver}-stable.tar.xz"
-sha256 = "0230d490846467c4fd772cc70b08dc56cb3adfedd55d039de0af74ddfdba00eb"
+sha256 = "a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481"
 # cross: nah
 options = ["!cross"]
 
