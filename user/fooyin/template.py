@@ -1,5 +1,5 @@
 pkgname = "fooyin"
-pkgver = "0.15.1"
+pkgver = "0.16.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_ALSA=OFF"]
@@ -24,7 +24,7 @@ makedepends = [
     "libsndfile-devel",
     "libvorbis-devel",
     "mpg123-devel",
-    "opus-devel",
+    "opusfile-devel",
     "pipewire-devel",
     "pipewire-jack-devel",
     "qcoro-devel",
@@ -41,4 +41,4 @@ pkgdesc = "Customisable music player"
 license = "GPL-3.0-or-later"
 url = "https://fooyin.org"
 source = f"https://github.com/fooyin/fooyin/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "3f7b63fa99cd017046446fb94b3567bd900c85a472e3e23440f9fc48891cd3a0"
+sha256 = "034d79983e84a8088bb73fd01ef2e6825f1b9b37d78485764dece49d278bf9c3"
