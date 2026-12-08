@@ -1,5 +1,5 @@
 pkgname = "webkitgtk"
-pkgver = "2.54.2"
+pkgver = "2.54.4"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -84,7 +84,6 @@ makedepends = [
     "sysprof-capture",
     "wayland-devel",
     "wayland-protocols",
-    "woff2-devel",
     "wpebackend-fdo-devel",
 ]
 depends = [
@@ -97,7 +96,7 @@ pkgdesc = "GTK port of the WebKit browser engine"
 license = "LGPL-2.1-or-later AND BSD-2-Clause"
 url = "https://webkitgtk.org"
 source = f"{url}/releases/webkitgtk-{pkgver}.tar.xz"
-sha256 = "a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065"
+sha256 = "de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d"
 debug_level = 1  # otherwise LTO link runs out of memory + fat debuginfo
 tool_flags = {
     "CFLAGS": ["-DNDEBUG"],
