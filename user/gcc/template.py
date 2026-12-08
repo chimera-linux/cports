@@ -5,7 +5,7 @@ pkgver = "16.2.0"
 _bver = pkgver
 _mnver = _bver[0 : _bver.rfind(".")]
 _trip = self.profile.triplet
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 configure_args = [
     "--disable-cet",
@@ -71,7 +71,7 @@ makedepends = [
 ]
 depends = [
     f"binutils-{self.profile.arch}",
-    "cmd:ld!lld",
+    f"cmd:ld!llvm{_clangver}-lld",
     f"llvm{_clangver}-clang-rt-devel",
     f"llvm{_clangver}-runtimes-devel",
     "musl-devel",
@@ -196,7 +196,10 @@ def post_install(self):
     self.uninstall(f"usr/lib/gcc/{_trip}/{_mnver}/libgcc*.a", glob=True)
     # nuke libstdc++; this build is not compatible with chimera
     self.uninstall("usr/include/c++")
-    self.uninstall("usr/lib/libstdc++*", glob=True)
+    self.uninstall("usr/lib/libstdc++.modules.json")
+    self.uninstall("usr/lib/libstdc++*.*a", glob=True)
+    self.uninstall("usr/lib/libstdc++*.so", glob=True)
+    self.uninstall("usr/lib/libstdc++*.py", glob=True)
     self.uninstall("usr/lib/libsupc++.*", glob=True)
     self.uninstall("usr/share/gcc-*/python/libstdcxx", glob=True)
     # other stuff we don't want
@@ -275,6 +278,16 @@ def _(self):
 def _(self):
     self.subdesc = "Objective-C runtime library"
     return ["usr/lib/libobjc.so.*"]
+
+
+# this exists purely for binary compatibility and cannot
+# be used for building; binary compatibility has the caveat
+# of it being very unsafe to use in any process that also
+# uses libc++, which may result in unexpected, unsafe behaviors
+@split("stdc++-libs")
+def _(self):
+    self.subdesc = "C++ runtime library, USE WITH CAUTION"
+    return ["usr/lib/libstdc++.so.*"]
 
 
 @split("gomp-devel")
