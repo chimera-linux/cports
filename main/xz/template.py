@@ -1,5 +1,5 @@
 pkgname = "xz"
-pkgver = "5.8.4"
+pkgver = "5.8.5"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf-lite"]
@@ -9,7 +9,7 @@ pkgdesc = "XZ compression utilities"
 license = "0BSD"
 url = "https://tukaani.org/xz"
 source = f"https://github.com/tukaani-project/xz/releases/download/v{pkgver}/xz-{pkgver}.tar.gz"
-sha256 = "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9"
+sha256 = "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
 options = ["bootstrap"]
 
 
