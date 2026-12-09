@@ -1,7 +1,7 @@
 # mirrors firefox package; own patches as version may drift
 # always incorporate changes from firefox commits to keep in sync
 pkgname = "librewolf"
-pkgver = "161.0"
+pkgver = "162.0"
 pkgrel = 0
 hostmakedepends = [
     "automake",
@@ -59,7 +59,7 @@ pkgdesc = "LibreWolf web browser"
 license = "GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0"
 url = "https://librewolf.net"
 source = f"https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/{pkgver}-1/librewolf-{pkgver}-1.source.tar.gz"
-sha256 = "81646ff5d0fda58239270ede958bd6655f502b2e3891cc7e9ce95c33629640d3"
+sha256 = "a19a267b051e6f249454f95ef4d674e2a37d63656fe31a34f1cad66de8aa9834"
 debug_level = 1  # defatten, especially with LTO
 tool_flags = {
     "LDFLAGS": ["-Wl,-rpath=/usr/lib/librewolf", "-Wl,-z,stack-size=2097152"]
