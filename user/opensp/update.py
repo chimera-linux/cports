@@ -1,0 +1,2 @@
+pkgname = "OpenSP"
+ignore = ["*pre*"]
