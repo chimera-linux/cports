@@ -1,0 +1,15 @@
+some stdlib.h stuff is not visible without it
+
+diff --git a/programs/dtcm/dtcm/cm_i18n.c b/programs/dtcm/dtcm/cm_i18n.c
+index ddd32e05..1b44c18b 100644
+--- a/programs/dtcm/dtcm/cm_i18n.c
++++ b/programs/dtcm/dtcm/cm_i18n.c
+@@ -50,6 +50,8 @@
+ #ifndef lint
+ #endif
+ 
++#define _GNU_SOURCE
++
+ #ifdef HAVE_CONFIG_H
+ #include <cde_config.h>
+ #endif

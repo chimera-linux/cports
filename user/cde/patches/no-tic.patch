@@ -1,0 +1,11 @@
+overwrites system stuff
+
+diff --git a/programs/dtterm/Makefile.am b/programs/dtterm/Makefile.am
+index 9f128e6a..bfcab24b 100644
+--- a/programs/dtterm/Makefile.am
++++ b/programs/dtterm/Makefile.am
+@@ -52,4 +52,3 @@ if !HAS_UTEMPTER_LIBRARY
+ 	chown root $(DESTDIR)$(bindir)/dtterm
+ 	chmod 4755 $(DESTDIR)$(bindir)/dtterm
+ endif
+-	@TIC@ dtterm.ti

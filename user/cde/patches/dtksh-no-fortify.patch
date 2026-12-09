@@ -1,0 +1,16 @@
+does some incredibly cursed things with stdlib which makes fortify
+headers crap themselves entirely
+
+diff --git a/programs/dtksh/Makefile.am b/programs/dtksh/Makefile.am
+index d76b8a20..9cc6ece6 100644
+--- a/programs/dtksh/Makefile.am
++++ b/programs/dtksh/Makefile.am
+@@ -32,7 +32,7 @@ dtksh_CPPFLAGS = -I$(KSH93SRC)/include/ast -I$(KSH93SRC)/src/cmd/ksh93/include \
+ 		 -I${srcdir}/lib/DtHelp $(KSH93_SHOPTS) \
+ 		 -D_PACKAGE_ast -DKSHELL \
+ 		 '-DERROR_CONTEXT_T=Error_context_t' \
+-		 -D_API_ast=20100309 -DBUILD_DTKSH
++		 -D_API_ast=20100309 -DBUILD_DTKSH -U_FORTIFY_SOURCE
+ 
+ dtksh_LDADD = $(DTCLIENTLIBS) ksh93/src/cmd/ksh93/pmain.o $(XTOOLLIB) \
+ 	      libshell.a $(KSH93SRC)/lib/libcmd.a $(KSH93SRC)/lib/libast.a \

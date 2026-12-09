@@ -1,0 +1,15 @@
+implicit function declarations yay
+
+diff --git a/lib/DtSearch/boolpars.c b/lib/DtSearch/boolpars.c
+index 199876e7..60e59ab7 100644
+--- a/lib/DtSearch/boolpars.c
++++ b/lib/DtSearch/boolpars.c
+@@ -88,6 +88,8 @@
+ #include "boolpars.h"
+ #include "boolyac.h"
+ 
++int yyparse(void);
++
+ #if (DtSrMAX_STEMCOUNT != 8)
+ #error DtSrMAX_STEMCOUNT is not defined to be 8.
+ #endif
