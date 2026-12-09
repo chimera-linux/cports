@@ -1,5 +1,5 @@
 pkgname = "thunderbird"
-pkgver = "161.0"
+pkgver = "162.0"
 pkgrel = 0
 hostmakedepends = [
     "automake",
@@ -55,7 +55,7 @@ pkgdesc = "Thunderbird mail client"
 license = "GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0"
 url = "https://www.thunderbird.net"
 source = f"$(MOZILLA_SITE)/thunderbird/releases/{pkgver}/source/thunderbird-{pkgver}.source.tar.xz"
-sha256 = "8b5c3b7757dd4ca60d1df67b7c3c047d8e171d6756a46c8bb7826aecd2429709"
+sha256 = "8c3971db493d1e2dc9df325b5a28c0562ef756d773eb6e4dad38186b2ccd5792"
 debug_level = 1  # defatten, especially with LTO
 tool_flags = {
     "LDFLAGS": ["-Wl,-rpath=/usr/lib/thunderbird", "-Wl,-z,stack-size=2097152"]
