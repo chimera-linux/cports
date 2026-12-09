@@ -1,0 +1,112 @@
+commit e8bef1303428f9d2b6874d0389ab7df949b77185
+Author: q66 <q66@chimera-linux.org>
+Date:   Wed Dec 9 22:32:33 2026 +0100
+
+    compress: don't unlink /dev/stdin/out
+
+diff --git a/patches/src.freebsd.patch b/patches/src.freebsd.patch
+index 008e21e..a28459b 100644
+--- a/patches/src.freebsd.patch
++++ b/patches/src.freebsd.patch
+@@ -1464,6 +1464,32 @@
+  		goto err;
+  	}
+  	ofp = NULL;
++@@ -238,14 +241,14 @@
++ 		(void)fprintf(stderr, "%s: file would grow; left unmodified\n",
++ 		    in);
++ 			eval = 2;
++-			if (unlink(out))
+++			if (strcmp(out, "/dev/stdout") && unlink(out))
++ 				cwarn("%s", out);
++ 			goto err;
++ 		}
++ 
++ 		setfile(out, &isb);
++ 
++-		if (unlink(in))
+++		if (strcmp(in, "/dev/stdin") && unlink(in))
++ 			cwarn("%s", in);
++ 
++ 		if (verbose) {
++@@ -261,7 +264,7 @@
++ 	return;
++ 
++ err:	if (ofp) {
++-		if (oreg)
+++		if (oreg && strcmp(out, "/dev/stdout"))
++ 			(void)unlink(out);
++ 		(void)fclose(ofp);
++ 	}
+ @@ -326,6 +329,7 @@
+  	ifp = NULL;
+  
+@@ -1472,6 +1498,22 @@
+  		cwarn("%s", out);
+  		goto err;
+  	}
++@@ -333,13 +337,13 @@
++ 	if (isreg) {
++ 		setfile(out, &sb);
++ 
++-		if (unlink(in))
+++		if (strcmp(in, "/dev/stdin") && unlink(in))
++ 			cwarn("%s", in);
++ 	}
++ 	return;
++ 
++ err:	if (ofp) {
++-		if (oreg)
+++		if (oreg && strcmp(out, "/dev/stdout"))
++ 			(void)unlink(out);
++ 		(void)fclose(ofp);
++ 	}
+ @@ -372,9 +376,6 @@
+  	}
+  	if (chmod(name, fs->st_mode) && errno != EOPNOTSUPP)
+diff --git a/src.freebsd/compress/compress.c b/src.freebsd/compress/compress.c
+index a9f6fbb..558645e 100644
+--- a/src.freebsd/compress/compress.c
++++ b/src.freebsd/compress/compress.c
+@@ -241,14 +241,14 @@ compress(const char *in, const char *out, int bits)
+ 		(void)fprintf(stderr, "%s: file would grow; left unmodified\n",
+ 		    in);
+ 			eval = 2;
+-			if (unlink(out))
++			if (strcmp(out, "/dev/stdout") && unlink(out))
+ 				cwarn("%s", out);
+ 			goto err;
+ 		}
+ 
+ 		setfile(out, &isb);
+ 
+-		if (unlink(in))
++		if (strcmp(in, "/dev/stdin") && unlink(in))
+ 			cwarn("%s", in);
+ 
+ 		if (verbose) {
+@@ -264,7 +264,7 @@ compress(const char *in, const char *out, int bits)
+ 	return;
+ 
+ err:	if (ofp) {
+-		if (oreg)
++		if (oreg && strcmp(out, "/dev/stdout"))
+ 			(void)unlink(out);
+ 		(void)fclose(ofp);
+ 	}
+@@ -337,13 +337,13 @@ decompress(const char *in, const char *out, int bits)
+ 	if (isreg) {
+ 		setfile(out, &sb);
+ 
+-		if (unlink(in))
++		if (strcmp(in, "/dev/stdin") && unlink(in))
+ 			cwarn("%s", in);
+ 	}
+ 	return;
+ 
+ err:	if (ofp) {
+-		if (oreg)
++		if (oreg && strcmp(out, "/dev/stdout"))
+ 			(void)unlink(out);
+ 		(void)fclose(ofp);
+ 	}
