@@ -1,5 +1,5 @@
 pkgname = "kmail"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-E", "akonadi-sqlite-.*"]
@@ -19,7 +19,6 @@ makedepends = [
     "gpgmepp-devel",
     "kbookmarks-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcmutils-devel",
     "kconfig-devel",
     "kconfigwidgets-devel",
@@ -72,4 +71,4 @@ pkgdesc = "KDE Mail Client"
 license = "LGPL-2.0-or-later AND GPL-2.0-only"
 url = "https://apps.kde.org/kmail2"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kmail-{pkgver}.tar.xz"
-sha256 = "b67d3d47ab772a28916a1633302e0901ced65d36638a5806cf0c7134b6570436"
+sha256 = "7e69ccdafa386724de90a6e2162dea247989f6bbbb3462869ce16a42a86a6a76"

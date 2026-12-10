@@ -1,5 +1,5 @@
 pkgname = "pimcommon"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -43,7 +43,7 @@ pkgdesc = "KDE PIM common library"
 license = "LGPL-2.0-or-later AND GPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/pimcommon-{pkgver}.tar.xz"
-sha256 = "76c76b6781779d9740eb39c283e71797a8bbf1e1c314e07d50019fcfa106d2ec"
+sha256 = "6dd750e8d0241a1b8469bb56b7c19be33d744cb746320acaf7a23a8d1b54bf51"
 
 
 @split("devel")

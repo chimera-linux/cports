@@ -1,5 +1,5 @@
 pkgname = "ksystemlog"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -31,4 +31,4 @@ pkgdesc = "KDE system log viewer"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/ksystemlog"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/ksystemlog-{pkgver}.tar.xz"
-sha256 = "bcae616d7a69a8cc1e090aef1af062d3531d770bc603395f5fbbfbaeae295eda"
+sha256 = "450d369af3522101df6c6197a3b5f562ec6b765c87a34180e9f1db9f0d5bcd2a"

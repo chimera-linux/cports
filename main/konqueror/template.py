@@ -1,6 +1,6 @@
 pkgname = "konqueror"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = [
     "-E",
@@ -49,7 +49,7 @@ pkgdesc = "KDE web browser and file previewer"
 license = "LGPL-3.0-only AND GPL-2.0-or-later"
 url = "https://apps.kde.org/konqueror"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/konqueror-{pkgver}.tar.xz"
-sha256 = "de83371791cf582c19ce51cda1089a21c6a45c34a564b73cf1df9c12fa47ac95"
+sha256 = "03739817ea2dd23e795baab9e783f9205cd0368667b75674dcd6bb7be196f3e9"
 hardening = ["vis"]
 options = ["etcfiles"]
 

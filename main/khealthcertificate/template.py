@@ -1,5 +1,5 @@
 pkgname = "khealthcertificate"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,7 +21,7 @@ pkgdesc = "KDE library for health certificates"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/pim/khealthcertificate"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/khealthcertificate-{pkgver}.tar.xz"
-sha256 = "1d795c1d1fe5a294065e7d093f37fbe3d2059d65979c7aef04bf84ea1be61d7d"
+sha256 = "9c39381cfd57750ea351fac359765e3f27e7c3b66b3489187331b5782551e4ee"
 
 
 @split("devel")

@@ -1,5 +1,5 @@
 pkgname = "kweathercore"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # needs to get location
@@ -23,7 +23,7 @@ url = "https://invent.kde.org/libraries/kweathercore"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kweathercore-{pkgver}.tar.xz"
 )
-sha256 = "9a22fee16ba887b200c46e5add3e7250e05aa1df97768145390eaf6677e7f485"
+sha256 = "c93183c1df4690381c1aee31b73d8218f236dce2e2819b80269a14f0f55428ad"
 
 
 @split("devel")

@@ -1,6 +1,6 @@
 pkgname = "kio-extras"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 # thumbnail: fails for some reason
 # testkioarchive: fails to open tar, support seems to not be detected
@@ -50,7 +50,7 @@ pkgdesc = "KDE KIO additional plugins"
 license = "LGPL-3.0-or-later"
 url = "https://invent.kde.org/network/kio-extras"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kio-extras-{pkgver}.tar.xz"
-sha256 = "5ff1e1091b162cd02c226880a6af93e6908ab32993b420fbe8fc10718e168780"
+sha256 = "03aaf123292172b189d22f2591fa6aded3cd97be0647998d7290aabed53f2883"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

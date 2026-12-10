@@ -1,5 +1,5 @@
 pkgname = "krdc"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -34,13 +34,14 @@ makedepends = [
     "qt6-qtbase-devel",
     "qt6-qtwayland-devel",
     "qtkeychain-devel",
+    "spice-gtk-devel",
 ]
 depends = ["freerdp"]
 pkgdesc = "KDE remote desktop client"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/krdc"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/krdc-{pkgver}.tar.xz"
-sha256 = "9700a20bc4b45abeaae0731e47aaf75321089ac8f4011e66e52d7e5afcd08e4c"
+sha256 = "08c58b5fb8772ac53d0c726726bd00939ff1af13b8819eb9f4c6e7e6175e6a51"
 
 
 @split("devel")

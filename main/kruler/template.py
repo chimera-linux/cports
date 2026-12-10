@@ -1,6 +1,6 @@
 pkgname = "kruler"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -25,4 +25,4 @@ pkgdesc = "KDE screen measuring tool"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kruler"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kruler-{pkgver}.tar.xz"
-sha256 = "fb3f017ab7c10113cbcc29f09948c1040468c6701f765fa46fb24591e0d4ce6b"
+sha256 = "33abfc2cdd6f2ad9db28876b781b32fcc2f8e24492b9ad967ade6a7c1a25e8be"

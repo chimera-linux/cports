@@ -1,5 +1,5 @@
 pkgname = "libktorrent"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # flakes sometimes
@@ -29,7 +29,7 @@ pkgdesc = "KDE torrent library"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/network/libktorrent"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libktorrent-{pkgver}.tar.xz"
-sha256 = "cc9a3f42dedaa686cf0167305c28f009a5896e520207305a5d1957d5ce1dea2b"
+sha256 = "a8a8a82d59098ccd3af6fd8a3c414e499dbd98ffbf813c8412b7aab1fb74f988"
 
 
 @split("devel")

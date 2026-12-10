@@ -1,5 +1,5 @@
 pkgname = "grantlee-editor"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -33,4 +33,4 @@ url = "https://invent.kde.org/pim/grantlee-editor"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/grantlee-editor-{pkgver}.tar.xz"
 )
-sha256 = "f673977c5401cfddee9590036b64254c49e964bbf1136ad4dd85e752b827bac3"
+sha256 = "6848f54035e213151b485e45630721a95a31b77761372a0baddc08af7e8a4b1e"

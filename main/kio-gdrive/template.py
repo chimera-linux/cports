@@ -1,5 +1,5 @@
 pkgname = "kio-gdrive"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -24,4 +24,4 @@ pkgdesc = "KDE KIO plugin for Google Drive"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kio_gdrive"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kio-gdrive-{pkgver}.tar.xz"
-sha256 = "c8558cbbacc73d182833efe85d3b909607b6de2df43dd0cbaaac2de81fdaad42"
+sha256 = "4a673217eaf845c055fb00fd689d698e092af7632acda9f5067a6466f4724290"

@@ -1,5 +1,5 @@
 pkgname = "eventviews"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -15,7 +15,6 @@ makedepends = [
     "akonadi-devel",
     "calendarsupport-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcodecs-devel",
     "kcompletion-devel",
     "kconfigwidgets-devel",
@@ -36,7 +35,7 @@ pkgdesc = "KDE event views library"
 license = "LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/eventviews-{pkgver}.tar.xz"
-sha256 = "b318ad59e4f784f62f89a4b0acd29f9bbe0c4ee00afb43b2a5a0d0c070970fa7"
+sha256 = "e5241f6421a0b88b97ebd1dc77c0a0d96e2f452f38bc1ca26a2ac2691c38878e"
 
 
 @split("devel")
@@ -46,6 +45,5 @@ def _(self):
         "akonadi-devel",
         "calendarsupport-devel",
         "kcalendarcore-devel",
-        "kcalutils-devel",
     ]
     return self.default_devel()

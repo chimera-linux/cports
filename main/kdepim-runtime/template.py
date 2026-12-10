@@ -1,5 +1,5 @@
 pkgname = "kdepim-runtime"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-j1", "-E", "(akonadi-sqlite-.*|schedulertest)"]
@@ -18,7 +18,6 @@ makedepends = [
     "akonadi-devel",
     "akonadi-mime-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcmutils-devel",
     "kcodecs-devel",
     "kconfig-devel",
@@ -58,4 +57,4 @@ url = "https://invent.kde.org/pim/kdepim-runtime"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kdepim-runtime-{pkgver}.tar.xz"
 )
-sha256 = "ccd23d657e2c6a4b09f48eb2d6d838592b0ba6dbd2e65f99c35dfa788b2f2c40"
+sha256 = "2354a16864a8110d25aa77a430ced3759040837bb5f0d3309849565774f7b40a"

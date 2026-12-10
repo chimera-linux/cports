@@ -1,5 +1,5 @@
 pkgname = "dolphin-plugins"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -27,5 +27,5 @@ url = "https://apps.kde.org/dolphin_plugins"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/dolphin-plugins-{pkgver}.tar.xz"
 )
-sha256 = "30e881b81afc75c1f8314fda7ebfd3b1c7a7cdc725453a2a715ed79074b2028a"
+sha256 = "1eba165d788a72293ad7b125a02872336da81c3972e08b2917f28f81a06ff12b"
 hardening = ["vis"]

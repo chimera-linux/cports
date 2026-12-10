@@ -1,5 +1,5 @@
 pkgname = "kaccounts-integration"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -30,7 +30,7 @@ pkgdesc = "KDE integration for Accounts-SSO and SignOn-SSO"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/network/kaccounts-integration"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kaccounts-integration-{pkgver}.tar.xz"
-sha256 = "7b249cb02b867a6bf0b09b2ddea1e774e783b67770af5de7733aa2190e56a680"
+sha256 = "776a2ece02c8b68890425b92648402b5adb2087c66fef718dca813b02b90bd0a"
 hardening = ["vis"]
 
 

@@ -1,5 +1,5 @@
 pkgname = "messagelib"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -58,7 +58,7 @@ pkgdesc = "KDE PIM messaging library"
 license = "LGPL-2.1-or-later AND GPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/messagelib-{pkgver}.tar.xz"
-sha256 = "9a9c64ccd5c722cb5b6e605d4804ea2be50f0687377737cba82553bbe7856cf2"
+sha256 = "447169c860762ae96a411fd63b5dae3caad3348aa88e1b778265582cc8d902a1"
 # fails a ton of tests due to not finding its own plugins from build tree
 options = ["!check"]
 

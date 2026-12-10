@@ -1,5 +1,5 @@
 pkgname = "qrca"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,6 +21,7 @@ makedepends = [
     "kservice-devel",
     "networkmanager-qt-devel",
     "prison-devel",
+    "purpose-devel",
     "qt6-qtdeclarative-devel",
     "qt6-qtmultimedia-devel",
     "qt6-qtsvg-devel",
@@ -29,5 +30,5 @@ pkgdesc = "KDE QR code scanner"
 license = "GPL-3.0-or-later"
 url = "https://apps.kde.org/qrca"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/qrca-{pkgver}.tar.xz"
-sha256 = "a68586780d3ca405855ab9fe9147882c1ebf9e44d6e2a9d1450072265cd70fa0"
+sha256 = "e8be08e953d762f21886521e940c03f37782660baca4f4fd8075ea3c1cd5f6a3"
 hardening = ["vis"]

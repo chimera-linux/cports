@@ -1,5 +1,5 @@
 pkgname = "kidentitymanagement"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -27,7 +27,7 @@ pkgdesc = "KDE library for managing user identities"
 license = "LGPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kidentitymanagement-{pkgver}.tar.xz"
-sha256 = "1472ce2572d2126c5cdd6f028eb1e974e4bba05eecfce9ea431236caf14b64a5"
+sha256 = "636a946f8f512a14c743e870316bc36c5b7affb854b3d3cfb0489808923997bb"
 
 
 @split("devel")

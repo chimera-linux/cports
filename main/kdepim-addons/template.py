@@ -1,5 +1,5 @@
 pkgname = "kdepim-addons"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = [
@@ -29,10 +29,10 @@ makedepends = [
     "incidenceeditor-devel",
     "kaddressbook-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcmutils-devel",
     "kconfig-devel",
     "kcontacts-devel",
+    "kcrash-devel",
     "kdbusaddons-devel",
     "kdeclarative-devel",
     "kguiaddons-devel",
@@ -46,6 +46,7 @@ makedepends = [
     "kldap-devel",
     "kmailtransport-devel",
     "kmime-devel",
+    "knotifications-devel",
     "kparts-devel",
     "kpimtextedit-devel",
     "kpkpass-devel",
@@ -75,7 +76,7 @@ url = "https://invent.kde.org/pim/kdepim-addons"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kdepim-addons-{pkgver}.tar.xz"
 )
-sha256 = "42fa0193267cfdb57f1db43e3365fe42c4a90ba1bb0119d85beb1ef0d5152aa1"
+sha256 = "a05c4d2242a13051985c6b3492263f51ae0e4dbc2cdded9b37f03767a49ecff0"
 # date diffs, formatting diffs, cant find plugins, ...
 options = ["etcfiles", "!check"]
 

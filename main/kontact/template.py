@@ -1,5 +1,5 @@
 pkgname = "kontact"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -28,4 +28,4 @@ pkgdesc = "KDE PIM unified UI"
 license = "LGPL-2.0-only AND GPL-2.0-or-later"
 url = "https://kontact.kde.org"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kontact-{pkgver}.tar.xz"
-sha256 = "d01314c0cde2a7c75f0178b640c4a32ace0f421a640daae340f5c175406ea4d6"
+sha256 = "ec9aa6e1d88012dff965c2681c7f37aa1f3a38876ef21445236478d129a6e694"

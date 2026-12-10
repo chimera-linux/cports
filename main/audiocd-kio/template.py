@@ -1,5 +1,5 @@
 pkgname = "audiocd-kio"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -27,7 +27,7 @@ pkgdesc = "KDE bookmarks editor"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kio_audiocd"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/audiocd-kio-{pkgver}.tar.xz"
-sha256 = "bd8256d44830b0a78eb22e52f295fce13131808cc9f1f3a44ced41b0bbcea298"
+sha256 = "9ede0c67b3b1b6bd117a11b1c928739cfe525826d56fa3954cc9e2fb36f871e0"
 
 
 @split("devel")

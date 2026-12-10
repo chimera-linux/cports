@@ -1,5 +1,5 @@
 pkgname = "kdenetwork-filesharing"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -25,4 +25,4 @@ pkgdesc = "KDE samba filesharing plugin"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kdenetwork_filesharing"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kdenetwork-filesharing-{pkgver}.tar.xz"
-sha256 = "bb89e807c41fd6dc869f18a2e8f96cd6d39e800eb754e8ee51234e0705928e1d"
+sha256 = "a25500787d74b28b8503d048413660b1fd0b7a246bd6cbaf21aa773e007ba6e6"

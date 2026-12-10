@@ -1,5 +1,5 @@
 pkgname = "calendarsupport"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -13,17 +13,18 @@ hostmakedepends = [
 makedepends = [
     "akonadi-calendar-devel",
     "akonadi-devel",
+    "grantleetheme-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
-    "kcalutils-devel",
     "kcodecs-devel",
     "kguiaddons-devel",
     "kholidays-devel",
     "ki18n-devel",
+    "kiconthemes-devel",
     "kidentitymanagement-devel",
     "kio-devel",
     "kmime-devel",
     "ktextaddons-devel",
+    "ktexttemplate-devel",
     "qt6-qtdeclarative-devel",
 ]
 checkdepends = ["xwayland-run"]
@@ -33,7 +34,7 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/calendarsupport-{pkgver}.tar.xz"
 )
-sha256 = "a7d811f14c84a1a736cdfe7dbd9c18a14cd4a44c4a8cfcf72ff84dfbb476706f"
+sha256 = "be7b54353f7df5e96da344d88b50f1889c8a75a7fbbeddf9c46ec6a49e5d8dab"
 
 
 @split("devel")

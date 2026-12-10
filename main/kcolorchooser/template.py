@@ -1,5 +1,5 @@
 pkgname = "kcolorchooser"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,7 +21,7 @@ url = "https://apps.kde.org/kcolorchooser"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kcolorchooser-{pkgver}.tar.xz"
 )
-sha256 = "23b5b4a6a081cb775631059a7b2ea29fed669354c970a28db6256d06b84a6a90"
+sha256 = "6bfda46a869552c61e9a67c840dba9e31f8011d2b4b2b18c824c793bfbe09e9d"
 
 
 def post_install(self):

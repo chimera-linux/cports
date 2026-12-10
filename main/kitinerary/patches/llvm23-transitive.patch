@@ -1,0 +1,24 @@
+diff --git a/src/lib/engine/extractorfilter.h b/src/lib/engine/extractorfilter.h
+index 39dd1f2..d6d35ec 100644
+--- a/src/lib/engine/extractorfilter.h
++++ b/src/lib/engine/extractorfilter.h
+@@ -10,6 +10,7 @@
+ 
+ #include <QExplicitlySharedDataPointer>
+ #include <qobjectdefs.h>
++#include <vector>
+ 
+ class QJsonObject;
+ class QJSValue;
+diff --git a/src/lib/pdf/pdfvectorpicture_p.h b/src/lib/pdf/pdfvectorpicture_p.h
+index db6e737..a648ffc 100644
+--- a/src/lib/pdf/pdfvectorpicture_p.h
++++ b/src/lib/pdf/pdfvectorpicture_p.h
+@@ -11,6 +11,7 @@
+ #include <QPainterPath>
+ #include <QPen>
+ #include <QBrush>
++#include <vector>
+ 
+ class QTransform;
+ 

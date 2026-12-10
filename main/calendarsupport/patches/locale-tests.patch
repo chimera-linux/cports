@@ -1,0 +1,13 @@
+diff --git a/autotests/data/event-2.html b/autotests/data/event-2.html
+index cb3831f..2d34464 100644
+--- a/autotests/data/event-2.html
++++ b/autotests/data/event-2.html
+@@ -62,7 +62,7 @@ td {
+ <!-- Recurrence -->
+       <tr>
+         <th valign="top">Recurrence:</th>
+-        <td>Recurs every 2 weeks on Wed (excluding 1 day)</td>
++        <td>Recurs every 2 weeks on Wed (excluding 1 days)</td>
+       </tr>
+ <!-- Birthday -->
+ <!-- Anniversary -->

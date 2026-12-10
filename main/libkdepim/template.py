@@ -1,5 +1,5 @@
 pkgname = "libkdepim"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -23,7 +23,7 @@ pkgdesc = "KDE PIM common library"
 license = "LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkdepim-{pkgver}.tar.xz"
-sha256 = "e68637f6b5224542c3ca8d042fc3eb104969313ee0148119b9f93fa32711f378"
+sha256 = "f584edfdfe2e535c95d923951060b567e76fae57f8eb1facfdcffb990ec77501"
 
 
 @split("devel")

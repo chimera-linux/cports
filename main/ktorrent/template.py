@@ -1,5 +1,5 @@
 pkgname = "ktorrent"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -48,7 +48,7 @@ pkgdesc = "KDE torrent client"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/ktorrent"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/ktorrent-{pkgver}.tar.xz"
-sha256 = "39f4c73037fed5dd9364256b6ad7e4ff05b300a048d88a89f13d9334d5a1e20c"
+sha256 = "cf46b06d43f99a815d3a4463cd4f72251a1aadecc491c0db29a3bbd976c06590"
 
 if self.profile.arch in ["aarch64", "ppc64le", "x86_64"]:
     makedepends += ["qt6-qtwebengine-devel"]

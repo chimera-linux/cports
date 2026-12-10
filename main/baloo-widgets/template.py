@@ -1,5 +1,5 @@
 pkgname = "baloo-widgets"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # flaky filemetadataitemcounttest when parallel
@@ -26,7 +26,7 @@ url = "https://community.kde.org/Baloo"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/baloo-widgets-{pkgver}.tar.xz"
 )
-sha256 = "7274daae2ccfac64f79752443ee797d80e550f33beabebd5ed93bcc989a56f53"
+sha256 = "3f300afcdf28a365760449ddadc41551c6882d4df8ed2afe0ee6622468b66748"
 hardening = ["vis"]
 
 

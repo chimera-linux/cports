@@ -1,5 +1,5 @@
 pkgname = "neochat"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # depends on qthttpserver, which is not packaged
@@ -22,6 +22,7 @@ makedepends = [
     "kiconthemes-devel",
     "kio-devel",
     "kirigami-addons-devel",
+    "kirigami-app-components-devel",
     "kirigami-devel",
     "kitemmodels-devel",
     "knotifications-devel",
@@ -44,10 +45,11 @@ makedepends = [
     "syntax-highlighting-devel",
 ]
 depends = [
+    "kirigami-app-components",
     "qt6-qtlocation",
 ]
 pkgdesc = "Matrix client"
 license = "GPL-3.0-only"
 url = "https://apps.kde.org/neochat"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/neochat-{pkgver}.tar.xz"
-sha256 = "0858891f64116ec25883158b94233eb0fa3c7449640340868ecfbf4205555c81"
+sha256 = "61fc4dbcb9334dc34629b2cc4b2b17cbef6d321f694d069c6e6d858a505afbe0"

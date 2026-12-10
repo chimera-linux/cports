@@ -1,5 +1,5 @@
 pkgname = "ffmpegthumbs"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -22,5 +22,5 @@ url = "https://apps.kde.org/ffmpegthumbs"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/ffmpegthumbs-{pkgver}.tar.xz"
 )
-sha256 = "e55a6db0c4582648a6912fb2eebbd5a8cc60e6ef50a90dac03c75e7e69eb6347"
+sha256 = "7a5fb3aeec3c7345f6bce57921da610d104f4c36f6ec8101be11fba1e4ad0741"
 hardening = ["vis"]

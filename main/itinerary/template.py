@@ -1,6 +1,6 @@
 pkgname = "itinerary"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 # fails with no output
 # reservationonlinepostprocessortest needs network
@@ -61,4 +61,4 @@ pkgdesc = "KDE digital travel assistant"
 license = "LGPL-2.0-or-later"
 url = "https://apps.kde.org/itinerary"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/itinerary-{pkgver}.tar.xz"
-sha256 = "3e7a04b039f937b38e71fae0eba6fe574fe2854652236a933ee38c87196a7cc0"
+sha256 = "1b0d7cdd74f6193b4680ad1484d8f12ea933e3d10f5ad74f6735ab8935b502c2"

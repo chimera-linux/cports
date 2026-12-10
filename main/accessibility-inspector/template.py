@@ -1,5 +1,5 @@
 pkgname = "accessibility-inspector"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -25,4 +25,4 @@ pkgdesc = "KDE application accessibility tree inspector"
 license = "LGPL-2.0-or-later"
 url = "https://apps.kde.org/accessibilityinspector"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/accessibility-inspector-{pkgver}.tar.xz"
-sha256 = "6275eb406b92bb3c1100ee7e00dba666c3b73a51a5353219f337a21f0a14576a"
+sha256 = "1c5c992c2ec33a818534aee668e8afa4e63103537273172e841795b1dcbc7b23"

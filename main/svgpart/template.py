@@ -1,5 +1,5 @@
 pkgname = "svgpart"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -22,5 +22,5 @@ pkgdesc = "KParts plugin for SVG"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/svgpart"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/svgpart-{pkgver}.tar.xz"
-sha256 = "42d9a4d9833b9428e693c074493844006f83b1b48e6d3f2c3fb42ba55bc8b31d"
+sha256 = "8ba6b333969364c32e94b6fd7a5ce304b9ae8aece23f72c36b5da10b6a877150"
 hardening = ["vis"]

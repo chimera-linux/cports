@@ -1,5 +1,5 @@
 pkgname = "libkgapi"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,7 +21,7 @@ pkgdesc = "KDE library for accessing Google services"
 license = "LGPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkgapi-{pkgver}.tar.xz"
-sha256 = "204b05b32d50f269c0a633201d21d66bf6ae93a72ce572a24c6afd38aeffe5c4"
+sha256 = "2b4e348017a3e4e2f5677ac2d604f5bfaa5a917d7d2aabaf99992ea6f995b817"
 # tests all segfault with missing data
 options = ["!check"]
 

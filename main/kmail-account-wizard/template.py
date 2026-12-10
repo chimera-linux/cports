@@ -1,5 +1,5 @@
 pkgname = "kmail-account-wizard"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-E", "akonadi-sqlite-.*"]
@@ -20,14 +20,16 @@ makedepends = [
     "kiconthemes-devel",
     "kidentitymanagement-devel",
     "kio-devel",
+    "kirigami-addons-devel",
     "kmailtransport-devel",
     "kmime-devel",
     "qt6-qtdeclarative-devel",
     "qtkeychain-devel",
 ]
 checkdepends = ["xwayland-run"]
+depends = ["kirigami-addons"]
 pkgdesc = "KDE KMail account wizard"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://userbase.kde.org/KMail/Account_Wizard"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kmail-account-wizard-{pkgver}.tar.xz"
-sha256 = "dd4427f5ae2a113dac138bcd2ff06a1d73e70ca57ea0f2e723de50e55641d05d"
+sha256 = "92cbe6fc233d672ff2b12873f0f9c3bdb5b022dd254a30c7570cf5e42206bc9e"

@@ -1,5 +1,5 @@
 pkgname = "francis"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -26,4 +26,4 @@ pkgdesc = "KDE pomodoro time tracker"
 license = "GPL-3.0-or-later"
 url = "https://apps.kde.org/francis"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/francis-{pkgver}.tar.xz"
-sha256 = "8335b771df6d0e4e54f5bf6d0a53ecffe8acadd1d2539280956e1db102a5fa75"
+sha256 = "ea48f039a5ffa1f809b6b0625af9470ddf66507dfae38cb5931ef35b62780fcb"

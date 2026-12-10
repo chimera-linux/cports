@@ -1,5 +1,5 @@
 pkgname = "kget"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -42,4 +42,4 @@ pkgdesc = "KDE download manager"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kget"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kget-{pkgver}.tar.xz"
-sha256 = "63803251d8915de653c73eb177c66b786369cf7bbc8cfe80f4f96bcc21f941a3"
+sha256 = "c0de25ca301194812854270a35afe70321d68c4c8790583fa54c094870beae7e"

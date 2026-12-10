@@ -1,5 +1,5 @@
 pkgname = "kcachegrind"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -26,7 +26,7 @@ pkgdesc = "KDE profiling visualisation tool"
 license = "GPL-2.0-only"
 url = "https://apps.kde.org/kcachegrind"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kcachegrind-{pkgver}.tar.xz"
-sha256 = "e402e384dffbcf9fee583716ef6b9a788be4421988fee9cc8da1b178b9962a37"
+sha256 = "51fa9ee671df8a92efedb343dbcd3ba17dbf060b4d0831bfcda9fe63ec56e028"
 hardening = ["vis"]
 
 

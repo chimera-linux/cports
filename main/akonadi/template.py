@@ -1,5 +1,5 @@
 pkgname = "akonadi"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # TODO: add mariadb since it's usually the default
@@ -60,7 +60,7 @@ pkgdesc = "KDE storage service for PIM data"
 license = "LGPL-2.1-or-later"
 url = "https://userbase.kde.org/Akonadi"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/akonadi-{pkgver}.tar.xz"
-sha256 = "04e9f73f10ee2fdc4f74a91292ad389f483bd7c4bc7e5f257b75df3a8abb02a3"
+sha256 = "d7b6ad5aa055c73ed97e7932b17b81db9d4aabb95ed735303f3c37948e1812d5"
 tool_flags = {
     # disable debug mode
     "CXXFLAGS": ["-DNDEBUG"],

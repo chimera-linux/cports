@@ -1,5 +1,5 @@
 pkgname = "libkleo"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # fails on aarch64 at least
@@ -36,7 +36,7 @@ pkgdesc = "KDE PIM cryptography library"
 license = "GPL-3.0-or-later"
 url = "https://invent.kde.org/pim/libkleo"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkleo-{pkgver}.tar.xz"
-sha256 = "cd95679340af60bdbba0139c039dca4b5a334c03180dbaf7ba520e3d514cb7a7"
+sha256 = "4d850c74dfe291a994deaabcbd81d6f77dda3611e414f83d4b20631b1720fea2"
 options = ["etcfiles"]
 
 

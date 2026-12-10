@@ -1,6 +1,6 @@
 pkgname = "kdenlive"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DBUILD_TESTING=OFF",
@@ -55,7 +55,7 @@ pkgdesc = "KDE video editor"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kdenlive"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kdenlive-{pkgver}.tar.xz"
-sha256 = "4bfa3dc856ecabd1f1b3283741591350e33fd0141f878bcf6331450ee4adcaee"
+sha256 = "192fa1a990e2438f98589206dd8d59b147c2a7e620c47ca01bb8fee91ebf1e99"
 # avoid crashes
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 # INT: crashes spacertest/trimmingtest

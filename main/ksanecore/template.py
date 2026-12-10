@@ -1,5 +1,5 @@
 pkgname = "ksanecore"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -20,7 +20,7 @@ pkgdesc = "KDE integration for SANE"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://invent.kde.org/libraries-ksanecore"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/ksanecore-{pkgver}.tar.xz"
-sha256 = "360f87193ed6dd6729e67ce09096df1743f892e13db43b6e03b02a8a036524dd"
+sha256 = "7fb79840d0a68e1eaa654d029920bc2269158031f7eb88038edd2dd323cc36f2"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

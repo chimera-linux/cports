@@ -1,5 +1,5 @@
 pkgname = "libksane"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -23,7 +23,7 @@ pkgdesc = "KDE image scanning library"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://invent.kde.org/graphics/libksane"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libksane-{pkgver}.tar.xz"
-sha256 = "13c53abde69919006d7ab73ce5b3316a1c815031a1a008e76aac01cdea626472"
+sha256 = "f90afdee5ea165c73814e8d93c6255c9282eee553f40b7febc423d3decc79fe6"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

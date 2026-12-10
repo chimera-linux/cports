@@ -1,5 +1,5 @@
 pkgname = "kpmcore"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,7 +21,7 @@ pkgdesc = "KDE library for partition management"
 license = "GPL-3.0-or-later"
 url = "https://apps.kde.org/kate"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kpmcore-{pkgver}.tar.xz"
-sha256 = "de84307a2233e761a9d37ac1ab411363613312a5abc2ce348b366ae081da644b"
+sha256 = "77544f1eb74b96bc9ce0f596f0ef3c6673896698f6ad91bf8b9f78a90c45d110"
 hardening = ["vis"]
 
 

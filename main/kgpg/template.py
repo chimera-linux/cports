@@ -1,5 +1,5 @@
 pkgname = "kgpg"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # flaky
@@ -41,5 +41,5 @@ pkgdesc = "KDE GnuPG interface"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kgpg"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kgpg-{pkgver}.tar.xz"
-sha256 = "7ebc207545aeac3b8797d2dd3dd06e28f25e87fa4e0410407100869dbcd1d361"
+sha256 = "6cf250fa0f263ffd9a4f97c16de53670a8c95935e10af70461eabf6bb4b4116a"
 options = ["etcfiles"]

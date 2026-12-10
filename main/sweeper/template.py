@@ -1,5 +1,5 @@
 pkgname = "sweeper"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -26,4 +26,4 @@ pkgdesc = "KDE cache cleaner"
 license = "LGPL-2.1-or-later"
 url = "https://apps.kde.org/sweeper"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/sweeper-{pkgver}.tar.xz"
-sha256 = "4b15ccae1c1c3b20ae912e032b9cdea4d7801d5e3fd6710a01fac1c4973fccb8"
+sha256 = "2345bee50d89535f23cc7937a79a5f2f832c278a9482bd1552e27c47afede550"

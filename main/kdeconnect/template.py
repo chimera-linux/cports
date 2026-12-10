@@ -1,6 +1,6 @@
 pkgname = "kdeconnect"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 # needs more setup
 make_check_args = ["-E", "mdnstest"]
@@ -55,7 +55,7 @@ url = "https://community.kde.org/KDEConnect"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kdeconnect-kde-{pkgver}.tar.xz"
 )
-sha256 = "f554a190cc15039f12af14b1f4ccdb3754a308327623a750bc3f4f59b59239fd"
+sha256 = "8f0ee42ffd11885735bc0bb58efab56d82f0aa6a466fdc6fd60fed24cd30d245"
 options = ["etcfiles"]
 
 

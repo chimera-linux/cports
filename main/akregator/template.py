@@ -1,5 +1,5 @@
 pkgname = "akregator"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -34,6 +34,7 @@ makedepends = [
     "pimcommon-devel",
     "qt6-qtdeclarative-devel",
     "qt6-qtwebengine-devel",
+    "qtkeychain-devel",
     "syndication-devel",
 ]
 checkdepends = ["xwayland-run"]
@@ -41,6 +42,6 @@ pkgdesc = "KDE RSS feed reader"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/akregator"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/akregator-{pkgver}.tar.xz"
-sha256 = "44fa1959e3dc8e72cf02d88249c6d4ee1a6ae6305e9921ea19237003c29cbdcd"
+sha256 = "7993280bffb61381ca1e2c793be1ec4332d50e76a2f297febe55ec26fb4ae343"
 # INT: probably a shift overflow in remap.cpp:CalcHash
 hardening = ["!int"]

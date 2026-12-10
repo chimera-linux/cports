@@ -1,5 +1,5 @@
 pkgname = "k3b"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -53,7 +53,7 @@ pkgdesc = "KDE disc burning and ripping application"
 license = "GPL-2.0-only"
 url = "https://apps.kde.org/k3b"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/k3b-{pkgver}.tar.xz"
-sha256 = "a726c99221f1da02ea47bbe63a282fb510ca996eb449461d4b9ecdfbe69ed8f5"
+sha256 = "99ee3f13cc16af402380c3dca0e91f403e09607d4b1b924c859dc074a9382114"
 
 if self.profile.arch in ["aarch64", "ppc64le", "x86_64"]:
     makedepends += ["qt6-qtwebengine-devel"]

@@ -1,5 +1,5 @@
 pkgname = "konversation"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -45,4 +45,4 @@ url = "https://konversation.kde.org"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/konversation-{pkgver}.tar.xz"
 )
-sha256 = "7fc7c0dc5c737184fd587e5aa6cada2234eb7f0cf75bdd54252ea7fe25930285"
+sha256 = "9d9d4bb00ce69557be500790346b4af7d257050c66340dc286075f2187cd5d48"

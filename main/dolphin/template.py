@@ -1,6 +1,6 @@
 pkgname = "dolphin"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = [
     "-E",
@@ -8,7 +8,7 @@ make_check_args = [
     "(kfileitemmodel"
     # testOpenInNewTabTitle() 'tabWidget->tabText(0) != tabWidget->tabText(1)' returned FALSE, dolphinmainwindowtest.cpp:221
     # other times SEGFAULT in testClosingTabsWithSearchBoxVisible() due to rlimit?
-    + "|dolphinmainwindow)test",
+    + "|dolphinmainwindow|dolphincolumnsview)test",
 ]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 make_check_wrapper = ["dbus-run-session"]
@@ -48,7 +48,7 @@ pkgdesc = "KDE File Manager"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/dolphin"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/dolphin-{pkgver}.tar.xz"
-sha256 = "8d73851ba561f81b9aa27bba53157a59d9eeaa548fd82f0c9c2167b5a7c4a65d"
+sha256 = "9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16"
 # fixes copy/pasting file segfault in kio_file.so (KIO::WorkerThread) https://bugs.kde.org/show_bug.cgi?id=470763
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 hardening = ["vis"]

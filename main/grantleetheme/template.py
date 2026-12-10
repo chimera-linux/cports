@@ -1,5 +1,5 @@
 pkgname = "grantleetheme"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # can't find itself
@@ -29,7 +29,7 @@ url = "https://invent.kde.org/pim/grantleetheme"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/grantleetheme-{pkgver}.tar.xz"
 )
-sha256 = "17d50f800a51f87671d8f21fcf4d275401372f918a20edd90ecad30b5572ba4a"
+sha256 = "0a704244a8b859cb06f21ac73467d839f3a2cfc8dafc61a849c63bf3101673f7"
 
 
 @split("devel")

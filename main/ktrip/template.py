@@ -1,5 +1,5 @@
 pkgname = "ktrip"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # dies silently
@@ -27,4 +27,4 @@ pkgdesc = "KDE trip planner"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/ktrip"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/ktrip-{pkgver}.tar.xz"
-sha256 = "620addbb2b4f9246ba68234fc9ec5e8ec1acb4d9c897b43b40bc451a5cdf98bf"
+sha256 = "821aaf11850589362897415d02a53d74e2512f6c411cad5f2469ba6711634437"

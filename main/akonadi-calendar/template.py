@@ -1,5 +1,5 @@
 pkgname = "akonadi-calendar"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -20,7 +20,6 @@ makedepends = [
     "akonadi-devel",
     "akonadi-mime-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcodecs-devel",
     "kcrash-devel",
     "kdbusaddons-devel",
@@ -44,7 +43,7 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/akonadi-calendar-{pkgver}.tar.xz"
 )
-sha256 = "c4d639b37e0fadf51d2ab97612bbfa1899fdb4810a24c0c9ebd9d5b35ec92d0c"
+sha256 = "4c717f781ae8356b5cea37085f8b5d7f3f602680b82c728e9dcd50982d3fedc1"
 options = ["etcfiles"]
 
 

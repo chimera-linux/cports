@@ -1,5 +1,5 @@
 pkgname = "juk"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -39,4 +39,4 @@ pkgdesc = "KDE music player and manager"
 license = "GPL-2.0-only"
 url = "https://juk.kde.org"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/juk-{pkgver}.tar.xz"
-sha256 = "bcbd3ad5dd961f6df9db1699905a85b667e7f8156835fe9611b31043d94f39d8"
+sha256 = "122a0d7ba69c46137a7a7c854075452223103af2a938206f975917ad0f20ab3b"

@@ -1,5 +1,5 @@
 pkgname = "keditbookmarks"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -33,4 +33,4 @@ url = "https://invent.kde.org/utilities/keditbookmarks"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/keditbookmarks-{pkgver}.tar.xz"
 )
-sha256 = "20897d43157deb6d7baa46cac3ea85757b685e25d97b0e2063e18c466bcfdf4a"
+sha256 = "863b8ae69fc4051cf7fd74db2e6c4df576eb81cc0ea1531a3ca3c470db53f161"

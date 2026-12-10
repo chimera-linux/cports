@@ -1,5 +1,5 @@
 pkgname = "isoimagewriter"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -26,4 +26,4 @@ url = "https://apps.kde.org/isoimagewriter"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/isoimagewriter-{pkgver}.tar.xz"
 )
-sha256 = "768fba424780a321590c93d599048579cfa4a23f5c01313b31116512ece7d46c"
+sha256 = "af0de809e268a03d8127f0f84490caa3ec832c30d2fa7a11940cc12a8cf3e329"

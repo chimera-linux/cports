@@ -1,5 +1,5 @@
 pkgname = "tokodon"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -42,4 +42,4 @@ pkgdesc = "KDE Mastodon client"
 license = "(GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.0-or-later"
 url = "https://apps.kde.org/tokodon"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/tokodon-{pkgver}.tar.xz"
-sha256 = "7acb526269d92aec26526aa182c18d2080188ddc8444addb0fff2606ff43c52c"
+sha256 = "434e2076596c6e1c11219119929a62ec1c50609d706d044367f19f67e034189b"

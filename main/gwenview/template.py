@@ -1,6 +1,6 @@
 pkgname = "gwenview"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = [
     "-E",
@@ -48,7 +48,7 @@ pkgdesc = "KDE image viewer"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/gwenview"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/gwenview-{pkgver}.tar.xz"
-sha256 = "14cd907c8290e49450e2e26dd894854eaed3a7d5dc383c744ab7cc4728ea2bee"
+sha256 = "68271461b2ba297bd2b231159fdac8094dcffb6a22f53ece627b456cdc82fd29"
 # avoid crash in raw thumbnailer
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 hardening = ["vis"]

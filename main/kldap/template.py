@@ -1,5 +1,5 @@
 pkgname = "kldap"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -23,7 +23,7 @@ pkgdesc = "KDE LDAP access API"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kldap-{pkgver}.tar.xz"
-sha256 = "a3460ece61ab2bb48f6eef24375317c22e897336912bc95ba9fecfb0d21597c2"
+sha256 = "c85e280c436a1c7b2369ae3c7e55a668c06635acb301c193a7ca4c9046400aec"
 
 
 @split("devel")

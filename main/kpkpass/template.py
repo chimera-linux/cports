@@ -1,5 +1,5 @@
 pkgname = "kpkpass"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -19,7 +19,7 @@ pkgdesc = "KDE PIM library for Apple Wallet pass files"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kpkpass-{pkgver}.tar.xz"
-sha256 = "8dc57d083b02d5f1777547ffee25b55c46b866969e5c11eddb2e82b1e0f151dc"
+sha256 = "247785d7bb76b9155c926ed09c250d9e5fc2633e9508a5219384c719d481d1e8"
 
 
 @split("devel")

@@ -1,5 +1,5 @@
 pkgname = "partitionmanager"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -32,4 +32,4 @@ url = "https://apps.kde.org/partitionmanager"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/partitionmanager-{pkgver}.tar.xz"
 )
-sha256 = "bff04dafaf80dcfab349e84a85baf8daaeade86da05f108481df27c9f36dc3d9"
+sha256 = "90f29cf091c38b344a63ad249ac67d1c37ecd50d554bce0e129e43c0c9dec1b6"

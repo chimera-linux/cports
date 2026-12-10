@@ -1,5 +1,5 @@
 pkgname = "kalk"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -13,14 +13,15 @@ makedepends = [
     "kconfig-devel",
     "kcoreaddons-devel",
     "ki18n-devel",
+    "kirigami-addons-devel",
     "kirigami-devel",
     "kunitconversion-devel",
     "libqalculate-devel",
     "qt6-qtdeclarative-devel",
 ]
 pkgdesc = "KDE Calculator"
-license = "GPL-3.0-or-later AND CC0-1.0"
+license = "GPL-3.0-or-later"
 url = "https://apps.kde.org/kalk"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kalk-{pkgver}.tar.xz"
-sha256 = "794b706e665da989d5725929df8051870733aaacc58bc0bf174aa60a023f9e97"
+sha256 = "311daaecdce472e3fc9c7e840b4edd65da33e0a2c5d524c10528d667434c252f"
 hardening = ["vis"]

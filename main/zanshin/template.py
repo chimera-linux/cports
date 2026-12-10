@@ -1,5 +1,5 @@
 pkgname = "zanshin"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = [
@@ -37,4 +37,4 @@ pkgdesc = "KDE time management assistant"
 license = "GPL-2.0-only OR GPL-3.0-only"
 url = "https://zanshin.kde.org"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/zanshin-{pkgver}.tar.xz"
-sha256 = "d4d87564e1e97262204e958ac10b4ee302a6058e17b4d743b59cc369b1aa2279"
+sha256 = "01132499a695bb69a15b352e4c54a58dd56e7d7356259426426ba5913c5cf1f9"

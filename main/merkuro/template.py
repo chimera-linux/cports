@@ -1,5 +1,5 @@
 pkgname = "merkuro"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = [
@@ -21,7 +21,6 @@ makedepends = [
     "akonadi-search-devel",
     "gpgmepp-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kconfigwidgets-devel",
     "kcontacts-devel",
     "kcoreaddons-devel",
@@ -44,6 +43,7 @@ makedepends = [
     "messagelib-devel",
     "mimetreeparser-devel",
     "pimcommon-devel",
+    "purpose-devel",
     "qqc2-desktop-style-devel",
     "qt6-qtdeclarative-devel",
     "qt6-qtlocation-devel",
@@ -60,4 +60,4 @@ pkgdesc = "KDE calendar with cloud sync"
 license = "LGPL-3.0-only AND GPL-3.0-or-later"
 url = "https://apps.kde.org/merkuro.calendar"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/merkuro-{pkgver}.tar.xz"
-sha256 = "a32e7fff37d16e200ab05146a6256e5ac0bfef9a1dce4b9b40f377c7c30b73a0"
+sha256 = "f970ecd3221b70de7bfa56cbefcfb21b4987110f0a457de532263310d629d116"

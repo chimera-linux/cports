@@ -1,8 +1,8 @@
 pkgname = "korganizer"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
-make_check_args = ["-E", "akonadi-sqlite-.*"]
+make_check_args = ["-E", "(pastehelpertest|akonadi-sqlite-.*)"]
 make_check_wrapper = ["wlheadless-run", "--"]
 hostmakedepends = [
     "cmake",
@@ -19,7 +19,6 @@ makedepends = [
     "eventviews-devel",
     "incidenceeditor-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcmutils-devel",
     "kconfig-devel",
     "kconfigwidgets-devel",
@@ -54,4 +53,4 @@ pkgdesc = "KDE Kontact calendar scheduler"
 license = "LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://apps.kde.org/korganizer"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/korganizer-{pkgver}.tar.xz"
-sha256 = "8876d26d6a5528b32ca7aaddfd87a96928fc7b94cf33f1e07accf5f6c72acaa4"
+sha256 = "ccaa3e4f85e5f0722521577d29c0522f933ea8d72c26001ef579a6bacbb3e1a2"

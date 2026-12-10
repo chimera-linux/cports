@@ -1,5 +1,5 @@
 pkgname = "mailcommon"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # sqlite all fail
@@ -50,7 +50,7 @@ pkgdesc = "KDE PIM library for mail applications"
 license = "LGPL-3.0-only AND GPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/mailcommon-{pkgver}.tar.xz"
-sha256 = "2f8d76f8318f32065e375c87044cdf007563846c9a24e78db84e6fbb013b3531"
+sha256 = "4a6240f55d41bbc9c69313aa61085a4bb16c07bbf3ba9e561b62b77a600ee1a9"
 
 
 @split("devel")

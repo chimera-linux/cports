@@ -1,5 +1,5 @@
 pkgname = "kitinerary"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # extractortest: difference in AT/österreich key
@@ -32,7 +32,7 @@ pkgdesc = "KDE travel reservation parsing library"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kitinerary-{pkgver}.tar.xz"
-sha256 = "ec6361f0ade8f657e9e53494e0c58fb99a4711dbf5665b146894abe5692011c2"
+sha256 = "fa4c716bcb6787105d6c541abbfee21b67260465b673853636e926899e8ab1f6"
 
 
 @split("devel")

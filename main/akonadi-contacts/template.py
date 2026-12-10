@@ -1,5 +1,5 @@
 pkgname = "akonadi-contacts"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -38,7 +38,7 @@ url = "https://community.kde.org/KDE_PIM/index.html"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/akonadi-contacts-{pkgver}.tar.xz"
 )
-sha256 = "debe3b4a2d8df00a42f3406d965e2edec8df3451981034984f223725fd0b9963"
+sha256 = "89cc8d0a2bcf847f7c066ea9c5492fe4ed2c5f77d1e5c387a6e3b69c19454af1"
 
 
 @split("devel")

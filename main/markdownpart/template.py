@@ -1,5 +1,5 @@
 pkgname = "markdownpart"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -20,5 +20,5 @@ url = "https://apps.kde.org/markdownpart"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/markdownpart-{pkgver}.tar.xz"
 )
-sha256 = "b125e191c44d27e08bb19447ed508b78916888510b85f283d97f9477a5f3f1e7"
+sha256 = "947ff69f990c8e5a8673b857efbb859a9ec5de29824c7b7f40892a849a2744c0"
 hardening = ["vis"]

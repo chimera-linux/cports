@@ -1,9 +1,10 @@
 pkgname = "elisa"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
-# flaky
-make_check_args = ["-E", "(localfilelistingtest)"]
+# audiowrappertest needs a soundserver running
+# localfilelistingtest is flaky
+make_check_args = ["-E", "(audioWrapperTest|localfilelistingtest)"]
 make_check_wrapper = [
     "wlheadless-run",
     "--",
@@ -16,6 +17,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
+    "dragon-media-backend-devel",
     "kcoreaddons-devel",
     "kcrash-devel",
     "kdbusaddons-devel",
@@ -23,6 +25,7 @@ makedepends = [
     "kfilemetadata-devel",
     "ki18n-devel",
     "kiconthemes-devel",
+    "kimageformats",
     "kio-devel",
     "kirigami-addons-devel",
     "kirigami-devel",
@@ -39,7 +42,7 @@ pkgdesc = "KDE music player"
 license = "LGPL-3.0-or-later"
 url = "https://apps.kde.org/elisa"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/elisa-{pkgver}.tar.xz"
-sha256 = "1f1ad0cffcf3a11643b9f07d6ec4f1faa0067045252a75a544116b74eb8d5804"
+sha256 = "f10752d40158034b548bf774b38f168fb3c7919153c2062470e3fd4201490167"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

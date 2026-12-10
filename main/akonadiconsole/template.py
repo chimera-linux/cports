@@ -1,5 +1,5 @@
 pkgname = "akonadiconsole"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -44,4 +44,4 @@ url = "https://techbase.kde.org/KDE_PIM/Akonadi/Development_Tools"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/akonadiconsole-{pkgver}.tar.xz"
 )
-sha256 = "94331e802ebb4dca2583544e17fe506ca8674b74861db5b4b2d718900ea8fc40"
+sha256 = "5de0fa36f7565b98f93f6c49f44f1e5425031f72860b39dbfa8b28061fe0bf50"

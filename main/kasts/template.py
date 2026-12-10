@@ -1,5 +1,5 @@
 pkgname = "kasts"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -33,4 +33,4 @@ pkgdesc = "KDE convergent podcast player"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kasts"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kasts-{pkgver}.tar.xz"
-sha256 = "b0ccdadaa78f5a250b3ca8c257986e618b123a8b6a489ec2526dca7dc88457fb"
+sha256 = "728561b06a5f1126bdd71aae78e6e3cf09392a30a426dfaf68822ccafb343c2c"

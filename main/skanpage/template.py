@@ -1,5 +1,5 @@
 pkgname = "skanpage"
-pkgver = "26.08.3"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -29,4 +29,4 @@ pkgdesc = "Scanning utility for images and multi-page documents"
 license = "GPL-2.0-only OR GPL-3.0-only"
 url = "https://apps.kde.org/skanpage"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/skanpage-{pkgver}.tar.xz"
-sha256 = "f2c753349f8d9e49114ed037615baab54948a528ca7f464f730b7099e19a8e6f"
+sha256 = "3171ac6d4222b9eef9911bc7a674fbd5a5b348980ba829f5babd000b2f2065d1"

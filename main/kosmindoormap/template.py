@@ -1,6 +1,6 @@
 pkgname = "kosmindoormap"
-pkgver = "26.08.3"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "bison",
@@ -29,7 +29,7 @@ url = "https://invent.kde.org/libraries/kosmindoormap"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kosmindoormap-{pkgver}.tar.xz"
 )
-sha256 = "70f8453cee761778c2cd70a1de1899e797fe9947a616a3c66a2806d2a4e10711"
+sha256 = "24fd619a242e1461cfabe55732a28ce74e4baa2efe5ed85ce0273459719ab1a8"
 
 
 @split("devel")
