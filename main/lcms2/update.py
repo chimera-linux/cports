@@ -1,1 +1,1 @@
-pattern = r"lcms([0-9.]+)\""
+pattern = r"refs/tags/lcms([\d.]+)"
