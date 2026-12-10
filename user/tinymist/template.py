@@ -1,5 +1,5 @@
 pkgname = "tinymist"
-pkgver = "0.15.12"
+pkgver = "0.15.14"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = ["--features=cli", "--bin", "tinymist", "--bin", "typlite"]
@@ -11,7 +11,7 @@ pkgdesc = "Language server for Typst"
 license = "Apache-2.0"
 url = "https://myriad-dreamin.github.io/tinymist"
 source = f"https://github.com/Myriad-Dreamin/tinymist/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "bce3749b67a5cdf6cdb7a91168b73c91a56bd129a7bf66c747835d5e572078e7"
+sha256 = "e6ed9d6482e73dac7a2c865ca4b1adc8e5e9d5249e23d5fd6fe0ef90bf48f852"
 # check: takes forever
 options = ["!check", "!cross"]
 
