@@ -1,5 +1,5 @@
 pkgname = "libphonenumber"
-pkgver = "9.0.38"
+pkgver = "9.0.45"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -27,7 +27,7 @@ pkgdesc = "Library for parsing, formatting, and validating phone numbers"
 license = "Apache-2.0"
 url = "https://github.com/google/libphonenumber"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "75e0a15fdc8fab9efc8a101d1d36ba3866c407889faae6c025e6aac58957da77"
+sha256 = "8d852f586cf0288cc3fefae45301c9b97e50d6d4158882a021217ec9c344ab52"
 
 
 @split("devel")

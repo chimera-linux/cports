@@ -6,7 +6,7 @@ index 27e4680..ab4c404 100644
  endif ()
  
  if (NOT WIN32)
--  add_definitions ("-Wall -Werror")
+-  add_definitions ("-Wall -Werror -Wno-deprecated-declarations")
 +  add_definitions ("-Wall")
  endif ()
  
