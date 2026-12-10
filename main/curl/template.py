@@ -1,5 +1,5 @@
 pkgname = "curl"
-pkgver = "8.23.0"
+pkgver = "8.24.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -53,7 +53,7 @@ pkgdesc = "Command line tool for transferring data with URL syntax"
 license = "curl"
 url = "https://curl.se"
 source = f"{url}/download/curl-{pkgver}.tar.xz"
-sha256 = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
+sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
 hardening = ["vis", "!cfi"]
 
 
