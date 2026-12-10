@@ -1,5 +1,5 @@
 pkgname = "gopass"
-pkgver = "1.17.5"
+pkgver = "1.17.8"
 pkgrel = 0
 build_style = "go"
 hostmakedepends = ["go"]
@@ -10,7 +10,7 @@ url = "https://www.gopass.pw"
 source = (
     f"https://github.com/gopasspw/gopass/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "c098cad3a55d7c1021b84e12e8a2c0d6bf67f72b234902218b1413b2c01af95a"
+sha256 = "0f207f6f58b1cb9991d0f702d6c32fc75b75138f19a7b052bf5d21cfddcfc16d"
 # needs initialising git config
 options = ["!check"]
 
