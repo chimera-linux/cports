@@ -1,6 +1,6 @@
 pkgname = "motif"
 pkgver = "2.5.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-demos",
@@ -27,6 +27,7 @@ makedepends = [
     "xbitmaps",
 ]
 checkdepends = ["check-devel"]
+depends = [self.with_pkgver("motif-bitmaps")]
 pkgdesc = "GUI toolkit library"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/thentenaar/motif"
@@ -47,6 +48,14 @@ def _(self):
         "cmd:mwm",
         "cmd:xmbind",
     ]
+
+
+@split("bitmaps")
+def _(self):
+    self.subdesc = "X bitmaps"
+    self.depends += ["xbitmaps"]
+
+    return ["usr/include/X11/bitmaps"]
 
 
 @split("devel")

@@ -43,7 +43,6 @@ makedepends = [
     "lmdb-devel",
     "motif-devel",
     "tcl-devel",
-    "xbitmaps",
 ]
 depends = [
     "chimerautils-extra",
