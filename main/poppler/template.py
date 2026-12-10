@@ -1,6 +1,6 @@
 pkgname = "poppler"
-pkgver = "26.08.0"
-_test_commit = "48b6219b84fc0a708040cb279d51095cc4e1c603"
+pkgver = "26.12.0"
+_test_commit = "0ef006dca68d2206387eca1d36ae06733812e387"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -14,6 +14,8 @@ configure_args = [
     "-DENABLE_QT5=OFF",
     "-DENABLE_QT6=ON",
 ]
+# needs noto sans with font cache
+make_check_args = ["-E", "fontsubsetting-basic-test"]
 hostmakedepends = [
     "cmake",
     "glib-devel",
@@ -44,8 +46,8 @@ source = [
 ]
 source_paths = [".", "testdata"]
 sha256 = [
-    "dc906e68cea698109706ac6aa3d2c9d4512fcfcac42d90b8afcda486d1b9abd0",
-    "233bbb47eb6972ace21e149a03e7ab7a6b19634365809891d094a91bbd25ac2c",
+    "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024",
+    "2e355a9de298e5ced4245258193c126e16ea5cfb0c937aeb276754e9fff249ac",
 ]
 # check_qt6_goostring crashes
 hardening = ["!int"]
