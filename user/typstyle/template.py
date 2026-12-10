@@ -1,5 +1,5 @@
 pkgname = "typstyle"
-pkgver = "0.15.3"
+pkgver = "0.15.4"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable"]
@@ -8,7 +8,7 @@ pkgdesc = "Typst code formatter"
 license = "Apache-2.0"
 url = "https://github.com/Enter-tainer/typstyle"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "8ce0c4a86c2478a6f0d840952f5076d7ef242b76e944096c60be98b604269dc6"
+sha256 = "80a5e7f1042bdd6fd4c4979c34ade7ce547a6b25dbd97273291358b91f0d9b55"
 
 if self.profile.wordsize == 32:
     broken = "needs atomic64"
