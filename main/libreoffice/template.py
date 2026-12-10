@@ -1,5 +1,5 @@
 pkgname = "libreoffice"
-pkgver = "26.8.0.3"
+pkgver = "26.8.3.1"
 pkgrel = 0
 # riscv64: no handling of libcxxabi + likely too slow
 archs = ["x86_64", "ppc64le", "ppc64", "aarch64"]
@@ -21,7 +21,7 @@ configure_args = [
     "--disable-coinmp",
     "--disable-firebird-sdbc",
     "--disable-mariadb-sdbc",
-    "--disable-postgresql-sdbc",
+    "--enable-postgresql-sdbc",
     "--enable-release-build",
     "--enable-split-app-modules",
     "--enable-python=system",
@@ -49,7 +49,6 @@ configure_args = [
     "--without-system-dragonbox",
     "--without-system-frozen",
     "--without-system-libfixmath",
-    "--without-system-zxcvbn",
 ]
 configure_env = {"NOCONFIGURE": "1", "QT6DIR": "/usr/lib/qt6"}
 configure_gen = ["perl", "autogen.sh"]
@@ -152,6 +151,7 @@ makedepends = [
     "openldap-devel",
     "openssl3-devel",
     "poppler-devel",
+    "postgresql16-client-devel",
     "python-devel",
     "qt6-qtbase-devel",
     "qt6-qtmultimedia-devel",
@@ -161,6 +161,7 @@ makedepends = [
     "xmlsec1-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
+    "zxcvbn-c-devel",
     "zxing-cpp-devel",
 ]
 pkgdesc = "Free office suite"
@@ -177,7 +178,7 @@ source = [
     f"{_aurl}/rhino-1.7.15.1.zip",
     f"{_aurl}/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip",
     f"{_aurl}/ace6ab49184e329db254e454a010f56d-libxml-1.1.7.zip",
-    f"{_aurl}/language-subtag-registry-2026-08-08.tar.bz2",
+    f"{_aurl}/language-subtag-registry-2026-9-17.tar.bz2",
     f"{_aurl}/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip",
     f"{_aurl}/d8bd5eed178db6e2b18eeed243f85aa8-flute-1.1.6.zip",
     f"{_aurl}/ba2930200c9f019c2d93a8c88c651a0f-flow-engine-0.9.4.zip",
@@ -186,7 +187,7 @@ source = [
     f"{_aurl}/libeot-0.01.tar.bz2",
     f"{_aurl}/libstaroffice-0.0.8.tar.xz",
     f"{_aurl}/libzmf-0.0.2.tar.xz",
-    f"{_aurl}/pdfium-7681.tar.bz2",
+    f"{_aurl}/pdfium-8073.tar.bz2",
     f"{_eurl}/officeotron-0.8.8.jar",
     f"{_eurl}/odfvalidator-0.13.0-jar-with-dependencies.jar",
     f"{_aurl}/fast_float-8.2.10.tar.gz",
@@ -203,22 +204,21 @@ source = [
     f"{_aurl}/skia-m147-ad8ecedbfdef9f4ae4b1e73347b6dd56e6637d38.tar.xz",
     f"{_aurl}/dragonbox-1.1.3.tar.gz",
     f"{_aurl}/frozen-1.2.0.tar.gz",
-    f"{_aurl}/zxcvbn-c-2.6.tar.gz",
     f"{_aurl}/afdko-4.0.3.tar.gz",
     f"{_aurl}/antlr4-cpp-runtime-4.13.2-source.zip",
     f"{_aurl}/y-crdt-0.23.5.tar.gz",
     f"{_eurl}/verapdf-cli-1.29.0.jar",
-    f"{_aurl}/quickjs-0.16.1-amalgam.zip",
+    f"{_aurl}/quickjs-0.18.0-amalgam.zip",
 ]
 sha256 = [
-    "42116e256933aa575974e420ffa04f7cd7096f4b7ca5d0907ddeaf2a07f68f94",
-    "4849ca14733cf4d5896a2f5bb6db87ffade9d1fbeab92e63153dc79630995a60",
-    "8443f21b7127cbd084b472c01ff494ec6a31814f0b1b382004b68103ece90e35",
-    "dc1419fc6f02840735b01f28b1cd453885e50fad2b2b2f5e6beab93868bf82a4",
+    "83006a81376988d04a73eaa4dcf44f6f12774a81fd763726406a831905a9de28",
+    "62652a9ff21dc04f76042c72034d6920db9b054d56b4fa72151d031daaa92164",
+    "efb82de9a87daa6bfdc4b3a9bb1c255476f21c6fe5cb8fb7bd6217e6082c72b8",
+    "22c191a11907d1c449f27aa2ca976e02abdd98eaf59f823ecf8b35609bf838f0",
     "65599965d82c0e60332601d511dacb0241e796cabfa5550c72bb80c4bf89e8ad",
     "75823776fb51a9c526af904f1503a7afaaab900fba83eda64f8a41073724c870",
     "7d2797fe9f79a77009721e3f14fa4a1dec17a6d706bdc93f85f1f01d124fab66",
-    "48293d95a13372f3e5bae04890d7d54ef4168b2469060e8e49cf60461cfc616f",
+    "10223cc8c219427c86a4c66ce98282a00c7f4d9b0609355146282344783007f2",
     "d30b13f4ba2e3b6a2d4f020c0dee0a9fb9fc6fbcc2d561f36b78da4bf3802370",
     "1b5b24f7bc543c0362b667692f78db8bab4ed6dafc6172f104d0bd3757d8a133",
     "233f66e8d25c5dd971716d4200203a612a407649686ef3b52075d04b4c9df0dd",
@@ -227,7 +227,7 @@ sha256 = [
     "cf5091fa8e7dcdbe667335eb90a2cfdd0a3fe8f8c7c8d1ece44d9d055736a06a",
     "bbca92882e96c55bd1527670866d6bc7529ccb12786da55a2398b60a063378da",
     "27051a30cb057fdb5d5de65a1f165c7153dc76e27fe62251cbb86639eb2caf22",
-    "8de122fff74461770c9ca93ca3e6ca946b077f9110d562f40815e187e1255774",
+    "a3624f6f0ac46a7e190969d405aa7a07dbc342baf69f81192487575bf64055a5",
     "c72cdcb7fe7cfe917d1fb8766ddbc3f92b6124ecd5fb8c6dc0ddabb74a7e057c",
     "c4178c5ba63f9cfa5b975f5af2d276c79919400b3bc5d38cedb9372435908fb2",
     "76f958dd97b1cf4d8862d1f0986a47d4bdfa8845252bae15ef0f40de3b95961f",
@@ -244,12 +244,11 @@ sha256 = [
     "92f613b60126f9068af02c5eb29abef6931e343888f027d87da100ddf2a003a1",
     "09d63b05e9c594ec423778ab59b7a5aa1d76fdd71d25c7048b0258c4ec9c3384",
     "ed8339c017d7c5fe019ac2c642477f435278f0dc643c1d69d3f3b1e95915e823",
-    "11e39f6776f9c82c68b2acb94336e32697d4ab6cdb4ac16f9583ccbdd735113a",
     "5feed7c2468e25b25fce0479c04af07f4ed2680bc9251bb4c4aef9ec2fba5720",
     "0ed13668906e86dbc0dcddf30fdee68c10203dea4e83852b4edb810821bee3c4",
     "67c02f1b74fda33bcc824a310028c100ce2a84b6e63ade46ae1a3258e867a225",
     "bdeef807f7e883fe3ff4e0a4712dc216064ca670d5c857fbc94408266719f0f4",
-    "153f1940c5f61a59ab62703a6d13cf71ba0b2d2ba597683fe5315f14a64ed782",
+    "6c05066a6b62b483e2ba0f83d7a16688c6958182b214bfd693529434cef84a9e",
 ]
 tool_flags = {
     "CXXFLAGS": ["-DGLM_ENABLE_EXPERIMENTAL", "-DU_USING_ICU_NAMESPACE=1"]

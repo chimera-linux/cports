@@ -1,0 +1,482 @@
+diff --git a/basic/source/comp/buffer.cxx b/basic/source/comp/buffer.cxx
+index 38dbbb20..e1fb538d 100644
+--- a/basic/source/comp/buffer.cxx
++++ b/basic/source/comp/buffer.cxx
+@@ -19,6 +19,7 @@
+ 
+ #include <buffer.hxx>
+ #include <basic/sberrors.hxx>
++#include <iterator>
+ 
+ namespace
+ {
+diff --git a/chart2/source/controller/sidebar/ChartTypePanel.hxx b/chart2/source/controller/sidebar/ChartTypePanel.hxx
+index 8df00204..bbc03972 100644
+--- a/chart2/source/controller/sidebar/ChartTypePanel.hxx
++++ b/chart2/source/controller/sidebar/ChartTypePanel.hxx
+@@ -18,6 +18,7 @@
+  */
+ #pragma once
+ 
++#include <vector>
+ #include <sfx2/sidebar/IContextChangeReceiver.hxx>
+ #include <sfx2/sidebar/SidebarModelUpdate.hxx>
+ #include <sfx2/sidebar/PanelLayout.hxx>
+diff --git a/chart2/source/inc/DataSourceHelper.hxx b/chart2/source/inc/DataSourceHelper.hxx
+index 0247f083..ac4f462c 100644
+--- a/chart2/source/inc/DataSourceHelper.hxx
++++ b/chart2/source/inc/DataSourceHelper.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include <com/sun/star/uno/Reference.h>
+ #include <com/sun/star/uno/Sequence.h>
+ #include <rtl/ref.hxx>
+diff --git a/cui/source/inc/AdditionsDialog.hxx b/cui/source/inc/AdditionsDialog.hxx
+index b87ddb26..bef26bdb 100644
+--- a/cui/source/inc/AdditionsDialog.hxx
++++ b/cui/source/inc/AdditionsDialog.hxx
+@@ -38,6 +38,7 @@
+ #include <cppuhelper/implbase.hxx>
+ 
+ #include <atomic>
++#include <vector>
+ 
+ class SearchAndParseThread;
+ class AdditionsItem;
+diff --git a/fpicker/source/office/contentenumeration.hxx b/fpicker/source/office/contentenumeration.hxx
+index d15db4d7..dcfb11c2 100644
+--- a/fpicker/source/office/contentenumeration.hxx
++++ b/fpicker/source/office/contentenumeration.hxx
+@@ -21,6 +21,7 @@
+ 
+ #include <sal/config.h>
+ 
++#include <vector>
+ #include <memory>
+ #include <mutex>
+ 
+diff --git a/i18npool/inc/calendar_gregorian.hxx b/i18npool/inc/calendar_gregorian.hxx
+index e1969887..5513eac6 100644
+--- a/i18npool/inc/calendar_gregorian.hxx
++++ b/i18npool/inc/calendar_gregorian.hxx
+@@ -18,6 +18,10 @@
+  */
+ #pragma once
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include "calendarImpl.hxx"
+ 
+ #include <com/sun/star/i18n/CalendarFieldIndex.hpp>
+diff --git a/i18npool/source/localedata/localedata.cxx b/i18npool/source/localedata/localedata.cxx
+index 74f0fd93..2a128b76 100644
+--- a/i18npool/source/localedata/localedata.cxx
++++ b/i18npool/source/localedata/localedata.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <mutex>
+ #include <string_view>
+diff --git a/i18npool/source/numberformatcode/numberformatcode.cxx b/i18npool/source/numberformatcode/numberformatcode.cxx
+index 2d63baf2..f273df5e 100644
+--- a/i18npool/source/numberformatcode/numberformatcode.cxx
++++ b/i18npool/source/numberformatcode/numberformatcode.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <numberformatcode.hxx>
+ #include <com/sun/star/i18n/KNumberFormatUsage.hpp>
+ #include <com/sun/star/i18n/KNumberFormatType.hpp>
+diff --git a/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx b/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
+index 9339d87e..92ffebc7 100644
+--- a/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
++++ b/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++#include <iterator>
+ #include <comphelper/sequence.hxx>
+ #include <rtl/ustrbuf.hxx>
+ #include <transliteration_Ignore.hxx>
+diff --git a/include/editeng/editview.hxx b/include/editeng/editview.hxx
+index e77cea8c..273e6ddf 100644
+--- a/include/editeng/editview.hxx
++++ b/include/editeng/editview.hxx
+@@ -20,6 +20,7 @@
+ #ifndef INCLUDED_EDITENG_EDITVIEW_HXX
+ #define INCLUDED_EDITENG_EDITVIEW_HXX
+ 
++#include <vector>
+ #include <memory>
+ #include <com/sun/star/i18n/WordType.hpp>
+ 
+diff --git a/include/svl/itemset.hxx b/include/svl/itemset.hxx
+index 3cf68d03..d6be685a 100644
+--- a/include/svl/itemset.hxx
++++ b/include/svl/itemset.hxx
+@@ -29,6 +29,7 @@
+ #include <svl/typedwhich.hxx>
+ #include <svl/whichranges.hxx>
+ #include <set>
++#include <vector>
+ 
+ class SfxItemPool;
+ 
+diff --git a/include/vcl/weld/ComboBox.hxx b/include/vcl/weld/ComboBox.hxx
+index f7edca1f..08e9cd03 100644
+--- a/include/vcl/weld/ComboBox.hxx
++++ b/include/vcl/weld/ComboBox.hxx
+@@ -12,6 +12,7 @@
+ #include <vcl/dllapi.h>
+ #include <vcl/weld/EntryMessageType.hxx>
+ #include <vcl/weld/Widget.hxx>
++#include <vector>
+ 
+ class OutputDevice;
+ 
+diff --git a/include/vcl/weld/TreeView.hxx b/include/vcl/weld/TreeView.hxx
+index 7927c7e0..da8a8ddc 100644
+--- a/include/vcl/weld/TreeView.hxx
++++ b/include/vcl/weld/TreeView.hxx
+@@ -11,6 +11,7 @@
+ 
+ #include <vcl/dllapi.h>
+ #include <vcl/weld/ItemView.hxx>
++#include <vector>
+ 
+ class OutputDevice;
+ enum class SelectionMode;
+diff --git a/include/xmloff/GradientStyle.hxx b/include/xmloff/GradientStyle.hxx
+index 37884d9b..cc829b7b 100644
+--- a/include/xmloff/GradientStyle.hxx
++++ b/include/xmloff/GradientStyle.hxx
+@@ -24,6 +24,7 @@
+ #include <xmloff/dllapi.h>
+ #include <rtl/ustring.hxx>
+ #include <xmloff/xmlictxt.hxx>
++#include <vector>
+ 
+ class SvXMLImport;
+ class SvXMLExport;
+diff --git a/linguistic/source/misc.cxx b/linguistic/source/misc.cxx
+index 2969ed6c..dab7db7e 100644
+--- a/linguistic/source/misc.cxx
++++ b/linguistic/source/misc.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <map>
+ #include <optional>
+diff --git a/linguistic/source/misc2.cxx b/linguistic/source/misc2.cxx
+index 4c9e3c7f..be9e7c2f 100644
+--- a/linguistic/source/misc2.cxx
++++ b/linguistic/source/misc2.cxx
+@@ -20,6 +20,7 @@
+ #include <sal/config.h>
+ 
+ #include <string_view>
++#include <iterator>
+ 
+ #include <tools/urlobj.hxx>
+ #include <ucbhelper/content.hxx>
+diff --git a/linguistic/source/spelldsp.cxx b/linguistic/source/spelldsp.cxx
+index 6c50a4c9..117c014d 100644
+--- a/linguistic/source/spelldsp.cxx
++++ b/linguistic/source/spelldsp.cxx
+@@ -33,6 +33,7 @@
+ #include <sal/log.hxx>
+ 
+ #include <vector>
++#include <iterator>
+ 
+ #include "spelldsp.hxx"
+ #include <linguistic/spelldta.hxx>
+diff --git a/linguistic/source/thesdsp.cxx b/linguistic/source/thesdsp.cxx
+index 47615fa6..fd0b56a8 100644
+--- a/linguistic/source/thesdsp.cxx
++++ b/linguistic/source/thesdsp.cxx
+@@ -32,6 +32,8 @@
+ #include "thesdsp.hxx"
+ #include <linguistic/misc.hxx>
+ 
++#include <iterator>
++
+ using namespace osl;
+ using namespace com::sun::star;
+ using namespace com::sun::star::beans;
+diff --git a/package/inc/ZipFile.hxx b/package/inc/ZipFile.hxx
+index 3ed538e8..be96b8e6 100644
+--- a/package/inc/ZipFile.hxx
++++ b/package/inc/ZipFile.hxx
+@@ -33,6 +33,7 @@
+ #include <optional>
+ #include <span>
+ #include <unordered_set>
++#include <vector>
+ 
+ class MemoryByteGrabber;
+ namespace com::sun::star {
+diff --git a/package/source/xstor/ocompinstream.cxx b/package/source/xstor/ocompinstream.cxx
+index b71b8ef9..176e65a6 100644
+--- a/package/source/xstor/ocompinstream.cxx
++++ b/package/source/xstor/ocompinstream.cxx
+@@ -26,6 +26,7 @@
+ #include <osl/diagnose.h>
+ #include <sal/log.hxx>
+ #include <utility>
++#include <iterator>
+ 
+ #include "owriteablestream.hxx"
+ 
+diff --git a/package/source/xstor/owriteablestream.cxx b/package/source/xstor/owriteablestream.cxx
+index b9dbba96..d587424b 100644
+--- a/package/source/xstor/owriteablestream.cxx
++++ b/package/source/xstor/owriteablestream.cxx
+@@ -19,6 +19,7 @@
+ 
+ #include <sal/config.h>
+ 
++#include <iterator>
+ #include <cassert>
+ #include <memory>
+ #include <sal/log.hxx>
+diff --git a/package/source/xstor/xstorage.cxx b/package/source/xstor/xstorage.cxx
+index e5643772..52c24106 100644
+--- a/package/source/xstor/xstorage.cxx
++++ b/package/source/xstor/xstorage.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
+ #include <memory>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+diff --git a/sc/inc/broadcast.hxx b/sc/inc/broadcast.hxx
+index 55b1e64f..a7cdf33f 100644
+--- a/sc/inc/broadcast.hxx
++++ b/sc/inc/broadcast.hxx
+@@ -11,6 +11,7 @@
+ 
+ #include "address.hxx"
+ 
++#include <vector>
+ #include <map>
+ #include <variant>
+ #include <ostream>
+diff --git a/sc/source/core/data/dptabsrc.cxx b/sc/source/core/data/dptabsrc.cxx
+index c26c640e..e3e22a65 100644
+--- a/sc/source/core/data/dptabsrc.cxx
++++ b/sc/source/core/data/dptabsrc.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <dptabsrc.hxx>
+ 
+ #include <algorithm>
+diff --git a/sc/source/core/data/dputil.cxx b/sc/source/core/data/dputil.cxx
+index 1b5f4118..39183bb5 100644
+--- a/sc/source/core/data/dputil.cxx
++++ b/sc/source/core/data/dputil.cxx
+@@ -7,6 +7,10 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <dputil.hxx>
+ #include <dpitemdata.hxx>
+ #include <dpnumgroupinfo.hxx>
+diff --git a/sc/source/ui/docshell/impex.cxx b/sc/source/ui/docshell/impex.cxx
+index 92f296e7..f2fd1a8f 100644
+--- a/sc/source/ui/docshell/impex.cxx
++++ b/sc/source/ui/docshell/impex.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <comphelper/processfactory.hxx>
+ #include <i18nlangtag/languagetag.hxx>
+ #include <i18nutil/unicode.hxx>
+diff --git a/sd/source/ui/dlg/RemoteDialogClientBox.hxx b/sd/source/ui/dlg/RemoteDialogClientBox.hxx
+index 7473d5ec..f1bfbff8 100644
+--- a/sd/source/ui/dlg/RemoteDialogClientBox.hxx
++++ b/sd/source/ui/dlg/RemoteDialogClientBox.hxx
+@@ -25,6 +25,7 @@
+ #include <vcl/weld/Entry.hxx>
+ #include <vcl/weld/ScrolledWindow.hxx>
+ 
++#include <vector>
+ #include <memory>
+ 
+ namespace sd {
+diff --git a/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx b/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx
+index 97497ea0..31752b61 100644
+--- a/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx
++++ b/sd/source/ui/slidesorter/inc/view/SlsLayouter.hxx
+@@ -23,6 +23,7 @@
+ #include <tools/gen.hxx>
+ #include <sal/types.h>
+ #include <memory>
++#include <vector>
+ 
+ namespace sd { class Window; }
+ namespace sd::slidesorter::model { class SlideSorterModel; }
+diff --git a/sfx2/source/doc/docinsert.cxx b/sfx2/source/doc/docinsert.cxx
+index bff949be..780c0d79 100644
+--- a/sfx2/source/doc/docinsert.cxx
++++ b/sfx2/source/doc/docinsert.cxx
+@@ -42,6 +42,7 @@
+ #include <vcl/vclenum.hxx>
+ #include <memory>
+ #include <utility>
++#include <iterator>
+ #include <comphelper/diagnose_ex.hxx>
+ 
+ using namespace ::com::sun::star;
+diff --git a/sfx2/source/sidebar/ResourceManager.cxx b/sfx2/source/sidebar/ResourceManager.cxx
+index 620fdd93..0b57bf61 100644
+--- a/sfx2/source/sidebar/ResourceManager.cxx
++++ b/sfx2/source/sidebar/ResourceManager.cxx
+@@ -41,6 +41,7 @@
+ #include <com/sun/star/ui/XUpdateModel.hpp>
+ 
+ #include <map>
++#include <iterator>
+ 
+ using namespace css;
+ using namespace css::uno;
+diff --git a/stoc/source/simpleregistry/simpleregistry.cxx b/stoc/source/simpleregistry/simpleregistry.cxx
+index 4f5e063f..623692b9 100644
+--- a/stoc/source/simpleregistry/simpleregistry.cxx
++++ b/stoc/source/simpleregistry/simpleregistry.cxx
+@@ -24,6 +24,7 @@
+ #include <optional>
+ #include <utility>
+ #include <vector>
++#include <iterator>
+ 
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/registry/InvalidRegistryException.hpp>
+diff --git a/svl/source/numbers/zforfind.cxx b/svl/source/numbers/zforfind.cxx
+index 1d2b5288..25574634 100644
+--- a/svl/source/numbers/zforfind.cxx
++++ b/svl/source/numbers/zforfind.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <cstdlib>
+ #include <fast_float/fast_float.h>
+ #include <float.h>
+diff --git a/svl/source/numbers/zformat.cxx b/svl/source/numbers/zformat.cxx
+index a9ed43d2..6fa264a9 100644
+--- a/svl/source/numbers/zformat.cxx
++++ b/svl/source/numbers/zformat.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <string_view>
+ 
+ #include <o3tl/float_int_conversion.hxx>
+diff --git a/sw/source/ui/vba/vbavariables.cxx b/sw/source/ui/vba/vbavariables.cxx
+index ec4676bd..7c40945c 100644
+--- a/sw/source/ui/vba/vbavariables.cxx
++++ b/sw/source/ui/vba/vbavariables.cxx
+@@ -20,6 +20,7 @@
+ #include "vbavariable.hxx"
+ #include <com/sun/star/beans/XPropertyContainer.hpp>
+ #include <com/sun/star/beans/PropertyAttribute.hpp>
++#include <iterator>
+ 
+ using namespace ::ooo::vba;
+ using namespace ::com::sun::star;
+diff --git a/vcl/source/accessibility/vclxaccessibleradiobutton.cxx b/vcl/source/accessibility/vclxaccessibleradiobutton.cxx
+index f6559796..a139b0b3 100644
+--- a/vcl/source/accessibility/vclxaccessibleradiobutton.cxx
++++ b/vcl/source/accessibility/vclxaccessibleradiobutton.cxx
+@@ -33,6 +33,8 @@
+ #include <vcl/event.hxx>
+ #include <vcl/vclevent.hxx>
+ 
++#include <iterator>
++
+ using namespace ::com::sun::star;
+ using namespace ::com::sun::star::uno;
+ using namespace ::com::sun::star::lang;
+diff --git a/vcl/source/control/calendar.cxx b/vcl/source/control/calendar.cxx
+index 6a5dc268..66db5957 100644
+--- a/vcl/source/control/calendar.cxx
++++ b/vcl/source/control/calendar.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <tools/json_writer.hxx>
+ #include <vcl/help.hxx>
+ #include <vcl/menu.hxx>
+diff --git a/vcl/source/control/field2.cxx b/vcl/source/control/field2.cxx
+index 46622294..6c5ea75c 100644
+--- a/vcl/source/control/field2.cxx
++++ b/vcl/source/control/field2.cxx
+@@ -17,6 +17,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// conflict with ERA macro in generated header later
++#include <langinfo.h>
++#undef ERA
++
+ #include <sal/config.h>
+ 
+ #include <algorithm>
+diff --git a/xmloff/source/chart/SchXMLParagraphContext.hxx b/xmloff/source/chart/SchXMLParagraphContext.hxx
+index a8468c6a..bfd41815 100644
+--- a/xmloff/source/chart/SchXMLParagraphContext.hxx
++++ b/xmloff/source/chart/SchXMLParagraphContext.hxx
+@@ -21,6 +21,7 @@
+ #include <xmloff/xmlictxt.hxx>
+ #include <rtl/ustring.hxx>
+ #include <rtl/ustrbuf.hxx>
++#include <vector>
+ 
+ class SchXMLParagraphContext : public SvXMLImportContext
+ {
