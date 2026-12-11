@@ -23,7 +23,7 @@ url = "https://sqlite.org"
 source = f"https://sqlite.org/2026/sqlite-autoconf-{_sver[0]}{_sver[1]:02d}{_sver[2]:02d}00.tar.gz"
 sha256 = "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
 # no tests
-options = ["!parallel", "!check"]
+options = ["!parallel", "!check", "!distlicense"]
 
 if self.profile.cross:
     configure_args += [
