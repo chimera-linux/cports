@@ -1,6 +1,6 @@
 pkgname = "chimerautils"
 pkgver = "15.1.2"
-pkgrel = 2
+pkgrel = 3
 build_style = "meson"
 configure_args = [
     "--libexecdir=/usr/lib/chimerautils",
@@ -14,7 +14,7 @@ makedepends = [
     "libxo-devel",
     "musl-bsd-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "xz-devel",
     "zlib-ng-compat-devel",
 ]
