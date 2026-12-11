@@ -1,5 +1,5 @@
 pkgname = "mlt"
-pkgver = "7.40.0"
+pkgver = "7.42.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -36,6 +36,7 @@ makedepends = [
     "libvidstab-devel",
     "libvorbis-devel",
     "libxml2-devel",
+    "lilv-devel",
     "mesa-devel",
     "opencv-devel",
     "pipewire-jack-devel",
@@ -52,7 +53,7 @@ pkgdesc = "Multimedia framework for video editors"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-3.0-or-later"
 url = "https://www.mltframework.org"
 source = f"https://github.com/mltframework/mlt/releases/download/v{pkgver}/mlt-{pkgver}.tar.gz"
-sha256 = "f11c30e21670f62a3dfc56a31306ac02f3feea00908a2821a4a0bf3e989d3d6a"
+sha256 = "8800e343f43aaa885bd5d9d23553030fa220aa3e2f0c94d9fd6a936d41638cdd"
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 # suboverflow in find_first_pts for certain files
 hardening = ["!int"]
