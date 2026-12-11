@@ -33,6 +33,7 @@ makedepends = [
     "libpsl-devel",
     "linux-headers",
     "miniupnpc-devel",
+    "openssl3-devel",
     "qt6-qtbase-devel",
     "qt6-qtsvg-devel",
     "qt6-qttools-devel",

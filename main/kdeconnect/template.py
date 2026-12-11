@@ -35,6 +35,7 @@ makedepends = [
     "libei-devel",
     "libfakekey-devel",
     "modemmanager-qt-devel",
+    "openssl3-devel",
     "pulseaudio-qt-devel",
     "qqc2-desktop-style-devel",
     "qt6-qtbase-private-devel",  # qtx11extras_p.h

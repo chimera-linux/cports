@@ -23,6 +23,7 @@ makedepends = [
     "libxml2-devel",
     "linux-headers",
     "ncurses-devel",
+    "openssl3-devel",
     "sqlite-devel",
 ]
 pkgdesc = "Ncurses UI for QEMU"

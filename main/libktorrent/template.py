@@ -20,6 +20,7 @@ makedepends = [
     "ki18n-devel",
     "kio-devel",
     "libgcrypt-devel",
+    "openssl3-devel",
     "qt6-qt5compat-devel",
     "qt6-qtbase-devel",
     "solid-devel",

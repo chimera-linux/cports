@@ -12,6 +12,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "bzip2-devel",
+    "openssl3-devel",
     "qt6-qtbase-devel",
     "qt6-qttools-devel",
     "xz-devel",

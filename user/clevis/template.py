@@ -19,6 +19,7 @@ makedepends = [
     "jansson-devel",
     "jose-devel",
     "luksmeta-devel",
+    "openssl3-devel",
 ]
 depends = [
     "bash",

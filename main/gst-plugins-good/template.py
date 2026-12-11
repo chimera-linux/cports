@@ -57,6 +57,7 @@ makedepends = [
     "libvpx-devel",
     "libxml2-devel",
     "mpg123-devel",
+    "openssl3-devel",
     "orc-devel",
     "pipewire-jack-devel",
     "qt6-qtbase-private-devel",  # qrhi_p.h

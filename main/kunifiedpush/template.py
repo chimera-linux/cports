@@ -17,6 +17,7 @@ makedepends = [
     "kcrash-devel",
     "ki18n-devel",
     "kservice-devel",
+    "openssl3-devel",
     "qt6-qtbase-devel",
     "qt6-qtwebsockets-devel",
     "solid-devel",

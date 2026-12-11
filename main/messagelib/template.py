@@ -45,6 +45,7 @@ makedepends = [
     "libgravatar-devel",
     "libkdepim-devel",
     "libkleo-devel",
+    "openssl3-devel",
     "pimcommon-devel",
     "qca-devel",
     "qgpgme-devel",

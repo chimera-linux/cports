@@ -27,6 +27,7 @@ makedepends = [
     "libplasma-devel",
     "modemmanager-qt-devel",
     "networkmanager-qt-devel",
+    "openssl3-devel",
     "prison-devel",
     "qca-devel",
     "qcoro-devel",

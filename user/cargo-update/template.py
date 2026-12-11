@@ -7,6 +7,7 @@ makedepends = [
     "curl-devel",
     "libgit2-devel",
     "libssh2-devel",
+    "openssl3-devel",
     "rust-std",
 ]
 pkgdesc = "Cargo subcommand for updating installed executables"

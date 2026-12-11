@@ -15,6 +15,7 @@ makedepends = [
     "libexpat-devel",
     "libsecret-devel",
     "linux-headers",
+    "openssl3-devel",
     "pcre2-devel",
     "tk-devel",
 ]

@@ -55,6 +55,7 @@ makedepends = [
     "linux-headers",
     "mesa-gbm-devel",
     "mtdev-devel",
+    "openssl3-devel",
     "pcre2-devel",
     "postgresql16-client-devel",
     "sqlite-devel",

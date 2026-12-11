@@ -45,6 +45,7 @@ makedepends = [
     "libusb-devel",
     "libva-devel",
     "lz4-devel",
+    "openssl3-devel",
     "opus-devel",
     "polkit-devel",
     "spice-devel",

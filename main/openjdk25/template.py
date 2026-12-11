@@ -38,7 +38,6 @@ hostmakedepends = [
     "file",
     "libtool",
     "linux-headers",
-    "openssl3",
     "pkgconf",
     "zip",
     "zlib-ng-compat-devel",
