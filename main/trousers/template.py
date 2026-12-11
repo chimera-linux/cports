@@ -1,9 +1,9 @@
 pkgname = "trousers"
 pkgver = "0.3.15"
-pkgrel = 5
+pkgrel = 6
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf"]
-makedepends = ["openssl3-devel", "linux-headers"]
+makedepends = ["openssl4-devel", "linux-headers"]
 pkgdesc = "Trusted Computing Software Stack for the TPM"
 license = "BSD-3-Clause"
 url = "http://trousers.sourceforge.net"

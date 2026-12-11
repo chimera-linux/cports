@@ -1,6 +1,6 @@
 pkgname = "wf-shell"
 pkgver = "0.11.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "glib-devel",
@@ -17,7 +17,7 @@ makedepends = [
     "libdbusmenu-devel",
     "libpulse-devel",
     "linux-pam-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "wayfire-devel",
     "wayland-protocols",
     "yyjson-devel",

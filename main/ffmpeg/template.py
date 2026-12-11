@@ -1,6 +1,6 @@
 pkgname = "ffmpeg"
 pkgver = "8.1.3"
-pkgrel = 4
+pkgrel = 5
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -118,7 +118,7 @@ makedepends = [
     "lilv-devel",
     "ocl-icd-devel",
     "openjpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "pipewire-jack-devel",
     "rav1e-devel",

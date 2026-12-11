@@ -1,6 +1,6 @@
 pkgname = "khealthcertificate"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -13,7 +13,7 @@ makedepends = [
     "karchive-devel",
     "kcodecs-devel",
     "ki18n-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtdeclarative-devel",
     "zlib-ng-compat-devel",
 ]

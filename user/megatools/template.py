@@ -1,6 +1,6 @@
 pkgname = "megatools"
 pkgver = "1.11.5.20250706"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "asciidoc",
@@ -16,7 +16,7 @@ makedepends = [
     "glib-networking",
     "gobject-introspection",
     "libsodium-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Command line client for mega.nz"
 license = "GPL-2.0-or-later"

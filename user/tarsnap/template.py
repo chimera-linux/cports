@@ -1,11 +1,11 @@
 pkgname = "tarsnap"
 pkgver = "1.0.41"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_gen = []
 makedepends = [
     "e2fsprogs-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Online backups for the truly paranoid"

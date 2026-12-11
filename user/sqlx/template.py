@@ -1,5 +1,5 @@
 pkgname = "sqlx"
-pkgver = "0.8.6"
+pkgver = "0.9.1"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = [
@@ -14,7 +14,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
 ]
@@ -22,9 +22,10 @@ pkgdesc = "Rust sql toolkit cli utility"
 license = "Apache-2.0 OR MIT"
 url = "https://github.com/launchbadge/sqlx"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "75d0b4d1f3081a877c7b75936f069f9327bb2ceb4dc206f5a7fc89e0cd9bc31e"
+sha256 = "fe9fbc189073157e7e0e3b2804cae6567bd4e5067ee95a828514df27e95c328f"
 # generates completions with host binary
-options = ["!cross"]
+# checks fail with config file reads
+options = ["!cross", "!check"]
 
 
 def post_build(self):

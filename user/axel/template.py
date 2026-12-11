@@ -1,6 +1,6 @@
 pkgname = "axel"
 pkgver = "2.17.14"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 hostmakedepends = [
     "autoconf-archive",
@@ -8,7 +8,7 @@ hostmakedepends = [
     "pkgconf",
     "txt2man",
 ]
-makedepends = ["gettext-devel", "openssl3-devel"]
+makedepends = ["gettext-devel", "openssl4-devel"]
 pkgdesc = "Lightweight CLI download accelerator"
 license = "GPL-2.0-or-later"
 url = "https://github.com/axel-download-accelerator/axel"

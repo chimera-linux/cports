@@ -1,6 +1,6 @@
 pkgname = "glib-networking"
 pkgver = "2.90.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dgnutls=enabled",
@@ -15,7 +15,7 @@ makedepends = [
     "gnutls-devel",
     "gsettings-desktop-schemas-devel",
     "libproxy-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = ["gsettings-desktop-schemas"]
 checkdepends = ["glib"]
@@ -34,7 +34,7 @@ def post_install(self):
 def _(self):
     self.subdesc = "OpenSSL backend"
     # autoinstall if openssl is installed
-    self.install_if = [self.parent, "openssl3"]
+    self.install_if = [self.parent, "openssl4-libs"]
 
     return ["usr/lib/gio/modules/libgioopenssl.so"]
 

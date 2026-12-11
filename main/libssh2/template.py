@@ -1,6 +1,6 @@
 pkgname = "libssh2"
 pkgver = "1.11.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     f"--with-libssl-prefix={self.profile.sysroot / 'usr'}",
@@ -8,7 +8,7 @@ configure_args = [
 ]
 configure_gen = []
 hostmakedepends = ["pkgconf"]
-makedepends = ["zlib-ng-compat-devel", "openssl3-devel"]
+makedepends = ["zlib-ng-compat-devel", "openssl4-devel"]
 checkdepends = ["bash"]
 pkgdesc = "Library implementing the SSH2 protocol"
 license = "BSD-3-Clause"

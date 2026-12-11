@@ -1,0 +1,36 @@
+diff --git a/src/exprfilter_evalatoms.cc b/src/exprfilter_evalatoms.cc
+index 19739a0..a7d24b5 100644
+--- a/src/exprfilter_evalatoms.cc
++++ b/src/exprfilter_evalatoms.cc
+@@ -25,6 +25,7 @@
+ #include "wcfiletype.hh"
+ #include "wconfig.h"
+ #include <algorithm>
++#include <iterator>
+ 
+ ExprAtomStringCmp::ExprAtomStringCmp( const std::string &val,
+                                       eval_atom_cmp_t cmp_type ) : ExprAtomCmp( cmp_type ),
+diff --git a/src/virtualdirmode.cc b/src/virtualdirmode.cc
+index cabed7e..683880f 100644
+--- a/src/virtualdirmode.cc
++++ b/src/virtualdirmode.cc
+@@ -70,6 +70,7 @@
+ #include <iostream>
+ #include <fstream>
+ #include <sstream>
++#include <iterator>
+ #include "exprfilter.hh"
+ #include "aguix/utf8.hh"
+ #include "chtimeorder.hh"
+diff --git a/src/checksumming.cc b/src/checksumming.cc
+index eaaf0c7..b2cfb02 100644
+--- a/src/checksumming.cc
++++ b/src/checksumming.cc
+@@ -28,6 +28,7 @@
+ #endif
+ #include <ios>
+ #include <iomanip>
++#include <sstream>
+ 
+ std::string calc_checksum( const std::string &s, bool raw )
+ {

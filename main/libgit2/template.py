@@ -1,6 +1,6 @@
 pkgname = "libgit2"
 pkgver = "1.9.7"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DUSE_SSH=ON",
@@ -19,7 +19,7 @@ makedepends = [
     "heimdal-devel",
     "libssh2-devel",
     "llhttp-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "zlib-ng-compat-devel",
 ]

@@ -1,5 +1,5 @@
 pkgname = "cargo-c"
-pkgver = "0.10.16"
+pkgver = "0.10.28"
 pkgrel = 0
 build_style = "cargo"
 # no tests in others
@@ -11,7 +11,7 @@ hostmakedepends = [
 makedepends = [
     "curl-devel",
     "libgit2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
 ]
@@ -24,8 +24,8 @@ source = [
 ]
 source_paths = [".", "."]
 sha256 = [
-    "c0ebb3175393da5b55c3cd83ba1ae9d42d32e2aece6ceff1424239ffb68eb3e3",
-    "5b4201d68d52bd9cbf928d48ae9274131c604fe7b21149841fd07cc78a50b36e",
+    "1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9",
+    "7272f5fdbaa92f4e29750286b6c9f3fde299c306ab21734be879f3b82159c12e",
 ]
 # mfs be like rebuild literally everything and then run
 # test_semver_one_zero_zero and test_semver_zero_zero_zero

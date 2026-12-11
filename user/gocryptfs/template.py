@@ -1,6 +1,6 @@
 pkgname = "gocryptfs"
 pkgver = "2.6.1"
-pkgrel = 8
+pkgrel = 9
 build_style = "go"
 make_build_args = [
     "-ldflags="
@@ -10,7 +10,7 @@ make_build_args = [
     "./gocryptfs-xray",
 ]
 hostmakedepends = ["go", "pkgconf"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 depends = ["fuse"]
 pkgdesc = "Encrypted overlay filesystem"
 license = "MIT"

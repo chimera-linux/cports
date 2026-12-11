@@ -1,6 +1,6 @@
 pkgname = "spotify-player"
 pkgver = "0.25.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -19,7 +19,7 @@ makedepends = [
     "dbus-devel",
     "libpulse-devel",
     "libsixel-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Spotify player in the terminal with full feature parity"

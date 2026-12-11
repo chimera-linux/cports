@@ -1,6 +1,6 @@
 pkgname = "tectonic"
 pkgver = "0.17.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -23,7 +23,7 @@ makedepends = [
     "graphite2-devel",
     "harfbuzz-devel",
     "icu-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Modernized LaTeX engine"

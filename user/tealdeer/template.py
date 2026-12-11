@@ -1,5 +1,5 @@
 pkgname = "tealdeer"
-pkgver = "1.8.1"
+pkgver = "1.9.1"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = ["--no-default-features", "--features", "native-tls"]
@@ -18,12 +18,12 @@ make_check_args = [
     "--skip=test_update_language_arg",
 ]
 hostmakedepends = ["cargo-auditable", "pkgconf"]
-makedepends = ["rust-std", "openssl3-devel"]
+makedepends = ["rust-std", "openssl4-devel"]
 pkgdesc = "Alternative implementation of tldr"
 license = "MIT"
 url = "https://github.com/tealdeer-rs/tealdeer"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "8b9ea7ef8dd594d6fb8b452733b0c883a68153cec266b23564ce185bdf22fcfa"
+sha256 = "78e7dbfcc2c8975c143a9746b073a3af875cdee72819bc383fbd411bae2c553c"
 
 
 def install(self):

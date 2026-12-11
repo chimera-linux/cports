@@ -20,6 +20,6 @@ index 243b450..59a723a 100644
 -        with pytest.raises(MemoryError):
 -            argon2.derive(b"password")
 -
-     def test_already_finalized(self, clazz):
-         argon2id = clazz(
-             salt=b"salt" * 2, length=32, iterations=1, lanes=1, memory_cost=32
+     def test_concurrent_multi_lane_derive(self, clazz):
+         # Concurrent multi-lane derivations used to deadlock in OpenSSL's
+         # shared thread pool. Daemon threads so a regression fails the test

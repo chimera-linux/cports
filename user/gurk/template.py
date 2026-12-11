@@ -1,10 +1,10 @@
 pkgname = "gurk"
 pkgver = "0.10.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf", "protobuf-protoc"]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "protobuf-devel",
     "rust-std",
     "sqlcipher-devel",

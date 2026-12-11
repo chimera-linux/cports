@@ -1,6 +1,6 @@
 pkgname = "haproxy"
 pkgver = "3.4.9"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = [
     "EXTRA=admin/halog/halog",
@@ -28,7 +28,7 @@ makedepends = [
     "dinit-chimera",
     "linux-headers",
     "lua5.5-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "zlib-ng-compat-devel",
 ]

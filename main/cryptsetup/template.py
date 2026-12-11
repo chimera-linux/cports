@@ -1,6 +1,6 @@
 pkgname = "cryptsetup"
 pkgver = "2.8.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-crypto_backend=openssl",
@@ -26,8 +26,8 @@ makedepends = [
     "lvm2-devel-static",
     "musl-devel",
     "musl-devel-static",
-    "openssl3-devel",
-    "openssl3-devel-static",
+    "openssl4-devel",
+    "openssl4-devel-static",
     "popt-devel",
     "popt-devel-static",
     "udev-devel",

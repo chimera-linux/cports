@@ -1,6 +1,6 @@
 pkgname = "nmap"
 pkgver = "7.993"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-openssl=yes",
@@ -22,7 +22,7 @@ makedepends = [
     "libssh2-devel",
     "linux-headers",
     "lua5.4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "zlib-ng-compat-devel",
 ]

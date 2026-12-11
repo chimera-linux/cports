@@ -1,6 +1,6 @@
 pkgname = "nsd"
 pkgver = "4.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--with-user=_nsd"]
 # simdzone fails to load its own includes if we don't do this
@@ -10,7 +10,7 @@ hostmakedepends = ["automake", "bison", "flex", "pkgconf"]
 makedepends = [
     "dinit-chimera",
     "libevent-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Authoritative DNS name server"
 license = "BSD-3-Clause"

@@ -1,6 +1,6 @@
 pkgname = "atuin"
 pkgver = "18.16.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 # we patch Cargo.toml and Cargo.lock
 prepare_after_patch = True
@@ -9,7 +9,7 @@ make_build_args = [
     "--features=client,sync,clipboard,daemon,hex",
 ]
 hostmakedepends = ["cargo-auditable", "protobuf-protoc", "pkgconf"]
-makedepends = ["sqlite-devel", "openssl3-devel", "rust-std"]
+makedepends = ["sqlite-devel", "openssl4-devel", "rust-std"]
 pkgdesc = "Sync, search and backup tool for shell history"
 license = "MIT"
 url = "https://github.com/atuinsh/atuin"

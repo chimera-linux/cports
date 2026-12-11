@@ -1,0 +1,79 @@
+diff --git a/src/hash/lru_cache_shared.h b/src/hash/lru_cache_shared.h
+index 13ea517..190526f 100644
+--- a/src/hash/lru_cache_shared.h
++++ b/src/hash/lru_cache_shared.h
+@@ -32,6 +32,7 @@
+ #include <typeinfo>
+ #include <unordered_map>
+ #include <vector>
++#include <iterator>
+ 
+ #include "framework/counts.h"
+ 
+diff --git a/src/managers/script_manager.cc b/src/managers/script_manager.cc
+index c943b16..64df686 100644
+--- a/src/managers/script_manager.cc
++++ b/src/managers/script_manager.cc
+@@ -24,6 +24,7 @@
+ #include "script_manager.h"
+ 
+ #include <algorithm>
++#include <iterator>
+ 
+ #include <sys/stat.h>
+ 
+diff --git a/src/packet_io/sfdaq_config.cc b/src/packet_io/sfdaq_config.cc
+index ef73b9e..add89b3 100644
+--- a/src/packet_io/sfdaq_config.cc
++++ b/src/packet_io/sfdaq_config.cc
+@@ -25,6 +25,7 @@
+ #include "sfdaq_config.h"
+ 
+ #include <algorithm>
++#include <iterator>
+ 
+ using namespace std;
+ 
+diff --git a/src/protocols/ssl.cc b/src/protocols/ssl.cc
+index eae87c9..b65700f 100644
+--- a/src/protocols/ssl.cc
++++ b/src/protocols/ssl.cc
+@@ -714,7 +714,7 @@ bool parse_server_certificates(SSLV3ServerCertData* server_cert_data)
+     while (len > 2 and !(common_name and org_unit))
+     {
+         X509* cert = nullptr;
+-        X509_NAME* cert_name = nullptr;
++        const X509_NAME* cert_name = nullptr;
+ 
+         int cert_len = ntoh3(data);
+         data += 3;
+@@ -740,7 +740,7 @@ bool parse_server_certificates(SSLV3ServerCertData* server_cert_data)
+             lastpos = X509_NAME_get_index_by_NID(cert_name, NID_commonName, lastpos);
+             if (lastpos != -1)
+             {
+-                X509_NAME_ENTRY* e = X509_NAME_get_entry(cert_name, lastpos);
++                const X509_NAME_ENTRY* e = X509_NAME_get_entry(cert_name, lastpos);
+                 const unsigned char* str_data = ASN1_STRING_get0_data(X509_NAME_ENTRY_get_data(e));
+                 int length = strlen((const char*)str_data);
+ 
+@@ -759,7 +759,7 @@ bool parse_server_certificates(SSLV3ServerCertData* server_cert_data)
+             lastpos = X509_NAME_get_index_by_NID(cert_name, NID_organizationalUnitName, lastpos);
+             if (lastpos != -1)
+             {
+-                X509_NAME_ENTRY* e = X509_NAME_get_entry(cert_name, lastpos);
++                const X509_NAME_ENTRY* e = X509_NAME_get_entry(cert_name, lastpos);
+                 const unsigned char* str_data = ASN1_STRING_get0_data(X509_NAME_ENTRY_get_data(e));
+                 org_unit_len = strlen((const char*)str_data);
+                 org_unit = snort_strndup((const char*)(str_data), org_unit_len);
+diff --git a/src/service_inspectors/dce_rpc/dce_db.h b/src/service_inspectors/dce_rpc/dce_db.h
+index d868dc7..72b407f 100644
+--- a/src/service_inspectors/dce_rpc/dce_db.h
++++ b/src/service_inspectors/dce_rpc/dce_db.h
+@@ -27,6 +27,7 @@
+ 
+ #include <unordered_map>
+ #include <vector>
++#include <iterator>
+ #include "dce_utils.h"
+ 
+ #include "main/snort_types.h"

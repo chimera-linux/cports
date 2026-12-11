@@ -1,6 +1,6 @@
 pkgname = "karchive"
 pkgver = "6.32.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # fails with zlib-ng equality on comp data
 make_check_args = ["-E", "kfiltertest"]
@@ -12,7 +12,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "bzip2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtbase-devel",
     "qt6-qttools-devel",
     "xz-devel",

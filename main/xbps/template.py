@@ -1,6 +1,6 @@
 pkgname = "xbps"
 pkgver = "0.60.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -8,7 +8,7 @@ configure_args = [
     "--enable-tests",
 ]
 hostmakedepends = ["pkgconf"]
-makedepends = ["libarchive-devel", "openssl3-devel", "zlib-ng-compat-devel"]
+makedepends = ["libarchive-devel", "openssl4-devel", "zlib-ng-compat-devel"]
 depends = ["ca-certificates"]
 checkdepends = ["kyua", "atf-devel"]
 pkgdesc = "XBPS package manager"

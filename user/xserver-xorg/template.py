@@ -1,6 +1,6 @@
 pkgname = "xserver-xorg"
 pkgver = "21.1.26"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 _fontroot = "/usr/share/fonts"
 configure_args = [
@@ -43,7 +43,7 @@ makedepends = [
     "libxxf86dga-devel",
     "mesa-devel",
     "nettle-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pixman-devel",
     "xcb-util-devel",
     "xcb-util-image-devel",

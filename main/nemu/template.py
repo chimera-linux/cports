@@ -1,6 +1,6 @@
 pkgname = "nemu"
 pkgver = "3.5.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DNM_WITH_DBUS=ON",
@@ -23,7 +23,7 @@ makedepends = [
     "libxml2-devel",
     "linux-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "sqlite-devel",
 ]
 pkgdesc = "Ncurses UI for QEMU"

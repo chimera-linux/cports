@@ -1,0 +1,12 @@
+diff --git a/src/engines/ptrace_linux.cc b/src/engines/ptrace_linux.cc
+index 0f63fdf..08edb40 100644
+--- a/src/engines/ptrace_linux.cc
++++ b/src/engines/ptrace_linux.cc
+@@ -12,6 +12,7 @@
+ #include <sched.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <errno.h>
+ #include <unordered_map>
+ 
+ #include "ptrace_sys.hh"

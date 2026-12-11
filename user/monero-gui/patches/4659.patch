@@ -1,165 +1,156 @@
-Pulled from PR https://github.com/monero-project/monero-gui/pull/4659
-
-Fixed to apply to release
-
-From 24cd3d272684f5338d4aea7d771c01a98438459f Mon Sep 17 00:00:00 2001
+From 59f93b2da443a389461769ba698fcdae899f22a6 Mon Sep 17 00:00:00 2001
 From: selsta <selsta@sent.at>
-Date: Wed, 1 Jul 2026 12:43:59 +0200
+Date: Sat, 12 Dec 2026 21:15:40 +0100
 Subject: [PATCH] Migrate to Qt6
 
 Co-authored-by: malinero <malinero@protonmail.com>
 Co-authored-by: auth <auth@waifu.club>
 Co-authored-by: jpk68 <jpk68@tutanota.com>
 ---
- .github/qt_helper.py                          | 179 +++++++++++
- .github/workflows/build.yml                   | 125 ++++---
- CMakeLists.txt                                | 303 ++++++-----------
- DEPLOY.md                                     |  36 +--
- Dockerfile.android                            | 189 +++++++----
- Dockerfile.linux                              | 181 +++++------
- Dockerfile.windows                            | 192 ++++++++---
- LeftPanel.qml                                 |  29 +-
- MiddlePanel.qml                               |  41 +--
- README.md                                     |  37 ++-
- cmake/DeleteHomebrewRpaths.cmake              |  32 ++
- cmake/Deploy.cmake                            | 102 ++++--
- components/AdvancedOptionsItem.qml            |   4 +-
- components/CheckBox.qml                       |  11 +-
- components/CheckBox2.qml                      |   8 +-
- components/ContextMenu.qml                    |   7 +-
- components/ContextMenuItem.qml                |   9 +-
- components/DaemonManagerDialog.qml            |   9 +-
- components/DatePicker.qml                     | 185 +----------
- components/DevicePassphraseDialog.qml         |   2 +-
- components/Dialog.qml                         |   6 +-
- components/IconButton.qml                     |   4 +-
- components/InlineButton.qml                   |  39 +--
- components/Input.qml                          |   4 +-
- components/InputDialog.qml                    |  17 +-
- components/InputMulti.qml                     |  10 +-
- components/Label.qml                          |   4 +-
- components/LabelButton.qml                    |   4 +-
- components/LabelSubheader.qml                 |   2 +-
- components/LanguageButton.qml                 |   7 +-
- components/LanguageSidebar.qml                |  14 +-
- components/LineEdit.qml                       |   8 +-
- components/LineEditMulti.qml                  |   4 +-
- components/MenuBar.qml                        |   2 +-
- components/MenuButton.qml                     |  18 +-
- components/MenuButtonDivider.qml              |   2 +-
- components/MoneroCalendar.qml                 | 194 +++++++++++
- components/Navbar.qml                         |   4 +-
- components/NavbarItem.qml                     |   2 +-
- components/NetworkStatusItem.qml              |   7 +-
- components/PasswordDialog.qml                 |  12 +-
- components/ProcessingSplash.qml               |  32 +-
- components/ProgressBar.qml                    |   2 +-
- components/QRCodeScanner.qml                  | 124 ++++---
- components/RadioButton.qml                    |   4 +-
- components/RemoteNodeDialog.qml               |   5 +-
- components/RemoteNodeEdit.qml                 |   7 +-
- components/RemoteNodeList.qml                 |  13 +-
- components/SettingsListItem.qml               |   8 +-
- components/Slider.qml                         |   6 +-
- components/StandardButton.qml                 |   9 +-
- components/StandardDialog.qml                 |  14 +-
- components/StandardDropdown.qml               |  10 +-
- components/Style.qml                          |   2 +-
- components/SuccessfulTxDialog.qml             |  18 +-
- components/TextBlock.qml                      |   2 +-
- components/TextPlain.qml                      |   2 +-
- components/TextPlainArea.qml                  |   4 +-
- components/TipItem.qml                        |   4 +-
- components/TitleBar.qml                       |  33 +-
- components/Tooltip.qml                        |   9 +-
- components/TxConfirmationDialog.qml           |  16 +-
- components/UpdateDialog.qml                   |   6 +-
- components/WarningBox.qml                     |   6 +-
- components/effects/ColorTransition.qml        |   3 +-
- components/effects/GradientBackground.qml     |  55 ++--
- components/effects/ImageMask.qml              |  16 +-
- fonts/FontAwesome/FontAwesome.qml             | 110 +++----
- fonts/FontAwesome/Object.qml                  |   8 -
- images/right.svg                              |   2 +-
- main.qml                                      |  85 +++--
- pages/Account.qml                             |  16 +-
- pages/AddressBook.qml                         |  19 +-
- pages/Advanced.qml                            |  35 +-
- pages/History.qml                             |  22 +-
- pages/Keys.qml                                |   9 +-
- pages/Mining.qml                              |  12 +-
- pages/Receive.qml                             |  40 ++-
- pages/SharedRingDB.qml                        |  11 +-
- pages/Sign.qml                                |  20 +-
- pages/Transfer.qml                            |  57 ++--
- pages/TxKey.qml                               |  11 +-
- pages/merchant/Merchant.qml                   |  81 +++--
- pages/merchant/MerchantCheckbox.qml           |  21 +-
- pages/merchant/MerchantTitlebar.qml           |  22 +-
- pages/merchant/MerchantTrackingList.qml       |   9 +-
- pages/settings/Settings.qml                   |  37 +--
- pages/settings/SettingsInfo.qml               |  25 +-
- pages/settings/SettingsLayout.qml             |   8 +-
- pages/settings/SettingsLog.qml                |   9 +-
- pages/settings/SettingsNode.qml               |  11 +-
- pages/settings/SettingsWallet.qml             |  14 +-
- qml.qrc                                       | 304 ------------------
- share/Info.plist                              |   3 +
- src/CMakeLists.txt                            |  58 +---
- src/QR-Code-scanner/CMakeLists.txt            |   4 +-
- src/QR-Code-scanner/QrCodeScanner.cpp         |  43 ++-
- src/QR-Code-scanner/QrCodeScanner.h           |  11 +-
- src/QR-Code-scanner/QrScanThread.cpp          |  11 +-
- src/libwalletqt/TransactionHistory.cpp        |   8 -
- src/libwalletqt/Wallet.h                      |   9 +
- src/main/Logger.cpp                           |   4 +-
- src/main/filter.cpp                           |   8 +-
- src/main/main.cpp                             |  88 +----
- .../TransactionHistorySortFilterModel.cpp     |  30 +-
- src/model/TransactionHistorySortFilterModel.h |   4 +
- src/qml-resources.cmake                       |  80 +++++
- src/qt/KeysFiles.cpp                          |   2 +-
- src/qt/MoneroSettings.cpp                     | 290 -----------------
- src/qt/NetworkAccessBlockingFactory.h         |  16 +-
- src/qt/PortableSettings.cpp                   | 187 +++++++++++
- .../{MoneroSettings.h => PortableSettings.h}  |  75 ++---
- src/qt/ipc.cpp                                |   1 -
- src/qt/macoshelper.mm                         |   3 +-
- src/qt/network.h                              |   6 +-
- src/qt/updater.cpp                            |   5 +-
- start-low-graphics-mode.bat                   |   2 +-
- tests/qml/QmlTestHarness.cpp                  |  46 ++-
- tests/qml/tst_Wizard.qml                      |  78 ++++-
- translations/CMakeLists.txt                   |  15 +-
- wizard/SeedListGrid.qml                       |   8 +-
- wizard/SeedListItem.qml                       |  10 +-
- wizard/WizardAskPassword.qml                  |   9 +-
- wizard/WizardController.qml                   |  64 ++--
- wizard/WizardCreateDevice1.qml                |  14 +-
- wizard/WizardCreateWallet1.qml                |   8 +-
- wizard/WizardCreateWallet2.qml                |   8 +-
- wizard/WizardCreateWallet3.qml                |   6 +-
- wizard/WizardCreateWallet4.qml                |   6 +-
- wizard/WizardCreateWallet5.qml                |   6 +-
- wizard/WizardDaemonSettings.qml               |  10 +-
- wizard/WizardHeader.qml                       |   6 +-
- wizard/WizardHome.qml                         |  11 +-
- wizard/WizardLanguage.qml                     |  10 +-
- wizard/WizardMenuItem.qml                     |  28 +-
- wizard/WizardModeBootstrap.qml                |   6 +-
- wizard/WizardModeRemoteNodeWarning.qml        |   6 +-
- wizard/WizardModeSelection.qml                |  17 +-
- wizard/WizardNav.qml                          |   6 +-
- wizard/WizardOpenWallet1.qml                  |  23 +-
- wizard/WizardRestoreWallet1.qml               |  12 +-
- wizard/WizardRestoreWallet2.qml               |   6 +-
- wizard/WizardRestoreWallet3.qml               |   6 +-
- wizard/WizardRestoreWallet4.qml               |   6 +-
- wizard/WizardSummary.qml                      |   6 +-
- wizard/WizardSummaryItem.qml                  |   6 +-
- wizard/WizardWalletInput.qml                  |  19 +-
- 147 files changed, 2420 insertions(+), 2443 deletions(-)
- create mode 100644 .github/qt_helper.py
+ CMakeLists.txt                                |  313 +--
+ LeftPanel.qml                                 |   29 +-
+ MiddlePanel.qml                               |   41 +-
+ README.md                                     |   64 +-
+ cmake/DeleteHomebrewRpaths.cmake              |   32 +
+ cmake/Deploy.cmake                            |   99 +-
+ components/AdvancedOptionsItem.qml            |    4 +-
+ components/CheckBox.qml                       |   11 +-
+ components/CheckBox2.qml                      |    8 +-
+ components/ContextMenu.qml                    |    7 +-
+ components/ContextMenuItem.qml                |    9 +-
+ components/DaemonManagerDialog.qml            |    9 +-
+ components/DatePicker.qml                     |  185 +-
+ components/DevicePassphraseDialog.qml         |    2 +-
+ components/Dialog.qml                         |    6 +-
+ components/IconButton.qml                     |    4 +-
+ components/InlineButton.qml                   |   39 +-
+ components/Input.qml                          |    4 +-
+ components/InputDialog.qml                    |   17 +-
+ components/InputMulti.qml                     |   10 +-
+ components/Label.qml                          |    4 +-
+ components/LabelButton.qml                    |    4 +-
+ components/LabelSubheader.qml                 |    2 +-
+ components/LanguageButton.qml                 |    7 +-
+ components/LanguageSidebar.qml                |   14 +-
+ components/LineEdit.qml                       |    8 +-
+ components/LineEditMulti.qml                  |    4 +-
+ components/MenuBar.qml                        |    2 +-
+ components/MenuButton.qml                     |   18 +-
+ components/MenuButtonDivider.qml              |    2 +-
+ components/MoneroCalendar.qml                 |  193 ++
+ components/Navbar.qml                         |    4 +-
+ components/NavbarItem.qml                     |    2 +-
+ components/NetworkStatusItem.qml              |    7 +-
+ components/PasswordDialog.qml                 |   12 +-
+ components/ProcessingSplash.qml               |   32 +-
+ components/ProgressBar.qml                    |    2 +-
+ components/QRCodeScanner.qml                  |  133 +-
+ components/RadioButton.qml                    |    4 +-
+ components/RemoteNodeDialog.qml               |    5 +-
+ components/RemoteNodeEdit.qml                 |    7 +-
+ components/RemoteNodeList.qml                 |   13 +-
+ components/SettingsListItem.qml               |    8 +-
+ components/Slider.qml                         |    6 +-
+ components/StandardButton.qml                 |    9 +-
+ components/StandardDialog.qml                 |   14 +-
+ components/StandardDropdown.qml               |   11 +-
+ components/Style.qml                          |    2 +-
+ components/SuccessfulTxDialog.qml             |   18 +-
+ components/TextBlock.qml                      |    2 +-
+ components/TextPlain.qml                      |    2 +-
+ components/TextPlainArea.qml                  |    4 +-
+ components/TipItem.qml                        |    4 +-
+ components/TitleBar.qml                       |   33 +-
+ components/Tooltip.qml                        |    9 +-
+ components/TxConfirmationDialog.qml           |   16 +-
+ components/UpdateDialog.qml                   |    6 +-
+ components/WarningBox.qml                     |    6 +-
+ components/effects/ColorTransition.qml        |    3 +-
+ components/effects/GradientBackground.qml     |   55 +-
+ components/effects/ImageMask.qml              |   16 +-
+ fonts/FontAwesome/FontAwesome.qml             |  110 +-
+ fonts/FontAwesome/Object.qml                  |    8 -
+ images/right.svg                              |    2 +-
+ js/Utils.js                                   |    6 +
+ main.qml                                      |   85 +-
+ pages/Account.qml                             |   16 +-
+ pages/AddressBook.qml                         |   19 +-
+ pages/Advanced.qml                            |   35 +-
+ pages/History.qml                             |   26 +-
+ pages/Keys.qml                                |    9 +-
+ pages/Mining.qml                              |   12 +-
+ pages/Receive.qml                             |   40 +-
+ pages/SharedRingDB.qml                        |   11 +-
+ pages/Sign.qml                                |   20 +-
+ pages/Transfer.qml                            |   57 +-
+ pages/TxKey.qml                               |   11 +-
+ pages/merchant/Merchant.qml                   |   81 +-
+ pages/merchant/MerchantCheckbox.qml           |   21 +-
+ pages/merchant/MerchantTitlebar.qml           |   22 +-
+ pages/merchant/MerchantTrackingList.qml       |    9 +-
+ pages/settings/Settings.qml                   |   37 +-
+ pages/settings/SettingsInfo.qml               |   25 +-
+ pages/settings/SettingsLayout.qml             |    8 +-
+ pages/settings/SettingsLog.qml                |    9 +-
+ pages/settings/SettingsNode.qml               |   11 +-
+ pages/settings/SettingsWallet.qml             |   14 +-
+ qml.qrc                                       |  304 ---
+ qtquickcontrols2.conf                         |    2 +-
+ share/Info.plist                              |    3 +
+ src/CMakeLists.txt                            |   58 +-
+ src/QR-Code-scanner/CMakeLists.txt            |    4 +-
+ src/QR-Code-scanner/QrCodeScanner.cpp         |   43 +-
+ src/QR-Code-scanner/QrCodeScanner.h           |   11 +-
+ src/QR-Code-scanner/QrScanThread.cpp          |   11 +-
+ src/libwalletqt/TransactionHistory.cpp        |    8 -
+ src/libwalletqt/Wallet.h                      |    9 +
+ src/main/Logger.cpp                           |    4 +-
+ src/main/filter.cpp                           |    8 +-
+ src/main/main.cpp                             |   88 +-
+ .../TransactionHistorySortFilterModel.cpp     |   43 +-
+ src/model/TransactionHistorySortFilterModel.h |    5 +
+ src/qml-resources.cmake                       |   80 +
+ src/qt/KeysFiles.cpp                          |    2 +-
+ src/qt/MoneroSettings.cpp                     |  290 ---
+ src/qt/NetworkAccessBlockingFactory.h         |   16 +-
+ src/qt/PortableSettings.cpp                   |  287 +++
+ .../{MoneroSettings.h => PortableSettings.h}  |   89 +-
+ src/qt/ipc.cpp                                |    1 -
+ src/qt/macoshelper.mm                         |    3 +-
+ src/qt/network.h                              |    6 +-
+ src/qt/updater.cpp                            |    5 +-
+ tests/qml/QmlTestHarness.cpp                  |   74 +-
+ tests/qml/tst_Settings.qml                    |  268 +++
+ tests/qml/tst_Wizard.qml                      |   89 +-
+ translations/CMakeLists.txt                   |   15 +-
+ wizard/SeedListGrid.qml                       |    8 +-
+ wizard/SeedListItem.qml                       |   10 +-
+ wizard/WizardAskPassword.qml                  |    9 +-
+ wizard/WizardController.qml                   |   64 +-
+ wizard/WizardCreateDevice1.qml                |   14 +-
+ wizard/WizardCreateWallet1.qml                |    8 +-
+ wizard/WizardCreateWallet2.qml                |    8 +-
+ wizard/WizardCreateWallet3.qml                |    6 +-
+ wizard/WizardCreateWallet4.qml                |    6 +-
+ wizard/WizardCreateWallet5.qml                |    6 +-
+ wizard/WizardDaemonSettings.qml               |   10 +-
+ wizard/WizardHeader.qml                       |    6 +-
+ wizard/WizardHome.qml                         |   11 +-
+ wizard/WizardLanguage.qml                     |   10 +-
+ wizard/WizardMenuItem.qml                     |   28 +-
+ wizard/WizardModeBootstrap.qml                |    6 +-
+ wizard/WizardModeRemoteNodeWarning.qml        |    6 +-
+ wizard/WizardModeSelection.qml                |   16 +-
+ wizard/WizardNav.qml                          |    6 +-
+ wizard/WizardOpenWallet1.qml                  |   23 +-
+ wizard/WizardRestoreWallet1.qml               |   12 +-
+ wizard/WizardRestoreWallet2.qml               |    6 +-
+ wizard/WizardRestoreWallet3.qml               |    6 +-
+ wizard/WizardRestoreWallet4.qml               |    6 +-
+ wizard/WizardSummary.qml                      |    6 +-
+ wizard/WizardSummaryItem.qml                  |    6 +-
+ wizard/WizardWalletInput.qml                  |   19 +-
+ 144 files changed, 2288 insertions(+), 2160 deletions(-)
  create mode 100644 cmake/DeleteHomebrewRpaths.cmake
  create mode 100644 components/MoneroCalendar.qml
  delete mode 100644 fonts/FontAwesome/Object.qml
@@ -168,9 +159,10 @@ Co-authored-by: jpk68 <jpk68@tutanota.com>
  delete mode 100644 src/qt/MoneroSettings.cpp
  create mode 100644 src/qt/PortableSettings.cpp
  rename src/qt/{MoneroSettings.h => PortableSettings.h} (54%)
+ create mode 100644 tests/qml/tst_Settings.qml
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 7507e80c57..7635f924d7 100644
+index 7d82a9a..757f0ba 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -1,4 +1,4 @@
@@ -179,9 +171,9 @@ index 7507e80c57..7635f924d7 100644
  project(monero-gui)
  
  include(CMakeDependentOption)
-@@ -19,12 +19,7 @@ option(WITH_UPDATER "Regularly check for new updates" ON)
- option(DEV_MODE "Checkout latest monero master on build" OFF)
- cmake_dependent_option(QML_TESTS "Build QML tests" ON "NOT STATIC;NOT ANDROID;NOT IOS" OFF)
+@@ -20,12 +20,7 @@ option(DEV_MODE "Checkout latest monero master on build" OFF)
+ cmake_dependent_option(QML_TESTS "Build QML tests" OFF "NOT STATIC;NOT ANDROID;NOT IOS" OFF)
+ option(SKIP_OPTIONAL_MONERO_BINARIES "Don't build optional monero binaries" ON)
  
 -if(DEV_MODE)
 -  # DEV_MODE checks out the monero submodule to master, which requires C++17.
@@ -193,7 +185,18 @@ index 7507e80c57..7635f924d7 100644
  set(CMAKE_CXX_STANDARD_REQUIRED ON)
  
  list(INSERT CMAKE_MODULE_PATH 0 "${CMAKE_SOURCE_DIR}/cmake")
-@@ -116,219 +111,53 @@ if(UNIX AND NOT APPLE AND NOT ANDROID)
+@@ -82,7 +77,9 @@ if(SKIP_OPTIONAL_MONERO_BINARIES)
+       blockchain_prune_known_spent_data
+       blockchain_prune)
+     if(TARGET ${_optional_monero_target})
+-      set_target_properties(${_optional_monero_target} PROPERTIES EXCLUDE_FROM_ALL TRUE)
++      # Directory exclusion also skips install rules for unbuilt binaries.
++      get_target_property(_optional_monero_source_dir ${_optional_monero_target} SOURCE_DIR)
++      set_property(DIRECTORY "${_optional_monero_source_dir}" PROPERTY EXCLUDE_FROM_ALL TRUE)
+     endif()
+   endforeach()
+ endif()
+@@ -139,219 +136,53 @@ if(UNIX AND NOT APPLE AND NOT ANDROID)
      endif()
  endif()
  
@@ -232,10 +235,10 @@ index 7507e80c57..7635f924d7 100644
  endif()
  
 -set(QT_MIN_VERSION "5.12")
+-
+-find_package(PkgConfig REQUIRED)
 +set(QT_MIN_VERSION "6.8")
  
--find_package(PkgConfig REQUIRED)
--
 -# TODO: drop this once we switch to Qt 5.14+
 -pkg_check_modules(Qt5QmlModels_PKG_CONFIG QUIET Qt5QmlModels)
 -if(Qt5QmlModels_PKG_CONFIG_FOUND)
@@ -273,10 +276,10 @@ index 7507e80c57..7635f924d7 100644
 +  list(APPEND QT_COMPONENTS Multimedia)
  endif()
 +find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS ${QT_COMPONENTS})
++
++list(TRANSFORM QT_COMPONENTS PREPEND "Qt6::" OUTPUT_VARIABLE QT_LIBRARIES)
  
 -get_target_property(QMAKE_IMPORTED_LOCATION Qt5::qmake IMPORTED_LOCATION)
-+list(TRANSFORM QT_COMPONENTS PREPEND "Qt6::" OUTPUT_VARIABLE QT_LIBRARIES)
-+
 +get_target_property(QMAKE_IMPORTED_LOCATION Qt6::qmake IMPORTED_LOCATION)
  get_filename_component(QT_INSTALL_PREFIX "${QMAKE_IMPORTED_LOCATION}/../.." ABSOLUTE)
  
@@ -439,7 +442,7 @@ index 7507e80c57..7635f924d7 100644
    if(DEPENDS)
      set(ICU_LIBRARIES icuio icui18n icuuc icudata icutu iconv)
    else()
-@@ -447,4 +276,80 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${CXX_SECURITY_FLAGS}")
+@@ -470,4 +301,86 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${CXX_SECURITY_FLAGS}")
  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${LD_SECURITY_FLAGS} ${STATIC_FLAGS}")
  
  add_subdirectory(translations)
@@ -473,7 +476,13 @@ index 7507e80c57..7635f924d7 100644
 +if(NOT ANDROID)
 +  add_executable(monero-wallet-gui ${EXECUTABLE_FLAG} ${ICON} ${ICON_RES})
 +else()
++  set(QT_ANDROID_MIN_SDK_VERSION 28 CACHE STRING "Minimum Android API level")
++  set(QT_ANDROID_TARGET_SDK_VERSION 35 CACHE STRING "Target Android API level")
 +  qt_add_executable(monero-wallet-gui)
++  set_target_properties(monero-wallet-gui PROPERTIES
++    QT_ANDROID_MIN_SDK_VERSION "${QT_ANDROID_MIN_SDK_VERSION}"
++    QT_ANDROID_TARGET_SDK_VERSION "${QT_ANDROID_TARGET_SDK_VERSION}"
++  )
 +  target_compile_definitions(monero-wallet-gui PRIVATE ANDROID)
 +endif()
 +
@@ -520,796 +529,8 @@ index 7507e80c57..7635f924d7 100644
 +)
 +
 +install(TARGETS monero-wallet-gui DESTINATION bin)
-diff --git a/DEPLOY.md b/DEPLOY.md
-index 660cd2c2a0..c67fefefbc 100644
---- a/DEPLOY.md
-+++ b/DEPLOY.md
-@@ -1,6 +1,6 @@
- # macOS:
- 
--Use macOS 10.12 - 10.13 for better backwards compability.
-+Use macOS 12 for better backwards compability.
- 
- 1. `HOMEBREW_OPTFLAGS="-march=core2" HOMEBREW_OPTIMIZATION_LEVEL="O0" brew install boost zmq libpgm libsodium expat protobuf@21 libgcrypt hidapi libusb cmake pkg-config && brew link protobuf@21`
- 
-@@ -12,9 +12,9 @@ Use macOS 10.12 - 10.13 for better backwards compability.
- 
- ```bash
- mkdir build && cd build
--cmake -D CMAKE_BUILD_TYPE=Release -D ARCH=default -D CMAKE_PREFIX_PATH=/path/to/Qt5.12.8/5.12.8/clang_64 ..
--make
--make deploy
-+cmake -S . -B build -G Ninja -D ARCH=default -D CMAKE_PREFIX_PATH=/path/to/Qt6.8.3/
-+cmake --build build
-+cmake --build build --target deploy
- ```
- 
- 5. Replace the `monerod` binary inside `monero-wallet-gui.app/Contents/MacOS/` with one built using deterministic builds / gitian.
-@@ -45,31 +45,3 @@ You can check if this step worked by using `codesign -dvvv monero-wallet-gui.app
- 5. `xcrun notarytool info aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee --apple-id email@address.org --team-id XXXXXXXXXX`
- 
- 6. `xcrun stapler staple -v monero-gui-mac-x64-v0.X.Y.Z.dmg`
--
--## Compile Qt for Apple Silicon
--
--Qt does not offer pre-built binaries for Apple Silicon, they have to be manually compiled.
--
--```bash
--git clone https://github.com/qt/qt5.git
--cd qt5
--git checkout v5.15.9-lts-lgpl
--./init-repository
--mkdir build
--cd build
--../configure -prefix /path/to/qt-build-dir/ -opensource -confirm-license -release -nomake examples -nomake tests -no-rpath -skip qtwebengine -skip qt3d -skip qtandroidextras -skip qtcanvas3d -skip qtcharts -skip qtconnectivity -skip qtdatavis3d -skip qtdoc -skip qtgamepad -skip qtlocation -skip qtnetworkauth -skip qtpurchasing -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qttools -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip gamepad -skip serialbus -skip location -skip webengine
--make
--make install
--cd ../qttools/src/linguist/lrelease
--../../../../build/qtbase/bin/qmake
--make
--make install
--cd ../../../../qttools/src/macdeployqt/macdeployqt/
--../../../../build/qtbase/bin/qmake
--make
--make install
--```
--
--For compilation with Xcode 15 the following patch has to be applied: https://raw.githubusercontent.com/Homebrew/formula-patches/086e8cf/qt5/qt5-qmake-xcode15.patch
--
--The `CMAKE_PREFIX_PATH` has to be set to `/path/to/qt-build-dir/` during monero-gui compilation.
-diff --git a/Dockerfile.android b/Dockerfile.android
-index 4dde3ddc74..424df03761 100644
---- a/Dockerfile.android
-+++ b/Dockerfile.android
-@@ -1,31 +1,37 @@
--FROM ubuntu:20.04
-+FROM debian:bookworm
- 
- ARG THREADS=1
--ARG ANDROID_NDK_REVISION=23c
--ARG ANDROID_NDK_HASH=e5053c126a47e84726d9f7173a04686a71f9a67a
--ARG ANDROID_SDK_REVISION=7302050_latest
--ARG ANDROID_SDK_HASH=7a00faadc0864f78edd8f4908a629a46d622375cbe2e5814e82934aebecdb622
--ARG QT_VERSION=v5.15.19-lts-lgpl
-+ARG QT_VERSION=v6.8.4-lts-lgpl
-+ARG QT_COMMIT=487fcaa501534f0906dd2c19714f9052164142fc
-+ARG ANDROID_NDK_REVISION=27d
-+ARG ANDROID_NDK_HASH=601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9
-+ARG ANDROID_SDK_REVISION=11076708_latest
-+ARG ANDROID_SDK_HASH=2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258
- 
- WORKDIR /opt/android
- ENV WORKDIR=/opt/android
- 
--ENV ANDROID_NATIVE_API_LEVEL=31
-+ENV ANDROID_NATIVE_API_LEVEL=35
- ENV ANDROID_API=android-${ANDROID_NATIVE_API_LEVEL}
- ENV ANDROID_CLANG=aarch64-linux-android${ANDROID_NATIVE_API_LEVEL}-clang
- ENV ANDROID_CLANGPP=aarch64-linux-android${ANDROID_NATIVE_API_LEVEL}-clang++
- ENV ANDROID_NDK_ROOT=${WORKDIR}/android-ndk-r${ANDROID_NDK_REVISION}
- ENV ANDROID_SDK_ROOT=${WORKDIR}/cmdline-tools
--ENV JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
--ENV PATH=${JAVA_HOME}/bin:${PATH}
-+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-+ENV QT_HOST_BUILD=${WORKDIR}/qt-host
-+ENV QT_HOST_PREFIX=${QT_HOST_BUILD}/qtbase
-+ENV PATH=${QT_HOST_PREFIX}/bin:${QT_HOST_PREFIX}/libexec:${JAVA_HOME}/bin:${PATH}
- ENV PREFIX=${WORKDIR}/prefix
-+ENV LD_LIBRARY_PATH=${QT_HOST_PREFIX}/lib:${QT_HOST_PREFIX}
- ENV TOOLCHAIN_DIR=${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64
- ENV DEBIAN_FRONTEND=noninteractive
- 
- RUN apt-get update \
-     && apt-get install -y ant automake build-essential ca-certificates-java file gettext git libc6 libncurses5 \
--    libssl-dev libstdc++6 libtinfo5 libtool libz1 ninja-build openjdk-11-jdk-headless openjdk-11-jre-headless pkg-config python3 \
--    unzip wget
-+    libdbus-1-3 libegl1 libfontconfig1 libfreetype6 libgl1-mesa-dev libglib2.0-0 libgssapi-krb5-2 libssl-dev \
-+    libstdc++6 libtinfo5 libtool libx11-6 libxkbcommon0 libz1 libzstd1 ninja-build openjdk-17-jdk-headless \
-+    openjdk-17-jre-headless pkg-config python3 unzip wget \
-+    && rm -rf /var/lib/apt/lists/*
- 
- RUN PACKAGE_NAME=commandlinetools-linux-${ANDROID_SDK_REVISION}.zip \
-     && wget -q https://dl.google.com/android/repository/${PACKAGE_NAME} \
-@@ -35,15 +41,56 @@ RUN PACKAGE_NAME=commandlinetools-linux-${ANDROID_SDK_REVISION}.zip \
- 
- RUN PACKAGE_NAME=android-ndk-r${ANDROID_NDK_REVISION}-linux.zip \
-     && wget -q https://dl.google.com/android/repository/${PACKAGE_NAME} \
--    && echo "${ANDROID_NDK_HASH}  ${PACKAGE_NAME}" | sha1sum -c \
-+    && echo "${ANDROID_NDK_HASH}  ${PACKAGE_NAME}" | sha256sum -c \
-     && unzip -q ${PACKAGE_NAME} \
-     && rm -f ${PACKAGE_NAME}
- 
--RUN echo y | ${ANDROID_SDK_ROOT}/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "build-tools;28.0.3" "platforms;${ANDROID_API}" "tools" > /dev/null
-+RUN yes | ${ANDROID_SDK_ROOT}/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} \
-+    "build-tools;35.0.1" "platforms;${ANDROID_API}" > /dev/null
-+
-+# Qt 6 requires CMake 3.21 or newer. Keep the version in sync with the other
-+# reproducible Docker builds.
-+RUN git clone -b v4.3.3 --depth 1 https://github.com/Kitware/CMake \
-+    && cd CMake \
-+    && git reset --hard 06cc1d04d8d5a4e13abdadfe20f6937787b1968e \
-+    && ./bootstrap --parallel=${THREADS} -- -DCMAKE_USE_OPENSSL=OFF \
-+    && make -j${THREADS} \
-+    && make install \
-+    && cd .. \
-+    && rm -rf CMake
- 
- ENV HOST_PATH=${PATH}
- ENV PATH=${TOOLCHAIN_DIR}/aarch64-linux-android/bin:${TOOLCHAIN_DIR}/bin:${PATH}
- 
-+RUN git clone https://github.com/qt/qt5.git -b ${QT_VERSION} --depth 1 qt-sources \
-+    && git -C qt-sources reset --hard ${QT_COMMIT} \
-+    && mkdir -p "${QT_HOST_BUILD}" \
-+    && cd "${QT_HOST_BUILD}" \
-+    && PATH=${HOST_PATH} ../qt-sources/configure -init-submodules \
-+        -submodules qtbase,qtdeclarative,qtshadertools,qttools \
-+        -skip qtactiveqt \
-+        -skip qtlanguageserver \
-+        -skip qtquicktimeline \
-+        -developer-build \
-+        -opensource \
-+        -confirm-license \
-+        -release \
-+        -no-feature-assistant \
-+        -no-feature-clang \
-+        -no-feature-clangcpp \
-+        -no-feature-designer \
-+        -no-feature-distancefieldgenerator \
-+        -no-feature-pixeltool \
-+        -no-feature-qdbus \
-+        -no-feature-qdoc \
-+        -no-feature-qev \
-+        -no-feature-qtattributionsscanner \
-+        -no-feature-qtdiag \
-+        -no-feature-qtplugininfo \
-+        -nomake examples \
-+        -nomake tests \
-+    && PATH=${HOST_PATH} cmake --build . --parallel ${THREADS} --target host_tools
-+
- ARG ZLIB_VERSION=1.3.1
- ARG ZLIB_HASH=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
- RUN wget -q https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz \
-@@ -56,41 +103,59 @@ RUN wget -q https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zl
-     && make -j${THREADS} install \
-     && rm -rf $(pwd)
- 
--RUN git clone https://code.qt.io/qt/qt5.git -b ${QT_VERSION} --depth 1 \
--    && cd qt5 \
--    && git reset --hard dc2ac680fa9d0ef7b0d9520859593d13951bedea \
--    && perl init-repository --module-subset=default,-qtwebengine \
--    && PATH=${HOST_PATH} ./configure -v -developer-build -release \
--    -xplatform android-clang \
--    -android-ndk-platform ${ANDROID_API} \
--    -android-ndk ${ANDROID_NDK_ROOT} \
--    -android-sdk ${ANDROID_SDK_ROOT} \
--    -android-ndk-host linux-x86_64 \
--    -no-dbus \
--    -opengl es2 \
--    -no-use-gold-linker \
--    -no-sql-mysql \
--    -opensource -confirm-license \
--    -android-arch arm64-v8a \
--    -prefix ${PREFIX} \
--    -nomake tools -nomake tests -nomake examples \
--    -skip qtwebengine \
--    -skip qtserialport \
--    -skip qtconnectivity \
--    -skip qttranslations \
--    -skip qtpurchasing \
--    -skip qtgamepad -skip qtscript -skip qtdoc \
--    -no-warnings-are-errors \
--    && PATH=${HOST_PATH} make -j${THREADS} \
--    && PATH=${HOST_PATH} make -j${THREADS} install \
--    && cd qttools/src/linguist/lrelease \
--    && ../../../../qtbase/bin/qmake \
--    && PATH=${HOST_PATH} make -j${THREADS} install \
--    && cd ../../../.. \
--    && rm -rf $(pwd)
-+RUN mkdir qt-build-android \
-+    && cd qt-build-android \
-+    && PATH=${HOST_PATH} ../qt-sources/configure -init-submodules \
-+        -submodules qtbase,qtdeclarative,qtshadertools,qtsvg,qttools \
-+        -prefix ${PREFIX} \
-+        -qt-host-path "${QT_HOST_PREFIX}" \
-+        -android-ndk ${ANDROID_NDK_ROOT} \
-+        -android-sdk ${ANDROID_SDK_ROOT} \
-+        -android-abis arm64-v8a \
-+        -android-ndk-platform ${ANDROID_API} \
-+        -opensource -confirm-license -release \
-+        -opengl es2 -no-dbus -no-openssl -no-sql-mysql -no-sql-sqlite \
-+        -skip qtactiveqt \
-+        -skip qtlanguageserver \
-+        -skip qtquicktimeline \
-+        -no-feature-http \
-+        -no-feature-ssl \
-+        -no-feature-dtls \
-+        -no-feature-ocsp \
-+        -no-feature-networkproxy \
-+        -no-feature-socks5 \
-+        -no-feature-networkdiskcache \
-+        -no-feature-brotli \
-+        -no-feature-dnslookup \
-+        -no-feature-topleveldomain \
-+        -no-feature-udpsocket \
-+        -no-feature-system-proxies \
-+        -no-feature-sctp \
-+        -no-feature-qml-worker-script \
-+        -no-feature-printsupport \
-+        -no-feature-pdf \
-+        -no-feature-vulkan \
-+        -no-feature-sessionmanager \
-+        -no-feature-assistant \
-+        -no-feature-designer \
-+        -no-feature-qdoc \
-+        -no-feature-clang \
-+        -no-feature-clangcpp \
-+        -no-feature-distancefieldgenerator \
-+        -no-feature-pixeltool \
-+        -no-feature-qdbus \
-+        -no-feature-qev \
-+        -no-feature-qtattributionsscanner \
-+        -no-feature-qtdiag \
-+        -no-feature-qtplugininfo \
-+        -nomake examples -nomake tests \
-+    && PATH=${HOST_PATH} cmake --build . --parallel ${THREADS} \
-+    && PATH=${HOST_PATH} cmake --install . \
-+    && cd .. \
-+    && rm -rf qt-build-android qt-sources
- 
--ARG ICONV_VERSION=1.16
--ARG ICONV_HASH=e6a1b1b589654277ee790cce3734f07876ac4ccfaecbee8afa0b649cf529cc04
-+ARG ICONV_VERSION=1.18
-+ARG ICONV_HASH=3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8
- RUN wget -q https://ftp.gnu.org/pub/gnu/libiconv/libiconv-${ICONV_VERSION}.tar.gz \
-     && echo "${ICONV_HASH}  libiconv-${ICONV_VERSION}.tar.gz" | sha256sum -c \
-     && tar -xzf libiconv-${ICONV_VERSION}.tar.gz \
-@@ -198,42 +263,38 @@ RUN git clone -b libgcrypt-1.10.1 --depth 1 https://github.com/gpg/libgcrypt \
-     && make -j${THREADS} install \
-     && rm -rf $(pwd)
- 
--RUN git clone -b v3.31.4 --depth 1 https://github.com/Kitware/CMake \
--    && cd CMake \
--    && git reset --hard 569b821a138a4d3f7f4cc42c0cf5ae5e68d56f96 \
--    && PATH=${HOST_PATH} ./bootstrap \
--    && PATH=${HOST_PATH} make -j${THREADS} \
--    && PATH=${HOST_PATH} make -j${THREADS} install \
--    && rm -rf $(pwd)
--
--# Workaround
-+# Keep only the SDK components required by androiddeployqt. Moving these out
-+# of cmdline-tools also avoids sdkmanager treating its own directory as the
-+# SDK root during deployment.
- ENV NEW_SDK_ROOT=${WORKDIR}/sdk
- RUN mkdir ${NEW_SDK_ROOT} \
-     && cp -r ${ANDROID_SDK_ROOT}/licenses ${NEW_SDK_ROOT} \
-     && cp -r ${ANDROID_SDK_ROOT}/platforms ${NEW_SDK_ROOT} \
--    && cp -r ${ANDROID_SDK_ROOT}/build-tools ${NEW_SDK_ROOT}
-+    && cp -r ${ANDROID_SDK_ROOT}/build-tools ${NEW_SDK_ROOT} \
-+    && rm -rf ${ANDROID_SDK_ROOT} \
-+    && mv ${NEW_SDK_ROOT} ${ANDROID_SDK_ROOT}
- 
- CMD set -ex \
-+    && git config --global --add safe.directory '*' \
-     && cd /monero-gui \
-     && mkdir -p build/Android/release \
-     && cd build/Android/release \
--    && cmake -G Ninja \
--    -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake" \
-+    && cmake \
-+    -G Ninja \
-+    -DCMAKE_TOOLCHAIN_FILE="${PREFIX}/lib/cmake/Qt6/qt.toolchain.cmake" \
-     -DCMAKE_PREFIX_PATH="${PREFIX}" \
-     -DCMAKE_FIND_ROOT_PATH="${PREFIX}" \
-     -DCMAKE_BUILD_TYPE=Release \
-     -DARCH="armv8-a" \
-     -DANDROID_NATIVE_API_LEVEL=${ANDROID_NATIVE_API_LEVEL} \
-+    -DANDROID_PLATFORM=${ANDROID_API} \
-     -DANDROID_ABI="arm64-v8a" \
-     -DANDROID_TOOLCHAIN=clang \
-     -DBoost_USE_STATIC_RUNTIME=ON \
--    -DLRELEASE_PATH="${PREFIX}/bin" \
--    -DQT_ANDROID_APPLICATION_BINARY="monero-wallet-gui" \
--    -DANDROID_SDK="${NEW_SDK_ROOT}" \
--    -DWITH_SCANNER=ON \
-+    -DANDROID_SDK="${ANDROID_SDK_ROOT}" \
-+    -DWITH_SCANNER=OFF \
-     -DWITH_DESKTOP_ENTRY=OFF \
-     ../../.. \
--    && PATH=${HOST_PATH} cmake --build . --target generate_translations_header \
-     && sed -i -e "/^build .*monero-wallet-gui.*:.*LINKER/,/^$/ { s#monero/external/randomx/librandomx.a##; s#-lm#-lm monero/external/randomx/librandomx.a#; }" build.ninja \
-     && cmake --build . --target monero-wallet-gui \
-     && cmake --build . --target apk
-diff --git a/Dockerfile.linux b/Dockerfile.linux
-index 0f82d4bec9..5a47137d93 100644
---- a/Dockerfile.linux
-+++ b/Dockerfile.linux
-@@ -1,17 +1,47 @@
--FROM ubuntu:18.04
-+FROM ubuntu:20.04
- 
- ARG THREADS=1
--ARG QT_VERSION=v5.15.19-lts-lgpl
-+ARG QT_VERSION=v6.8.4-lts-lgpl
-+ARG QT_COMMIT=487fcaa501534f0906dd2c19714f9052164142fc
- 
- ENV CFLAGS="-fPIC"
- ENV CPPFLAGS="-fPIC"
- ENV CXXFLAGS="-fPIC"
- ENV SOURCE_DATE_EPOCH=1397818193
- 
-+ENV QT_PREFIX=/depends/x86_64-linux-gnu
-+
-+ENV PATH="${QT_PREFIX}/bin:${PATH}"
-+ENV CMAKE_PREFIX_PATH="${QT_PREFIX}"
-+
- RUN apt update && \
--    apt install -y automake autopoint bison gettext git gperf libgl1-mesa-dev libglib2.0-dev ninja-build \
--    libpng-dev libpthread-stubs0-dev libsodium-dev libtool-bin libudev-dev libusb-1.0-0-dev mesa-common-dev \
--    pkg-config python wget xutils-dev
-+    DEBIAN_FRONTEND=noninteractive apt install -y \
-+    aria2 automake autopoint bison bzip2 ca-certificates curl gettext git g++ make \
-+    gperf libarchive-tools libgl1-mesa-dev libglib2.0-dev libpng-dev libpthread-stubs0-dev \
-+    libtool-bin libudev-dev mesa-common-dev \
-+    ninja-build pkg-config python3 python-is-python3 wget xutils-dev && \
-+    rm -rf /var/lib/apt/lists/*
-+
-+RUN git clone -b v0.18.5.1 --depth 1 https://github.com/monero-project/monero && \
-+    cd monero && \
-+    git reset --hard 4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5 && \
-+    cp -a contrib/depends / && \
-+    cd .. && \
-+    rm -rf monero
-+
-+RUN make -j"$THREADS" -C /depends HOST=x86_64-linux-gnu
-+
-+# Qt 6 static builds require CMake 3.21 or newer. Debian 11 deliberately keeps
-+# the runtime glibc baseline old, so install a current CMake without changing
-+# the base distribution.
-+RUN git clone -b v4.3.3 --depth 1 https://github.com/Kitware/CMake && \
-+    cd CMake && \
-+    git reset --hard 06cc1d04d8d5a4e13abdadfe20f6937787b1968e && \
-+    ./bootstrap --parallel=$THREADS -- -DCMAKE_USE_OPENSSL=OFF && \
-+    make -j$THREADS && \
-+    make -j$THREADS install && \
-+    cd .. && \
-+    rm -rf CMake
- 
- RUN git clone -b xorgproto-2020.1 --depth 1 https://gitlab.freedesktop.org/xorg/proto/xorgproto && \
-     cd xorgproto && \
-@@ -21,9 +51,9 @@ RUN git clone -b xorgproto-2020.1 --depth 1 https://gitlab.freedesktop.org/xorg/
-     make -j$THREADS install && \
-     rm -rf $(pwd)
- 
--RUN git clone -b 1.12 --depth 1 https://gitlab.freedesktop.org/xorg/proto/xcbproto && \
-+RUN git clone -b xcb-proto-1.17.0 --depth 1 https://gitlab.freedesktop.org/xorg/proto/xcbproto && \
-     cd xcbproto && \
--    git reset --hard 6398e42131eedddde0d98759067dde933191f049 && \
-+    git reset --hard 77d7fc04da729ddc5ed4aacf30253726fac24dca && \
-     ./autogen.sh && \
-     make -j$THREADS && \
-     make -j$THREADS install && \
-@@ -37,9 +67,9 @@ RUN git clone -b libXau-1.0.9 --depth 1 https://gitlab.freedesktop.org/xorg/lib/
-     make -j$THREADS install && \
-     rm -rf $(pwd)
- 
--RUN git clone -b 1.12 --depth 1 https://gitlab.freedesktop.org/xorg/lib/libxcb && \
-+RUN git clone -b libxcb-1.17.0 --depth 1 https://gitlab.freedesktop.org/xorg/lib/libxcb && \
-     cd libxcb && \
--    git reset --hard d34785a34f28fa6a00f8ce00d87e3132ff0f6467 && \
-+    git reset --hard 622152ee42a310876f10602601206954b8d0613e && \
-     ./autogen.sh --enable-shared --disable-static && \
-     make -j$THREADS && \
-     make -j$THREADS install && \
-@@ -156,96 +186,56 @@ RUN git clone -b release-64-2 --depth 1 https://github.com/unicode-org/icu && \
-     make -j$THREADS install && \
-     rm -rf $(pwd)
- 
--RUN wget https://archives.boost.io/release/1.80.0/source/boost_1_80_0.tar.gz && \
--    echo "4b2136f98bdd1f5857f1c3dea9ac2018effe65286cf251534b6ae20cc45e1847 boost_1_80_0.tar.gz" | sha256sum -c && \
--    tar -xzf boost_1_80_0.tar.gz && \
--    rm boost_1_80_0.tar.gz && \
--    cd boost_1_80_0 && \
--    ./bootstrap.sh && \
--    ./b2 --with-atomic --with-system --with-filesystem --with-thread --with-date_time --with-chrono --with-regex --with-serialization --with-program_options --with-locale variant=release link=static runtime-link=static cflags="${CFLAGS}" cxxflags="${CXXFLAGS}" install -a --prefix=/usr && \
--    rm -rf $(pwd)
--
--RUN wget https://www.openssl.org/source/openssl-1.1.1u.tar.gz && \
--    echo "e2f8d84b523eecd06c7be7626830370300fbcc15386bf5142d72758f6963ebc6 openssl-1.1.1u.tar.gz" | sha256sum -c && \
--    tar -xzf openssl-1.1.1u.tar.gz && \
--    rm openssl-1.1.1u.tar.gz && \
--    cd openssl-1.1.1u && \
--    ./config no-shared no-zlib-dynamic --prefix=/usr --openssldir=/usr && \
-+RUN git clone -b xcb-util-cursor-0.1.4 --depth 1 https://gitlab.freedesktop.org/xorg/lib/libxcb-cursor && \
-+    cd libxcb-cursor && \
-+    git reset --hard 3d7e713e85af18d7e52cafdc9d20a2715048dee7 && \
-+    git submodule init && \
-+    git clone --depth 1 https://gitlab.freedesktop.org/xorg/util/xcb-util-m4 m4 && \
-+    git -C m4 reset --hard c617eee22ae5c285e79e81ec39ce96862fd3262f && \
-+    ./autogen.sh --enable-shared --disable-static && \
-     make -j$THREADS && \
-     make -j$THREADS install && \
-     rm -rf $(pwd)
- 
--RUN wget https://www.nlnetlabs.nl/downloads/unbound/unbound-1.16.2.tar.gz && \
--    echo "2e32f283820c24c51ca1dd8afecfdb747c7385a137abe865c99db4b257403581 unbound-1.16.2.tar.gz" | sha256sum -c && \
--    tar -xzf unbound-1.16.2.tar.gz && \
--    rm unbound-1.16.2.tar.gz && \
--    cd unbound-1.16.2 && \
--    ./configure --disable-shared --enable-static --without-pyunbound --with-libexpat=/usr --with-ssl=/usr --with-libevent=no --without-pythonmodule --disable-flto --with-pthreads --with-libunbound-only --with-pic && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
-+# CMake's FindFontconfig target does not expose the private dependencies of a
-+# static Fontconfig build. Bundle them so Qt tools and downstream static links
-+# do not depend on library ordering or pkg-config-specific metadata.
-+RUN printf 'create /tmp/libfontconfig.a\naddlib /usr/local/lib/libfontconfig.a\naddlib /usr/local/lib/libfreetype.a\naddlib /usr/lib/libexpat.a\nsave\nend\n' | ar -M && \
-+    mv /tmp/libfontconfig.a /usr/local/lib/libfontconfig.a && \
-+    ldconfig
- 
--RUN rm /usr/lib/x86_64-linux-gnu/libX11.a && \
--    rm /usr/lib/x86_64-linux-gnu/libXext.a && \
--    rm /usr/lib/x86_64-linux-gnu/libX11-xcb.a && \
--    git clone https://code.qt.io/qt/qt5.git -b ${QT_VERSION} --depth 1 && \
--    cd qt5 && \
--    git reset --hard dc2ac680fa9d0ef7b0d9520859593d13951bedea && \
--    git submodule update --init --depth 1 qtbase qtdeclarative qtgraphicaleffects qtimageformats qtmultimedia qtquickcontrols qtquickcontrols2 qtsvg qttools qttranslations qtx11extras && \
-+RUN rm -f /usr/lib/x86_64-linux-gnu/libX11.a \
-+        /usr/lib/x86_64-linux-gnu/libXext.a \
-+        /usr/lib/x86_64-linux-gnu/libX11-xcb.a && \
-+    git clone https://github.com/qt/qt5.git -b ${QT_VERSION} --depth 1 qt-sources && \
-+    git -C qt-sources reset --hard ${QT_COMMIT} && \
-     sed -ri s/\(Libs:.*\)/\\1\ -lexpat/ /usr/local/lib/pkgconfig/fontconfig.pc && \
-     sed -ri s/\(Libs:.*\)/\\1\ -lz/ /usr/local/lib/pkgconfig/freetype2.pc && \
-     sed -ri s/\(Libs:.*\)/\\1\ -lXau/ /usr/local/lib/pkgconfig/xcb.pc && \
--    sed -i s/\\/usr\\/X11R6\\/lib64/\\/usr\\/local\\/lib/ qtbase/mkspecs/linux-g++-64/qmake.conf && \
--    ./configure --prefix=/usr -platform linux-g++-64 -opensource -confirm-license -release -static -no-avx \
--    -opengl desktop -qpa xcb -xcb -xcb-xlib -feature-xlib -system-freetype -fontconfig -glib \
--    -no-dbus -no-feature-qml-worker-script -no-linuxfb -no-openssl -no-sql-sqlite -no-kms -no-use-gold-linker \
--    -qt-harfbuzz -qt-libjpeg -qt-libpng -qt-pcre -qt-zlib \
--    -skip qt3d -skip qtandroidextras -skip qtcanvas3d -skip qtcharts -skip qtconnectivity -skip qtdatavis3d \
--    -skip qtdoc -skip qtgamepad -skip qtlocation -skip qtmacextras -skip qtnetworkauth -skip qtpurchasing \
--    -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qttools \
--    -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview \
--    -skip qtwinextras -skip qtx11extras -skip gamepad -skip serialbus -skip location -skip webengine \
--    -nomake examples -nomake tests -nomake tools && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    cd qttools/src/linguist/lrelease && \
--    ../../../../qtbase/bin/qmake && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    cd ../../../.. && \
--    rm -rf $(pwd)
--
--RUN git clone -b v1.0.26 --depth 1 https://github.com/libusb/libusb && \
--    cd libusb && \
--    git reset --hard 4239bc3a50014b8e6a5a2a59df1fff3b7469543b && \
--    ./autogen.sh --disable-shared --enable-static && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
--
--RUN git clone -b hidapi-0.15.0 --depth 1 https://github.com/libusb/hidapi && \
--    cd hidapi && \
--    git reset --hard d6b2a974608dec3b76fb1e36c189f22b9cf3650c && \
--    ./bootstrap && \
--    ./configure --disable-shared --enable-static && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
--
--RUN git clone -b v4.3.4 --depth 1 https://github.com/zeromq/libzmq && \
--    cd libzmq && \
--    git reset --hard 4097855ddaaa65ed7b5e8cb86d143842a594eebd && \
--    ./autogen.sh && \
--    ./configure --disable-shared --enable-static --disable-libunwind --with-libsodium && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
-+    mkdir qt-build && \
-+    cd qt-build && \
-+    ../qt-sources/configure -init-submodules \
-+    -submodules qtbase,qtdeclarative,qtshadertools,qtsvg,qttools \
-+    -prefix ${QT_PREFIX} -opensource -confirm-license -release -static -no-avx \
-+    -opengl desktop -xcb -no-feature-xlib -system-freetype -fontconfig -no-feature-eglfs -no-glib \
-+    -no-dbus -no-feature-qml-worker-script -no-feature-linuxfb -no-openssl -no-sql-sqlite -no-feature-kms \
-+    -no-feature-printsupport -no-feature-pdf -no-feature-vulkan -no-feature-sessionmanager -no-feature-gtk3 \
-+    -no-feature-assistant -no-feature-clang -no-feature-clangcpp -no-feature-qdoc -no-feature-designer -no-feature-distancefieldgenerator \
-+    -no-feature-pixeltool -no-feature-qdbus -no-feature-qtattributionsscanner -no-feature-qtdiag -no-feature-qtplugininfo \
-+    -no-feature-http -no-feature-ssl -no-feature-dtls -no-feature-ocsp -no-feature-networkproxy -no-feature-socks5 -no-feature-networkdiskcache \
-+    -no-feature-brotli -no-feature-dnslookup -no-feature-topleveldomain -no-feature-udpsocket -no-feature-system-proxies \
-+    -no-feature-sctp -skip qtactiveqt -skip qtlanguageserver -skip qtquicktimeline -qt-harfbuzz -qt-libjpeg -qt-libpng -qt-pcre -qt-zlib \
-+    -nomake examples -nomake tests && \
-+    cmake --build . --parallel $THREADS && \
-+    cmake --install . && \
-+    cd .. && \
-+    rm -rf qt-build qt-sources
- 
- RUN git clone -b libgpg-error-1.45 --depth 1 https://github.com/gpg/libgpg-error && \
-     cd libgpg-error && \
-     git reset --hard dbac537e5e865fb6f3aa8596d213aa8c47a9dea1 && \
-     ./autogen.sh && \
--    ./configure --disable-shared --enable-static --disable-doc --disable-tests && \
-+    ./configure --disable-shared --enable-static --disable-doc --disable-tests --prefix="${QT_PREFIX}" && \
-     make -j$THREADS && \
-     make -j$THREADS install && \
-     rm -rf $(pwd)
-@@ -254,24 +244,7 @@ RUN git clone -b libgcrypt-1.10.1 --depth 1 https://github.com/gpg/libgcrypt &&
-     cd libgcrypt && \
-     git reset --hard ae0e567820c37f9640440b3cff77d7c185aa6742 && \
-     ./autogen.sh && \
--    ./configure --disable-shared --enable-static --disable-doc && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
--
--RUN git clone -b v21.5 --depth 1 https://github.com/protocolbuffers/protobuf && \
--    cd protobuf && \
--    git reset --hard ab840345966d0fa8e7100d771c92a73bfbadd25c && \
--    ./autogen.sh && \
--    ./configure --enable-static --disable-shared && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    rm -rf $(pwd)
--
--RUN git clone -b v3.24.0 --depth 1 https://github.com/Kitware/CMake && \
--    cd CMake && \
--    git reset --hard 4be24f031a4829db75b85062cc67125035d8831e && \
--    ./bootstrap && \
-+    ./configure --disable-shared --enable-static --disable-doc --with-gpg-error-prefix="${QT_PREFIX}" --prefix="${QT_PREFIX}" && \
-     make -j$THREADS && \
-     make -j$THREADS install && \
-     rm -rf $(pwd)
-diff --git a/Dockerfile.windows b/Dockerfile.windows
-index 3fde387439..96cdf5e57a 100644
---- a/Dockerfile.windows
-+++ b/Dockerfile.windows
-@@ -1,16 +1,48 @@
--FROM ubuntu:20.04
-+FROM ubuntu:24.04
- 
- ARG THREADS=1
--ARG QT_VERSION=v5.15.19-lts-lgpl
-+ARG QT_VERSION=v6.8.4-lts-lgpl
-+ARG QT_COMMIT=487fcaa501534f0906dd2c19714f9052164142fc
-+
- ENV SOURCE_DATE_EPOCH=1397818193
-+ENV QT_HOST_BUILD=/opt/qt-host
-+ENV QT_HOST_PREFIX=${QT_HOST_BUILD}/qtbase
-+ENV LD_LIBRARY_PATH=${QT_HOST_PREFIX}/lib:${QT_HOST_PREFIX}
-+ENV QT_TARGET_PREFIX=/depends/x86_64-w64-mingw32
-+ENV PATH=${QT_HOST_PREFIX}/bin:${QT_HOST_PREFIX}/libexec:${PATH}
- 
- RUN apt update && \
--    DEBIAN_FRONTEND=noninteractive apt install -y build-essential cmake g++-mingw-w64 gettext git libtool ninja-build pkg-config \
--    python && \
-+    DEBIAN_FRONTEND=noninteractive apt install -y \
-+    autoconf \
-+    automake \
-+    autopoint \
-+    bison \
-+    build-essential \
-+    ca-certificates \
-+    cmake \
-+    curl \
-+    flex \
-+    g++-mingw-w64 \
-+    gettext \
-+    git \
-+    gperf \
-+    libdbus-1-3 \
-+    libfontconfig1-dev \
-+    libglib2.0-0 \
-+    libgl1-mesa-dev \
-+    libgssapi-krb5-2 \
-+    libtool \
-+    libxkbcommon0 \
-+    ninja-build \
-+    perl \
-+    pkg-config \
-+    python3 \
-+    python-is-python3 \
-+    xz-utils && \
-     rm -rf /var/lib/apt/lists/*
- 
--RUN update-alternatives --set x86_64-w64-mingw32-g++ $(which x86_64-w64-mingw32-g++-posix) && \
--    update-alternatives --set x86_64-w64-mingw32-gcc $(which x86_64-w64-mingw32-gcc-posix)
-+RUN update-alternatives --set x86_64-w64-mingw32-g++ "$(which x86_64-w64-mingw32-g++-posix)" && \
-+    update-alternatives --set x86_64-w64-mingw32-gcc "$(which x86_64-w64-mingw32-gcc-posix)"
- 
- RUN git clone -b v0.18.5.1 --depth 1 https://github.com/monero-project/monero && \
-     cd monero && \
-@@ -19,44 +51,118 @@ RUN git clone -b v0.18.5.1 --depth 1 https://github.com/monero-project/monero &&
-     cd .. && \
-     rm -rf monero
- 
--RUN make -j$THREADS -C /depends HOST=x86_64-w64-mingw32 NO_QT=1
-+RUN make -j"$THREADS" -C /depends HOST=x86_64-w64-mingw32
- 
--RUN git clone https://code.qt.io/qt/qt5.git -b ${QT_VERSION} --depth 1 && \
--    cd qt5 && \
--    git reset --hard dc2ac680fa9d0ef7b0d9520859593d13951bedea && \
--    git submodule update --init --depth 1 qtbase qtdeclarative qtgraphicaleffects qtimageformats qtmultimedia qtquickcontrols qtquickcontrols2 qtsvg qttools qttranslations && \
--    ./configure --prefix=/depends/x86_64-w64-mingw32 -xplatform win32-g++ \
-+RUN git clone https://github.com/qt/qt5.git -b "${QT_VERSION}" --depth 1 qt-sources && \
-+    git -C qt-sources reset --hard "${QT_COMMIT}" && \
-+    mkdir -p "${QT_HOST_BUILD}" && \
-+    cd "${QT_HOST_BUILD}" && \
-+    /qt-sources/configure -init-submodules \
-+    -submodules qtbase,qtdeclarative,qtshadertools,qttools \
-+    -skip qtactiveqt \
-+    -skip qtlanguageserver \
-+    -skip qtquicktimeline \
-+    -developer-build \
-+    -opensource \
-+    -confirm-license \
-+    -release \
-+    -no-feature-assistant \
-+    -no-feature-clang \
-+    -no-feature-clangcpp \
-+    -no-feature-designer \
-+    -no-feature-distancefieldgenerator \
-+    -no-feature-pixeltool \
-+    -no-feature-qdbus \
-+    -no-feature-qdoc \
-+    -no-feature-qev \
-+    -no-feature-qtattributionsscanner \
-+    -no-feature-qtdiag \
-+    -no-feature-qtplugininfo \
-+    -nomake examples \
-+    -nomake tests && \
-+    cmake --build . --parallel "$THREADS" --target host_tools && \
-+    mkdir /qt-target-build && \
-+    cd /qt-target-build && \
-+    /qt-sources/configure -init-submodules \
-+    -submodules qtbase,qtdeclarative,qtshadertools,qtsvg,qttools \
-+    -skip qtactiveqt \
-+    -skip qtlanguageserver \
-+    -skip qtquicktimeline \
-+    -prefix "${QT_TARGET_PREFIX}" \
-+    -qt-host-path "${QT_HOST_PREFIX}" \
-+    -xplatform win32-g++ \
-     -device-option CROSS_COMPILE=/usr/bin/x86_64-w64-mingw32- \
--    -I $(pwd)/qtbase/src/3rdparty/angle/include \
--    -opensource -confirm-license -release -static -static-runtime -opengl dynamic -no-angle \
--    -no-avx -no-openssl -no-sql-sqlite \
--    -no-feature-qml-worker-script -no-openssl -no-sql-sqlite \
--    -qt-freetype -qt-harfbuzz -qt-libjpeg -qt-libpng -qt-pcre -qt-zlib \
--    -skip gamepad -skip location -skip qt3d -skip qtactiveqt -skip qtandroidextras \
--    -skip qtcanvas3d -skip qtcharts -skip qtconnectivity -skip qtdatavis3d -skip qtdoc \
--    -skip qtgamepad -skip qtlocation -skip qtmacextras -skip qtnetworkauth -skip qtpurchasing \
--    -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport \
--    -skip qtspeech -skip qttools -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel \
--    -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras \
--    -skip serialbus -skip webengine \
--    -nomake examples -nomake tests -nomake tools && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    cd qttools/src/linguist/lrelease && \
--    ../../../../qtbase/bin/qmake && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
--    cd ../../../.. && \
--    rm -rf $(pwd)
-+    -opensource \
-+    -confirm-license \
-+    -release \
-+    -static \
-+    -static-runtime \
-+    -opengl dynamic \
-+    -no-intelcet \
-+    -no-stack-protector \
-+    -no-stack-clash-protection \
-+    -no-avx \
-+    -no-openssl \
-+    -no-sql-sqlite \
-+    -no-feature-http \
-+    -no-feature-ssl \
-+    -no-feature-dtls \
-+    -no-feature-ocsp \
-+    -no-feature-networkproxy \
-+    -no-feature-socks5 \
-+    -no-feature-networkdiskcache \
-+    -no-feature-brotli \
-+    -no-feature-dnslookup \
-+    -no-feature-topleveldomain \
-+    -no-feature-udpsocket \
-+    -no-feature-system-proxies \
-+    -no-feature-sctp \
-+    -no-feature-schannel \
-+    -no-feature-qml-worker-script \
-+    -no-feature-printsupport \
-+    -no-feature-pdf \
-+    -no-feature-vulkan \
-+    -no-feature-sessionmanager \
-+    -no-feature-assistant \
-+    -no-feature-designer \
-+    -no-feature-qdoc \
-+    -no-feature-clang \
-+    -no-feature-clangcpp \
-+    -no-feature-distancefieldgenerator \
-+    -no-feature-pixeltool \
-+    -no-feature-qdbus \
-+    -no-feature-qev \
-+    -no-feature-qtattributionsscanner \
-+    -no-feature-qtdiag \
-+    -no-feature-qtplugininfo \
-+    -qt-freetype \
-+    -qt-harfbuzz \
-+    -qt-libjpeg \
-+    -qt-libpng \
-+    -qt-pcre \
-+    -qt-zlib \
-+    -nomake examples \
-+    -nomake tests \
-+    -- \
-+    -DCMAKE_TOOLCHAIN_FILE=/depends/x86_64-w64-mingw32/share/toolchain.cmake && \
-+    cmake --build . --parallel "$THREADS" && \
-+    cmake --install . && \
-+    cd / && \
-+    rm -rf qt-target-build qt-sources
- 
- RUN git clone -b libgpg-error-1.38 --depth 1 https://github.com/gpg/libgpg-error && \
-     cd libgpg-error && \
-     git reset --hard 71d278824c5fe61865f7927a2ed1aa3115f9e439 && \
-     ./autogen.sh && \
--    ./configure --disable-shared --enable-static --disable-doc --disable-tests \
--    --host=x86_64-w64-mingw32 --prefix=/depends/x86_64-w64-mingw32 && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
-+    ./configure \
-+    --disable-shared \
-+    --enable-static \
-+    --disable-doc \
-+    --disable-tests \
-+    --host=x86_64-w64-mingw32 \
-+    --prefix=/depends/x86_64-w64-mingw32 && \
-+    make -j"$THREADS" && \
-+    make -j"$THREADS" install && \
-     cd .. && \
-     rm -rf libgpg-error
- 
-@@ -64,10 +170,14 @@ RUN git clone -b libgcrypt-1.8.5 --depth 1 https://github.com/gpg/libgcrypt && \
-     cd libgcrypt && \
-     git reset --hard 56606331bc2a80536db9fc11ad53695126007298 && \
-     ./autogen.sh && \
--    ./configure --disable-shared --enable-static --disable-doc \
--    --host=x86_64-w64-mingw32 --prefix=/depends/x86_64-w64-mingw32 \
-+    ./configure \
-+    --disable-shared \
-+    --enable-static \
-+    --disable-doc \
-+    --host=x86_64-w64-mingw32 \
-+    --prefix=/depends/x86_64-w64-mingw32 \
-     --with-gpg-error-prefix=/depends/x86_64-w64-mingw32 && \
--    make -j$THREADS && \
--    make -j$THREADS install && \
-+    make -j"$THREADS" && \
-+    make -j"$THREADS" install && \
-     cd .. && \
-     rm -rf libgcrypt
 diff --git a/LeftPanel.qml b/LeftPanel.qml
-index 4365f996a7..cf624da8e9 100644
+index 4365f99..cf624da 100644
 --- a/LeftPanel.qml
 +++ b/LeftPanel.qml
 @@ -26,13 +26,11 @@
@@ -1381,7 +602,7 @@ index 4365f996a7..cf624da8e9 100644
                  }
  
 diff --git a/MiddlePanel.qml b/MiddlePanel.qml
-index cd703a165a..621a199f04 100644
+index cd703a1..621a199 100644
 --- a/MiddlePanel.qml
 +++ b/MiddlePanel.qml
 @@ -27,12 +27,10 @@
@@ -1454,7 +675,7 @@ index cd703a165a..621a199f04 100644
  
          }// flickable
 diff --git a/README.md b/README.md
-index 408135ab5b..2ec047011b 100644
+index 8fc120f..d68dda0 100644
 --- a/README.md
 +++ b/README.md
 @@ -94,7 +94,7 @@ Packaging for your favorite distribution would be a welcome contribution!
@@ -1492,16 +713,44 @@ index 408135ab5b..2ec047011b 100644
     ```
     \* `<MONERO_GUI_DIR_FULL_PATH>` - absolute path to `monero-gui` directory  
  
-@@ -203,8 +208,6 @@ Packaging for your favorite distribution would be a welcome contribution!
+@@ -201,9 +206,34 @@ Packaging for your favorite distribution would be a welcome contribution!
+       http://<your.local.ip>:8080/QtApp-debug.apk
+       ```
  
- ### Building on Linux
+-### Building on Linux
++### Comparing Docker Qt build times
++
++`Dockerfile.linux`, `Dockerfile.windows`, and `Dockerfile.android` enable Qt unity
++builds by default. Add `--build-arg QT_UNITY_BUILD=OFF` to disable them, or
++`--build-arg QT_UNITY_BUILD=ON` to enable them explicitly. Use the same setting
++when comparing reproducible binary hashes.
++
++To compare fresh Qt builds, run both variants sequentially on the same builder
++with the same CPU and memory allocation, thread count, and platform. For example,
++from the repository root on an amd64 builder:
++
++```sh
++docker build --no-cache --progress=plain --platform linux/amd64 \
++  --build-arg THREADS=4 --build-arg QT_UNITY_BUILD=OFF \
++  --tag monero:build-env-linux-unity-off --file Dockerfile.linux . \
++  > qt-unity-off.log 2>&1
++docker build --no-cache --progress=plain --platform linux/amd64 \
++  --build-arg THREADS=4 --build-arg QT_UNITY_BUILD=ON \
++  --tag monero:build-env-linux-unity-on --file Dockerfile.linux . \
++  > qt-unity-on.log 2>&1
++```
++
++Compare the Qt build step durations in the two logs as well as total image build
++time; downloads and other dependencies can affect the total. For Windows or
++Android, substitute the corresponding Dockerfile and image tags, and include
++both the host-tools and target Qt build steps in the comparison.
  
 -(Tested on Ubuntu 17.10 x64, Ubuntu 18.04 x64 and Gentoo x64)
--
++### Building on Linux
+ 
  1. Install Monero dependencies
  
-   - For Debian distributions (Debian, Ubuntu, Mint, Tails...)
-@@ -221,32 +224,32 @@ Packaging for your favorite distribution would be a welcome contribution!
+@@ -221,32 +251,32 @@ Packaging for your favorite distribution would be a welcome contribution!
  
  2. Install Qt:
  
@@ -1540,7 +789,7 @@ index 408135ab5b..2ec047011b 100644
  
  
  3. Clone repository
-@@ -262,7 +265,7 @@ The following instructions will fetch Qt from your distribution's repositories i
+@@ -262,7 +292,7 @@ The following instructions will fetch Qt from your distribution's repositories i
      make release
      ```
  
@@ -1549,7 +798,7 @@ index 408135ab5b..2ec047011b 100644
      \* Set `CMAKE_BUILD_PARALLEL_LEVEL` to control the number of parallel build jobs, e.g. `CMAKE_BUILD_PARALLEL_LEVEL=4 make release`
  
  The executable can be found in the build/release/bin folder.
-@@ -279,7 +282,7 @@ The executable can be found in the build/release/bin folder.
+@@ -279,7 +309,7 @@ The executable can be found in the build/release/bin folder.
  
  4. Install Qt:
  
@@ -1558,7 +807,7 @@ index 408135ab5b..2ec047011b 100644
  
  5. Grab an up-to-date copy of the monero-gui repository
  
-@@ -293,7 +296,7 @@ The executable can be found in the build/release/bin folder.
+@@ -293,7 +323,7 @@ The executable can be found in the build/release/bin folder.
      ```
      make release
      ```
@@ -1567,7 +816,7 @@ index 408135ab5b..2ec047011b 100644
      \* Set `CMAKE_BUILD_PARALLEL_LEVEL` to control the number of parallel build jobs, e.g. `CMAKE_BUILD_PARALLEL_LEVEL=4 make release`
  
  The executable can be found in the `build/release/bin` folder.
-@@ -316,10 +319,10 @@ The Monero GUI on Windows is 64 bits only; 32-bit Windows GUI builds are not off
+@@ -316,10 +346,10 @@ The Monero GUI on Windows is 64 bits only; 32-bit Windows GUI builds are not off
  
      You find more details about those dependencies in the [Monero documentation](https://github.com/monero-project/monero). Note that that there is no more need to compile Boost from source; like everything else, you can install it now with a MSYS2 package.
  
@@ -1582,7 +831,7 @@ index 408135ab5b..2ec047011b 100644
      There is no more need to download some special installer from the Qt website, the standard MSYS2 package for Qt will do in almost all circumstances.
 diff --git a/cmake/DeleteHomebrewRpaths.cmake b/cmake/DeleteHomebrewRpaths.cmake
 new file mode 100644
-index 0000000000..3043cbaaba
+index 0000000..3043cba
 --- /dev/null
 +++ b/cmake/DeleteHomebrewRpaths.cmake
 @@ -0,0 +1,32 @@
@@ -1619,10 +868,10 @@ index 0000000000..3043cbaaba
 +    )
 +endforeach()
 diff --git a/cmake/Deploy.cmake b/cmake/Deploy.cmake
-index e5f147f63e..87c1b5c28f 100644
+index cb37394..f2289a0 100644
 --- a/cmake/Deploy.cmake
 +++ b/cmake/Deploy.cmake
-@@ -1,6 +1,6 @@
+@@ -1,45 +1,66 @@
  if(APPLE OR (WIN32 AND NOT STATIC))
      add_custom_target(deploy)
 -    get_target_property(_qmake_executable Qt5::qmake IMPORTED_LOCATION)
@@ -1630,10 +879,13 @@ index e5f147f63e..87c1b5c28f 100644
      get_filename_component(_qt_bin_dir "${_qmake_executable}" DIRECTORY)
  
      if(APPLE AND NOT IOS)
-@@ -11,21 +11,6 @@ if(APPLE OR (WIN32 AND NOT STATIC))
-                            COMMENT "Running macdeployqt..."
-         )
- 
+         find_program(MACDEPLOYQT_EXECUTABLE macdeployqt HINTS "${_qt_bin_dir}")
+-        add_custom_command(TARGET deploy
+-                           POST_BUILD
+-                           COMMAND "${MACDEPLOYQT_EXECUTABLE}" "$<TARGET_FILE_DIR:monero-wallet-gui>/../.." -always-overwrite -qmldir="${CMAKE_SOURCE_DIR}"
+-                           COMMENT "Running macdeployqt..."
+-        )
+-
 -        # workaround for a Qt bug that requires manually adding libqsvg.dylib to bundle
 -        find_file(_qt_svg_dylib "libqsvg.dylib" PATHS "${CMAKE_PREFIX_PATH}/plugins/imageformats" NO_DEFAULT_PATH)
 -        if(_qt_svg_dylib)
@@ -1649,66 +901,57 @@ index e5f147f63e..87c1b5c28f 100644
 -            )
 -        endif()
 -
-         # Copy Boost dylibs that macdeployqt doesn't pick up
+-        # Copy Boost dylibs that macdeployqt doesn't pick up
++        # Help macdeployqt resolve transitive @rpath dependencies.
          find_package(Boost QUIET COMPONENTS atomic container date_time)
-         set(_boost_extras Boost::atomic Boost::container Boost::date_time)
-@@ -40,6 +25,71 @@ if(APPLE OR (WIN32 AND NOT STATIC))
+-        set(_boost_extras Boost::atomic Boost::container Boost::date_time)
+-        foreach(_tgt IN LISTS _boost_extras)
++        find_package(Protobuf QUIET)
++        set(_macdeployqt_library_options)
++        foreach(_tgt Boost::atomic Boost::container Boost::date_time protobuf::libprotobuf)
++            if(TARGET ${_tgt})
++                list(APPEND _macdeployqt_library_options
++                    "-libpath=$<TARGET_FILE_DIR:${_tgt}>"
++                )
++            endif()
++        endforeach()
++
++        # macdeployqt skips Boost's @loader_path dependencies. Copy them first.
++        foreach(_tgt Boost::atomic Boost::container Boost::date_time)
+             if(TARGET ${_tgt})
+                 add_custom_command(TARGET deploy POST_BUILD
+-                                   COMMAND ${CMAKE_COMMAND} -E copy
+-                                   "$<TARGET_FILE:${_tgt}>"
+-                                   "$<TARGET_FILE_DIR:monero-wallet-gui>/../Frameworks/"
+-                                   COMMENT "Copying $<TARGET_FILE_NAME:${_tgt}>"
++                    COMMAND ${CMAKE_COMMAND} -E make_directory
++                        "$<TARGET_FILE_DIR:monero-wallet-gui>/../Frameworks"
++                    COMMAND ${CMAKE_COMMAND} -E copy
++                        "$<TARGET_FILE:${_tgt}>"
++                        "$<TARGET_FILE_DIR:monero-wallet-gui>/../Frameworks/"
++                    VERBATIM
++                    COMMENT "Copying $<TARGET_FILE_NAME:${_tgt}>"
+                 )
              endif()
          endforeach()
  
-+        # Copy Abseil runtime libraries used by Protobuf's utf8_range libraries.
-+        # Homebrew's libutf8_validity.dylib links against libabsl_*.dylib, and
-+        # macdeployqt does not deploy these because the utf8_range libraries are copied manually.
-+        find_package(Protobuf QUIET)
-+
-+        if(TARGET protobuf::libprotobuf)
-+            get_target_property(_protobuf_dylib protobuf::libprotobuf IMPORTED_LOCATION)
-+
-+            if(_protobuf_dylib)
-+                get_filename_component(_protobuf_lib_dir "${_protobuf_dylib}" DIRECTORY)
-+
-+                file(GLOB _protobuf_utf8_dylibs
-+                    "${_protobuf_lib_dir}/libutf8_*.dylib"
-+                )
-+
-+                foreach(_dylib IN LISTS _protobuf_utf8_dylibs)
-+                    add_custom_command(TARGET deploy POST_BUILD
-+                        COMMAND ${CMAKE_COMMAND} -E copy
-+                        "${_dylib}"
-+                        "$<TARGET_FILE_DIR:monero-wallet-gui>/../Frameworks/"
-+                        COMMENT "Copying ${_dylib}"
-+                    )
-+                endforeach()
-+
-+                find_file(_abseil_strings_dylib
-+                    NAMES libabsl_strings.dylib
-+                    PATHS
-+                    /opt/homebrew/opt/abseil/lib
-+                    /usr/local/opt/abseil/lib
-+                    "${_protobuf_lib_dir}"
-+                    NO_DEFAULT_PATH
-+                )
-+
-+                if(_abseil_strings_dylib)
-+                    get_filename_component(_abseil_lib_dir "${_abseil_strings_dylib}" DIRECTORY)
-+
-+                    file(GLOB _protobuf_abseil_dylibs
-+                        "${_abseil_lib_dir}/libabsl_*.dylib"
-+                    )
-+
-+                    foreach(_dylib IN LISTS _protobuf_abseil_dylibs)
-+                        add_custom_command(TARGET deploy POST_BUILD
-+                            COMMAND ${CMAKE_COMMAND} -E copy
-+                            "${_dylib}"
-+                            "$<TARGET_FILE_DIR:monero-wallet-gui>/../Frameworks/"
-+                            COMMENT "Copying ${_dylib}"
-+                        )
-+                    endforeach()
-+                else()
-+                    message(WARNING "Abseil dylibs not found; libutf8_validity may still reference Homebrew")
-+                endif()
-+            endif()
++        find_library(_abseil_strings_dylib
++            NAMES absl_strings
++            HINTS /opt/homebrew/opt/abseil/lib /usr/local/opt/abseil/lib
++        )
++        if(_abseil_strings_dylib)
++            get_filename_component(_abseil_lib_dir "${_abseil_strings_dylib}" DIRECTORY)
++            list(APPEND _macdeployqt_library_options "-libpath=${_abseil_lib_dir}")
 +        endif()
++
++        add_custom_command(TARGET deploy
++            POST_BUILD
++            COMMAND "${MACDEPLOYQT_EXECUTABLE}" "$<TARGET_FILE_DIR:monero-wallet-gui>/../.."
++                -always-overwrite "-qmldir=${CMAKE_SOURCE_DIR}" ${_macdeployqt_library_options}
++            COMMAND_EXPAND_LISTS
++            VERBATIM
++            COMMENT "Running macdeployqt..."
++        )
 +
 +        # Remove Homebrew rpaths from the executable.
 +        # These can make the app load local Homebrew libraries instead of bundled libraries.
@@ -1724,7 +967,7 @@ index e5f147f63e..87c1b5c28f 100644
          # Apple Silicon requires all binaries to be codesigned
          find_program(CODESIGN_EXECUTABLE NAMES codesign)
          if(CODESIGN_EXECUTABLE)
-@@ -53,11 +103,22 @@ if(APPLE OR (WIN32 AND NOT STATIC))
+@@ -53,11 +74,22 @@ if(APPLE OR (WIN32 AND NOT STATIC))
      elseif(WIN32)
          find_program(QMAKE_EXECUTABLE qmake HINTS "${_qt_bin_dir}")
          find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${_qt_bin_dir}")
@@ -1750,7 +993,7 @@ index e5f147f63e..87c1b5c28f 100644
                             COMMENT "Running windeployqt..."
          )
          set(WIN_DEPLOY_DLLS
-@@ -74,14 +135,11 @@ if(APPLE OR (WIN32 AND NOT STATIC))
+@@ -74,14 +106,11 @@ if(APPLE OR (WIN32 AND NOT STATIC))
              zlib1.dll
              libzstd.dll
              libwinpthread-1.dll
@@ -1766,7 +1009,7 @@ index e5f147f63e..87c1b5c28f 100644
              libintl-8.dll
              libiconv-2.dll
 diff --git a/components/AdvancedOptionsItem.qml b/components/AdvancedOptionsItem.qml
-index d43944e8ad..1b6976c259 100644
+index d43944e..1b6976c 100644
 --- a/components/AdvancedOptionsItem.qml
 +++ b/components/AdvancedOptionsItem.qml
 @@ -1,5 +1,5 @@
@@ -1778,7 +1021,7 @@ index d43944e8ad..1b6976c259 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/CheckBox.qml b/components/CheckBox.qml
-index d0615e0f10..aa2534f189 100644
+index d0615e0..aa2534f 100644
 --- a/components/CheckBox.qml
 +++ b/components/CheckBox.qml
 @@ -26,9 +26,10 @@
@@ -1807,7 +1050,7 @@ index d0615e0f10..aa2534f189 100644
      function toggle(){
          if (checkBox.toggleOnClick) {
 diff --git a/components/CheckBox2.qml b/components/CheckBox2.qml
-index 3764b99fa3..e64b9be7bf 100644
+index 3764b99..e64b9be 100644
 --- a/components/CheckBox2.qml
 +++ b/components/CheckBox2.qml
 @@ -26,10 +26,10 @@
@@ -1826,7 +1069,7 @@ index 3764b99fa3..e64b9be7bf 100644
  import "." 1.0
  import "." as MoneroComponents
 diff --git a/components/ContextMenu.qml b/components/ContextMenu.qml
-index efbd38ab07..c7e9100dbb 100644
+index efbd38a..c7e9100 100644
 --- a/components/ContextMenu.qml
 +++ b/components/ContextMenu.qml
 @@ -1,7 +1,6 @@
@@ -1849,7 +1092,7 @@ index efbd38ab07..c7e9100dbb 100644
              root.parent.persistentSelection = true;
              contextMenu.open()
 diff --git a/components/ContextMenuItem.qml b/components/ContextMenuItem.qml
-index c4e0f39512..0b74931302 100644
+index c4e0f39..0b74931 100644
 --- a/components/ContextMenuItem.qml
 +++ b/components/ContextMenuItem.qml
 @@ -1,8 +1,9 @@
@@ -1867,7 +1110,7 @@ index c4e0f39512..0b74931302 100644
  
  MenuItem {
 diff --git a/components/DaemonManagerDialog.qml b/components/DaemonManagerDialog.qml
-index 89e59f8978..f9804b8f43 100644
+index 89e59f8..f9804b8 100644
 --- a/components/DaemonManagerDialog.qml
 +++ b/components/DaemonManagerDialog.qml
 @@ -26,12 +26,9 @@
@@ -1887,7 +1130,7 @@ index 89e59f8978..f9804b8f43 100644
  
  import "../components" as MoneroComponents
 diff --git a/components/DatePicker.qml b/components/DatePicker.qml
-index a9eba5f4cc..214aaa26bc 100644
+index b3d3cef..5eee497 100644
 --- a/components/DatePicker.qml
 +++ b/components/DatePicker.qml
 @@ -26,13 +26,11 @@
@@ -1918,7 +1161,7 @@ index a9eba5f4cc..214aaa26bc 100644
  
      height: 50
  
-@@ -246,10 +244,10 @@ Item {
+@@ -246,11 +244,11 @@ Item {
          }
      }
  
@@ -1926,12 +1169,13 @@ index a9eba5f4cc..214aaa26bc 100644
 +    Controls.Popup {
          id: popup
          padding: 0
+         focus: true
 -        closePolicy: QtQuickControls2.Popup.CloseOnEscape | QtQuickControls2.Popup.CloseOnPressOutsideParent
 +        closePolicy: Controls.Popup.CloseOnEscape | Controls.Popup.CloseOnPressOutsideParent
          onOpened: {
              calendar.visibleMonth = currentDate.getMonth();
              calendar.visibleYear = currentDate.getFullYear();
-@@ -290,7 +288,7 @@ Item {
+@@ -291,7 +289,7 @@ Item {
                  height: 1
              }
  
@@ -1940,7 +1184,7 @@ index a9eba5f4cc..214aaa26bc 100644
                  id: calendar
                  anchors.left: parent.left
                  anchors.right: parent.right
-@@ -298,166 +296,11 @@ Item {
+@@ -299,166 +297,11 @@ Item {
                  anchors.margins: 1
                  anchors.bottomMargin: 10
                  height: 220
@@ -1972,6 +1216,7 @@ index a9eba5f4cc..214aaa26bc 100644
 -                                if(dayArea.pressed || styleData.visibleMonth) return true;
 -                                return false;
 -                            }
+-                            font.underline: styleData.date.toDateString() === (new Date()).toDateString()
 -                            text: styleData.date.getDate()
 -                            themeTransition: false
 -                            color: {
@@ -1989,7 +1234,6 @@ index a9eba5f4cc..214aaa26bc 100644
 -                                  }
 -                              }
 -                              if(!styleData.valid) return "transparent"
--                              if(styleData.date.toDateString() === (new Date()).toDateString()) return "#FFFF00"
 -                              if(!styleData.visibleMonth) return MoneroComponents.Style.lightGreyFontColor
 -                              if(dayArea.pressed) return MoneroComponents.Style.defaultFontColor
 -                              return MoneroComponents.Style.defaultFontColor
@@ -2113,7 +1357,7 @@ index a9eba5f4cc..214aaa26bc 100644
              }
          }
 diff --git a/components/DevicePassphraseDialog.qml b/components/DevicePassphraseDialog.qml
-index 75db398834..ff83b155ae 100644
+index 75db398..ff83b15 100644
 --- a/components/DevicePassphraseDialog.qml
 +++ b/components/DevicePassphraseDialog.qml
 @@ -26,7 +26,7 @@
@@ -2126,7 +1370,7 @@ index 75db398834..ff83b155ae 100644
  
  Item {
 diff --git a/components/Dialog.qml b/components/Dialog.qml
-index 0cd712facd..7788f9cfa7 100644
+index 0cd712f..7788f9c 100644
 --- a/components/Dialog.qml
 +++ b/components/Dialog.qml
 @@ -26,9 +26,9 @@
@@ -2143,7 +1387,7 @@ index 0cd712facd..7788f9cfa7 100644
  import "." as MoneroComponents
  
 diff --git a/components/IconButton.qml b/components/IconButton.qml
-index 334f0da5e0..25d5d03e6f 100644
+index 334f0da..25d5d03 100644
 --- a/components/IconButton.qml
 +++ b/components/IconButton.qml
 @@ -26,7 +26,7 @@
@@ -2164,7 +1408,7 @@ index 334f0da5e0..25d5d03e6f 100644
      }
  }
 diff --git a/components/InlineButton.qml b/components/InlineButton.qml
-index 3fd75538b3..0f95a3b455 100644
+index 3fd7553..0f95a3b 100644
 --- a/components/InlineButton.qml
 +++ b/components/InlineButton.qml
 @@ -26,15 +26,17 @@
@@ -2245,7 +1489,7 @@ index 3fd75538b3..0f95a3b455 100644
      Keys.onReturnPressed: doClick()
  }
 diff --git a/components/Input.qml b/components/Input.qml
-index 3fb83af1ce..4d0bbe4622 100644
+index 3fb83af..4d0bbe4 100644
 --- a/components/Input.qml
 +++ b/components/Input.qml
 @@ -26,8 +26,8 @@
@@ -2260,7 +1504,7 @@ index 3fb83af1ce..4d0bbe4622 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/InputDialog.qml b/components/InputDialog.qml
-index 40e3e4452f..49ea38abcc 100644
+index 40e3e44..49ea38a 100644
 --- a/components/InputDialog.qml
 +++ b/components/InputDialog.qml
 @@ -26,12 +26,9 @@
@@ -2298,7 +1542,7 @@ index 40e3e4452f..49ea38abcc 100644
                      root.close()
                      root.rejected()
 diff --git a/components/InputMulti.qml b/components/InputMulti.qml
-index 6f07dd3aaf..f6f9ed68b3 100644
+index 6f07dd3..f6f9ed6 100644
 --- a/components/InputMulti.qml
 +++ b/components/InputMulti.qml
 @@ -26,8 +26,8 @@
@@ -2331,7 +1575,7 @@ index 6f07dd3aaf..f6f9ed68b3 100644
                  error = false;
                  return;
 diff --git a/components/Label.qml b/components/Label.qml
-index 2277811348..f9fda12878 100644
+index 2277811..f9fda12 100644
 --- a/components/Label.qml
 +++ b/components/Label.qml
 @@ -26,8 +26,8 @@
@@ -2346,7 +1590,7 @@ index 2277811348..f9fda12878 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/LabelButton.qml b/components/LabelButton.qml
-index b7a4065174..abc1af3fb5 100644
+index b7a4065..abc1af3 100644
 --- a/components/LabelButton.qml
 +++ b/components/LabelButton.qml
 @@ -26,8 +26,8 @@
@@ -2361,7 +1605,7 @@ index b7a4065174..abc1af3fb5 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/LabelSubheader.qml b/components/LabelSubheader.qml
-index a7432c5ad6..cf142923ae 100644
+index a7432c5..cf14292 100644
 --- a/components/LabelSubheader.qml
 +++ b/components/LabelSubheader.qml
 @@ -26,7 +26,7 @@
@@ -2374,7 +1618,7 @@ index a7432c5ad6..cf142923ae 100644
  import "../components" as MoneroComponents
  import "../components/effects/" as MoneroEffects
 diff --git a/components/LanguageButton.qml b/components/LanguageButton.qml
-index aa33ea854d..a57ded940f 100644
+index aa33ea8..a57ded9 100644
 --- a/components/LanguageButton.qml
 +++ b/components/LanguageButton.qml
 @@ -26,10 +26,11 @@
@@ -2393,7 +1637,7 @@ index aa33ea854d..a57ded940f 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/LanguageSidebar.qml b/components/LanguageSidebar.qml
-index 20712a9125..3b440860ee 100644
+index 20712a9..3b44086 100644
 --- a/components/LanguageSidebar.qml
 +++ b/components/LanguageSidebar.qml
 @@ -28,10 +28,10 @@
@@ -2436,7 +1680,7 @@ index 20712a9125..3b440860ee 100644
      }
  
 diff --git a/components/LineEdit.qml b/components/LineEdit.qml
-index 0274103d0f..22b3673829 100644
+index 0274103..22b3673 100644
 --- a/components/LineEdit.qml
 +++ b/components/LineEdit.qml
 @@ -26,10 +26,10 @@
@@ -2455,7 +1699,7 @@ index 0274103d0f..22b3673829 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/LineEditMulti.qml b/components/LineEditMulti.qml
-index d937b6ddd3..68f064f345 100644
+index d937b6d..68f064f 100644
 --- a/components/LineEditMulti.qml
 +++ b/components/LineEditMulti.qml
 @@ -26,8 +26,8 @@
@@ -2470,7 +1714,7 @@ index d937b6ddd3..68f064f345 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/MenuBar.qml b/components/MenuBar.qml
-index e605f01ed9..769d65ae2f 100644
+index e605f01..769d65a 100644
 --- a/components/MenuBar.qml
 +++ b/components/MenuBar.qml
 @@ -26,7 +26,7 @@
@@ -2483,7 +1727,7 @@ index e605f01ed9..769d65ae2f 100644
  
  PlatformLabs.MenuBar {
 diff --git a/components/MenuButton.qml b/components/MenuButton.qml
-index 5f6381f39c..b39bd3de96 100644
+index 5f6381f..b39bd3d 100644
 --- a/components/MenuButton.qml
 +++ b/components/MenuButton.qml
 @@ -26,8 +26,7 @@
@@ -2531,7 +1775,7 @@ index 5f6381f39c..b39bd3de96 100644
          color: MoneroComponents.Style.menuButtonFallbackBackgroundColor
          opacity: button.checked ? 1 : 0.3
 diff --git a/components/MenuButtonDivider.qml b/components/MenuButtonDivider.qml
-index 50d7c0f499..7b3de5bc23 100644
+index 50d7c0f..7b3de5b 100644
 --- a/components/MenuButtonDivider.qml
 +++ b/components/MenuButtonDivider.qml
 @@ -1,4 +1,4 @@
@@ -2542,10 +1786,10 @@ index 50d7c0f499..7b3de5bc23 100644
  import "effects/" as MoneroEffects
 diff --git a/components/MoneroCalendar.qml b/components/MoneroCalendar.qml
 new file mode 100644
-index 0000000000..b432f0b6d5
+index 0000000..82c1166
 --- /dev/null
 +++ b/components/MoneroCalendar.qml
-@@ -0,0 +1,194 @@
+@@ -0,0 +1,193 @@
 +// Copyright (c) 2026, The Monero Project
 +//
 +// All rights reserved.
@@ -2708,9 +1952,8 @@ index 0000000000..b432f0b6d5
 +                        font.family: MoneroComponents.Style.fontMonoRegular.name
 +                        font.pixelSize: model.month === root.visibleMonth ? 14 : 12
 +                        font.bold: model.month === root.visibleMonth
++                        font.underline: model.today
 +                        color: {
-+                            if (model.today)
-+                                return "#FFFF00"
 +                            if (model.month !== root.visibleMonth)
 +                                return MoneroComponents.Style.lightGreyFontColor
 +                            return MoneroComponents.Style.defaultFontColor
@@ -2741,7 +1984,7 @@ index 0000000000..b432f0b6d5
 +    }
 +}
 diff --git a/components/Navbar.qml b/components/Navbar.qml
-index 3383d5604a..be3dba2069 100644
+index 3383d56..be3dba2 100644
 --- a/components/Navbar.qml
 +++ b/components/Navbar.qml
 @@ -26,8 +26,8 @@
@@ -2756,7 +1999,7 @@ index 3383d5604a..be3dba2069 100644
  
  Rectangle {
 diff --git a/components/NavbarItem.qml b/components/NavbarItem.qml
-index b1a562393f..937dfe3097 100644
+index b1a5623..937dfe3 100644
 --- a/components/NavbarItem.qml
 +++ b/components/NavbarItem.qml
 @@ -26,7 +26,7 @@
@@ -2769,7 +2012,7 @@ index b1a562393f..937dfe3097 100644
  QtObject {
      property bool active: false
 diff --git a/components/NetworkStatusItem.qml b/components/NetworkStatusItem.qml
-index c22a4b2d8c..87eae34696 100644
+index c22a4b2..87eae34 100644
 --- a/components/NetworkStatusItem.qml
 +++ b/components/NetworkStatusItem.qml
 @@ -26,10 +26,11 @@
@@ -2788,7 +2031,7 @@ index c22a4b2d8c..87eae34696 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/PasswordDialog.qml b/components/PasswordDialog.qml
-index 90e6b00e63..3816d6b93b 100644
+index 90e6b00..3816d6b 100644
 --- a/components/PasswordDialog.qml
 +++ b/components/PasswordDialog.qml
 @@ -26,17 +26,11 @@
@@ -2813,7 +2056,7 @@ index 90e6b00e63..3816d6b93b 100644
  FocusScope {
      id: root
 diff --git a/components/ProcessingSplash.qml b/components/ProcessingSplash.qml
-index 469cc1fad8..309b40c2b1 100644
+index 469cc1f..309b40c 100644
 --- a/components/ProcessingSplash.qml
 +++ b/components/ProcessingSplash.qml
 @@ -26,11 +26,10 @@
@@ -2870,7 +2113,7 @@ index 469cc1fad8..309b40c2b1 100644
                  }
              }
 diff --git a/components/ProgressBar.qml b/components/ProgressBar.qml
-index 7600d68344..b31b52c9b8 100644
+index 7600d68..b31b52c 100644
 --- a/components/ProgressBar.qml
 +++ b/components/ProgressBar.qml
 @@ -26,7 +26,7 @@
@@ -2883,7 +2126,7 @@ index 7600d68344..b31b52c9b8 100644
  
  import "../components" as MoneroComponents
 diff --git a/components/QRCodeScanner.qml b/components/QRCodeScanner.qml
-index 7479c75f6a..23150c0923 100644
+index d897e78..48df11a 100644
 --- a/components/QRCodeScanner.qml
 +++ b/components/QRCodeScanner.qml
 @@ -26,9 +26,10 @@
@@ -2900,17 +2143,35 @@ index 7479c75f6a..23150c0923 100644
  import moneroComponents.QRCodeScanner 1.0
  
  Rectangle {
-@@ -45,17 +46,56 @@ Rectangle {
-     state: "Stopped"
+@@ -46,6 +47,7 @@ Rectangle {
  
      signal qrcode_decoded(string address, string payment_id, string amount, string tx_description, string recipient_name, var extra_parameters)
+     property bool walletRestoreMode: false
 +    property bool sessionConfigured: false
-+
+ 
+     function parseWalletRestoreUri(data) {
+         var prefix = ""
+@@ -81,17 +83,62 @@ Rectangle {
+         return { "address": address, "extra_parameters": params }
+     }
+ 
 +    function showDecodeError(error, warning) {
 +        if (!warning)
 +            root.state = "Stopped"
 +        messageDialog.text = error
 +        messageDialog.visible = true
++    }
++
++    function startCapture() {
++        if (root.state !== "Capture")
++            return
++        if (cameraPermission.status === Qt.PermissionStatus.Undetermined) {
++            cameraPermission.request()
++        } else if (cameraPermission.status === Qt.PermissionStatus.Denied) {
++            showDecodeError(qsTr("Camera permission was denied.") + translationManager.emptyString, false)
++        } else {
++            startCamera()
++        }
 +    }
 +
 +    function startCamera() {
@@ -2943,43 +2204,42 @@ index 7479c75f6a..23150c0923 100644
 +                root.state = "Stopped"
 +        }
 +    }
- 
++
      states: [
          State {
              name: "Capture"
              StateChangeScript {
-                 script: {
+-                script: {
 -		    root.visible = true
 -                    camera.captureMode = Camera.CaptureStillImage
 -                    camera.cameraState = Camera.ActiveState
 -                    camera.start()
 -                    finder.enabled = true
-+                    if (cameraPermission.status !== Qt.PermissionStatus.Granted) {
-+                        cameraPermission.request()
-+                        return
-+                    }
-+                    startCamera()
-                 }
+-                }
++                // Finish entering Capture before an error can return to Stopped.
++                script: Qt.callLater(root.startCapture)
              }
          },
-@@ -66,7 +106,6 @@ Rectangle {
+         State {
+@@ -101,7 +148,6 @@ Rectangle {
                      camera.stop()
  		    root.visible = false
                      finder.enabled = false
 -                    camera.cameraState = Camera.UnloadedState
+                     root.walletRestoreMode = false
                  }
              }
-         }
-@@ -75,17 +114,32 @@ Rectangle {
+@@ -111,23 +157,38 @@ Rectangle {
      Camera {
          id: camera
          objectName: "qrCameraQML"
 -        captureMode: Camera.CaptureStillImage
 -        cameraState: Camera.UnloadedState
-+        cameraDevice: mediaDevices.defaultVideoInput
- 
+-
 -        focus {
 -            focusMode: Camera.FocusContinuous
++        cameraDevice: mediaDevices.defaultVideoInput
++
 +        onActiveChanged: {
 +            if (camera.active && root.state === "Capture") {
 +                root.visible = true
@@ -3005,10 +2265,17 @@ index 7479c75f6a..23150c0923 100644
          objectName: "QrFinder"
 -        onDecoded : {
 +        onDecoded : (data) => {
-             const parsed = walletManager.parse_uri_to_object(data);
-             if (!parsed.error) {
-                 root.qrcode_decoded(parsed.address, parsed.payment_id, parsed.amount, parsed.tx_description, parsed.recipient_name, parsed.extra_parameters);
-@@ -94,24 +148,17 @@ Rectangle {
+             var walletRestore = null
+             try {
+                 if (root.walletRestoreMode)
+                     walletRestore = root.parseWalletRestoreUri(data)
+             } catch (error) {
+-                finder.notifyError(qsTr("Invalid wallet restore QR code"), false)
++                root.showDecodeError(qsTr("Invalid wallet restore QR code"), false)
+                 return
+             }
+             if (walletRestore !== null) {
+@@ -143,24 +204,17 @@ Rectangle {
                  root.qrcode_decoded(data, "", "", "", "", null);
                  root.state = "Stopped";
              } else {
@@ -3037,7 +2304,7 @@ index 7479c75f6a..23150c0923 100644
  
          x: 0
          y: 0
-@@ -119,16 +166,9 @@ Rectangle {
+@@ -168,16 +222,9 @@ Rectangle {
          width: parent.width
          height: parent.height
  
@@ -3054,7 +2321,7 @@ index 7479c75f6a..23150c0923 100644
              onDoubleClicked: {
                  root.state = "Stopped"
              }
-@@ -137,16 +177,26 @@ Rectangle {
+@@ -186,16 +233,20 @@ Rectangle {
  
      MessageDialog {
          id: messageDialog
@@ -3072,13 +2339,7 @@ index 7479c75f6a..23150c0923 100644
 +    Connections {
 +        target: cameraPermission
 +        function onStatusChanged() {
-+            if (cameraPermission.status === Qt.PermissionStatus.Granted && root.state === "Capture") {
-+                startCamera()
-+            } else if (cameraPermission.status === Qt.PermissionStatus.Denied && root.state === "Capture") {
-+                root.state = "Stopped"
-+                messageDialog.text = qsTr("Camera permission was denied.") + translationManager.emptyString
-+                messageDialog.visible = true
-+            }
++            root.startCapture()
          }
      }
 +
@@ -3087,7 +2348,7 @@ index 7479c75f6a..23150c0923 100644
 +    }
  }
 diff --git a/components/RadioButton.qml b/components/RadioButton.qml
-index 465477bc44..c5512de0fb 100644
+index 465477b..c5512de 100644
 --- a/components/RadioButton.qml
 +++ b/components/RadioButton.qml
 @@ -26,8 +26,8 @@
@@ -3102,7 +2363,7 @@ index 465477bc44..c5512de0fb 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/RemoteNodeDialog.qml b/components/RemoteNodeDialog.qml
-index 015f122dd3..5bab92e800 100644
+index 015f122..5bab92e 100644
 --- a/components/RemoteNodeDialog.qml
 +++ b/components/RemoteNodeDialog.qml
 @@ -26,9 +26,8 @@
@@ -3118,7 +2379,7 @@ index 015f122dd3..5bab92e800 100644
  import "." as MoneroComponents
  
 diff --git a/components/RemoteNodeEdit.qml b/components/RemoteNodeEdit.qml
-index e6ce47f270..cb311b63b0 100644
+index e6ce47f..cb311b6 100644
 --- a/components/RemoteNodeEdit.qml
 +++ b/components/RemoteNodeEdit.qml
 @@ -26,12 +26,9 @@
@@ -3137,7 +2398,7 @@ index e6ce47f270..cb311b63b0 100644
  
  GridLayout {
 diff --git a/components/RemoteNodeList.qml b/components/RemoteNodeList.qml
-index f1779e0cfe..73f5c2b6ff 100644
+index f1779e0..73f5c2b 100644
 --- a/components/RemoteNodeList.qml
 +++ b/components/RemoteNodeList.qml
 @@ -26,10 +26,11 @@
@@ -3176,7 +2437,7 @@ index f1779e0cfe..73f5c2b6ff 100644
                          visible: remoteNodesModel.count > 1
                          tooltip: qsTr("Remove remote node") + translationManager.emptyString
 diff --git a/components/SettingsListItem.qml b/components/SettingsListItem.qml
-index 7c778704e6..f87b836b82 100644
+index 7c77870..f87b836 100644
 --- a/components/SettingsListItem.qml
 +++ b/components/SettingsListItem.qml
 @@ -1,6 +1,7 @@
@@ -3199,7 +2460,7 @@ index 7c778704e6..f87b836b82 100644
  
      Layout.fillWidth: true
 diff --git a/components/Slider.qml b/components/Slider.qml
-index df3b3cb39a..76ff02a70a 100644
+index df3b3cb..76ff02a 100644
 --- a/components/Slider.qml
 +++ b/components/Slider.qml
 @@ -1,6 +1,6 @@
@@ -3213,7 +2474,7 @@ index df3b3cb39a..76ff02a70a 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/StandardButton.qml b/components/StandardButton.qml
-index 0df4419458..d44f846a4b 100644
+index 0df4419..d44f846 100644
 --- a/components/StandardButton.qml
 +++ b/components/StandardButton.qml
 @@ -26,10 +26,11 @@
@@ -3240,7 +2501,7 @@ index 0df4419458..d44f846a4b 100644
      Keys.onReturnPressed: doClick()
  }
 diff --git a/components/StandardDialog.qml b/components/StandardDialog.qml
-index 6f515f5180..d84e007cf7 100644
+index 6f515f5..d84e007 100644
 --- a/components/StandardDialog.qml
 +++ b/components/StandardDialog.qml
 @@ -26,12 +26,9 @@
@@ -3286,15 +2547,16 @@ index 6f515f5180..d84e007cf7 100644
                      MouseArea {
                          anchors.fill: parent
 diff --git a/components/StandardDropdown.qml b/components/StandardDropdown.qml
-index f7bf831bbf..3a91ca0e27 100644
+index 0b8c34d..17695b2 100644
 --- a/components/StandardDropdown.qml
 +++ b/components/StandardDropdown.qml
-@@ -26,11 +26,11 @@
+@@ -26,12 +26,11 @@
  // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
  // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  
 -import QtQuick 2.9
 -import QtQuick.Controls 2.2
+-import QtQuick.Window 2.2
 -import QtGraphicalEffects 1.0
 -import FontAwesome 1.0
 -import QtQuick.Layouts 1.1
@@ -3307,7 +2569,7 @@ index f7bf831bbf..3a91ca0e27 100644
  import "../components" as MoneroComponents
  import "../components/effects/" as MoneroEffects
 diff --git a/components/Style.qml b/components/Style.qml
-index 5a833f8479..e9610a5d83 100644
+index 5a833f8..e9610a5 100644
 --- a/components/Style.qml
 +++ b/components/Style.qml
 @@ -1,6 +1,6 @@
@@ -3319,7 +2581,7 @@ index 5a833f8479..e9610a5d83 100644
  QtObject {
      property bool blackTheme: true
 diff --git a/components/SuccessfulTxDialog.qml b/components/SuccessfulTxDialog.qml
-index bd59b7ef77..7d627334e5 100644
+index bd59b7e..7d62733 100644
 --- a/components/SuccessfulTxDialog.qml
 +++ b/components/SuccessfulTxDialog.qml
 @@ -26,9 +26,9 @@
@@ -3374,7 +2636,7 @@ index bd59b7ef77..7d627334e5 100644
              }
  
 diff --git a/components/TextBlock.qml b/components/TextBlock.qml
-index 9d1d0cf43f..9c263b8139 100644
+index 9d1d0cf..9c263b8 100644
 --- a/components/TextBlock.qml
 +++ b/components/TextBlock.qml
 @@ -1,4 +1,4 @@
@@ -3384,7 +2646,7 @@ index 9d1d0cf43f..9c263b8139 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/TextPlain.qml b/components/TextPlain.qml
-index ed6b7977bf..252f2481b9 100644
+index ed6b797..252f248 100644
 --- a/components/TextPlain.qml
 +++ b/components/TextPlain.qml
 @@ -1,4 +1,4 @@
@@ -3394,7 +2656,7 @@ index ed6b7977bf..252f2481b9 100644
  import "." as MoneroComponents
  import "effects/" as MoneroEffects
 diff --git a/components/TextPlainArea.qml b/components/TextPlainArea.qml
-index 648662b274..f972510302 100644
+index 648662b..f972510 100644
 --- a/components/TextPlainArea.qml
 +++ b/components/TextPlainArea.qml
 @@ -1,5 +1,5 @@
@@ -3406,7 +2668,7 @@ index 648662b274..f972510302 100644
  import "." as MoneroComponents
  
 diff --git a/components/TipItem.qml b/components/TipItem.qml
-index a6223b488f..f26136e57b 100644
+index a6223b4..f26136e 100644
 --- a/components/TipItem.qml
 +++ b/components/TipItem.qml
 @@ -26,8 +26,8 @@
@@ -3421,7 +2683,7 @@ index a6223b488f..f26136e57b 100644
  import "../components" as MoneroComponents
  
 diff --git a/components/TitleBar.qml b/components/TitleBar.qml
-index 978f72c27a..a9110e32e0 100644
+index 978f72c..a9110e3 100644
 --- a/components/TitleBar.qml
 +++ b/components/TitleBar.qml
 @@ -26,12 +26,13 @@
@@ -3489,7 +2751,7 @@ index 978f72c27a..a9110e32e0 100644
      }
  }
 diff --git a/components/Tooltip.qml b/components/Tooltip.qml
-index 8903cb536a..a50f44bdcc 100644
+index 8903cb5..a50f44b 100644
 --- a/components/Tooltip.qml
 +++ b/components/Tooltip.qml
 @@ -26,11 +26,12 @@
@@ -3510,7 +2772,7 @@ index 8903cb536a..a50f44bdcc 100644
  
  Rectangle {
 diff --git a/components/TxConfirmationDialog.qml b/components/TxConfirmationDialog.qml
-index 51da022f72..79817440cb 100644
+index 51da022..7981744 100644
 --- a/components/TxConfirmationDialog.qml
 +++ b/components/TxConfirmationDialog.qml
 @@ -26,14 +26,14 @@
@@ -3561,7 +2823,7 @@ index 51da022f72..79817440cb 100644
                      running: !bottomTextAnimation.running
                      scale: .5
 diff --git a/components/UpdateDialog.qml b/components/UpdateDialog.qml
-index c3710cf7b4..c5386d322d 100644
+index c3710cf..c5386d3 100644
 --- a/components/UpdateDialog.qml
 +++ b/components/UpdateDialog.qml
 @@ -26,9 +26,9 @@
@@ -3578,7 +2840,7 @@ index c3710cf7b4..c5386d322d 100644
  import moneroComponents.Downloader 1.0
  
 diff --git a/components/WarningBox.qml b/components/WarningBox.qml
-index 62f6912a39..d88c31da44 100644
+index 62f6912..d88c31d 100644
 --- a/components/WarningBox.qml
 +++ b/components/WarningBox.qml
 @@ -1,6 +1,6 @@
@@ -3592,7 +2854,7 @@ index 62f6912a39..d88c31da44 100644
  import "." as MoneroComponents
  
 diff --git a/components/effects/ColorTransition.qml b/components/effects/ColorTransition.qml
-index ebafeb33fb..680c0df163 100644
+index ebafeb3..680c0df 100644
 --- a/components/effects/ColorTransition.qml
 +++ b/components/effects/ColorTransition.qml
 @@ -26,8 +26,7 @@
@@ -3606,7 +2868,7 @@ index ebafeb33fb..680c0df163 100644
  import "../" as MoneroComponents
  
 diff --git a/components/effects/GradientBackground.qml b/components/effects/GradientBackground.qml
-index 608ce8158e..58758b1d97 100644
+index 608ce81..58758b1 100644
 --- a/components/effects/GradientBackground.qml
 +++ b/components/effects/GradientBackground.qml
 @@ -26,8 +26,8 @@
@@ -3697,7 +2959,7 @@ index 608ce8158e..58758b1d97 100644
                      target: gradientStart
                      color: root.whiteColorStart
 diff --git a/components/effects/ImageMask.qml b/components/effects/ImageMask.qml
-index 0ed8eff267..31dfbdd5dd 100644
+index 0ed8eff..31dfbdd 100644
 --- a/components/effects/ImageMask.qml
 +++ b/components/effects/ImageMask.qml
 @@ -26,15 +26,16 @@
@@ -3739,7 +3001,7 @@ index 0ed8eff267..31dfbdd5dd 100644
  
      Text {
 diff --git a/fonts/FontAwesome/FontAwesome.qml b/fonts/FontAwesome/FontAwesome.qml
-index f2cfbab15e..b1403fe611 100644
+index f2cfbab..b1403fe 100644
 --- a/fonts/FontAwesome/FontAwesome.qml
 +++ b/fonts/FontAwesome/FontAwesome.qml
 @@ -1,76 +1,70 @@
@@ -3873,7 +3135,7 @@ index f2cfbab15e..b1403fe611 100644
  }
 diff --git a/fonts/FontAwesome/Object.qml b/fonts/FontAwesome/Object.qml
 deleted file mode 100644
-index 8e4738d5a0..0000000000
+index 8e4738d..0000000
 --- a/fonts/FontAwesome/Object.qml
 +++ /dev/null
 @@ -1,8 +0,0 @@
@@ -3886,7 +3148,7 @@ index 8e4738d5a0..0000000000
 -    property list<QtObject> __children: [QtObject {}]
 -}
 diff --git a/images/right.svg b/images/right.svg
-index 3087e689f2..5c7f95b250 100644
+index 3087e68..5c7f95b 100644
 --- a/images/right.svg
 +++ b/images/right.svg
 @@ -1,3 +1,3 @@
@@ -3894,8 +3156,25 @@ index 3087e689f2..5c7f95b250 100644
 -    <path fill="none" fill-rule="evenodd" stroke="#404040" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M1 1l6 6-6 6" opacity="1"/>
 +    <path fill="none" fill-rule="evenodd" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M1 1l6 6-6 6" opacity="1"/>
  </svg>
+diff --git a/js/Utils.js b/js/Utils.js
+index e7e595d..d84024e 100644
+--- a/js/Utils.js
++++ b/js/Utils.js
+@@ -28,6 +28,12 @@ function isNumeric(n) {
+   return !isNaN(parseFloat(n)) && isFinite(n);
+ }
+ 
++function finishSettingsLoad(settings) {
++    // Qt may save defaults over existing settings when a new setting is added.
++    // Refresh the pending save after all settings have loaded.
++    settings.wallet_pathChanged();
++}
++
+ function showSeedPage() {
+     // Shows `Settings->Seed & keys`. Prompts a password dialog.
+     passwordDialog.onAcceptedCallback = function() {
 diff --git a/main.qml b/main.qml
-index 0345f5d29f..a28f459e23 100644
+index c2f7733..5a0d09f 100644
 --- a/main.qml
 +++ b/main.qml
 @@ -26,15 +26,16 @@
@@ -3932,7 +3211,7 @@ index 0345f5d29f..a28f459e23 100644
      property var currentWallet;
      property bool disconnected: currentWallet ? currentWallet.disconnected : false
      property var transaction;
-@@ -830,7 +831,6 @@ ApplicationWindow {
+@@ -838,7 +839,6 @@ ApplicationWindow {
              middlePanel.advancedView.miningView.update()
              informationPopup.text += qsTr("\n\nExiting p2pool. Please check that port 18083 is available.") + translationManager.emptyString;
          }
@@ -3940,7 +3219,7 @@ index 0345f5d29f..a28f459e23 100644
          informationPopup.onCloseCallback = null
          informationPopup.open();
      }
-@@ -970,8 +970,8 @@ ApplicationWindow {
+@@ -1000,8 +1000,8 @@ ApplicationWindow {
      FileDialog {
          id: saveTxDialog
          title: "Please choose a location"
@@ -3951,13 +3230,13 @@ index 0345f5d29f..a28f459e23 100644
  
          onAccepted: {
              handleTransactionConfirmed()
-@@ -1015,12 +1015,12 @@ ApplicationWindow {
+@@ -1046,12 +1046,12 @@ ApplicationWindow {
          // View only wallet - we save the tx
          if(viewOnly){
              // No file specified - abort
 -            if(!saveTxDialog.fileUrl) {
-+            if(!saveTxDialog.selectedFile) {
-                 currentWallet.disposeTransaction(transaction)
++            if(!saveTxDialog.selectedFile.toString()) {
+                 rejectPendingTransaction()
                  return;
              }
  
@@ -3966,7 +3245,7 @@ index 0345f5d29f..a28f459e23 100644
  
              // Store to file
              transaction.setFilename(path);
-@@ -1035,7 +1035,6 @@ ApplicationWindow {
+@@ -1068,7 +1068,6 @@ ApplicationWindow {
              console.log("Error committing transaction: " + transaction.errorString);
              informationPopup.title = qsTr("Error") + translationManager.emptyString
              informationPopup.text  = qsTr("Couldn't send the money: ") + transaction.errorString
@@ -3974,18 +3253,7 @@ index 0345f5d29f..a28f459e23 100644
              informationPopup.onCloseCallback = null;
              informationPopup.open();
          } else {
-@@ -1092,10 +1091,8 @@ ApplicationWindow {
-         if (result.indexOf("error|") === 0) {
-             var errorString = result.split("|")[1];
-             informationPopup.text = qsTr("Couldn't generate a proof because of the following reason: \n") + errorString + translationManager.emptyString;
--            informationPopup.icon = StandardIcon.Critical;
-         } else {
-             informationPopup.text  = result;
--            informationPopup.icon = StandardIcon.Critical;
-         }
-     }
- 
-@@ -1126,10 +1123,8 @@ ApplicationWindow {
+@@ -1152,10 +1151,8 @@ ApplicationWindow {
              var confirmations = results[4];
  
              informationPopup.title  = qsTr("Payment proof check") + translationManager.emptyString;
@@ -3996,18 +3264,20 @@ index 0345f5d29f..a28f459e23 100644
              } else if (received > 0) {
                  if (in_pool) {
                      informationPopup.text = qsTr("This address received %1 monero, but the transaction is not yet mined").arg(walletManager.displayAmount(received));
-@@ -1145,19 +1140,16 @@ ApplicationWindow {
+@@ -1171,7 +1168,6 @@ ApplicationWindow {
          else if (results.length == 2 && results[0] === "true") {
              var good = results[1] === "true";
-             informationPopup.title = qsTr("Payment proof check") + translationManager.emptyString;
+             informationPopup.title = qsTr("Spend proof check") + translationManager.emptyString;
 -            informationPopup.icon = good ? StandardIcon.Information : StandardIcon.Critical;
-             informationPopup.text = good ? qsTr("Good signature") : qsTr("Bad signature");
-         } 
+             informationPopup.text = good
+                 ? qsTr("The signer has the keys used to spend the funds in transaction %1. This proof does not show who received the funds or how much they received.").arg(txid)
+                 : qsTr("Bad signature");
+@@ -1179,13 +1175,11 @@ ApplicationWindow {
          else if (isReserveProof && results[0] === "true") {
              var good = results[1] === "true";
              informationPopup.title = qsTr("Reserve proof check") + translationManager.emptyString;
 -            informationPopup.icon = good ? StandardIcon.Information : StandardIcon.Critical;
-             informationPopup.text = good ? qsTr("Good signature on %1 total and %2 spent.").arg(results[2]).arg(results[3]) : qsTr("Bad signature");
+             informationPopup.text = good ? qsTr("Good signature on %1 total and %2 spent.").arg(walletManager.displayAmount(results[2])).arg(walletManager.displayAmount(results[3])) : qsTr("Bad signature");
          }
          else {
              informationPopup.title  = qsTr("Error") + translationManager.emptyString;
@@ -4016,7 +3286,7 @@ index 0345f5d29f..a28f459e23 100644
          }
          informationPopup.onCloseCallback = null
          informationPopup.open()
-@@ -1357,7 +1349,7 @@ ApplicationWindow {
+@@ -1399,7 +1393,7 @@ ApplicationWindow {
      function fiatApiUpdateBalance(balance){
          // update balance card
          var bFiat = "?.??"
@@ -4025,7 +3295,16 @@ index 0345f5d29f..a28f459e23 100644
              bFiat = fiatApiConvertToFiat(balance);
          }
          leftPanel.balanceFiatString = bFiat;
-@@ -1403,16 +1395,14 @@ ApplicationWindow {
+@@ -1410,7 +1404,7 @@ ApplicationWindow {
+     }
+ 
+     Component.onCompleted: {
+-        logger.resetLogFilePath(persistentSettings.portable);
++        logger.resetLogFilePath(portableSettings.portable);
+         if (persistentSettings.logLevel == 5)
+             walletManager.setLogCategories(persistentSettings.logCategories)
+         else
+@@ -1445,16 +1439,14 @@ ApplicationWindow {
          mainApp.closing.connect(appWindow.close);
  
          if( appWindow.qrScannerEnabled ){
@@ -4044,13 +3323,7 @@ index 0345f5d29f..a28f459e23 100644
  
          if(!walletsFound()) {
              wizard.wizardState = "wizardLanguage";
-@@ -1420,12 +1420,12 @@
-         } else {
-             wizard.wizardState = "wizardHome";
-             rootItem.state = "normal"
--            logger.resetLogFilePath(persistentSettings.portable);
-+            logger.resetLogFilePath(portableSettings.portable);
-             openWallet("wizard");
+@@ -1466,7 +1458,7 @@ ApplicationWindow {
          }
  
          const desktopEntryEnabled = (typeof builtWithDesktopEntry != "undefined") && builtWithDesktopEntry;
@@ -4059,7 +3332,7 @@ index 0345f5d29f..a28f459e23 100644
              persistentSettings.askDesktopShortcut = false;
  
              if (isTails) {
-@@ -1432,7 +1422,6 @@ ApplicationWindow {
+@@ -1474,7 +1466,6 @@ ApplicationWindow {
              } else if (isLinux) {
                  confirmationDialog.title = qsTr("Desktop entry") + translationManager.emptyString;
                  confirmationDialog.text  = qsTr("Would you like to register Monero GUI Desktop entry?") + translationManager.emptyString;
@@ -4067,7 +3340,7 @@ index 0345f5d29f..a28f459e23 100644
                  confirmationDialog.cancelText = qsTr("No") + translationManager.emptyString;
                  confirmationDialog.okText = qsTr("Yes") + translationManager.emptyString;
                  confirmationDialog.onAcceptedCallback = function() {
-@@ -1446,13 +1435,18 @@ ApplicationWindow {
+@@ -1488,13 +1479,19 @@ ApplicationWindow {
          remoteNodesModel.initialize();
      }
  
@@ -4076,6 +3349,7 @@ index 0345f5d29f..a28f459e23 100644
 -        fileName: {
 +    PortableSettings {
 +        id: portableSettings
++        settings: persistentSettings
 +        unportableFileName: {
              if(isTails && tailsUsePersistence)
                  return homePath + "/Persistent/Monero/monero-core.conf";
@@ -4089,7 +3363,15 @@ index 0345f5d29f..a28f459e23 100644
  
          property bool askDesktopShortcut: isLinux
          property bool askStopLocalNode: true
-@@ -1717,18 +1711,17 @@ ApplicationWindow {
+@@ -1598,6 +1595,7 @@ ApplicationWindow {
+                 fiatPriceProvider = "kraken";
+                 fiatPriceEnabled = false;
+             }
++            Utils.finishSettingsLoad(persistentSettings)
+         }
+     }
+ 
+@@ -1768,18 +1766,17 @@ ApplicationWindow {
      }
  
      // Choose blockchain folder
@@ -4111,7 +3393,7 @@ index 0345f5d29f..a28f459e23 100644
              var validator = daemonManager.validateDataDir(dataDir, estimatedBlockchainSize);
              if(validator.valid) {
                  persistentSettings.blockchainDataDir = dataDir;
-@@ -1744,8 +1737,6 @@ ApplicationWindow {
+@@ -1795,8 +1792,6 @@ ApplicationWindow {
                  if(!validator.lmdbExists)
                      confirmationDialog.text  += qsTr("Note: lmdb folder not found. A new folder will be created.") + "\n\n"
  
@@ -4120,7 +3402,7 @@ index 0345f5d29f..a28f459e23 100644
                  // Continue
                  confirmationDialog.onAcceptedCallback = function() {
                      persistentSettings.blockchainDataDir = dataDir
-@@ -1756,7 +1747,7 @@ ApplicationWindow {
+@@ -1807,7 +1802,7 @@ ApplicationWindow {
                  confirmationDialog.open()
              }
  
@@ -4129,7 +3411,7 @@ index 0345f5d29f..a28f459e23 100644
              delete validator;
          }
      }
-@@ -1781,11 +1772,9 @@ ApplicationWindow {
+@@ -1832,11 +1827,9 @@ ApplicationWindow {
                  appWindow.walletPassword = passwordDialog.password;
                  informationPopup.title = qsTr("Information") + translationManager.emptyString;
                  informationPopup.text  = qsTr("Password changed successfully") + translationManager.emptyString;
@@ -4141,7 +3423,7 @@ index 0345f5d29f..a28f459e23 100644
              }
              informationPopup.onCloseCallback = null;
              informationPopup.open();
-@@ -1941,11 +1930,14 @@ ApplicationWindow {
+@@ -1992,11 +1985,14 @@ ApplicationWindow {
              }
          }
  
@@ -4158,7 +3440,7 @@ index 0345f5d29f..a28f459e23 100644
              visible: passwordDialog.visible || inputDialog.visible || splash.visible || updateDialog.visible ||
                  devicePassphraseDialog.visible || txConfirmationPopup.visible || successfulTxPopup.visible ||
                  remoteNodeDialog.visible
-@@ -2187,7 +2179,6 @@ ApplicationWindow {
+@@ -2238,7 +2234,6 @@ ApplicationWindow {
          // Show confirmation dialog
          confirmationDialog.title = qsTr("Local node is running") + translationManager.emptyString;
          confirmationDialog.text  = qsTr("Do you want to stop local node or keep it running in the background?") + translationManager.emptyString;
@@ -4166,7 +3448,7 @@ index 0345f5d29f..a28f459e23 100644
          confirmationDialog.cancelText = qsTr("Force stop") + translationManager.emptyString;
          confirmationDialog.okText = qsTr("Keep it running") + translationManager.emptyString;
          confirmationDialog.onAcceptedCallback = function() {
-@@ -2199,7 +2190,7 @@ ApplicationWindow {
+@@ -2250,7 +2245,7 @@ ApplicationWindow {
          confirmationDialog.open();
      }
  
@@ -4175,7 +3457,7 @@ index 0345f5d29f..a28f459e23 100644
          close.accepted = false;
          console.log("blocking close event");
          if(isAndroid) {
-@@ -2397,7 +2388,7 @@ ApplicationWindow {
+@@ -2451,7 +2446,7 @@ ApplicationWindow {
          anchors.fill: parent
          anchors.topMargin: titleBar.height
          color: MoneroComponents.Style.blackTheme ? "black" : "white"
@@ -4185,7 +3467,7 @@ index 0345f5d29f..a28f459e23 100644
          MoneroEffects.ColorTransition {
              targetObj: parent
 diff --git a/pages/Account.qml b/pages/Account.qml
-index 9bf0fe9c3d..6319830d57 100644
+index 9bf0fe9..6319830 100644
 --- a/pages/Account.qml
 +++ b/pages/Account.qml
 @@ -26,12 +26,12 @@
@@ -4226,7 +3508,7 @@ index 9bf0fe9c3d..6319830d57 100644
                                  Layout.preferredWidth: 16
                                  Layout.preferredHeight: 21
 diff --git a/pages/AddressBook.qml b/pages/AddressBook.qml
-index 65e315e269..5406ca9997 100644
+index 65e315e..5406ca9 100644
 --- a/pages/AddressBook.qml
 +++ b/pages/AddressBook.qml
 @@ -26,10 +26,12 @@
@@ -4298,7 +3580,7 @@ index 65e315e269..5406ca9997 100644
        confirmationDialog.okText = qsTr("Use address") + translationManager.emptyString
        confirmationDialog.onAcceptedCallback = onAccepted
 diff --git a/pages/Advanced.qml b/pages/Advanced.qml
-index 5cb0d3d8b7..3db983c642 100644
+index 5cb0d3d..3db983c 100644
 --- a/pages/Advanced.qml
 +++ b/pages/Advanced.qml
 @@ -26,10 +26,9 @@
@@ -4358,7 +3640,7 @@ index 5cb0d3d8b7..3db983c642 100644
      }
  
 diff --git a/pages/History.qml b/pages/History.qml
-index 6871405d4c..e8aab8091c 100644
+index fb067c9..2310b69 100644
 --- a/pages/History.qml
 +++ b/pages/History.qml
 @@ -26,17 +26,17 @@
@@ -4384,17 +3666,28 @@ index 6871405d4c..e8aab8091c 100644
  
  import "../components/effects/" as MoneroEffects
  import "../components" as MoneroComponents
-@@ -1560,7 +1560,8 @@ Rectangle {
-             var destinations = _model.data(idx, TransactionHistoryModel.TransactionDestinationsRole);
+@@ -1514,8 +1514,8 @@ Rectangle {
+         root.txOffset = 0;
+         root.txData.sort(function(a, b) {
+             if (root.sortBy === "blockheight") {
+-                var aPending = typeof a.blockheight === "undefined";
+-                var bPending = typeof b.blockheight === "undefined";
++                var aPending = a.blockheight === "";
++                var bPending = b.blockheight === "";
+                 if (aPending !== bPending)
+                     return aPending ? 1 : -1;
+                 if (aPending)
+@@ -1588,7 +1588,8 @@ Rectangle {
+             var destinationAddresses = _model.data(idx, TransactionHistoryModel.TransactionDestinationAddressesRole);
              var time = _model.data(idx, TransactionHistoryModel.TransactionTimeRole);
              var date = _model.data(idx, TransactionHistoryModel.TransactionDateRole);
 -            var blockheight = _model.data(idx, TransactionHistoryModel.TransactionBlockHeightRole);
 +            var blockheightValue = _model.data(idx, TransactionHistoryModel.TransactionBlockHeightRole);
-+            var blockheight = blockheightValue ? blockheightValue.toString() : "";
++            var blockheight = blockheightValue == null ? "" : blockheightValue.toString();
              var confirmations = _model.data(idx, TransactionHistoryModel.TransactionConfirmationsRole);
              var confirmationsRequired = _model.data(idx, TransactionHistoryModel.TransactionConfirmationsRequiredRole);
              var fee = _model.data(idx, TransactionHistoryModel.TransactionFeeRole);
-@@ -1753,15 +1754,14 @@ Rectangle {
+@@ -1805,15 +1806,14 @@ Rectangle {
              + translationManager.emptyString;
      }
  
@@ -4412,7 +3705,7 @@ index 6871405d4c..e8aab8091c 100644
              var written = currentWallet.history.writeCSV(currentWallet.currentSubaddressAccount, dataDir);
  
              if(written !== ""){
-@@ -1769,7 +1769,6 @@ Rectangle {
+@@ -1821,7 +1821,6 @@ Rectangle {
                  var text = qsTr("CSV file written to: %1").arg(written) + "\n\n"
                  text += qsTr("Tip: Use your favorite spreadsheet software to sort on blockheight.") + "\n\n" + translationManager.emptyString;
                  confirmationDialog.text = text;
@@ -4420,7 +3713,7 @@ index 6871405d4c..e8aab8091c 100644
                  confirmationDialog.cancelText = qsTr("Open folder") + translationManager.emptyString;
                  confirmationDialog.onAcceptedCallback = null;
                  confirmationDialog.onRejectedCallback = function() {
-@@ -1779,7 +1778,6 @@ Rectangle {
+@@ -1831,7 +1830,6 @@ Rectangle {
              } else {
                  informationPopup.title = qsTr("Error") + translationManager.emptyString;
                  informationPopup.text = qsTr("Error exporting transaction data.") + "\n\n" + translationManager.emptyString;
@@ -4428,7 +3721,7 @@ index 6871405d4c..e8aab8091c 100644
                  informationPopup.onCloseCallback = null;
                  informationPopup.open();
  
-@@ -1792,7 +1790,7 @@ Rectangle {
+@@ -1844,7 +1842,7 @@ Rectangle {
              }
              catch(err) {}
              finally {
@@ -4438,7 +3731,7 @@ index 6871405d4c..e8aab8091c 100644
          }
      }
 diff --git a/pages/Keys.qml b/pages/Keys.qml
-index 99618d901b..71a8c9a493 100644
+index 0d277cf..cef87e9 100644
 --- a/pages/Keys.qml
 +++ b/pages/Keys.qml
 @@ -26,15 +26,10 @@
@@ -4460,7 +3753,7 @@ index 99618d901b..71a8c9a493 100644
  
  Rectangle {
 diff --git a/pages/Mining.qml b/pages/Mining.qml
-index 85bd4d0a39..f8313439d0 100644
+index 85bd4d0..f831343 100644
 --- a/pages/Mining.qml
 +++ b/pages/Mining.qml
 @@ -26,10 +26,10 @@
@@ -4511,7 +3804,7 @@ index 85bd4d0a39..f8313439d0 100644
          update()
      }
 diff --git a/pages/Receive.qml b/pages/Receive.qml
-index 27071010bc..30b0f5bf5c 100644
+index 2707101..30b0f5b 100644
 --- a/pages/Receive.qml
 +++ b/pages/Receive.qml
 @@ -26,12 +26,12 @@
@@ -4614,7 +3907,7 @@ index 27071010bc..30b0f5bf5c 100644
              }
          }
 diff --git a/pages/SharedRingDB.qml b/pages/SharedRingDB.qml
-index cfe1e2533d..b65850c760 100644
+index cfe1e25..b65850c 100644
 --- a/pages/SharedRingDB.qml
 +++ b/pages/SharedRingDB.qml
 @@ -26,11 +26,10 @@
@@ -4643,7 +3936,7 @@ index cfe1e2533d..b65850c760 100644
  
          MoneroComponents.Label {
 diff --git a/pages/Sign.qml b/pages/Sign.qml
-index 7fcc121944..0bd38ffb48 100644
+index 068780f..b8e5de3 100644
 --- a/pages/Sign.qml
 +++ b/pages/Sign.qml
 @@ -26,11 +26,9 @@
@@ -4670,10 +3963,10 @@ index 7fcc121944..0bd38ffb48 100644
          onAccepted:  {
              if (onCloseCallback) {
                  onCloseCallback()
-@@ -61,12 +59,10 @@ Rectangle {
-         if (result) {
-             signatureVerificationMessage.title = qsTr("Good signature") + translationManager.emptyString
-             signatureVerificationMessage.text  = qsTr("This is a good signature") + translationManager.emptyString
+@@ -72,12 +70,10 @@ Rectangle {
+             if (result.old) {
+                 signatureVerificationMessage.text += "\n\n" + qsTr("This signature uses the old signing algorithm.") + translationManager.emptyString
+             }
 -            signatureVerificationMessage.icon = StandardIcon.Information
          }
          else {
@@ -4683,7 +3976,7 @@ index 7fcc121944..0bd38ffb48 100644
          }
          signatureVerificationMessage.open()
      }
-@@ -401,22 +397,22 @@ Rectangle {
+@@ -412,22 +408,22 @@ Rectangle {
          FileDialog {
              id: signFileDialog
              title: qsTr("Please choose a file to sign") + translationManager.emptyString;
@@ -4711,7 +4004,7 @@ index 7fcc121944..0bd38ffb48 100644
          }
      }
 diff --git a/pages/Transfer.qml b/pages/Transfer.qml
-index a201a4e81a..45ccb5d7dc 100644
+index c3c5aa8..ba16ccc 100644
 --- a/pages/Transfer.qml
 +++ b/pages/Transfer.qml
 @@ -26,16 +26,17 @@
@@ -4795,7 +4088,7 @@ index a201a4e81a..45ccb5d7dc 100644
                  confirmationDialog.onAcceptedCallback = function() {
                      transaction.sign(path+"_signed");
                      transaction.destroy();
-@@ -1066,20 +1063,18 @@ Rectangle {
+@@ -1066,21 +1063,19 @@ Rectangle {
      FileDialog {
          id: submitTxDialog
          title: qsTr("Please choose a file") + translationManager.emptyString
@@ -4804,21 +4097,22 @@ index a201a4e81a..45ccb5d7dc 100644
          nameFilters: [ "signed transfers (*)"]
  
          onAccepted: {
--            if(!currentWallet.submitTxFile(walletManager.urlToLocalPath(fileUrl))){
-+            if(!currentWallet.submitTxFile(walletManager.urlToLocalPath(selectedFile))){
-                 informationPopup.title = qsTr("Error") + translationManager.emptyString;
-                 informationPopup.text  = qsTr("Can't submit transaction: ") + currentWallet.errorString
--                informationPopup.icon  = StandardIcon.Critical
-                 informationPopup.onCloseCallback = null
-                 informationPopup.open();
-             } else {
+-            const path = walletManager.urlToLocalPath(fileUrl)
++            const path = walletManager.urlToLocalPath(selectedFile)
+             if (currentWallet.submitTxFile(path)) {
                  informationPopup.title = qsTr("Information") + translationManager.emptyString
-                 informationPopup.text  = qsTr("Monero sent successfully") + translationManager.emptyString
--                informationPopup.icon  = StandardIcon.Information
-                 informationPopup.onCloseCallback = null
-                 informationPopup.open();
+                 informationPopup.text = qsTr("Monero sent successfully") + translationManager.emptyString
+-                informationPopup.icon = StandardIcon.Information
+                 if (!currentWallet.importKeyImages(path + "_keyImages"))
+                     informationPopup.text += "\n\n" + currentWallet.errorString
+             } else {
+                 informationPopup.title = qsTr("Error") + translationManager.emptyString
+                 informationPopup.text = qsTr("Can't submit transaction: ") + currentWallet.errorString
+-                informationPopup.icon = StandardIcon.Critical
              }
-@@ -1092,11 +1087,10 @@ Rectangle {
+             informationPopup.onCloseCallback = null
+             informationPopup.open()
+@@ -1093,11 +1088,10 @@ Rectangle {
      
      FileDialog {
          id: exportOutputsDialog
@@ -4833,7 +4127,7 @@ index a201a4e81a..45ccb5d7dc 100644
                  appWindow.showStatusMessage(qsTr("Outputs successfully exported to file") + translationManager.emptyString, 3);
              } else {
                  appWindow.showStatusMessage(currentWallet.errorString, 5);
-@@ -1109,12 +1103,10 @@ Rectangle {
+@@ -1110,12 +1104,10 @@ Rectangle {
  
      FileDialog {
          id: importOutputsDialog
@@ -4848,7 +4142,7 @@ index a201a4e81a..45ccb5d7dc 100644
                  appWindow.showStatusMessage(qsTr("Outputs successfully imported to wallet") + translationManager.emptyString, 3);
              } else {
                  appWindow.showStatusMessage(currentWallet.errorString, 5);
-@@ -1128,11 +1120,10 @@ Rectangle {
+@@ -1129,11 +1121,10 @@ Rectangle {
      //ExportKeyImagesDialog
      FileDialog {
          id: exportKeyImagesDialog
@@ -4863,7 +4157,7 @@ index a201a4e81a..45ccb5d7dc 100644
                  appWindow.showStatusMessage(qsTr("Key images successfully exported to file") + translationManager.emptyString, 3);
              } else {
                  appWindow.showStatusMessage(currentWallet.errorString, 5);
-@@ -1146,12 +1137,10 @@ Rectangle {
+@@ -1147,12 +1138,10 @@ Rectangle {
      //ImportKeyImagesDialog
      FileDialog {
          id: importKeyImagesDialog
@@ -4879,7 +4173,7 @@ index a201a4e81a..45ccb5d7dc 100644
              } else {
                  appWindow.showStatusMessage(currentWallet.errorString, 5);
 diff --git a/pages/TxKey.qml b/pages/TxKey.qml
-index e2808e2aaf..b2a9cd23a5 100644
+index bc11d70..c88dad7 100644
 --- a/pages/TxKey.qml
 +++ b/pages/TxKey.qml
 @@ -26,10 +26,9 @@
@@ -4908,7 +4202,7 @@ index e2808e2aaf..b2a9cd23a5 100644
              }
  
 diff --git a/pages/merchant/Merchant.qml b/pages/merchant/Merchant.qml
-index da4d68fda4..70e892e0f5 100644
+index da4d68f..70e892e 100644
 --- a/pages/merchant/Merchant.qml
 +++ b/pages/merchant/Merchant.qml
 @@ -26,12 +26,11 @@
@@ -5069,7 +4363,7 @@ index da4d68fda4..70e892e0f5 100644
          }
      }
 diff --git a/pages/merchant/MerchantCheckbox.qml b/pages/merchant/MerchantCheckbox.qml
-index bed9dea11b..e8b41ed3d6 100644
+index bed9dea..e8b41ed 100644
 --- a/pages/merchant/MerchantCheckbox.qml
 +++ b/pages/merchant/MerchantCheckbox.qml
 @@ -26,9 +26,9 @@
@@ -5110,7 +4404,7 @@ index bed9dea11b..e8b41ed3d6 100644
          }
          MoneroComponents.TextPlain {
 diff --git a/pages/merchant/MerchantTitlebar.qml b/pages/merchant/MerchantTitlebar.qml
-index 9d70b61bf8..47c554f43e 100644
+index 9d70b61..47c554f 100644
 --- a/pages/merchant/MerchantTitlebar.qml
 +++ b/pages/merchant/MerchantTitlebar.qml
 @@ -26,12 +26,10 @@
@@ -5152,7 +4446,7 @@ index 9d70b61bf8..47c554f43e 100644
      }
  }
 diff --git a/pages/merchant/MerchantTrackingList.qml b/pages/merchant/MerchantTrackingList.qml
-index 611df81e09..0fb18828a7 100644
+index 611df81..0fb1882 100644
 --- a/pages/merchant/MerchantTrackingList.qml
 +++ b/pages/merchant/MerchantTrackingList.qml
 @@ -26,11 +26,10 @@
@@ -5172,7 +4466,7 @@ index 611df81e09..0fb18828a7 100644
  import "../../js/Utils.js" as Utils
  import "../../components" as MoneroComponents
 diff --git a/pages/settings/Settings.qml b/pages/settings/Settings.qml
-index 17457f98f2..2c638cc1f7 100644
+index 17457f9..2c638cc 100644
 --- a/pages/settings/Settings.qml
 +++ b/pages/settings/Settings.qml
 @@ -26,11 +26,10 @@
@@ -5234,7 +4528,7 @@ index 17457f98f2..2c638cc1f7 100644
      }
  
 diff --git a/pages/settings/SettingsInfo.qml b/pages/settings/SettingsInfo.qml
-index e126383a62..f90f6fe6f7 100644
+index e126383..f90f6fe 100644
 --- a/pages/settings/SettingsInfo.qml
 +++ b/pages/settings/SettingsInfo.qml
 @@ -26,10 +26,10 @@
@@ -5305,7 +4599,7 @@ index e126383a62..f90f6fe6f7 100644
                          data += "\nTails: " + (tailsUsePersistence ? "persistent" : "persistence disabled");
  
 diff --git a/pages/settings/SettingsLayout.qml b/pages/settings/SettingsLayout.qml
-index e73355ae88..8dcfd60956 100644
+index eacd01b..4b034df 100644
 --- a/pages/settings/SettingsLayout.qml
 +++ b/pages/settings/SettingsLayout.qml
 @@ -26,10 +26,10 @@
@@ -5324,7 +4618,7 @@ index e73355ae88..8dcfd60956 100644
  import moneroComponents.Wallet 1.0
  
 diff --git a/pages/settings/SettingsLog.qml b/pages/settings/SettingsLog.qml
-index efe06f0e5c..3506d029c5 100644
+index efe06f0..3506d02 100644
 --- a/pages/settings/SettingsLog.qml
 +++ b/pages/settings/SettingsLog.qml
 @@ -26,9 +26,9 @@
@@ -5358,7 +4652,7 @@ index efe06f0e5c..3506d029c5 100644
              }
          }
 diff --git a/pages/settings/SettingsNode.qml b/pages/settings/SettingsNode.qml
-index 28480419ff..37f6da88a7 100644
+index 2848041..37f6da8 100644
 --- a/pages/settings/SettingsNode.qml
 +++ b/pages/settings/SettingsNode.qml
 @@ -26,10 +26,11 @@
@@ -5387,7 +4681,7 @@ index 28480419ff..37f6da88a7 100644
                          blockchainFileDialog.open();
                          blockchainFolder.focus = true;
 diff --git a/pages/settings/SettingsWallet.qml b/pages/settings/SettingsWallet.qml
-index f43d64e2ec..cd67a1c0c6 100644
+index f43d64e..cd67a1c 100644
 --- a/pages/settings/SettingsWallet.qml
 +++ b/pages/settings/SettingsWallet.qml
 @@ -26,11 +26,12 @@
@@ -5432,7 +4726,7 @@ index f43d64e2ec..cd67a1c0c6 100644
                          } else {
 diff --git a/qml.qrc b/qml.qrc
 deleted file mode 100644
-index 9223423dc8..0000000000
+index 9223423..0000000
 --- a/qml.qrc
 +++ /dev/null
 @@ -1,304 +0,0 @@
@@ -5740,8 +5034,16 @@ index 9223423dc8..0000000000
 -        <file>wizard/template.pdf</file>
 -    </qresource>
 -</RCC>
+diff --git a/qtquickcontrols2.conf b/qtquickcontrols2.conf
+index 764695c..9cd1411 100644
+--- a/qtquickcontrols2.conf
++++ b/qtquickcontrols2.conf
+@@ -1,2 +1,2 @@
+ [Controls]
+-Style=Desktop
++Style=Fusion
 diff --git a/share/Info.plist b/share/Info.plist
-index 087ead8dc0..91fbc19ba3 100644
+index 087ead8..91fbc19 100644
 --- a/share/Info.plist
 +++ b/share/Info.plist
 @@ -8,6 +8,9 @@
@@ -5755,7 +5057,7 @@ index 087ead8dc0..91fbc19ba3 100644
    <string>appicon.icns</string>
  
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index bcbda89cfe..e751d08f4e 100644
+index bcbda89..e751d08 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
 @@ -2,8 +2,6 @@ add_subdirectory(QR-Code-scanner)
@@ -5885,7 +5187,7 @@ index bcbda89cfe..e751d08f4e 100644
 -    DESTINATION bin
 -)
 diff --git a/src/QR-Code-scanner/CMakeLists.txt b/src/QR-Code-scanner/CMakeLists.txt
-index 15e288dfe8..1b08f42a04 100644
+index 15e288d..1b08f42 100644
 --- a/src/QR-Code-scanner/CMakeLists.txt
 +++ b/src/QR-Code-scanner/CMakeLists.txt
 @@ -3,7 +3,7 @@ add_library(qrdecoder STATIC
@@ -5907,7 +5209,7 @@ index 15e288dfe8..1b08f42a04 100644
      )
  endif()
 diff --git a/src/QR-Code-scanner/QrCodeScanner.cpp b/src/QR-Code-scanner/QrCodeScanner.cpp
-index c965a5473b..5eb92971e7 100644
+index c965a54..5eb9297 100644
 --- a/src/QR-Code-scanner/QrCodeScanner.cpp
 +++ b/src/QR-Code-scanner/QrCodeScanner.cpp
 @@ -27,8 +27,10 @@
@@ -5973,7 +5275,7 @@ index c965a5473b..5eb92971e7 100644
  void QrCodeScanner::processFrame(QVideoFrame frame)
  {
 diff --git a/src/QR-Code-scanner/QrCodeScanner.h b/src/QR-Code-scanner/QrCodeScanner.h
-index ac68ab679f..5151e4df2a 100644
+index ac68ab6..5151e4d 100644
 --- a/src/QR-Code-scanner/QrCodeScanner.h
 +++ b/src/QR-Code-scanner/QrCodeScanner.h
 @@ -30,11 +30,12 @@
@@ -6001,7 +5303,7 @@ index ac68ab679f..5151e4df2a 100644
  
      bool enabled() const;
      void setEnabled(bool enabled);
-@@ -66,7 +68,8 @@ public Q_SLOTS:
+@@ -66,7 +68,8 @@ protected:
      int m_processInterval;
      int m_enabled;
      QVideoFrame m_curFrame;
@@ -6012,7 +5314,7 @@ index ac68ab679f..5151e4df2a 100644
  
  #endif
 diff --git a/src/QR-Code-scanner/QrScanThread.cpp b/src/QR-Code-scanner/QrScanThread.cpp
-index fb251d51e2..7c167a6c7d 100644
+index fb251d5..7c167a6 100644
 --- a/src/QR-Code-scanner/QrScanThread.cpp
 +++ b/src/QR-Code-scanner/QrScanThread.cpp
 @@ -27,13 +27,8 @@
@@ -6043,7 +5345,7 @@ index fb251d51e2..7c167a6c7d 100644
  
  void QrScanThread::stop()
 diff --git a/src/libwalletqt/TransactionHistory.cpp b/src/libwalletqt/TransactionHistory.cpp
-index 90085aeecb..ddfbde5afe 100644
+index 90085ae..ddfbde5 100644
 --- a/src/libwalletqt/TransactionHistory.cpp
 +++ b/src/libwalletqt/TransactionHistory.cpp
 @@ -84,11 +84,7 @@ bool TransactionHistory::transaction(int index, std::function<void (TransactionI
@@ -6071,10 +5373,10 @@ index 90085aeecb..ddfbde5afe 100644
  }
  
 diff --git a/src/libwalletqt/Wallet.h b/src/libwalletqt/Wallet.h
-index 1cac75a505..22b572c75d 100644
+index ee38411..d902c9e 100644
 --- a/src/libwalletqt/Wallet.h
 +++ b/src/libwalletqt/Wallet.h
-@@ -61,6 +61,15 @@ class SubaddressModel;
+@@ -62,6 +62,15 @@ class SubaddressModel;
  class SubaddressAccount;
  class SubaddressAccountModel;
  
@@ -6091,7 +5393,7 @@ index 1cac75a505..22b572c75d 100644
  {
      Q_OBJECT
 diff --git a/src/main/Logger.cpp b/src/main/Logger.cpp
-index 8fa9897923..d248831c80 100644
+index 8fa9897..d248831 100644
 --- a/src/main/Logger.cpp
 +++ b/src/main/Logger.cpp
 @@ -38,7 +38,7 @@
@@ -6113,7 +5415,7 @@ index 8fa9897923..d248831c80 100644
  
      if(TailsOS::detect() && TailsOS::usePersistence)
 diff --git a/src/main/filter.cpp b/src/main/filter.cpp
-index b143e940b5..bfbee7d2c0 100644
+index b143e94..bfbee7d 100644
 --- a/src/main/filter.cpp
 +++ b/src/main/filter.cpp
 @@ -82,7 +82,7 @@ bool filter::eventFilter(QObject *obj, QEvent *ev) {
@@ -6149,7 +5451,7 @@ index b143e940b5..bfbee7d2c0 100644
      default: break;
      }
 diff --git a/src/main/main.cpp b/src/main/main.cpp
-index 6afbaa83d6..d6a88f704c 100644
+index 49a20b1..5c75aae 100644
 --- a/src/main/main.cpp
 +++ b/src/main/main.cpp
 @@ -34,7 +34,6 @@
@@ -6167,9 +5469,9 @@ index 6afbaa83d6..d6a88f704c 100644
 -#include "qt/MoneroSettings.h"
 +#include "qt/PortableSettings.h"
  #include "qt/NetworkAccessBlockingFactory.h"
- #ifdef QML_TESTS
- #include "QmlTestHarness.h"
-@@ -85,9 +84,7 @@
+ #ifdef Q_OS_WIN
+ #include <qt_windows.h>
+@@ -89,9 +88,7 @@
  #include "p2pool/P2PoolManager.h"
  #endif
  
@@ -6180,7 +5482,7 @@ index 6afbaa83d6..d6a88f704c 100644
  #include "qt/macoshelper.h"
  #endif
  
-@@ -104,7 +101,6 @@
+@@ -108,7 +105,6 @@
    Q_IMPORT_PLUGIN(QWindowsIntegrationPlugin);
  #elif defined(Q_OS_LINUX)
    Q_IMPORT_PLUGIN(QXcbIntegrationPlugin);
@@ -6188,7 +5490,7 @@ index 6afbaa83d6..d6a88f704c 100644
  #endif
  Q_IMPORT_PLUGIN(QSvgIconPlugin)
  Q_IMPORT_PLUGIN(QICNSPlugin)
-@@ -115,39 +111,6 @@ Q_IMPORT_PLUGIN(QTgaPlugin)
+@@ -119,39 +115,6 @@ Q_IMPORT_PLUGIN(QTgaPlugin)
  Q_IMPORT_PLUGIN(QTiffPlugin)
  Q_IMPORT_PLUGIN(QWbmpPlugin)
  Q_IMPORT_PLUGIN(QWebpPlugin)
@@ -6228,7 +5530,7 @@ index 6afbaa83d6..d6a88f704c 100644
  
  #endif
  
-@@ -158,7 +121,6 @@ bool isMac = false;
+@@ -162,7 +125,6 @@ bool isMac = false;
  bool isLinux = false;
  bool isTails = false;
  bool isDesktop = false;
@@ -6236,7 +5538,7 @@ index 6afbaa83d6..d6a88f704c 100644
  bool isARM = false;
  
  int main(int argc, char *argv[])
-@@ -191,16 +153,14 @@ int main(int argc, char *argv[])
+@@ -212,16 +174,14 @@ int main(int argc, char *argv[])
      bool isARM = true;
  #endif
  
@@ -6256,7 +5558,7 @@ index 6afbaa83d6..d6a88f704c 100644
  #ifdef Q_OS_LINUX
      // platform xcb by default
      if (isDesktop && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM", "xcb");
-@@ -227,17 +187,6 @@ int main(int argc, char *argv[])
+@@ -248,17 +208,6 @@ int main(int argc, char *argv[])
  
      MainApp app(argc, argv);
  
@@ -6274,7 +5576,7 @@ index 6afbaa83d6..d6a88f704c 100644
      app.setApplicationName("monero-core");
      app.setDesktopFileName("org.getmonero.Monero");
      app.setOrganizationDomain("getmonero.org");
-@@ -394,8 +343,7 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
+@@ -415,8 +364,7 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
      qmlRegisterType<LanguageModel>("moneroComponents.LanguageModel", 1, 0, "LanguageModel");
      qmlRegisterType<WalletManager>("moneroComponents.WalletManager", 1, 0, "WalletManager");
  
@@ -6284,7 +5586,7 @@ index 6afbaa83d6..d6a88f704c 100644
  
      qmlRegisterUncreatableType<Wallet>("moneroComponents.Wallet", 1, 0, "Wallet", "Wallet can't be instantiated directly");
  
-@@ -457,15 +405,18 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
+@@ -478,15 +426,18 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
  
      QQmlApplicationEngine engine;
  
@@ -6306,7 +5608,7 @@ index 6afbaa83d6..d6a88f704c 100644
  
      engine.rootContext()->setContextProperty("moneroAccountsDir", moneroAccountsDir);
  
-@@ -496,7 +447,6 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
+@@ -517,7 +468,6 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
      engine.rootContext()->setContextProperty("isLinux", isLinux);
      engine.rootContext()->setContextProperty("isIOS", isIOS);
      engine.rootContext()->setContextProperty("isAndroid", isAndroid);
@@ -6314,7 +5616,7 @@ index 6afbaa83d6..d6a88f704c 100644
      engine.rootContext()->setContextProperty("isTails", isTails);
      engine.rootContext()->setContextProperty("isARM", isARM);
  
-@@ -532,6 +482,7 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
+@@ -553,6 +503,7 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
  #ifdef WITH_SCANNER
      builtWithScanner = true;
  #endif
@@ -6322,8 +5624,8 @@ index 6afbaa83d6..d6a88f704c 100644
      engine.rootContext()->setContextProperty("builtWithScanner", builtWithScanner);
  
      bool builtWithDesktopEntry = false;
-@@ -560,19 +511,6 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
-     if (parser.isSet(testQmlOption))
+@@ -581,19 +532,6 @@ Verify update binary using 'shasum'-compatible (SHA256 algo) output signed by tw
+     if (parser.isSet(checkQmlOption))
          return 0;
  
 -#ifdef WITH_SCANNER
@@ -6343,17 +5645,23 @@ index 6afbaa83d6..d6a88f704c 100644
      QObject::connect(rootObject, SIGNAL(gracefulShutdownComplete()), eventFilter, SLOT(acceptQuit()));
      QObject::connect(eventFilter, SIGNAL(sequencePressed(QVariant,QVariant)), rootObject, SLOT(sequencePressed(QVariant,QVariant)));
 diff --git a/src/model/TransactionHistorySortFilterModel.cpp b/src/model/TransactionHistorySortFilterModel.cpp
-index bc8d68dc6b..877a0e0e4b 100644
+index bc8d68d..f08764a 100644
 --- a/src/model/TransactionHistorySortFilterModel.cpp
 +++ b/src/model/TransactionHistorySortFilterModel.cpp
-@@ -71,6 +71,16 @@ TransactionHistorySortFilterModel::TransactionHistorySortFilterModel(QObject *pa
+@@ -71,6 +71,22 @@ TransactionHistorySortFilterModel::TransactionHistorySortFilterModel(QObject *pa
      setDynamicSortFilter(true);
  }
  
-+void TransactionHistorySortFilterModel::invalidateRowFilter()
++void TransactionHistorySortFilterModel::beginRowFilterChange()
 +{
 +#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
 +    beginFilterChange();
++#endif
++}
++
++void TransactionHistorySortFilterModel::endRowFilterChange()
++{
++#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
 +    endFilterChange(QSortFilterProxyModel::Direction::Rows);
 +#else
 +    invalidateFilter();
@@ -6363,70 +5671,91 @@ index bc8d68dc6b..877a0e0e4b 100644
  QString TransactionHistorySortFilterModel::searchFilter() const
  {
      return m_searchString;
-@@ -81,7 +91,7 @@ void TransactionHistorySortFilterModel::setSearchFilter(const QString &arg)
+@@ -79,9 +95,10 @@ QString TransactionHistorySortFilterModel::searchFilter() const
+ void TransactionHistorySortFilterModel::setSearchFilter(const QString &arg)
+ {
      if (searchFilter() != arg) {
++        beginRowFilterChange();
          m_searchString = arg;
++        endRowFilterChange();
          emit searchFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -95,7 +105,7 @@ void TransactionHistorySortFilterModel::setPaymentIdFilter(const QString &arg)
+@@ -93,9 +110,10 @@ QString TransactionHistorySortFilterModel::paymentIdFilter() const
+ void TransactionHistorySortFilterModel::setPaymentIdFilter(const QString &arg)
+ {
      if (paymentIdFilter() != arg) {
++        beginRowFilterChange();
          m_filterValues[TransactionHistoryModel::TransactionPaymentIdRole] = arg;
++        endRowFilterChange();
          emit paymentIdFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -109,7 +119,7 @@ void TransactionHistorySortFilterModel::setDateFromFilter(const QDate &date)
+@@ -107,9 +125,10 @@ QDate TransactionHistorySortFilterModel::dateFromFilter() const
+ void TransactionHistorySortFilterModel::setDateFromFilter(const QDate &date)
+ {
      if (date != dateFromFilter()) {
++        beginRowFilterChange();
          setScopeFilterValue(m_filterValues, TransactionHistoryModel::TransactionTimeStampRole, ScopeIndex::From, date);
++        endRowFilterChange();
          emit dateFromFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -123,7 +133,7 @@ void TransactionHistorySortFilterModel::setDateToFilter(const QDate &date)
+@@ -121,9 +140,10 @@ QDate TransactionHistorySortFilterModel::dateToFilter() const
+ void TransactionHistorySortFilterModel::setDateToFilter(const QDate &date)
+ {
      if (date != dateToFilter()) {
++        beginRowFilterChange();
          setScopeFilterValue(m_filterValues, TransactionHistoryModel::TransactionTimeStampRole, ScopeIndex::To, date);
++        endRowFilterChange();
          emit dateToFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -137,7 +147,7 @@ void TransactionHistorySortFilterModel::setAmountFromFilter(double value)
+@@ -135,9 +155,10 @@ double TransactionHistorySortFilterModel::amountFromFilter() const
+ void TransactionHistorySortFilterModel::setAmountFromFilter(double value)
+ {
      if (value != amountFromFilter()) {
++        beginRowFilterChange();
          setScopeFilterValue(m_filterValues, TransactionHistoryModel::TransactionAmountRole, ScopeIndex::From, value);
++        endRowFilterChange();
          emit amountFromFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -151,7 +161,7 @@ void TransactionHistorySortFilterModel::setAmountToFilter(double value)
+@@ -149,9 +170,10 @@ double TransactionHistorySortFilterModel::amountToFilter() const
+ void TransactionHistorySortFilterModel::setAmountToFilter(double value)
+ {
      if (value != amountToFilter()) {
++        beginRowFilterChange();
          setScopeFilterValue(m_filterValues, TransactionHistoryModel::TransactionAmountRole, ScopeIndex::To, value);
++        endRowFilterChange();
          emit amountToFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -165,7 +175,7 @@ void TransactionHistorySortFilterModel::setDirectionFilter(int value)
+@@ -163,9 +185,10 @@ int TransactionHistorySortFilterModel::directionFilter() const
+ void TransactionHistorySortFilterModel::setDirectionFilter(int value)
+ {
      if (value != directionFilter()) {
++        beginRowFilterChange();
          m_filterValues[TransactionHistoryModel::TransactionDirectionRole] = QVariant::fromValue(value);
++        endRowFilterChange();
          emit directionFilterChanged();
 -        invalidateFilter();
-+        invalidateRowFilter();
      }
  }
  
-@@ -205,14 +215,8 @@ bool TransactionHistorySortFilterModel::filterAcceptsRow(int source_row, const Q
+@@ -205,14 +228,8 @@ bool TransactionHistorySortFilterModel::filterAcceptsRow(int source_row, const Q
                  break;
              case TransactionHistoryModel::TransactionTimeStampRole:
              {
@@ -6442,7 +5771,7 @@ index bc8d68dc6b..877a0e0e4b 100644
                  bool matchFrom = from.isNull() || timestamp.isNull() || timestamp >= from;
                  bool matchTo = to.isNull() || timestamp.isNull() || timestamp <= to;
 diff --git a/src/model/TransactionHistorySortFilterModel.h b/src/model/TransactionHistorySortFilterModel.h
-index 66286c55f4..3413e8416b 100644
+index 66286c5..858ddd5 100644
 --- a/src/model/TransactionHistorySortFilterModel.h
 +++ b/src/model/TransactionHistorySortFilterModel.h
 @@ -39,6 +39,8 @@
@@ -6454,18 +5783,19 @@ index 66286c55f4..3413e8416b 100644
  class TransactionHistorySortFilterModel: public QSortFilterProxyModel
  {
      Q_OBJECT
-@@ -101,6 +103,8 @@ class TransactionHistorySortFilterModel: public QSortFilterProxyModel
+@@ -101,6 +103,9 @@ protected:
  
  
  private:
-+    void invalidateRowFilter();
++    void beginRowFilterChange();
++    void endRowFilterChange();
 +
      enum ScopeIndex {
          From = 0,
          To   = 1
 diff --git a/src/qml-resources.cmake b/src/qml-resources.cmake
 new file mode 100644
-index 0000000000..aeafc82cb2
+index 0000000..aeafc82
 --- /dev/null
 +++ b/src/qml-resources.cmake
 @@ -0,0 +1,80 @@
@@ -6550,7 +5880,7 @@ index 0000000000..aeafc82cb2
 +    QT_QML_SKIP_QMLDIR_ENTRY FALSE
 +)
 diff --git a/src/qt/KeysFiles.cpp b/src/qt/KeysFiles.cpp
-index e2f57d0fa3..f24cd54b5d 100644
+index e2f57d0..f24cd54 100644
 --- a/src/qt/KeysFiles.cpp
 +++ b/src/qt/KeysFiles.cpp
 @@ -126,7 +126,7 @@ void WalletKeysFilesModel::findWallets(const QString &moneroAccountsDir)
@@ -6564,7 +5894,7 @@ index e2f57d0fa3..f24cd54b5d 100644
  
 diff --git a/src/qt/MoneroSettings.cpp b/src/qt/MoneroSettings.cpp
 deleted file mode 100644
-index c46e4cf504..0000000000
+index c46e4cf..0000000
 --- a/src/qt/MoneroSettings.cpp
 +++ /dev/null
 @@ -1,290 +0,0 @@
@@ -6859,7 +6189,7 @@ index c46e4cf504..0000000000
 -{
 -}
 diff --git a/src/qt/NetworkAccessBlockingFactory.h b/src/qt/NetworkAccessBlockingFactory.h
-index 16cbc7f5f9..b9c0dd2a62 100644
+index 16cbc7f..b9c0dd2 100644
 --- a/src/qt/NetworkAccessBlockingFactory.h
 +++ b/src/qt/NetworkAccessBlockingFactory.h
 @@ -30,6 +30,10 @@
@@ -6899,7 +6229,7 @@ index 16cbc7f5f9..b9c0dd2a62 100644
      {
          qCritical() << "QML attempted to load a network resource from" << req.url() << " - this is potentially an input sanitization flaw.";
          return QNetworkAccessManager::createRequest(op, QNetworkRequest(), outgoingData);
-@@ -60,7 +68,7 @@ class BlockedNetworkAccessManager : public QNetworkAccessManager
+@@ -60,7 +68,7 @@ protected:
  class NetworkAccessBlockingFactory : public QQmlNetworkAccessManagerFactory
  {
  public:
@@ -6910,10 +6240,10 @@ index 16cbc7f5f9..b9c0dd2a62 100644
      }
 diff --git a/src/qt/PortableSettings.cpp b/src/qt/PortableSettings.cpp
 new file mode 100644
-index 0000000000..216094c016
+index 0000000..79e708b
 --- /dev/null
 +++ b/src/qt/PortableSettings.cpp
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,287 @@
 +// Copyright (c) 2026, The Monero Project
 +//
 +// All rights reserved.
@@ -6947,9 +6277,12 @@ index 0000000000..216094c016
 +#include <QDir>
 +#include <QFile>
 +#include <QFileInfo>
++#include <QJSValue>
 +#include <QMap>
++#include <QMetaProperty>
 +#include <QSaveFile>
 +#include <QSettings>
++#include <QTemporaryDir>
 +#include <QVariant>
 +
 +namespace
@@ -6982,6 +6315,25 @@ index 0000000000..216094c016
 +    settings.sync();
 +    return settings.status() == QSettings::NoError;
 +}
++
++void readLiveSettings(QObject *settings, SettingsMap &values)
++{
++    if (!settings)
++        return;
++
++    // QML Settings::sync() does not flush pending property changes.
++    const QMetaObject *metaObject = settings->metaObject();
++    for (int i = QObject::staticMetaObject.propertyCount(); i < metaObject->propertyCount(); ++i) {
++        const QMetaProperty property = metaObject->property(i);
++        const QString name = QString::fromUtf8(property.name());
++        if (name == QStringLiteral("category") || name == QStringLiteral("location"))
++            continue;
++        QVariant value = property.read(settings);
++        if (value.metaType() == QMetaType::fromType<QJSValue>())
++            value = value.value<QJSValue>().toVariant();
++        values.insert(name, value);
++    }
++}
 +}
 +
 +PortableSettings::PortableSettings(QObject *parent)
@@ -6989,6 +6341,8 @@ index 0000000000..216094c016
 +    , m_portable(portableConfigExists())
 +{
 +}
++
++PortableSettings::~PortableSettings() = default;
 +
 +QString PortableSettings::unportableFileName() const
 +{
@@ -7000,9 +6354,15 @@ index 0000000000..216094c016
 +    if (m_unportableFileName == fileName)
 +        return;
 +
++    // Keep the temporary directory alive while Settings flushes the old location.
++    auto pendingSettings = std::move(m_pendingSettings);
++    const auto pendingCleanup = m_pendingCleanup;
++    m_pendingCleanup = {};
 +    m_unportableFileName = fileName;
++    m_locationInitialized = false;
 +    if (!m_portable)
 +        emit locationChanged();
++    disconnect(pendingCleanup);
 +}
 +
 +bool PortableSettings::portable() const
@@ -7012,37 +6372,70 @@ index 0000000000..216094c016
 +
 +QUrl PortableSettings::location() const
 +{
++    initializeLocation();
 +    if (m_portable)
 +        return QUrl::fromLocalFile(portableFilePath());
++    if (m_pendingSettings) {
++        if (!m_pendingSettings->isValid())
++            return QUrl(QStringLiteral("qrc:/unavailable-settings.ini"));
++        return QUrl::fromLocalFile(m_pendingSettings->filePath(QStringLiteral("settings.ini")));
++    }
 +    if (!m_unportableFileName.isEmpty())
 +        return QUrl::fromLocalFile(QFileInfo(m_unportableFileName).absoluteFilePath());
 +    return {};
 +}
 +
++QObject *PortableSettings::settings() const
++{
++    return m_settings;
++}
++
++void PortableSettings::setSettings(QObject *settings)
++{
++    m_settings = settings;
++    retainPendingSettings();
++}
++
 +bool PortableSettings::setPortable(bool enabled)
 +{
-+    if (enabled == m_portable)
++    initializeLocation();
++    if (m_pendingSettings && !m_pendingSettings->isValid())
++        return false;
++    if (enabled == m_portable && !m_pendingSettings)
 +        return true;
 +
 +    SettingsMap values;
 +    {
-+        QSettings source = makeSettings(m_portable);
++        QSettings source = m_pendingSettings
++            ? QSettings(m_pendingSettings->filePath(QStringLiteral("settings.ini")), QSettings::IniFormat)
++            : makeSettings(m_portable);
 +        if (!readSettings(source, values))
 +            return false;
 +    }
++    readLiveSettings(m_settings, values);
 +
-+    {
-+        QSettings destination = makeSettings(enabled);
-+        if (!replaceSettings(destination, values))
-+            return false;
++    QSettings destination = makeSettings(enabled);
++    SettingsMap previousDestination;
++    if (!readSettings(destination, previousDestination))
++        return false;
++    const bool portableFileExisted = QFile::exists(portableFilePath());
++
++    if (!replaceSettings(destination, values) || !setPortableMarker(enabled)) {
++        QSettings previous = makeSettings(enabled);
++        if (!replaceSettings(previous, previousDestination))
++            qWarning("Failed to restore settings after portable mode configuration failed");
++        if (enabled && !portableFileExisted && QFile::exists(portableFilePath()))
++            QFile::remove(portableFilePath());
++        return false;
 +    }
 +
-+    if (!setPortableMarker(enabled))
-+        return false;
-+
++    auto pendingSettings = std::move(m_pendingSettings);
++    const auto pendingCleanup = m_pendingCleanup;
++    m_pendingCleanup = {};
 +    m_portable = enabled;
 +    emit portableChanged();
 +    emit locationChanged();
++    disconnect(pendingCleanup);
 +    return true;
 +}
 +
@@ -7054,7 +6447,14 @@ index 0000000000..216094c016
 +bool PortableSettings::portableConfigExists()
 +{
 +    const QFileInfo marker(portableMarkerPath());
-+    return marker.exists() && marker.isFile();
++    if (marker.exists()) {
++        QFile file(marker.filePath());
++        return marker.isFile() && (!file.open(QIODevice::ReadOnly)
++            || file.readAll().trimmed() != QByteArrayLiteral("disabled"));
++    }
++
++    // Qt 5 used settings.ini as the portable marker.
++    return QFileInfo(portableFilePath()).isFile();
 +}
 +
 +QString PortableSettings::portableFilePath()
@@ -7071,8 +6471,8 @@ index 0000000000..216094c016
 +{
 +    const QString path = portableMarkerPath();
 +
-+    if (!enabled)
-+        return !QFile::exists(path) || QFile::remove(path);
++    if (!enabled && !QFile::exists(path) && !QFile::exists(portableFilePath()))
++        return true;
 +
 +    const QFileInfo info(path);
 +    QDir directory(info.absolutePath());
@@ -7084,13 +6484,43 @@ index 0000000000..216094c016
 +    if (!marker.open(QIODevice::WriteOnly))
 +        return false;
 +
-+    const QByteArray markerContents("portable\n");
++    // Distinguish disabled mode from legacy portable settings.
++    const QByteArray markerContents(enabled ? "portable\n" : "disabled\n");
 +    if (marker.write(markerContents) != markerContents.size()) {
 +        marker.cancelWriting();
 +        return false;
 +    }
 +
 +    return marker.commit();
++}
++
++void PortableSettings::initializeLocation() const
++{
++    if (m_locationInitialized)
++        return;
++    m_locationInitialized = true;
++    if (m_portable)
++        return;
++
++    QSettings settings = makeSettings(false);
++    if (settings.status() != QSettings::NoError || !settings.allKeys().isEmpty())
++        return;
++
++    // Defer first-run host preferences until the storage mode is chosen.
++    m_pendingSettings = std::make_shared<QTemporaryDir>(
++        QDir::tempPath() + QStringLiteral("/monero-gui-settings-XXXXXX"));
++    retainPendingSettings();
++}
++
++void PortableSettings::retainPendingSettings() const
++{
++    disconnect(m_pendingCleanup);
++    m_pendingCleanup = {};
++    if (m_pendingSettings && m_settings) {
++        // Settings may outlive us and flush to this directory in its destructor.
++        m_pendingCleanup = connect(m_settings, &QObject::destroyed,
++            [pending = m_pendingSettings]() mutable { pending.reset(); });
++    }
 +}
 +
 +QSettings PortableSettings::makeSettings(bool portable) const
@@ -7105,7 +6535,7 @@ diff --git a/src/qt/MoneroSettings.h b/src/qt/PortableSettings.h
 similarity index 54%
 rename from src/qt/MoneroSettings.h
 rename to src/qt/PortableSettings.h
-index 0ae99b9fa1..c53505eaea 100644
+index 0ae99b9..8671d9b 100644
 --- a/src/qt/MoneroSettings.h
 +++ b/src/qt/PortableSettings.h
 @@ -1,10 +1,4 @@
@@ -7120,7 +6550,7 @@ index 0ae99b9fa1..c53505eaea 100644
  //
  // All rights reserved.
  //
-@@ -32,70 +26,45 @@
+@@ -32,70 +26,59 @@
  // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
  // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  
@@ -7128,20 +6558,23 @@ index 0ae99b9fa1..c53505eaea 100644
  
 -#ifndef MONEROSETTINGS_H
 -#define MONEROSETTINGS_H
--
--#include <memory>
--
--#include <QtQml/qqmlparserstatus.h>
--#include <QGuiApplication>
--#include <QClipboard>
- #include <QObject>
--#include <QDebug>
--#include <qsettings.h>
++#include <QObject>
++#include <QPointer>
 +#include <QString>
 +#include <QUrl>
  
+ #include <memory>
+ 
+-#include <QtQml/qqmlparserstatus.h>
+-#include <QGuiApplication>
+-#include <QClipboard>
+-#include <QObject>
+-#include <QDebug>
+-#include <qsettings.h>
+-
 -static const int settingsWriteDelay = 500; // ms
 +class QSettings;
++class QTemporaryDir;
  
 -class MoneroSettings : public QObject, public QQmlParserStatus
 +class PortableSettings : public QObject
@@ -7153,10 +6586,12 @@ index 0ae99b9fa1..c53505eaea 100644
      Q_PROPERTY(bool portable READ portable NOTIFY portableChanged)
      Q_PROPERTY(QString portableFolderName READ portableFolderName CONSTANT)
 +    Q_PROPERTY(QUrl location READ location NOTIFY locationChanged)
++    Q_PROPERTY(QObject *settings READ settings WRITE setSettings)
  
  public:
 -    explicit MoneroSettings(QObject *parent = nullptr);
 +    explicit PortableSettings(QObject *parent = nullptr);
++    ~PortableSettings() override;
 +
 +    QString unportableFileName() const;
 +    void setUnportableFileName(const QString &fileName);
@@ -7165,6 +6600,8 @@ index 0ae99b9fa1..c53505eaea 100644
 -    void setFileName(const QString &fileName);
 +    bool portable() const;
 +    QUrl location() const;
++    QObject *settings() const;
++    void setSettings(QObject *settings);
      Q_INVOKABLE bool setPortable(bool enabled);
 -    Q_INVOKABLE void setWritable(bool enabled);
  
@@ -7197,23 +6634,30 @@ index 0ae99b9fa1..c53505eaea 100644
 -    std::unique_ptr<QSettings> portableSettings() const;
 -    std::unique_ptr<QSettings> unportableSettings() const;
 -    void swap(std::unique_ptr<QSettings> newSettings);
-+    static QString portableMarkerPath();
-+    static bool setPortableMarker(bool enabled);
-+    QSettings makeSettings(bool portable) const;
- 
+-
 -    QHash<const char *, QVariant> m_changedProperties;
 -    std::unique_ptr<QSettings> m_settings;
 -    QString m_fileName = QString("");
 -    bool m_initialized = false;
 -    bool m_writable = true;
 -    int m_timerId = 0;
++    static QString portableMarkerPath();
++    static bool setPortableMarker(bool enabled);
++    void initializeLocation() const;
++    void retainPendingSettings() const;
++    QSettings makeSettings(bool portable) const;
++
 +    QString m_unportableFileName;
 +    bool m_portable;
++    mutable bool m_locationInitialized = false;
++    QPointer<QObject> m_settings;
++    mutable std::shared_ptr<QTemporaryDir> m_pendingSettings;
++    mutable QMetaObject::Connection m_pendingCleanup;
  };
 -
 -#endif // MONEROSETTINGS_H
 diff --git a/src/qt/ipc.cpp b/src/qt/ipc.cpp
-index 82065729a3..8901683e84 100644
+index 8206572..8901683 100644
 --- a/src/qt/ipc.cpp
 +++ b/src/qt/ipc.cpp
 @@ -29,7 +29,6 @@
@@ -7225,7 +6669,7 @@ index 82065729a3..8901683e84 100644
  
  #include "ipc.h"
 diff --git a/src/qt/macoshelper.mm b/src/qt/macoshelper.mm
-index eb96ef8487..bdf75ebd08 100644
+index eb96ef8..bdf75eb 100644
 --- a/src/qt/macoshelper.mm
 +++ b/src/qt/macoshelper.mm
 @@ -30,7 +30,6 @@
@@ -7236,7 +6680,7 @@ index eb96ef8487..bdf75ebd08 100644
  #include "macoshelper.h"
  
  #import <Foundation/Foundation.h>
-@@ -80,5 +79,5 @@
+@@ -80,5 +79,5 @@ QString MacOSHelper::bundlePath()
      {
          return {};
      }
@@ -7244,7 +6688,7 @@ index eb96ef8487..bdf75ebd08 100644
 +    return QString::fromNSString(bundlePathString);
  }
 diff --git a/src/qt/network.h b/src/qt/network.h
-index 70f171939c..7a3fa2e360 100644
+index 57e6c9b..4d1eafa 100644
 --- a/src/qt/network.h
 +++ b/src/qt/network.h
 @@ -29,7 +29,6 @@
@@ -7268,7 +6712,7 @@ index 70f171939c..7a3fa2e360 100644
      quint64 contentLength() const;
      quint64 received() const;
 diff --git a/src/qt/updater.cpp b/src/qt/updater.cpp
-index 14fc87e68a..9908ddb64c 100644
+index 0d762be..93093bd 100644
 --- a/src/qt/updater.cpp
 +++ b/src/qt/updater.cpp
 @@ -26,8 +26,9 @@
@@ -7284,20 +6728,22 @@ index 14fc87e68a..9908ddb64c 100644
  
  #include "updater.h"
 diff --git a/tests/qml/QmlTestHarness.cpp b/tests/qml/QmlTestHarness.cpp
-index cd00465c89..b51d883c18 100644
+index 0835bb0..b07c7b6 100644
 --- a/tests/qml/QmlTestHarness.cpp
 +++ b/tests/qml/QmlTestHarness.cpp
-@@ -28,13 +28,16 @@
+@@ -28,15 +28,18 @@
  
  #include "QmlTestHarness.h"
  
 +#include <QCoreApplication>
+ #include <QCryptographicHash>
  #include <QDir>
-+#include <QFile>
+ #include <QFile>
  #include <QQmlContext>
  #include <QQmlEngine>
 +#include <QSettings>
  #include <QTemporaryDir>
++#include <QUrl>
  #include <QVector>
  #include <QtQml>
 -#include <QtQuickTest/quicktest.h>
@@ -7305,7 +6751,7 @@ index cd00465c89..b51d883c18 100644
  
  #include "TranslationManager.h"
  #include "libwalletqt/Wallet.h"
-@@ -42,13 +45,42 @@
+@@ -44,13 +47,70 @@
  #include "main/clipboardAdapter.h"
  #include "main/oshelper.h"
  #include "qt/KeysFiles.h"
@@ -7346,10 +6792,38 @@ index cd00465c89..b51d883c18 100644
 +    {
 +        return QFile::exists(path);
 +    }
++
++    Q_INVOKABLE bool makeDirectory(const QString &path)
++    {
++        return QDir().mkpath(path);
++    }
++
++    Q_INVOKABLE bool setCurrentDirectory(const QString &path)
++    {
++        return QDir::setCurrent(path);
++    }
++
++    Q_INVOKABLE QString readFile(const QString &path)
++    {
++        QFile file(path);
++        if (!file.open(QIODevice::ReadOnly))
++            return {};
++        return QString::fromUtf8(file.readAll());
++    }
++
++    Q_INVOKABLE QUrl fileUrl(const QString &path)
++    {
++        return QUrl::fromLocalFile(path);
++    }
++
++    Q_INVOKABLE QString localFilePath(const QUrl &url)
++    {
++        return url.toLocalFile();
++    }
  
- public slots:
-     void qmlEngineAvailable(QQmlEngine *engine)
-@@ -56,15 +88,21 @@ public slots:
+     Q_INVOKABLE bool seedTemplateHashMatchesResource()
+     {
+@@ -66,10 +126,14 @@ public slots:
          qmlRegisterType<clipboardAdapter>("moneroComponents.Clipboard", 1, 0, "Clipboard");
          qmlRegisterType<WalletKeysFilesModel>("moneroComponents.WalletKeysFilesModel", 1, 0, "WalletKeysFilesModel");
          qmlRegisterType<WalletManager>("moneroComponents.WalletManager", 1, 0, "WalletManager");
@@ -7363,15 +6837,16 @@ index cd00465c89..b51d883c18 100644
 +#endif
          engine->rootContext()->setContextProperty(QStringLiteral("translationManager"), TranslationManager::instance());
          engine->rootContext()->setContextProperty(QStringLiteral("oshelper"), &m_osHelper);
-         engine->rootContext()->setContextProperty(
+         engine->rootContext()->setContextProperty(QStringLiteral("settingsTestHelper"), this);
+@@ -77,13 +141,14 @@ public slots:
              QStringLiteral("moneroAccountsDir"),
              QDir(m_accountsDir.path()).filePath(QStringLiteral("Monero/wallets")));
+         engine->rootContext()->setContextProperty(QStringLiteral("defaultAccountName"), QStringLiteral("qml-test-wallet"));
 +        engine->rootContext()->setContextProperty(QStringLiteral("moneroTestRoot"), m_accountsDir.path());
 +        engine->rootContext()->setContextProperty(QStringLiteral("settingsTestHelper"), this);
-         engine->rootContext()->setContextProperty(QStringLiteral("defaultAccountName"), QStringLiteral("qml-test-wallet"));
          engine->rootContext()->setContextProperty(QStringLiteral("isAndroid"), false);
          engine->rootContext()->setContextProperty(QStringLiteral("isIOS"), false);
-@@ -72,7 +110,6 @@ public slots:
+         engine->rootContext()->setContextProperty(QStringLiteral("isLinux"), false);
          engine->rootContext()->setContextProperty(QStringLiteral("isMac"), false);
          engine->rootContext()->setContextProperty(QStringLiteral("isWindows"), false);
          engine->rootContext()->setContextProperty(QStringLiteral("isTails"), false);
@@ -7379,7 +6854,7 @@ index cd00465c89..b51d883c18 100644
          engine->rootContext()->setContextProperty(QStringLiteral("qtRuntimeVersion"), QString::fromLatin1(qVersion()));
      }
  
-@@ -98,6 +135,9 @@ bool runQmlTestsIfRequested(int argc, char *argv[], int &result)
+@@ -109,6 +174,9 @@ bool runQmlTestsIfRequested(int argc, char *argv[], int &result)
      if (!requested)
          return false;
  
@@ -7389,17 +6864,292 @@ index cd00465c89..b51d883c18 100644
      int testArgc = testArgv.size();
      QmlTestSetup setup;
      result = quick_test_main_with_setup(
+diff --git a/tests/qml/tst_Settings.qml b/tests/qml/tst_Settings.qml
+new file mode 100644
+index 0000000..24f78a8
+--- /dev/null
++++ b/tests/qml/tst_Settings.qml
+@@ -0,0 +1,268 @@
++// Copyright (c) 2026, The Monero Project
++//
++// All rights reserved.
++//
++// Redistribution and use in source and binary forms, with or without modification, are
++// permitted provided that the following conditions are met:
++//
++// 1. Redistributions of source code must retain the above copyright notice, this list of
++//    conditions and the following disclaimer.
++//
++// 2. Redistributions in binary form must reproduce the above copyright notice, this list
++//    of conditions and the following disclaimer in the documentation and/or other
++//    materials provided with the distribution.
++//
++// 3. Neither the name of the copyright holder nor the names of its contributors may be
++//    used to endorse or promote products derived from this software without specific
++//    prior written permission.
++//
++// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
++// EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
++// MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
++// THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++// PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
++// STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
++// THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++
++import QtQuick
++import QtCore
++import QtTest
++import moneroComponents.Settings 1.0
++
++TestCase {
++    id: testCase
++    name: "Settings"
++
++    property var settingsObjects: []
++
++    property int caseNumber: 0
++    property string casePath
++    property string normalPath: casePath + "/host-settings.ini"
++    property string portablePath: casePath + "/monero-storage/settings.ini"
++    property string markerPath: casePath + "/monero-storage/.portable"
++
++    Component {
++        id: fixtureComponent
++        Item {
++            property alias portable: storage
++            property alias settings: preferences
++            PortableSettings {
++                id: storage
++                unportableFileName: testCase.normalPath
++                settings: preferences
++            }
++            Settings {
++                id: preferences
++                location: storage.location
++                property string wallet_path: ""
++                property string language: "English"
++                property int kdfRounds: 1
++                property var nettype: 0
++                property bool pruneBlockchain: false
++                Component.onCompleted: wallet_pathChanged()
++            }
++        }
++    }
++
++    function createFixture() {
++        var fixture = fixtureComponent.createObject(testCase)
++        verify(fixture !== null)
++        settingsObjects.push(fixture)
++        return fixture
++    }
++
++    function destroySettingsObjects() {
++        for (var i = 0; i < settingsObjects.length; ++i)
++            settingsObjects[i].destroy()
++        settingsObjects = []
++        wait(0)
++    }
++
++    function init() {
++        failOnWarning(/.?/)
++        casePath = moneroTestRoot + "/portable-case-" + (++caseNumber)
++        verify(settingsTestHelper.makeDirectory(casePath))
++        verify(settingsTestHelper.setCurrentDirectory(casePath))
++    }
++
++    function cleanup() {
++        destroySettingsObjects()
++        verify(settingsTestHelper.setCurrentDirectory(moneroTestRoot))
++    }
++
++    function createSettingsObject(fileName, newPropertyIndex) {
++        var properties = [
++            "property string wallet_path: ''",
++            "property string blockchainDataDir: ''",
++            "property bool blackTheme: true"
++        ]
++        properties.splice(newPropertyIndex, 0, "property string newSetting: 'new default'")
++        var source = "import QtQml\nimport QtCore\n" +
++                "import " + JSON.stringify(Qt.resolvedUrl("../../js/Utils.js").toString()) + " as Utils\n" +
++                "Settings {\n" +
++                "id: settings\n" +
++                "location: " + JSON.stringify(settingsTestHelper.fileUrl(fileName).toString()) + "\n" +
++                properties.join("\n") + "\n" +
++                "Component.onCompleted: Utils.finishSettingsLoad(settings)\n}"
++        var settings = Qt.createQmlObject(source, testCase)
++        settingsObjects.push(settings)
++        return settings
++    }
++
++    function compareSavedValues(values, expected) {
++        compare(values.wallet_path, expected.wallet_path)
++        compare(values.blockchainDataDir, expected.blockchainDataDir)
++        // QSettings may read a boolean from an INI file as a string.
++        compare(String(values.blackTheme), String(expected.blackTheme))
++    }
++
++    function test_adding_setting_preserves_existing_values_data() {
++        return [
++            { tag: "first", newPropertyIndex: 0 },
++            { tag: "middle", newPropertyIndex: 1 },
++            { tag: "last", newPropertyIndex: 3 }
++        ]
++    }
++
++    function test_adding_setting_preserves_existing_values(data) {
++        var expected = {
++            wallet_path: "/custom/wallet",
++            blockchainDataDir: "/custom/blockchain",
++            blackTheme: false
++        }
++        var fileName = moneroTestRoot + "/settings-upgrade-" + data.tag + ".ini"
++        for (var key in expected)
++            verify(settingsTestHelper.writeSetting(fileName, key, expected[key]))
++        verify(!settingsTestHelper.containsSetting(fileName, "newSetting"))
++        var settings = createSettingsObject(fileName, data.newPropertyIndex)
++        compareSavedValues(settings, expected)
++
++        // Let the delayed write happen without changing any QML properties:
++        // a post-load change would refresh the snapshot and hide this regression.
++        tryVerify(function() {
++            return settingsTestHelper.readSetting(fileName, "newSetting") === "new default"
++        })
++        for (var savedKey in expected) {
++            compare(String(settingsTestHelper.readSetting(fileName, savedKey)),
++                    String(expected[savedKey]))
++        }
++
++        destroySettingsObjects()
++        var reloadedSettings = createSettingsObject(fileName, data.newPropertyIndex)
++        compareSavedValues(reloadedSettings, expected)
++        compare(reloadedSettings.newSetting, "new default")
++    }
++
++    function test_legacy_portable_and_disabled_restart() {
++        verify(settingsTestHelper.writeSetting(portablePath, "wallet_path", "/portable/wallet"))
++        verify(settingsTestHelper.writeSetting(portablePath, "kdfRounds", 42))
++        verify(settingsTestHelper.writeSetting(normalPath, "wallet_path", "/host/wallet"))
++        var fixture = createFixture()
++        verify(fixture.portable.portable)
++        compare(fixture.settings.wallet_path, "/portable/wallet")
++        compare(fixture.settings.kdfRounds, 42)
++
++        verify(fixture.portable.setPortable(false))
++        compare(settingsTestHelper.readFile(markerPath), "disabled\n")
++        verify(settingsTestHelper.fileExists(portablePath))
++        destroySettingsObjects()
++
++        fixture = createFixture()
++        verify(!fixture.portable.portable)
++        compare(fixture.settings.wallet_path, "/portable/wallet")
++        compare(fixture.settings.kdfRounds, 42)
++        verify(fixture.portable.setPortable(true))
++        destroySettingsObjects()
++
++        fixture = createFixture()
++        verify(fixture.portable.portable)
++        compare(fixture.settings.kdfRounds, 42)
++    }
++
++    function test_pending_changes_in_both_directions() {
++        verify(settingsTestHelper.writeSetting(normalPath, "language", "English"))
++        verify(settingsTestHelper.writeSetting(normalPath, "nettype", 0))
++        var fixture = createFixture()
++        fixture.settings.language = "German"
++        fixture.settings.nettype = 2
++        fixture.settings.pruneBlockchain = true
++        verify(fixture.portable.setPortable(true))
++        compare(fixture.settings.language, "German")
++        compare(fixture.settings.nettype, 2)
++        verify(fixture.settings.pruneBlockchain)
++        compare(settingsTestHelper.readSetting(normalPath, "language"), "German")
++        compare(settingsTestHelper.readSetting(portablePath, "language"), "German")
++
++        fixture.settings.language = "French"
++        fixture.settings.nettype = 1
++        verify(fixture.portable.setPortable(false))
++        compare(fixture.settings.language, "French")
++        compare(fixture.settings.nettype, 1)
++        destroySettingsObjects()
++        fixture = createFixture()
++        compare(fixture.settings.language, "French")
++        compare(fixture.settings.nettype, 1)
++    }
++
++    function test_first_run_portable_leaves_no_host_settings() {
++        var fixture = createFixture()
++        var temporaryPath = settingsTestHelper.localFilePath(fixture.portable.location)
++        fixture.settings.language = "German"
++        tryVerify(function() { return settingsTestHelper.fileExists(temporaryPath) })
++        verify(!settingsTestHelper.fileExists(normalPath))
++        verify(fixture.portable.setPortable(true))
++        compare(fixture.settings.language, "German")
++        verify(!settingsTestHelper.fileExists(normalPath))
++        verify(!settingsTestHelper.fileExists(temporaryPath))
++        destroySettingsObjects()
++        verify(!settingsTestHelper.fileExists(normalPath))
++    }
++
++    function test_first_run_nonportable_commits_settings() {
++        var fixture = createFixture()
++        fixture.settings.language = "German"
++        verify(fixture.portable.setPortable(false))
++        compare(settingsTestHelper.readSetting(normalPath, "language"), "German")
++        verify(!settingsTestHelper.fileExists(markerPath))
++        destroySettingsObjects()
++        fixture = createFixture()
++        compare(fixture.settings.language, "German")
++    }
++
++    function test_exit_before_mode_selection_removes_temporary_settings() {
++        var fixture = createFixture()
++        var temporaryPath = settingsTestHelper.localFilePath(fixture.portable.location)
++        fixture.settings.language = "German"
++        destroySettingsObjects()
++        verify(!settingsTestHelper.fileExists(normalPath))
++        verify(!settingsTestHelper.fileExists(temporaryPath))
++    }
++
++    function test_marker_failure_preserves_existing_destination() {
++        verify(settingsTestHelper.writeSetting(normalPath, "language", "English"))
++        verify(settingsTestHelper.writeSetting(portablePath, "legacy", "preserve me"))
++        verify(settingsTestHelper.makeDirectory(markerPath))
++        var fixture = createFixture()
++        fixture.settings.language = "German"
++        verify(!fixture.portable.setPortable(true))
++        verify(!fixture.portable.portable)
++        compare(fixture.settings.language, "German")
++        compare(settingsTestHelper.readSetting(portablePath, "legacy"), "preserve me")
++        verify(!settingsTestHelper.containsSetting(portablePath, "language"))
++    }
++
++    function test_marker_failure_removes_new_portable_file() {
++        verify(settingsTestHelper.makeDirectory(markerPath))
++        var fixture = createFixture()
++        fixture.settings.language = "German"
++        verify(!fixture.portable.setPortable(true))
++        verify(!fixture.portable.portable)
++        verify(!settingsTestHelper.fileExists(portablePath))
++        verify(!settingsTestHelper.fileExists(normalPath))
++        destroySettingsObjects()
++        fixture = createFixture()
++        verify(!fixture.portable.portable)
++    }
++}
 diff --git a/tests/qml/tst_Wizard.qml b/tests/qml/tst_Wizard.qml
-index 613cb58c22..0c84491e7e 100644
+index 613cb58..1e8a7a9 100644
 --- a/tests/qml/tst_Wizard.qml
 +++ b/tests/qml/tst_Wizard.qml
-@@ -26,10 +26,11 @@
+@@ -26,10 +26,12 @@
  // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
  // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  
 -import QtQuick 2.9
 -import QtTest 1.2
 +import QtQuick
++import QtCore
 +import QtTest
  
  import moneroComponents.NetworkType 1.0
@@ -7407,7 +7157,7 @@ index 613cb58c22..0c84491e7e 100644
  import moneroComponents.Wallet 1.0
  import moneroComponents.WalletManager 1.0
  
-@@ -42,6 +43,7 @@ Item {
+@@ -42,6 +44,7 @@ Item {
      height: 800
  
      property alias persistentSettings: persistentSettings
@@ -7415,7 +7165,7 @@ index 613cb58c22..0c84491e7e 100644
      property alias wizard: wizardController
      property string accountsDir: moneroAccountsDir
      property int walletMode: persistentSettings.walletMode
-@@ -56,6 +58,9 @@ Item {
+@@ -56,6 +59,9 @@ Item {
      property bool qrScannerEnabled: false
      property bool hideBalanceForced: false
      property bool active: true
@@ -7425,7 +7175,7 @@ index 613cb58c22..0c84491e7e 100644
  
      function updateBalance() {}
  
-@@ -63,6 +68,10 @@ Item {
+@@ -63,12 +69,17 @@ Item {
  
      function releaseFocus() {}
  
@@ -7436,11 +7186,24 @@ index 613cb58c22..0c84491e7e 100644
      function openWallet() {
          passwordDialog.open(persistentSettings.wallet_path)
      }
-@@ -88,6 +97,17 @@ Item {
+ 
+-    QtObject {
++    Settings {
+         id: persistentSettings
++        location: diskPortableSettings.location
+         property int walletMode: 2
+         property int nettype: NetworkType.MAINNET
+         property int kdfRounds: 1
+@@ -83,11 +94,20 @@ Item {
+         property bool allow_background_mining: false
+         property bool is_recovering: false
+         property bool is_recovering_from_device: false
+-        property bool portable: false
+         property bool pruneBlockchain: false
          property bool useRemoteNode: false
-         function setPortable() { return true }
-         function setWritable() { return true }
-+        function sync() {}
+-        function setPortable() { return true }
+-        function setWritable() { return true }
++        Component.onCompleted: wallet_pathChanged()
 +    }
 +
 +    QtObject {
@@ -7450,6 +7213,7 @@ index 613cb58c22..0c84491e7e 100644
 +
 +    PortableSettings {
 +        id: diskPortableSettings
++        settings: persistentSettings
 +        unportableFileName: appWindow.testSettingsPath
      }
  
@@ -7470,16 +7234,18 @@ index 613cb58c22..0c84491e7e 100644
              appWindow.ctrlPressed = false
              appWindow.walletCreated = false
              appWindow.walletOpenRequested = false
-@@ -311,6 +333,58 @@ Item {
+@@ -311,6 +333,61 @@ Item {
              showWizardHome()
          }
  
 +        function test_portable_mode_through_wizard() {
 +            verify(!diskPortableSettings.portable)
-+            verify(settingsTestHelper.writeSetting(
-+                appWindow.testSettingsPath, "language", "English (US)"))
-+            verify(settingsTestHelper.writeSetting(
-+                appWindow.testSettingsPath, "walletMode", 2))
++            persistentSettings.language = "English (US)"
++            persistentSettings.walletMode = 2
++            persistentSettings.pruneBlockchain = false
++            tryVerify(function() {
++                return String(persistentSettings.value("pruneBlockchain")) === "false"
++            })
 +            verify(settingsTestHelper.writeSetting(
 +                appWindow.portableTestSettingsPath, "obsolete", "must be removed"))
 +
@@ -7494,6 +7260,7 @@ index 613cb58c22..0c84491e7e 100644
 +            tryCompare(wizardController, "wizardState", "wizardHome")
 +
 +            verify(diskPortableSettings.portable)
++            verify(persistentSettings.pruneBlockchain)
 +            verify(settingsTestHelper.fileExists(appWindow.portableMarkerTestPath))
 +            compare(settingsTestHelper.readSetting(
 +                        appWindow.portableTestSettingsPath, "language"), "English (US)")
@@ -7522,7 +7289,7 @@ index 613cb58c22..0c84491e7e 100644
 +                        appWindow.testSettingsPath, "walletMode")), 2)
 +            verify(!settingsTestHelper.containsSetting(
 +                appWindow.testSettingsPath, "obsolete"))
-+            verify(!settingsTestHelper.fileExists(appWindow.portableMarkerTestPath))
++            compare(settingsTestHelper.readFile(appWindow.portableMarkerTestPath), "disabled\n")
 +            verify(settingsTestHelper.fileExists(appWindow.portableTestSettingsPath))
 +        }
 +
@@ -7530,7 +7297,7 @@ index 613cb58c22..0c84491e7e 100644
              var createdWallet = createWalletThroughWizard(
                  "wizard-password-test", "correct horse battery staple")
 diff --git a/translations/CMakeLists.txt b/translations/CMakeLists.txt
-index 183471de18..82d6db3e08 100644
+index 183471d..82d6db3 100644
 --- a/translations/CMakeLists.txt
 +++ b/translations/CMakeLists.txt
 @@ -1,9 +1,6 @@
@@ -7572,7 +7339,7 @@ index 183471de18..82d6db3e08 100644
 -target_link_libraries(translations PUBLIC Qt5::Core)
 +target_link_libraries(translations PUBLIC Qt6::Core)
 diff --git a/wizard/SeedListGrid.qml b/wizard/SeedListGrid.qml
-index 74355f93e3..8bb2152fa7 100644
+index 74355f9..8bb2152 100644
 --- a/wizard/SeedListGrid.qml
 +++ b/wizard/SeedListGrid.qml
 @@ -1,7 +1,7 @@
@@ -7588,7 +7355,7 @@ index 74355f93e3..8bb2152fa7 100644
  import "../js/Wizard.js" as Wizard
  import "../js/Utils.js" as Utils
 diff --git a/wizard/SeedListItem.qml b/wizard/SeedListItem.qml
-index 71212cbd22..acfb687233 100644
+index 71212cb..acfb687 100644
 --- a/wizard/SeedListItem.qml
 +++ b/wizard/SeedListItem.qml
 @@ -1,7 +1,9 @@
@@ -7606,7 +7373,7 @@ index 71212cbd22..acfb687233 100644
  ColumnLayout {
      id: seedListItem
 diff --git a/wizard/WizardAskPassword.qml b/wizard/WizardAskPassword.qml
-index ca9c94c3d0..72a6013c06 100644
+index ca9c94c..72a6013 100644
 --- a/wizard/WizardAskPassword.qml
 +++ b/wizard/WizardAskPassword.qml
 @@ -26,10 +26,11 @@
@@ -7626,7 +7393,7 @@ index ca9c94c3d0..72a6013c06 100644
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
 diff --git a/wizard/WizardController.qml b/wizard/WizardController.qml
-index 6e722d893c..132028e110 100644
+index 59e15ff..ccc2e8b 100644
 --- a/wizard/WizardController.qml
 +++ b/wizard/WizardController.qml
 @@ -26,14 +26,11 @@
@@ -7728,11 +7495,11 @@ index 6e722d893c..132028e110 100644
          onAccepted: {
 -            var keysPath = walletManager.urlToLocalPath(fileDialog.fileUrl)
 +            var keysPath = walletManager.urlToLocalPath(fileDialog.selectedFile)
-             persistentSettings.nettype = oshelper.getNetworkTypeFromFile(keysPath);
              wizardController.openWalletFile(keysPath);
          }
+         onRejected: {
 diff --git a/wizard/WizardCreateDevice1.qml b/wizard/WizardCreateDevice1.qml
-index 268091c3e2..00301e02a7 100644
+index 268091c..00301e0 100644
 --- a/wizard/WizardCreateDevice1.qml
 +++ b/wizard/WizardCreateDevice1.qml
 @@ -26,10 +26,10 @@
@@ -7771,7 +7538,7 @@ index 268091c3e2..00301e02a7 100644
              }
  
 diff --git a/wizard/WizardCreateWallet1.qml b/wizard/WizardCreateWallet1.qml
-index 40ebf4d690..9d5d0cfa23 100644
+index 40ebf4d..9d5d0cf 100644
 --- a/wizard/WizardCreateWallet1.qml
 +++ b/wizard/WizardCreateWallet1.qml
 @@ -26,10 +26,10 @@
@@ -7790,7 +7557,7 @@ index 40ebf4d690..9d5d0cfa23 100644
  import "../js/Wizard.js" as Wizard
  import "../js/Utils.js" as Utils
 diff --git a/wizard/WizardCreateWallet2.qml b/wizard/WizardCreateWallet2.qml
-index f52fd20b6b..2cb113992d 100644
+index 47ac536..b5cccce 100644
 --- a/wizard/WizardCreateWallet2.qml
 +++ b/wizard/WizardCreateWallet2.qml
 @@ -26,10 +26,10 @@
@@ -7809,7 +7576,7 @@ index f52fd20b6b..2cb113992d 100644
  
  import "../js/Wizard.js" as Wizard
 diff --git a/wizard/WizardCreateWallet3.qml b/wizard/WizardCreateWallet3.qml
-index 0ea16290c8..c13bed9ee0 100644
+index 0ea1629..c13bed9 100644
 --- a/wizard/WizardCreateWallet3.qml
 +++ b/wizard/WizardCreateWallet3.qml
 @@ -26,9 +26,9 @@
@@ -7826,7 +7593,7 @@ index 0ea16290c8..c13bed9ee0 100644
  import "../components" as MoneroComponents
  
 diff --git a/wizard/WizardCreateWallet4.qml b/wizard/WizardCreateWallet4.qml
-index a42af60b1f..8e5a6077f4 100644
+index a42af60..8e5a607 100644
 --- a/wizard/WizardCreateWallet4.qml
 +++ b/wizard/WizardCreateWallet4.qml
 @@ -26,9 +26,9 @@
@@ -7843,7 +7610,7 @@ index a42af60b1f..8e5a6077f4 100644
  import "../components" as MoneroComponents
  
 diff --git a/wizard/WizardCreateWallet5.qml b/wizard/WizardCreateWallet5.qml
-index e6cb9e9336..7c62a5b221 100644
+index e6cb9e9..7c62a5b 100644
 --- a/wizard/WizardCreateWallet5.qml
 +++ b/wizard/WizardCreateWallet5.qml
 @@ -26,9 +26,9 @@
@@ -7860,7 +7627,7 @@ index e6cb9e9336..7c62a5b221 100644
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
 diff --git a/wizard/WizardDaemonSettings.qml b/wizard/WizardDaemonSettings.qml
-index 7669db7b6a..80aa2485b8 100644
+index 7669db7..80aa248 100644
 --- a/wizard/WizardDaemonSettings.qml
 +++ b/wizard/WizardDaemonSettings.qml
 @@ -26,10 +26,10 @@
@@ -7888,7 +7655,7 @@ index 7669db7b6a..80aa2485b8 100644
                      blockchainFolder.focus = true;
                  }
 diff --git a/wizard/WizardHeader.qml b/wizard/WizardHeader.qml
-index 3febfa49ff..2169f3c53e 100644
+index 3febfa4..2169f3c 100644
 --- a/wizard/WizardHeader.qml
 +++ b/wizard/WizardHeader.qml
 @@ -30,9 +30,9 @@ import "../js/Wizard.js" as Wizard
@@ -7905,7 +7672,7 @@ index 3febfa49ff..2169f3c53e 100644
  
  ColumnLayout {
 diff --git a/wizard/WizardHome.qml b/wizard/WizardHome.qml
-index d55ddd74cd..c0202eaedd 100644
+index d55ddd7..c0202ea 100644
 --- a/wizard/WizardHome.qml
 +++ b/wizard/WizardHome.qml
 @@ -26,10 +26,10 @@
@@ -7948,7 +7715,7 @@ index d55ddd74cd..c0202eaedd 100644
                              confirmationDialog.onRejectedCallback = function() {
                                  kdfRoundsText.text = "1";
 diff --git a/wizard/WizardLanguage.qml b/wizard/WizardLanguage.qml
-index 0c5b980e9b..d955957e53 100644
+index 0c5b980..d955957 100644
 --- a/wizard/WizardLanguage.qml
 +++ b/wizard/WizardLanguage.qml
 @@ -26,9 +26,9 @@
@@ -7974,7 +7741,7 @@ index 0c5b980e9b..d955957e53 100644
 -    }
  }
 diff --git a/wizard/WizardMenuItem.qml b/wizard/WizardMenuItem.qml
-index 5e9964b56f..d724406857 100644
+index 5e9964b..d724406 100644
 --- a/wizard/WizardMenuItem.qml
 +++ b/wizard/WizardMenuItem.qml
 @@ -26,11 +26,11 @@
@@ -8027,7 +7794,7 @@ index 5e9964b56f..d724406857 100644
  
          MouseArea {
 diff --git a/wizard/WizardModeBootstrap.qml b/wizard/WizardModeBootstrap.qml
-index df4d8efb73..e878d38941 100644
+index df4d8ef..e878d38 100644
 --- a/wizard/WizardModeBootstrap.qml
 +++ b/wizard/WizardModeBootstrap.qml
 @@ -26,9 +26,9 @@
@@ -8044,7 +7811,7 @@ index df4d8efb73..e878d38941 100644
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
 diff --git a/wizard/WizardModeRemoteNodeWarning.qml b/wizard/WizardModeRemoteNodeWarning.qml
-index e7a947735a..2a6a1ee9a8 100644
+index e7a9477..2a6a1ee 100644
 --- a/wizard/WizardModeRemoteNodeWarning.qml
 +++ b/wizard/WizardModeRemoteNodeWarning.qml
 @@ -26,9 +26,9 @@
@@ -8061,7 +7828,7 @@ index e7a947735a..2a6a1ee9a8 100644
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
 diff --git a/wizard/WizardModeSelection.qml b/wizard/WizardModeSelection.qml
-index 050b440f8e..5c3cce07fb 100644
+index 050b440..49fba7b 100644
 --- a/wizard/WizardModeSelection.qml
 +++ b/wizard/WizardModeSelection.qml
 @@ -26,10 +26,10 @@
@@ -8079,7 +7846,7 @@ index 050b440f8e..5c3cce07fb 100644
  
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
-@@ -40,11 +40,14 @@ Rectangle {
+@@ -40,11 +40,13 @@ Rectangle {
  
      property alias pageHeight: pageRoot.height
      property string viewName: "wizardModeSelection1"
@@ -8091,12 +7858,11 @@ index 050b440f8e..5c3cce07fb 100644
  
      function applyWalletMode(mode, wizardState) {
 -        if (!persistentSettings.setPortable(portable)) {
-+        persistentSettings.sync();
 +        if (!portableSettings.setPortable(portable)) {
              appWindow.showStatusMessage(qsTr("Failed to configure portable mode"), 3);
              return;
          }
-@@ -144,6 +147,7 @@ Rectangle {
+@@ -144,6 +146,7 @@ Rectangle {
              }
  
              WizardMenuItem {
@@ -8104,7 +7870,7 @@ index 050b440f8e..5c3cce07fb 100644
                  headerText: qsTr("Advanced mode") + translationManager.emptyString
                  bodyText: qsTr("Includes extra features like mining and message verification. The blockchain is downloaded to your computer.") + translationManager.emptyString
                  imageIcon: "qrc:///images/local-node-full.png"
-@@ -161,6 +165,7 @@ Rectangle {
+@@ -161,6 +164,7 @@ Rectangle {
              }
  
              WizardMenuItem {
@@ -8113,7 +7879,7 @@ index 050b440f8e..5c3cce07fb 100644
                  headerText: qsTr("Portable mode") + translationManager.emptyString
                  bodyText: qsTr("Create portable wallets and use them on any PC. Enable if you installed Monero on a USB stick, an external drive, or any other portable storage medium.") + translationManager.emptyString
 diff --git a/wizard/WizardNav.qml b/wizard/WizardNav.qml
-index b5511b3ed1..442f43aa6c 100644
+index b5511b3..442f43a 100644
 --- a/wizard/WizardNav.qml
 +++ b/wizard/WizardNav.qml
 @@ -26,9 +26,9 @@
@@ -8130,7 +7896,7 @@ index b5511b3ed1..442f43aa6c 100644
  import "../js/Wizard.js" as Wizard
  import "../components" as MoneroComponents
 diff --git a/wizard/WizardOpenWallet1.qml b/wizard/WizardOpenWallet1.qml
-index 8a45523526..f0204a8dc3 100644
+index 5c23a5c..a721905 100644
 --- a/wizard/WizardOpenWallet1.qml
 +++ b/wizard/WizardOpenWallet1.qml
 @@ -26,15 +26,14 @@
@@ -8155,7 +7921,7 @@ index 8a45523526..f0204a8dc3 100644
  
  import "../js/Wizard.js" as Wizard
  import "../components"
-@@ -230,18 +229,18 @@ Rectangle {
+@@ -229,18 +228,18 @@ Rectangle {
                                          else if (networktype === 2) return "qrc:///images/open-wallet-from-file-stagenet.png";
                                      }
                                      visible: {
@@ -8180,23 +7946,25 @@ index 8a45523526..f0204a8dc3 100644
                              }
  
 diff --git a/wizard/WizardRestoreWallet1.qml b/wizard/WizardRestoreWallet1.qml
-index d754cd4071..71636d8639 100644
+index 2c39aa1..7252f6f 100644
 --- a/wizard/WizardRestoreWallet1.qml
 +++ b/wizard/WizardRestoreWallet1.qml
-@@ -26,9 +26,9 @@
+@@ -26,10 +26,10 @@
  // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
  // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  
 -import QtQuick 2.9
 -import QtQuick.Layouts 1.2
 -import QtQuick.Controls 2.0
+-import FontAwesome 1.0
 +import QtQuick
 +import QtQuick.Layouts
 +import QtQuick.Controls
++import FontAwesome
  
  import "../js/Wizard.js" as Wizard
  import "../js/Utils.js" as Utils
-@@ -294,8 +294,8 @@ Rectangle {
+@@ -296,8 +296,8 @@ Rectangle {
                      labelFontSize: 14
                      placeholderFontSize: 16
                      placeholderText: qsTr("Restore height") + translationManager.emptyString
@@ -8208,7 +7976,7 @@ index d754cd4071..71636d8639 100644
                      text: "0"
                  }
 diff --git a/wizard/WizardRestoreWallet2.qml b/wizard/WizardRestoreWallet2.qml
-index eb57f8d488..ba67b05d5b 100644
+index eb57f8d..ba67b05 100644
 --- a/wizard/WizardRestoreWallet2.qml
 +++ b/wizard/WizardRestoreWallet2.qml
 @@ -29,9 +29,9 @@
@@ -8225,7 +7993,7 @@ index eb57f8d488..ba67b05d5b 100644
  
  Rectangle {
 diff --git a/wizard/WizardRestoreWallet3.qml b/wizard/WizardRestoreWallet3.qml
-index 31fb9ab053..08ccb08d64 100644
+index 31fb9ab..08ccb08 100644
 --- a/wizard/WizardRestoreWallet3.qml
 +++ b/wizard/WizardRestoreWallet3.qml
 @@ -29,9 +29,9 @@
@@ -8242,7 +8010,7 @@ index 31fb9ab053..08ccb08d64 100644
  
  Rectangle {
 diff --git a/wizard/WizardRestoreWallet4.qml b/wizard/WizardRestoreWallet4.qml
-index d2d129b178..2a88599995 100644
+index d2d129b..2a88599 100644
 --- a/wizard/WizardRestoreWallet4.qml
 +++ b/wizard/WizardRestoreWallet4.qml
 @@ -28,9 +28,9 @@
@@ -8259,7 +8027,7 @@ index d2d129b178..2a88599995 100644
  
  Rectangle {
 diff --git a/wizard/WizardSummary.qml b/wizard/WizardSummary.qml
-index 85ee174a7d..2ebe989b55 100644
+index 85ee174..2ebe989 100644
 --- a/wizard/WizardSummary.qml
 +++ b/wizard/WizardSummary.qml
 @@ -26,9 +26,9 @@
@@ -8276,7 +8044,7 @@ index 85ee174a7d..2ebe989b55 100644
  
  import "../js/Wizard.js" as Wizard
 diff --git a/wizard/WizardSummaryItem.qml b/wizard/WizardSummaryItem.qml
-index d3284b0dd6..f2c539d8ae 100644
+index d3284b0..f2c539d 100644
 --- a/wizard/WizardSummaryItem.qml
 +++ b/wizard/WizardSummaryItem.qml
 @@ -26,9 +26,9 @@
@@ -8293,7 +8061,7 @@ index d3284b0dd6..f2c539d8ae 100644
  import "../js/Wizard.js" as Wizard
  import "../js/Utils.js" as Utils
 diff --git a/wizard/WizardWalletInput.qml b/wizard/WizardWalletInput.qml
-index 8afc2902ae..3d6767f6e3 100644
+index 8afc290..3d6767f 100644
 --- a/wizard/WizardWalletInput.qml
 +++ b/wizard/WizardWalletInput.qml
 @@ -26,11 +26,12 @@
@@ -8339,3 +8107,6 @@ index 8afc2902ae..3d6767f6e3 100644
              fileWalletDialog.visible = false;
              walletName.error = !walletName.verify();
          }
+-- 
+2.56.1
+

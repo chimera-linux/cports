@@ -1,6 +1,6 @@
 pkgname = "kunifiedpush"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_args = ["-E", "multiconnectortest"]
 make_check_wrapper = ["dbus-run-session", "--"]
@@ -17,7 +17,7 @@ makedepends = [
     "kcrash-devel",
     "ki18n-devel",
     "kservice-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtbase-devel",
     "qt6-qtwebsockets-devel",
     "solid-devel",

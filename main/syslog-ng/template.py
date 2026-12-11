@@ -1,6 +1,6 @@
 pkgname = "syslog-ng"
 pkgver = "4.12.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--sysconfdir=/etc/syslog-ng",
@@ -50,7 +50,7 @@ makedepends = [
     "json-c-devel",
     "libdbi-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "python-devel",
     "rabbitmq-c-devel",

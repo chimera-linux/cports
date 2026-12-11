@@ -1,6 +1,6 @@
 pkgname = "kdeconnect"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # needs more setup
 make_check_args = ["-E", "mdnstest"]
@@ -35,7 +35,7 @@ makedepends = [
     "libei-devel",
     "libfakekey-devel",
     "modemmanager-qt-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pulseaudio-qt-devel",
     "qqc2-desktop-style-devel",
     "qt6-qtbase-private-devel",  # qtx11extras_p.h

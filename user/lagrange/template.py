@@ -1,6 +1,6 @@
 pkgname = "lagrange"
 pkgver = "2.0.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DENABLE_POPUP_MENUS=OFF",
@@ -22,7 +22,7 @@ makedepends = [
     "libwebp-devel",
     "mpg123-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opusfile-devel",
     "pcre2-devel",
     "sdl3-devel",

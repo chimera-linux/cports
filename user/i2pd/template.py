@@ -1,6 +1,6 @@
 pkgname = "i2pd"
 pkgver = "2.61.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = ["USE_UPNP=yes", "DEBUG=no"]
 make_check_target = "all"
@@ -9,7 +9,7 @@ makedepends = [
     "boost-devel",
     "dinit-chimera",
     "miniupnpc-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "I2P router"
 license = "BSD-3-Clause"

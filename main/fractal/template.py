@@ -1,6 +1,6 @@
 pkgname = "fractal"
 pkgver = "14.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "bash",
@@ -23,7 +23,7 @@ makedepends = [
     "libseccomp-devel",
     "libshumate-devel",
     "libwebp-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
     "xdg-desktop-portal-devel",

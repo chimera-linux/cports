@@ -1,13 +1,13 @@
 pkgname = "libtpms"
 pkgver = "0.10.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",
     "pkgconf",
     "slibtool",
 ]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 checkdepends = ["bash"]
 pkgdesc = "Software emulation of a Trusted Platform Module"
 license = "BSD-3-Clause"

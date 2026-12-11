@@ -1,6 +1,6 @@
 pkgname = "taplo"
 pkgver = "0.10.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "-p",
@@ -15,7 +15,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "CLI for TOML"
@@ -28,6 +28,25 @@ options = ["!cross"]
 
 
 def pre_prepare(self):
+    # openssl 4
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl-sys",
+        "--precise",
+        "0.9.118",
+        allow_network=True,
+    )
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl",
+        "--precise",
+        "0.10.82",
+        allow_network=True,
+    )
     # the version that is in there is busted on loongarch
     self.do(
         "cargo",

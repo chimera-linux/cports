@@ -1,9 +1,9 @@
 pkgname = "stunnel"
 pkgver = "5.82"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = ["autoconf-archive", "automake", "libtool"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 checkdepends = ["python-cryptography"]
 pkgdesc = "TLS proxy to add TLS encryption to existing clients and servers"
 license = "GPL-2.0-or-later"

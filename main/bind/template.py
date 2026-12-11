@@ -1,6 +1,6 @@
 pkgname = "bind"
 pkgver = "9.20.30"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--with-libidn2"]
 make_dir = "."
@@ -27,7 +27,7 @@ makedepends = [
     "libxml2-devel",
     "lmdb-devel",
     "nghttp2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "userspace-rcu-devel",
 ]
 checkdepends = ["python-pytest", "python-dnspython"]

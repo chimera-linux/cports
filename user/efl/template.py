@@ -1,6 +1,6 @@
 pkgname = "efl"
 pkgver = "1.29.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dbuild-tests=false",  # enable if enabling tests
@@ -73,7 +73,7 @@ makedepends = [
     "lz4-devel",
     "mesa-devel",
     "openjpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pipewire-devel",
     "poppler-devel",
     "udev-devel",

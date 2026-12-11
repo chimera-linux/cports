@@ -1,6 +1,6 @@
 pkgname = "python-maturin"
 pkgver = "1.15.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_build_env = {
     "MATURIN_SETUP_ARGS": "--features=full,native-tls,password-storage"
@@ -14,7 +14,7 @@ hostmakedepends = [
     "python-setuptools-rust",
     "python-wheel",
 ]
-makedepends = ["rust-std", "openssl3-devel", "zstd-devel"]
+makedepends = ["rust-std", "openssl4-devel", "zstd-devel"]
 checkdepends = ["pytest"]
 depends = ["python"]
 pkgdesc = "Tool for building and publishing Rust-based Python packages"

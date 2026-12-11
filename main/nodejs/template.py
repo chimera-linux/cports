@@ -1,6 +1,6 @@
 pkgname = "nodejs"
 pkgver = "26.13.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = [
     "--ninja",
@@ -28,7 +28,7 @@ makedepends = [
     "libuv-devel",
     "linux-headers",
     "nghttp2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["procps"]

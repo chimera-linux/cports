@@ -1,6 +1,6 @@
 pkgname = "miniserve"
 pkgver = "0.35.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_check_args = [
     "--",
@@ -16,7 +16,7 @@ hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = ["zstd-devel"]
 checkdepends = [
     "curl",  # test case: cant_navigate_up_the_root
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "CLI tool to serve files and dirs over HTTP"
 license = "MIT"

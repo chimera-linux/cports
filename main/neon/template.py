@@ -1,5 +1,5 @@
 pkgname = "neon"
-pkgver = "0.34.2"
+pkgver = "0.37.1"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -25,7 +25,7 @@ hostmakedepends = [
 makedepends = [
     "libexpat-devel",
     "libproxy-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 depends = ["ca-certificates"]
@@ -33,7 +33,7 @@ pkgdesc = "HTTP and WebDAV client library"
 license = "LGPL-2.0-or-later"
 url = "https://notroj.github.io/neon"
 source = f"{url}/neon-{pkgver}.tar.gz"
-sha256 = "f98ce3c74300be05eddf05dccbdca498b14d40c289f773195dd1a559cffa5856"
+sha256 = "a99b7262525a454d1065cf76dd17240fd808dfc4ef15636990ff83a5d0d9e740"
 
 
 @split("devel")

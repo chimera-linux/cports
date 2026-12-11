@@ -1,6 +1,6 @@
 pkgname = "gst-plugins-bad"
 pkgver = "1.28.8"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "--auto-features=enabled",
@@ -132,7 +132,7 @@ makedepends = [
     "openal-soft-devel",
     "openexr-devel",
     "openjpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "pango-devel",
     "qrencode-devel",

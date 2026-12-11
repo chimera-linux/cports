@@ -1,6 +1,6 @@
 pkgname = "mtxclient"
 pkgver = "0.10.1"
-pkgrel = 5
+pkgrel = 6
 build_style = "cmake"
 configure_args = ["-DBUILD_LIB_EXAMPLES=OFF"]
 make_check_args = [
@@ -22,7 +22,7 @@ makedepends = [
     "libevent-devel",
     "nlohmann-json",
     "olm-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "re2-devel",
 ]
 pkgdesc = "Client API library for the Matrix protocol"

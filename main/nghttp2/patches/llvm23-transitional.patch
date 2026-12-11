@@ -1,0 +1,12 @@
+diff --git a/tests/munit/munitxx.h b/tests/munit/munitxx.h
+index 2e32fff..1060e15 100644
+--- a/tests/munit/munitxx.h
++++ b/tests/munit/munitxx.h
+@@ -35,6 +35,7 @@
+ #include <format>
+ #include <expected>
+ #include <span>
++#include <functional>
+ 
+ template <>
+ struct std::formatter<std::ranges::equal_to>

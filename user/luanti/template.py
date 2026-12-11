@@ -1,6 +1,6 @@
 pkgname = "luanti"
 pkgver = "5.17.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DBUILD_SERVER=TRUE",
@@ -35,7 +35,7 @@ makedepends = [
     "mesa-devel",
     "ncurses-devel",
     "openal-soft-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "prometheus-cpp-devel",
     "sdl3-devel",
     "sqlite-devel",

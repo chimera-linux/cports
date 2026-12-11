@@ -1,6 +1,6 @@
 pkgname = "bpftool"
 pkgver = "7.8.1"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "src"
 build_style = "makefile"
 make_build_args = [
@@ -22,7 +22,7 @@ makedepends = [
     "libcap-devel",
     "linux-headers",
     "llvm-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Linux kernel bpf manipulation tool"
 license = "GPL-2.0-only"

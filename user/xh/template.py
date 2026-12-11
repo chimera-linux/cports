@@ -1,6 +1,6 @@
 pkgname = "xh"
 pkgver = "0.26.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -13,7 +13,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "oniguruma-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Tool for sending HTTP requests"

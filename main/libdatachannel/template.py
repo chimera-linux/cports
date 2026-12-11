@@ -1,6 +1,6 @@
 pkgname = "libdatachannel"
 pkgver = "0.23.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DNO_EXAMPLES=ON",
@@ -16,7 +16,7 @@ hostmakedepends = [
 makedepends = [
     "libnice-devel",
     "libsrtp-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "plog",
     "usrsctp-devel",
 ]

@@ -1,6 +1,6 @@
 pkgname = "base-kernel"
 pkgver = "0.2"
-pkgrel = 18
+pkgrel = 19
 depends = [
     "cmd:findmnt!util-linux-mount",
     "kmod",
@@ -106,7 +106,7 @@ def _(self):
         "u-boot-tools",
         "linux-headers",
         "elfutils-devel",
-        "openssl3-devel",
+        "openssl4-devel",
         "zlib-ng-compat-devel",
     ]
 

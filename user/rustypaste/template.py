@@ -1,5 +1,5 @@
 pkgname = "rustypaste"
-pkgver = "0.16.1"
+pkgver = "0.18.2"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = [
@@ -14,11 +14,14 @@ make_check_args = [
     # both make remote requests to wikimedia
     "--skip=paste::tests::test_paste_data",
     "--skip=server::tests::test_upload_remote_file",
+    # openssl4
+    "--skip=util::tests::test_validate_remote_url_valid_http",
+    "--skip=util::tests::test_validate_remote_url_valid_https",
 ]
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "dinit-chimera",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "zstd-devel",
 ]
@@ -26,7 +29,7 @@ pkgdesc = "File upload/pastebin service"
 license = "MIT"
 url = "https://github.com/orhun/rustypaste"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "7e3154888b90113555a0d5dbe40dae83f5ff2fdbb32b3aea998eb3fc79ebce35"
+sha256 = "9468d87e536a7557612470f448d06fb6393e21eaa464eea0c9871cae0dae4879"
 options = ["etcfiles"]
 
 

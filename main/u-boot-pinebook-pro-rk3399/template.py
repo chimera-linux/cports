@@ -1,6 +1,6 @@
 pkgname = "u-boot-pinebook-pro-rk3399"
 pkgver = "2026.10"
-pkgrel = 0
+pkgrel = 1
 archs = ["aarch64"]
 build_style = "u_boot"
 make_build_args = [
@@ -14,7 +14,7 @@ hostmakedepends = [
     "flex",
     "gcc-aarch64-none-elf",
     "gnutls-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "python-pyelftools",
     "python-setuptools",

@@ -1,9 +1,9 @@
 pkgname = "listenbrainz-mpd"
 pkgver = "2.6.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
-makedepends = ["openssl3-devel", "rust-std", "sqlite-devel"]
+makedepends = ["openssl4-devel", "rust-std", "sqlite-devel"]
 pkgdesc = "ListenBrainz submission client for MPD"
 license = "AGPL-3.0-only"
 url = "https://codeberg.org/elomatreb/listenbrainz-mpd"

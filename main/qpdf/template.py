@@ -1,5 +1,5 @@
 pkgname = "qpdf"
-pkgver = "12.4.2"
+pkgver = "12.4.3"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -14,7 +14,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "libjpeg-turbo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["perl"]
@@ -22,7 +22,7 @@ pkgdesc = "Command-line tool and C++ library for PDF files"
 license = "Apache-2.0"
 url = "https://github.com/qpdf/qpdf"
 source = f"{url}/releases/download/v{pkgver}/qpdf-{pkgver}.tar.gz"
-sha256 = "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397"
+sha256 = "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
 
 
 @split("devel")

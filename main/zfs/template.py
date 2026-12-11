@@ -1,7 +1,7 @@
 # also update linux-*-zfs-bin
 pkgname = "zfs"
-pkgver = "2.4.4"
-pkgrel = 1
+pkgver = "2.4.5"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--with-config=user",
@@ -21,7 +21,7 @@ makedepends = [
     "libtirpc-devel",
     "linux-headers",
     "linux-pam-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "udev-devel",
     "util-linux-blkid-devel",
     "util-linux-uuid-devel",
@@ -35,7 +35,7 @@ source = [
     f"!https://raw.githubusercontent.com/openzfs/zfs/zfs-{pkgver}/contrib/debian/tree/zfs-initramfs/usr/share/initramfs-tools/hooks/zdev>zdev-{pkgver}",
 ]
 sha256 = [
-    "2a3c70d55a37cc71618a95a60e81ad66530201eb118d37741dc92efcf848c8b1",
+    "d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec",
     "84d826261e04de0c1050296e7e9855cc91f431d30b1042104bf1039ddb42195d",
 ]
 hardening = ["!vis", "!cfi"]

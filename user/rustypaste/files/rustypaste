@@ -3,5 +3,6 @@ command = /usr/bin/env CONFIG=/etc/rustypaste/config.toml /usr/bin/rustypaste
 working-dir = /var/lib/rustypaste
 logfile = /var/log/rustypaste.log
 run-as = _rustypaste
-depends-on = network.target
 smooth-recovery = true
+depends-on: local.target
+depends-on: network.target

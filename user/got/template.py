@@ -1,6 +1,6 @@
 pkgname = "got"
 pkgver = "0.131"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--exec-prefix=/usr",
@@ -19,7 +19,7 @@ makedepends = [
     "libretls-devel",
     "linux-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "util-linux-uuid-devel",
     "zlib-ng-compat-devel",
 ]

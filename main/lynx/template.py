@@ -1,6 +1,6 @@
 pkgname = "lynx"
 pkgver = "2.9.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-widec",
@@ -17,7 +17,7 @@ makedepends = [
     "bzip2-devel",
     "libidn2-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Text web browser"

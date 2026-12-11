@@ -1,8 +1,9 @@
 pkgname = "kde1-kdebase"
 pkgver = "1.1.2"
-pkgrel = 4
+pkgrel = 5
 _gitrev = "4987e047002f9b8364c16fa0e6650717c24bcc7e"
 build_style = "cmake"
+configure_args = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
 hostmakedepends = [
     "cmake",
     "gettext",
@@ -11,7 +12,9 @@ hostmakedepends = [
 ]
 makedepends = [
     "elogind-devel",
+    "glu-devel",
     "kde1-kdelibs-devel",
+    "libglvnd-devel",
     "libjpeg-turbo-devel",
     "libpulse-devel",
     "libxau-devel",
@@ -19,10 +22,10 @@ makedepends = [
     "libxpm-devel",
     "libxscrnsaver-devel",
     "libxt-devel",
+    "linux-headers",
     "linux-pam-devel",
-    "mesa-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt1-devel",
 ]
 # for konsole
@@ -35,12 +38,14 @@ sha256 = "480b847c73cf00bed6c8f6095e73bf61e41e6ae38d9fb0e1d97d3b149521107d"
 tool_flags = {
     "CFLAGS": [
         "-Wno-deprecated-non-prototype",
+        "-Wno-incompatible-pointer-types",
     ],
     "CXXFLAGS": [
         "-std=gnu++98",
         "-Wno-format-security",
         "-Wno-c++11-extensions",
         "-Wno-c++11-compat-deprecated-writable-strings",
+        "-Wno-incompatible-pointer-types",
     ],
 }
 hardening = ["!int", "!format"]

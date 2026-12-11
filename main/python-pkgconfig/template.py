@@ -1,11 +1,11 @@
 pkgname = "python-pkgconfig"
 pkgver = "1.5.5"
-pkgrel = 3
+pkgrel = 4
 build_style = "python_pep517"
 hostmakedepends = ["python-build", "python-poetry-core", "python-installer"]
 depends = ["pkgconf", "python"]
 checkdepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "python-pytest",
     "python-setuptools",
     *depends,

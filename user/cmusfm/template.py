@@ -1,9 +1,9 @@
 pkgname = "cmusfm"
 pkgver = "0.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "pkgconf"]
-makedepends = ["curl-devel", "openssl3-devel"]
+makedepends = ["curl-devel", "openssl4-devel"]
 depends = ["cmus"]
 pkgdesc = "Last.fm scrobbler for the cmus music player"
 license = "GPL-3.0-or-later"

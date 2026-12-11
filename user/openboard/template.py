@@ -1,12 +1,12 @@
 pkgname = "openboard"
 pkgver = "1.7.7"
-pkgrel = 4
+pkgrel = 5
 build_style = "cmake"
 configure_args = ["-DCMAKE_CXX_STANDARD=20"]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = [
     "ffmpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "poppler-devel",
     "qt6-qt5compat-devel",
     "qt6-qtbase-devel",

@@ -1,6 +1,6 @@
 pkgname = "ostree"
 pkgver = "2026.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-builtin-grub2-mkconfig",
@@ -30,7 +30,7 @@ makedepends = [
     "libarchive-devel",
     "libgpg-error-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "xz-devel",
 ]
 checkdepends = ["attr-progs", "libarchive-progs", "gnupg", "xz"]

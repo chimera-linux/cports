@@ -1,6 +1,6 @@
 pkgname = "autofs"
 pkgver = "5.2.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-libtirpc",
@@ -20,7 +20,7 @@ makedepends = [
     "libtirpc-devel",
     "libxml2-devel",
     "openldap-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Kernel-based automounter"
 license = "GPL-2.0-or-later"

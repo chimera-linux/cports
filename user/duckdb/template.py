@@ -1,6 +1,6 @@
 pkgname = "duckdb"
 pkgver = "1.5.4"
-pkgrel = 0
+pkgrel = 1
 # https://duckdblabs.com/community_support_policy/
 archs = ["aarch64", "x86_64"]
 build_style = "cmake"
@@ -11,7 +11,7 @@ configure_args = [
     "-DCORE_EXTENSIONS='autocomplete;icu;json;parquet'",
 ]
 hostmakedepends = ["cmake", "ninja", "pkgconf", "python"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "High-performance analytical database system"
 license = "MIT"
 url = "https://duckdb.org"

@@ -1,6 +1,6 @@
 pkgname = "rizin"
 pkgver = "0.9.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -33,7 +33,7 @@ makedepends = [
     "libzip-devel",
     "linux-headers",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "tree-sitter-devel",
     "xxhash-devel",

@@ -1,7 +1,7 @@
 pkgname = "gst-plugins-rs"
 # separate versioning from main gst
 pkgver = "0.15.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -24,7 +24,7 @@ makedepends = [
     "gtk4-devel",
     "libsodium-devel",
     "libwebp-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "GStreamer rust plugins"

@@ -1,6 +1,6 @@
 pkgname = "isync"
 pkgver = "1.5.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",
@@ -8,7 +8,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "libsasl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["perl"]

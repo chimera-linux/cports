@@ -1,6 +1,6 @@
 pkgname = "messagelib"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
 hostmakedepends = [
@@ -45,7 +45,7 @@ makedepends = [
     "libgravatar-devel",
     "libkdepim-devel",
     "libkleo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pimcommon-devel",
     "qca-devel",
     "qgpgme-devel",

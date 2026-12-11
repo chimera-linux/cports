@@ -1,6 +1,6 @@
 pkgname = "coturn"
 pkgver = "4.19.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--turndbdir=/var/lib/coturn"]
 configure_gen = []
@@ -12,7 +12,7 @@ makedepends = [
     "hiredis-devel",
     "libevent-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "postgresql16-client-devel",
     "sqlite-devel",
 ]

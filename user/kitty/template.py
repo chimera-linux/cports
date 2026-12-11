@@ -1,6 +1,6 @@
 pkgname = "kitty"
 pkgver = "0.46.2"
-pkgrel = 7
+pkgrel = 8
 hostmakedepends = [
     "fonts-nerd-symbols-only",
     "go",
@@ -24,7 +24,7 @@ makedepends = [
     "libxinerama-devel",
     "libxkbcommon-devel",
     "libxrandr-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "simde",
     "xxhash-devel",

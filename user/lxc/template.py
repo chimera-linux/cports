@@ -1,6 +1,6 @@
 pkgname = "lxc"
 pkgver = "6.0.4"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Dapparmor=false",
@@ -19,7 +19,7 @@ makedepends = [
     "libseccomp-devel",
     "llvm-runtimes-devel-static",
     "musl-devel-static",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = ["ugetopt", "xz", "wget2"]
 pkgdesc = "Linux containers"

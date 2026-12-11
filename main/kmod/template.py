@@ -1,6 +1,6 @@
 pkgname = "kmod"
 pkgver = "34.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Dxz=disabled"]
 hostmakedepends = [
@@ -10,7 +10,7 @@ hostmakedepends = [
     "scdoc",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]

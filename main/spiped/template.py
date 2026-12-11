@@ -1,9 +1,9 @@
 pkgname = "spiped"
 pkgver = "1.6.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_check_target = "test"
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 checkdepends = ["procps"]
 pkgdesc = "Secure pipe daemon"
 license = "BSD-2-Clause"

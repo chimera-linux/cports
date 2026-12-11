@@ -1,6 +1,6 @@
 pkgname = "uacme"
 pkgver = "1.8.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--with-openssl"]
 make_dir = "."
@@ -12,7 +12,7 @@ hostmakedepends = [
 makedepends = [
     "curl-devel",
     "libev-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "ACMEv2 client"
 license = "GPL-3.0-or-later"

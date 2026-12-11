@@ -1,6 +1,6 @@
 pkgname = "openfortivpn"
 pkgver = "1.24.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-proc",
@@ -11,7 +11,7 @@ configure_args = [
     "--with-rt_dst",
 ]
 hostmakedepends = ["automake", "pkgconf"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 depends = ["ppp", "resolvconf"]
 pkgdesc = "Open implementation of Fortinet's PPP+SSL VPN solution"
 license = "GPL-3.0-or-later"

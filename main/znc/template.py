@@ -1,6 +1,6 @@
 pkgname = "znc"
 pkgver = "1.10.3"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DWANT_PERL=ON",
@@ -21,7 +21,7 @@ makedepends = [
     "dinit-chimera",
     "icu-devel",
     "libsasl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "tcl-devel",
     "zlib-ng-devel",

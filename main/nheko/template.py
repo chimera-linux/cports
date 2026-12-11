@@ -1,6 +1,6 @@
 pkgname = "nheko"
 pkgver = "0.12.1"
-pkgrel = 11
+pkgrel = 12
 build_style = "cmake"
 hostmakedepends = [
     "asciidoctor",
@@ -23,7 +23,7 @@ makedepends = [
     "mtxclient-devel",
     "nlohmann-json",
     "olm-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtbase-private-devel",  # qqmlincubator_p.h
     "qt6-qtdeclarative-devel",
     "qt6-qtmultimedia-devel",

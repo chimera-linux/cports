@@ -1,6 +1,6 @@
 pkgname = "newsflash"
 pkgver = "5.2.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "blueprint-compiler",
@@ -15,7 +15,7 @@ makedepends = [
     "gtksourceview-devel",
     "libadwaita-devel",
     "libxml2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "webkitgtk4-devel",
 ]

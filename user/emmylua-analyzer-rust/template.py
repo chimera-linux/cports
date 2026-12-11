@@ -1,8 +1,8 @@
 pkgname = "emmylua-analyzer-rust"
 pkgver = "0.25.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
-hostmakedepends = ["cargo-auditable", "openssl3-devel", "pkgconf"]
+hostmakedepends = ["cargo-auditable", "openssl4-devel", "pkgconf"]
 makedepends = ["rust-std"]
 pkgdesc = "Lua language server, formatter, linter, and doc generator"
 license = "MIT"

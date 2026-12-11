@@ -1,6 +1,6 @@
 pkgname = "socat"
 pkgver = "1.8.1.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 # broken
 configure_gen = []
@@ -8,7 +8,7 @@ make_dir = "."
 make_check_target = "test"
 makedepends = [
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "readline-devel",
 ]
 checkdepends = ["bash", "iproute2", "procps"]

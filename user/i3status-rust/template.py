@@ -1,5 +1,5 @@
 pkgname = "i3status-rust"
-pkgver = "0.35.0"
+pkgver = "0.40.1"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = [
@@ -15,7 +15,8 @@ makedepends = [
     "libpulse-devel",
     "lm-sensors-devel",
     "notmuch-devel",
-    "openssl3-devel",
+    "openssl4-devel",
+    "pango-devel",
     "pipewire-devel",
     "rust-std",
 ]
@@ -23,7 +24,9 @@ pkgdesc = "Generates content on bars that support the i3bar protocol"
 license = "GPL-3.0-only"
 url = "https://github.com/greshake/i3status-rust"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "a42aacf804c03cc6993fc968244a53d7c8b0336a23817bae1f506cf82477e621"
+sha256 = "02282374ca07561c97be9a7d22bb8e7809cef598c23ae0b0bb0dabbf043c3aa0"
+# font loading issues in sandbox
+options = ["!check"]
 
 if self.profile.wordsize == 32:
     broken = "needs atomic64"

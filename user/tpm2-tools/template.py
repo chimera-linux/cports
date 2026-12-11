@@ -1,6 +1,6 @@
 pkgname = "tpm2-tools"
 pkgver = "5.8"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 hostmakedepends = [
     "autoconf-archive",
@@ -10,7 +10,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "curl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "tpm2-tss-devel",
 ]
 pkgdesc = "Trusted Platform Module (TPM2.0) tools"

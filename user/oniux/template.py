@@ -1,9 +1,9 @@
 pkgname = "oniux"
 pkgver = "0.15.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "cmake", "pkgconf", "rust-bindgen"]
-makedepends = ["openssl3-devel", "rust-std", "sqlite-devel", "zstd-devel"]
+makedepends = ["openssl4-devel", "rust-std", "sqlite-devel", "zstd-devel"]
 pkgdesc = "Kernel-level Tor isolation for Linux applications"
 license = "MIT OR Apache-2.0"
 url = "https://gitlab.torproject.org/tpo/core/oniux"

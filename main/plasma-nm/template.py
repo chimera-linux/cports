@@ -1,6 +1,6 @@
 pkgname = "plasma-nm"
 pkgver = "6.8.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_args = ["-E", "(kcm_.*_smoketest|mobileproviderstest)"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -27,7 +27,7 @@ makedepends = [
     "libplasma-devel",
     "modemmanager-qt-devel",
     "networkmanager-qt-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "prison-devel",
     "qca-devel",
     "qcoro-devel",

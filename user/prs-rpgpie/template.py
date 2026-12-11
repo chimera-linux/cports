@@ -1,7 +1,7 @@
 # Keep prs-gnupg-bin, prs-gpgme and prs-rpgpie in sync
 pkgname = "prs-rpgpie"
 pkgver = "0.5.7"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "cli"
 build_style = "cargo"
 prepare_after_patch = True
@@ -19,7 +19,7 @@ make_build_args = ["--no-default-features", f"--features={','.join(_feat)}"]
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "dbus-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcsc-lite-devel",
     "rust-std",
     "sqlite-devel",
@@ -37,6 +37,28 @@ options = ["!cross"]
 
 if self.profile.arch == "loongarch64":
     broken = "nix crate issues"
+
+
+def pre_prepare(self):
+    # openssl 4
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl-sys",
+        "--precise",
+        "0.9.118",
+        allow_network=True,
+    )
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl",
+        "--precise",
+        "0.10.82",
+        allow_network=True,
+    )
 
 
 def post_build(self):

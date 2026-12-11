@@ -1,5 +1,5 @@
 pkgname = "lighttpd"
-pkgver = "1.4.79"
+pkgver = "1.4.85"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -19,7 +19,7 @@ makedepends = [
     "libxml2-devel",
     "lua5.4-devel",
     "musl-bsd-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "sqlite-devel",
     "xxhash-devel",
@@ -31,7 +31,7 @@ pkgdesc = "Lightweight web server"
 license = "BSD-3-Clause"
 url = "https://lighttpd.net"
 source = f"https://download.lighttpd.net/lighttpd/releases-{pkgver[: pkgver.rfind('.')]}.x/lighttpd-{pkgver}.tar.xz"
-sha256 = "3b29a625b3ad88702d1fea4f5f42bb7d87488f2e4efc977d7f185329ca6084bd"
+sha256 = "18de51b393bac4a6827879e1a7ff377c169e414bae92cd245091d80fc2601d13"
 options = ["etcfiles"]
 
 

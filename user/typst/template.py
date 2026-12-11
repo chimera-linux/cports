@@ -1,6 +1,6 @@
 pkgname = "typst"
 pkgver = "0.15.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = ["-p", "typst-cli"]
 make_build_env = {
@@ -9,7 +9,7 @@ make_build_env = {
 }
 make_check_args = ["-p", "typst-cli"]
 hostmakedepends = ["cargo-auditable", "pkgconf"]
-makedepends = ["rust-std", "openssl3-devel"]
+makedepends = ["rust-std", "openssl4-devel"]
 pkgdesc = "Markup-based typesetting system"
 license = "Apache-2.0"
 url = "https://typst.app"

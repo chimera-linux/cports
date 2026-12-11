@@ -1,6 +1,6 @@
 pkgname = "libcamera"
 pkgver = "0.8.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dtest=true",
@@ -19,7 +19,7 @@ makedepends = [
     "libevent-devel",
     "libyaml-devel",
     "mesa-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "udev-devel",
 ]
 pkgdesc = "Open source camera stack and framework"

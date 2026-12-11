@@ -1,7 +1,7 @@
 pkgname = "php8.3"
 pkgver = "8.3.37"
 _majver = pkgver[0 : pkgver.rfind(".")]
-pkgrel = 1
+pkgrel = 2
 _apiver = "20230831"
 build_style = "gnu_configure"
 configure_args = [
@@ -123,7 +123,7 @@ makedepends = [
     "linux-headers",
     "oniguruma-devel",
     "openldap-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "postgresql16-client-devel",
     "sqlite-devel",

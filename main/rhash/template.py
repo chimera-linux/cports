@@ -1,6 +1,6 @@
 pkgname = "rhash"
 pkgver = "1.4.6"
-pkgrel = 2
+pkgrel = 3
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -14,7 +14,7 @@ make_build_target = "all"
 make_build_args = ["lib-shared"]
 make_install_target = "install"
 make_install_args = ["install-lib-shared"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "Utility for computing hash sums and creating magnet links"
 license = "0BSD"
 url = "https://github.com/rhash/RHash"

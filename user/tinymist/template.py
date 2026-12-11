@@ -1,11 +1,11 @@
 pkgname = "tinymist"
 pkgver = "0.15.14"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = ["--features=cli", "--bin", "tinymist", "--bin", "typlite"]
 make_build_env = {"VERGEN_GIT_DESCRIBE": pkgver}
 hostmakedepends = ["cargo", "pkgconf"]
-makedepends = ["rust-std", "openssl3-devel"]
+makedepends = ["rust-std", "openssl4-devel"]
 depends = ["typst"]
 pkgdesc = "Language server for Typst"
 license = "Apache-2.0"

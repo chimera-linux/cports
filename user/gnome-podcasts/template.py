@@ -1,6 +1,6 @@
 pkgname = "gnome-podcasts"
 pkgver = "25.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "cargo-auditable",
@@ -14,7 +14,7 @@ makedepends = [
     "gst-plugins-bad-devel",
     "gstreamer-devel",
     "libadwaita-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
 ]
@@ -25,6 +25,28 @@ source = f"{url}/-/archive/{pkgver}/podcasts-{pkgver}.tar.gz"
 sha256 = "b2d012e31f20385bbba9919dacf5783ea20fb3e60c86dfd21fdf7d8ea640d600"
 # check: broken tests due to sandboxing
 options = ["!check"]
+
+
+def pre_prepare(self):
+    # openssl 4
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl-sys",
+        "--precise",
+        "0.9.118",
+        allow_network=True,
+    )
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl",
+        "--precise",
+        "0.10.82",
+        allow_network=True,
+    )
 
 
 def post_patch(self):

@@ -1,9 +1,9 @@
 pkgname = "opusfile"
 pkgver = "0.12"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf"]
-makedepends = ["libogg-devel", "opus-devel", "openssl3-devel"]
+makedepends = ["libogg-devel", "opus-devel", "openssl4-devel"]
 pkgdesc = "Library for opening, seeking, and decoding .opus files"
 license = "BSD-3-Clause"
 url = "https://www.opus-codec.org"

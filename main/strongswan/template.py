@@ -1,5 +1,5 @@
 pkgname = "strongswan"
-pkgver = "6.0.2"
+pkgver = "6.2.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -72,7 +72,7 @@ makedepends = [
     "linux-headers",
     "linux-pam-devel",
     "openldap-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "sqlite-devel",
     "unbound-devel",
 ]
@@ -80,12 +80,11 @@ pkgdesc = "Open Source IKEv2 IPsec-based VPN solution"
 license = "GPL-2.0-or-later"
 url = "https://www.strongswan.org"
 source = f"https://download.strongswan.org/strongswan-{pkgver}.tar.bz2"
-sha256 = "b8bfc897b84001fd810a281918d6c9ce37503cae0f41b39c43d4aba0201277cf"
+sha256 = "d67e527b9d5c4293e5f018e58736e2617f51a2c1761665ca1b6ff34cf3a0421c"
 options = ["etcfiles"]
 
 
 def post_install(self):
-    self.install_license("LICENSE")
     self.install_service(self.files_path / "strongswan")
     self.install_sysusers(self.files_path / "sysusers.conf")
     self.install_tmpfiles(self.files_path / "tmpfiles.conf")

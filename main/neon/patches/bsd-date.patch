@@ -31,8 +31,8 @@ index 8c03bbb..56e985c 100755
  
  csr_fields | ${REQ} -new -key server.key -out server.csr
 @@ -192,9 +192,9 @@ for f in server client clientdsa twocn caseless cnfirst \
-   ${CA} -days 900 -in ${f}.csr -out ${f}.cert
- done
+ cat client.key client.cert > clientp.pem
+ cat enclient.key enclient.cert > enclient.pem
  
 -${CA} -startdate `asn1date "2 days ago"` -enddate `asn1date "yesterday"` -in expired.csr -out expired.cert
 +${CA} -startdate `asn1date -2d` -enddate `asn1date -1d` -in expired.csr -out expired.cert

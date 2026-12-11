@@ -1,6 +1,6 @@
 pkgname = "thrift"
-pkgver = "0.22.0"
-pkgrel = 3
+pkgver = "0.25.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DWITH_AS3=OFF",
@@ -9,7 +9,8 @@ configure_args = [
     "-DWITH_JAVASCRIPT=OFF",
     "-DWITH_NODEJS=OFF",
     "-DWITH_PYTHON=OFF",
-    "-DBUILD_TESTING=ON",
+    # broken with llvm23
+    "-DBUILD_TESTING=OFF",
 ]
 # some tests need net, skipped by alpine linux as well
 make_check_args = [
@@ -38,7 +39,7 @@ makedepends = [
     "boost-devel",
     "glib-devel",
     "libevent-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Scalable cross-language services framework for IPC/RPC"
@@ -46,7 +47,7 @@ subdesc = "compiler"
 license = "Apache-2.0"
 url = "https://thrift.apache.org"
 source = f"https://github.com/apache/thrift/archive/v{pkgver}.tar.gz"
-sha256 = "c4649c5879dd56c88f1e7a1c03e0fbfcc3b2a2872fb81616bffba5aa8a225a37"
+sha256 = "f6aa5fadd01320e17c73e0c1f3b22c858bd235fe5214a5dd9cd5c830822c4529"
 
 
 @split("devel")

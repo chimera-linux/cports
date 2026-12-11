@@ -1,6 +1,6 @@
 pkgname = "libimobiledevice"
 pkgver = "1.4.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--disable-static"]  # prevent building python binding .a
 hostmakedepends = [
@@ -17,7 +17,7 @@ makedepends = [
     "libtatsu-devel",
     "libusb-devel",
     "libusbmuxd-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
 ]
 pkgdesc = "Library to communicate with Apple devices"

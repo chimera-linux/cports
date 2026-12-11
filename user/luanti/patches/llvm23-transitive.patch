@@ -1,0 +1,84 @@
+diff --git a/src/client/mesh.h b/src/client/mesh.h
+index cd5071f..845a29c 100644
+--- a/src/client/mesh.h
++++ b/src/client/mesh.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "irrlichttypes_bloated.h"
+ 
+ namespace scene {
+diff --git a/src/environment.h b/src/environment.h
+index e3dd945..4a7a0a6 100644
+--- a/src/environment.h
++++ b/src/environment.h
+@@ -17,6 +17,7 @@
+ #include <atomic>
+ #include <mutex>
+ #include <optional>
++#include <vector>
+ #include "irr_v3d.h"
+ #include "util/basic_macros.h"
+ #include "line3d.h"
+diff --git a/src/gui/touchscreenlayout.h b/src/gui/touchscreenlayout.h
+index c741378..4706d64 100644
+--- a/src/gui/touchscreenlayout.h
++++ b/src/gui/touchscreenlayout.h
+@@ -10,6 +10,7 @@
+ #include "util/enum_string.h"
+ #include <iostream>
+ #include <unordered_map>
++#include <vector>
+ 
+ class ISimpleTextureSource;
+ namespace gui
+diff --git a/src/remoteplayer.h b/src/remoteplayer.h
+index 01be0fc..d037ed5 100644
+--- a/src/remoteplayer.h
++++ b/src/remoteplayer.h
+@@ -5,6 +5,7 @@
+ 
+ #pragma once
+ 
++#include <ctime>
+ #include "constants.h" // PEER_ID_INEXISTENT
+ #include "player.h"
+ #include "skyparams.h"
+diff --git a/src/script/cpp_api/s_sscsm.h b/src/script/cpp_api/s_sscsm.h
+index 0e4ccef..11d6897 100644
+--- a/src/script/cpp_api/s_sscsm.h
++++ b/src/script/cpp_api/s_sscsm.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ 
++#include <vector>
+ #include "cpp_api/s_base.h"
+ 
+ class ScriptApiSSCSM : virtual public ScriptApiBase
+diff --git a/src/serverenvironment.cpp b/src/serverenvironment.cpp
+index 91933fe..a1a5660 100644
+--- a/src/serverenvironment.cpp
++++ b/src/serverenvironment.cpp
+@@ -2,6 +2,7 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // Copyright (C) 2010-2017 celeron55, Perttu Ahola <celeron55@gmail.com>
+ 
++#include <iterator>
+ #include <algorithm>
+ #include <stack>
+ #include <utility>
+diff --git a/src/util/serialize.h b/src/util/serialize.h
+index 8331202..df7d226 100644
+--- a/src/util/serialize.h
++++ b/src/util/serialize.h
+@@ -14,6 +14,7 @@
+ #include <iostream>
+ #include <string>
+ #include <string_view>
++#include <vector>
+ 
+ /* make sure BYTE_ORDER macros are available */
+ #ifdef _WIN32

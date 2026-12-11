@@ -9,7 +9,7 @@ index 550db69..8c5eca6 100644
 --- a/hostapd/defconfig
 +++ b/hostapd/defconfig
 @@ -13,7 +13,7 @@
- CONFIG_DRIVER_HOSTAP=y
+ # to override previous values of the variables.
  
  # Driver interface for wired authenticator
 -#CONFIG_DRIVER_WIRED=y
@@ -91,7 +91,7 @@ index 550db69..8c5eca6 100644
  
  # Client Taxonomy
  # Has the AP retain the Probe Request and (Re)Association Request frames from
-@@ -381,11 +381,11 @@ CONFIG_IPV6=y
+@@ -374,7 +374,7 @@
  
  # Include internal line edit mode in hostapd_cli. This can be used to provide
  # limited command line editing and history support.
@@ -99,16 +99,11 @@ index 550db69..8c5eca6 100644
 +CONFIG_WPA_CLI_EDIT=y
  
  # Opportunistic Wireless Encryption (OWE)
- # Experimental implementation of draft-harkins-owe-07.txt
--#CONFIG_OWE=y
-+CONFIG_OWE=y
+ CONFIG_OWE=y
+@@ -431,3 +431,8 @@
  
- # Airtime policy support
- #CONFIG_AIRTIME_POLICY=y
-@@ -425,3 +425,8 @@ CONFIG_DPP2=y
- 
- # Wi-Fi Aware unsynchronized service discovery (NAN USD)
- #CONFIG_NAN_USD=y
+ # Automated Frequency Coordination for 6 GHz outdoor
+ #CONFIG_AFC=y
 +
 +CONFIG_P2P=y
 +CONFIG_P2P_MANAGER=y

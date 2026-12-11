@@ -1,6 +1,6 @@
 pkgname = "libnice"
 pkgver = "0.1.23"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -15,7 +15,7 @@ makedepends = [
     "glib-devel",
     "gst-plugins-base-devel",
     "gstreamer-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Implementation of the IETF's draft ICE"
 license = "LGPL-2.1-or-later"

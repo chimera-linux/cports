@@ -1,6 +1,6 @@
 pkgname = "sequoia-git"
 pkgver = "0.6.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_env = {"ASSET_OUT_DIR": "assets"}
 make_check_env = {"TARGET": self.profile.triplet, "NO_FAKETIME": "1"}
@@ -9,7 +9,7 @@ makedepends = [
     "bzip2-devel",
     "libgit2-devel",
     "nettle-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
 ]

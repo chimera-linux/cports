@@ -1,6 +1,6 @@
 pkgname = "gitui"
 pkgver = "0.28.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -12,7 +12,7 @@ hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "libgit2-devel",
     "oniguruma-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Terminal ui for git"
@@ -24,6 +24,19 @@ env = {"GITUI_RELEASE": "1"}
 
 if self.profile.wordsize == 32:
     broken = "needs atomic64"
+
+
+def pre_prepare(self):
+    # openssl 4
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl-sys",
+        "--precise",
+        "0.9.118",
+        allow_network=True,
+    )
 
 
 def post_patch(self):

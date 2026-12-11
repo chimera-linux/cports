@@ -1,0 +1,24 @@
+diff --git a/contrib/epee/include/memwipe.h b/contrib/epee/include/memwipe.h
+index ebb9373..37afa8d 100644
+--- a/monero/contrib/epee/include/memwipe.h
++++ b/monero/contrib/epee/include/memwipe.h
+@@ -33,6 +33,7 @@
+ #ifdef __cplusplus
+ #include <array>
+ #include <cstddef>
++#include <type_traits>
+ 
+ extern "C" {
+ #endif
+diff --git a/src/QR-Code-scanner/Decoder.h b/src/QR-Code-scanner/Decoder.h
+index b182ada..6bcd87e 100644
+--- a/src/QR-Code-scanner/Decoder.h
++++ b/src/QR-Code-scanner/Decoder.h
+@@ -27,6 +27,7 @@
+ // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ #include <QImage>
++#include <vector>
+ 
+ struct quirc;
+ 

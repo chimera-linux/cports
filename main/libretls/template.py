@@ -1,6 +1,6 @@
 pkgname = "libretls"
 pkgver = "3.8.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--disable-static"]
 hostmakedepends = [
@@ -9,7 +9,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "OpenSSL-based libtls implementation"
 license = "MIT"

@@ -1,6 +1,6 @@
 pkgname = "libfprint"
 pkgver = "1.94.100"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 # Needs virtual drivers (`-Ddrivers=all`) to run all tests, but they fail and I
 # haven't figured out how to fix them
@@ -17,7 +17,7 @@ makedepends = [
     "libgudev-devel",
     "libgusb-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pixman-devel",
 ]
 checkdepends = ["python-cairo"]

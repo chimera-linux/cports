@@ -1,0 +1,15 @@
+diff --git a/src/include/duckdb/common/enums/date_part_specifier.hpp b/src/include/duckdb/common/enums/date_part_specifier.hpp
+index 54e2790..3af6467 100644
+--- a/src/include/duckdb/common/enums/date_part_specifier.hpp
++++ b/src/include/duckdb/common/enums/date_part_specifier.hpp
+@@ -10,6 +10,10 @@
+ 
+ #include "duckdb/common/constants.hpp"
+ 
++#ifdef ERA
++#undef ERA
++#endif
++
+ namespace duckdb {
+ 
+ enum class DatePartSpecifier : uint8_t {

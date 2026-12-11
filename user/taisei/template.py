@@ -4,7 +4,7 @@ pkgver = "1.4.5"
 _koishi = "f899ac2f96051ffbc6cf9aa250f52832f0dfef9b"
 _basis_universal = "380ef9389b38ec42506d5728dd05e94ac2f3c301"
 _gamecontrollerdb = "7988b5e84c31616200ee2ffd2347386c6b3165a8"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Db_ndebug=true",
@@ -27,7 +27,7 @@ makedepends = [
     "libwebp-devel",
     "mesa-devel",
     "ocl-icd-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "opusfile-devel",
     "sdl3-devel",

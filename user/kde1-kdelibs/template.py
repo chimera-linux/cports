@@ -1,8 +1,9 @@
 pkgname = "kde1-kdelibs"
 pkgver = "1.1.2"
-pkgrel = 1
+pkgrel = 2
 _gitrev = "eec7a2b34bf3aa14f775be132a9ff9c7767c5f62"
 build_style = "cmake"
+configure_args = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
 hostmakedepends = [
     "cmake",
     "gettext",

@@ -1,6 +1,6 @@
 pkgname = "qbittorrent"
-pkgver = "5.2.3"
-pkgrel = 2
+pkgver = "5.3.1"
+pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DSTACKTRACE=OFF"]
 hostmakedepends = [
@@ -13,7 +13,7 @@ makedepends = [
     "boost-devel",
     "dinit-chimera",
     "libtorrent-rasterbar-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtbase-private-devel",  # qtcore-config_p.h
     "qt6-qtsvg-devel",
     "qt6-qttools-devel",
@@ -23,7 +23,7 @@ pkgdesc = "QT-based torrent client"
 license = "GPL-2.0-or-later"
 url = "https://www.qbittorrent.org"
 source = f"https://github.com/qbittorrent/qBittorrent/archive/refs/tags/release-{pkgver}.tar.gz"
-sha256 = "a5f540cdfb0053f0ce1a1c62ccd92d08214f16bcb2c512569ec54d81531e541f"
+sha256 = "5b97c28f890a86788288cbcdf2b1f587e4804c8383f97e0f7aa8c5f2f4e2af68"
 # CFI: BitTorrent::SessionImpl::SessionImpl crash
 hardening = ["vis", "!cfi"]
 # don't build

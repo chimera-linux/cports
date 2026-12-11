@@ -1,5 +1,5 @@
 pkgname = "openldap"
-pkgver = "2.6.13"
+pkgver = "2.7.2"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -31,7 +31,7 @@ makedepends = [
     "libsasl-devel",
     "libsodium-devel",
     "libtool-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "FOSS implementation of the Lightweight Directory Access Protocol"
 license = "OLDAP-2.8"
@@ -39,7 +39,7 @@ url = "https://www.openldap.org"
 source = (
     f"{url}/software/download/OpenLDAP/openldap-release/openldap-{pkgver}.tgz"
 )
-sha256 = "d693b49517a42efb85a1a364a310aed16a53d428d1b46c0d31ef3fba78fcb656"
+sha256 = "aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2"
 options = ["etcfiles"]
 
 

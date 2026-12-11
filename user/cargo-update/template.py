@@ -1,13 +1,13 @@
 pkgname = "cargo-update"
 pkgver = "20.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "curl-devel",
     "libgit2-devel",
     "libssh2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Cargo subcommand for updating installed executables"

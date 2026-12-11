@@ -1,6 +1,6 @@
 pkgname = "lua5.4-luasec"
 pkgver = "1.3.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_target = "linux"
 make_build_args = [
@@ -9,7 +9,7 @@ make_build_args = [
 ]
 make_install_args = [*make_build_args]
 make_use_env = True
-makedepends = ["lua5.4-devel", "openssl3-devel"]
+makedepends = ["lua5.4-devel", "openssl4-devel"]
 pkgdesc = "Bindings to openssl for lua"
 license = "MIT"
 url = "https://github.com/lunarmodules/luasec"

@@ -1,6 +1,6 @@
 pkgname = "gram"
 pkgver = "3.7.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = ["-p", "gram", "-p", "cli", "-p", "remote_server"]
 make_build_env = {
@@ -22,7 +22,7 @@ makedepends = [
     "libx11-devel",
     "libxkbcommon-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "sqlite-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",

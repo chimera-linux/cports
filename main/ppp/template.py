@@ -1,7 +1,7 @@
 # fix up networkmanager when updating this (versioned .so paths)
 pkgname = "ppp"
 pkgver = "2.5.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--prefix=/usr",
@@ -11,7 +11,7 @@ configure_args = [
 ]
 make_build_args = ["CBCP=y"]
 hostmakedepends = ["automake", "libtool", "pkgconf"]
-makedepends = ["libpcap-devel", "openssl3-devel", "linux-headers"]
+makedepends = ["libpcap-devel", "openssl4-devel", "linux-headers"]
 pkgdesc = "PPP (Point-to-Point Protocol) daemon"
 license = "BSD-3-Clause AND LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://ppp.samba.org"

@@ -1,6 +1,6 @@
 pkgname = "nextcloud-client"
 pkgver = "35.0.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = []
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -17,7 +17,7 @@ makedepends = [
     "kguiaddons-devel",
     "kio-devel",
     "libp11-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qt5compat-devel",
     "qt6-qtsvg-devel",
     "qt6-qttools-devel",

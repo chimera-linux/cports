@@ -1,6 +1,6 @@
 pkgname = "libnvme"
 pkgver = "1.16.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Ddocs=false"]
 hostmakedepends = ["meson", "pkgconf", "bash", "swig"]
@@ -9,7 +9,7 @@ makedepends = [
     "json-c-devel",
     "keyutils-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
 ]
 pkgdesc = "C library for NVMe on Linux"

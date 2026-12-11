@@ -1,0 +1,13 @@
+diff --git a/subprojects/basis_universal/transcoder/basisu_containers_impl.h b/subprojects/basis_universal/transcoder/basisu_containers_impl.h
+index d4d3eb2..a9ddcea 100644
+--- a/external/basis_universal/transcoder/basisu_containers_impl.h
++++ b/external/basis_universal/transcoder/basisu_containers_impl.h
+@@ -5,6 +5,8 @@
+ #pragma warning (disable:4127) // warning C4127: conditional expression is constant
+ #endif
+ 
++#include <exception>
++
+ namespace basisu
+ {
+ 	// A container operation has internally panicked in an unrecoverable way.

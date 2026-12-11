@@ -1,11 +1,11 @@
 pkgname = "tcpdump"
 pkgver = "4.99.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DENABLE_SMB=ON"]
 make_check_target = "check"
 hostmakedepends = ["cmake", "ninja", "linux-headers", "pkgconf"]
-makedepends = ["libpcap-devel", "openssl3-devel"]
+makedepends = ["libpcap-devel", "openssl4-devel"]
 checkdepends = ["perl"]
 pkgdesc = "Command-line network traffic analysis tool"
 license = "BSD-3-Clause"

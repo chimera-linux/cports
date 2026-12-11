@@ -1,8 +1,8 @@
 pkgname = "dmg2img"
 pkgver = "1.6.7"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
-makedepends = ["bzip2-devel", "openssl3-devel", "zlib-ng-compat-devel"]
+makedepends = ["bzip2-devel", "openssl4-devel", "zlib-ng-compat-devel"]
 pkgdesc = "Compressed dmg to standard image disk file convert tool"
 license = "GPL-2.0-only"
 url = "http://vu1tur.eu.org/tools"

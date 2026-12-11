@@ -1,5 +1,5 @@
 pkgname = "pkcs11-helper"
-pkgver = "1.30.0"
+pkgver = "1.31.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -7,12 +7,12 @@ configure_args = [
     "--enable-threading",
 ]
 hostmakedepends = ["automake", "pkgconf", "libtool"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "Helper library for multiple PKCS#11 providers"
 license = "GPL-2.0-only AND BSD-3-Clause"
 url = "https://github.com/OpenSC/pkcs11-helper"
 source = f"{url}/archive/refs/tags/pkcs11-helper-{pkgver}.tar.gz"
-sha256 = "076c9f664812a45f2da25efc157338b0b8bb1949117f0144050fec176b6fdf78"
+sha256 = "585e0347892bdf45220b080c9eae9216b461f96369c19be1e4bb6d80a078dc6b"
 # vis breaks symbols
 hardening = ["!vis"]
 

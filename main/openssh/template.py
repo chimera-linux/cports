@@ -1,6 +1,6 @@
 pkgname = "openssh"
 pkgver = "10.6_p2"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--datadir=/usr/share/ssh",
@@ -10,6 +10,7 @@ configure_args = [
     "--without-selinux",
     "--without-rpath",
     "--without-zlib-version-check",
+    "--without-ssl-engine",
     "--with-mantype=doc",
     "--with-pam",
     "--with-libedit",
@@ -19,7 +20,6 @@ configure_args = [
     "--with-privsep-path=/var/chroot/ssh",
     "--with-xauth=/usr/bin/xauth",
     "--with-security-key-builtin",
-    "--with-ssl-engine",
     "--disable-strip",
     "ac_cv_header_sys_cdefs_h=false",
 ]
@@ -36,7 +36,7 @@ makedepends = [
     "libedit-devel",
     "libfido2-devel",
     "linux-pam-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "OpenSSH free Secure Shell (SSH) client and server implementation"

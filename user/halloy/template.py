@@ -1,6 +1,6 @@
 pkgname = "halloy"
 pkgver = "2026.10"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = [
     "cargo-auditable",
@@ -9,7 +9,7 @@ hostmakedepends = [
 makedepends = [
     "alsa-lib-devel",
     "libxcb-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
     "zstd-devel",

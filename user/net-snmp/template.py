@@ -1,6 +1,6 @@
 pkgname = "net-snmp"
 pkgver = "5.9.5.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-embedded-perl",
@@ -21,7 +21,7 @@ hostmakedepends = [
     "pkgconf",
     "slibtool",
 ]
-makedepends = ["dinit-chimera", "openssl3-devel"]
+makedepends = ["dinit-chimera", "openssl4-devel"]
 checkdepends = ["iproute2"]
 pkgdesc = "Simple Network Management Protocol"
 license = "BSD-3-Clause"

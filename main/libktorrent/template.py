@@ -1,6 +1,6 @@
 pkgname = "libktorrent"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # flakes sometimes
 make_check_args = ["-E", "superseedtest"]
@@ -20,7 +20,7 @@ makedepends = [
     "ki18n-devel",
     "kio-devel",
     "libgcrypt-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qt5compat-devel",
     "qt6-qtbase-devel",
     "solid-devel",

@@ -1,6 +1,6 @@
 pkgname = "rspamd"
 pkgver = "4.2.3"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DCONFDIR=/etc/rspamd",
@@ -26,7 +26,7 @@ makedepends = [
     "libarchive-devel",
     "libsodium-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "snowball-devel",
     "sqlite-devel",

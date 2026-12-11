@@ -1,12 +1,12 @@
 pkgname = "links"
 pkgver = "2.30"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 # TODO: configure fails with 'conditional "am__fastdepCXX" was never defined.'???
 configure_gen = []
 hostmakedepends = ["pkgconf"]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Lynx-like text WWW browser"

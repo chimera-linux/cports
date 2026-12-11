@@ -1,6 +1,6 @@
 pkgname = "gmid"
 pkgver = "2.1.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = ["PREFIX=/usr", "MANDIR=/usr/share/man"]
 make_check_target = "regress"
@@ -9,7 +9,7 @@ makedepends = [
     "dinit-chimera",
     "libevent-devel",
     "libretls-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 checkdepends = [
     "ca-certificates",

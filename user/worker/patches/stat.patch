@@ -1,0 +1,40 @@
+diff --git a/src/nwc_fsentry.cc b/src/nwc_fsentry.cc
+index 18ffe80..5020ca0 100644
+--- a/src/nwc_fsentry.cc
++++ b/src/nwc_fsentry.cc
+@@ -47,7 +47,7 @@ namespace NWC
+     
+       if ( worker_lstat( _fullname.c_str(), &stbuf ) == 0 ) {
+         _statbuf.size = stbuf.st_size;
+-#if _POSIX_C_SOURCE >= 200809L
++#if 1
+         _statbuf.lastaccess = stbuf.st_atim;
+         _statbuf.lastmod = stbuf.st_mtim;
+         _statbuf.lastchange = stbuf.st_ctim;
+@@ -78,7 +78,7 @@ namespace NWC
+ 
+         if ( worker_stat( _fullname.c_str(), &stbuf ) == 0 ) {
+           _dest_statbuf.size = stbuf.st_size;
+-#if _POSIX_C_SOURCE >= 200809L
++#if 1
+           _dest_statbuf.lastaccess = stbuf.st_atim;
+           _dest_statbuf.lastmod = stbuf.st_mtim;
+           _dest_statbuf.lastchange = stbuf.st_ctim;
+@@ -462,7 +462,7 @@ namespace NWC
+     
+             if ( worker_lstat( _fullname.c_str(), &stbuf ) == 0 ) {
+                 _statbuf.size = stbuf.st_size;
+-#if _POSIX_C_SOURCE >= 200809L
++#if 1
+                 _statbuf.lastaccess = stbuf.st_atim;
+                 _statbuf.lastmod = stbuf.st_mtim;
+                 _statbuf.lastchange = stbuf.st_ctim;
+@@ -496,7 +496,7 @@ namespace NWC
+ 
+                 if ( worker_stat( _fullname.c_str(), &stbuf ) == 0 ) {
+                     _dest_statbuf.size = stbuf.st_size;
+-#if _POSIX_C_SOURCE >= 200809L
++#if 1
+                     _dest_statbuf.lastaccess = stbuf.st_atim;
+                     _dest_statbuf.lastmod = stbuf.st_mtim;
+                     _dest_statbuf.lastchange = stbuf.st_ctim;

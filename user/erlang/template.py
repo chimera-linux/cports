@@ -1,7 +1,7 @@
 # TODO: split devel, maybe the libs too? (may not be worth it)
 pkgname = "erlang"
 pkgver = "29.1.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_gen = []
 make_dir = "."
@@ -11,7 +11,7 @@ makedepends = [
     "glu-devel",
     "linux-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "unixodbc-devel",
     "wxwidgets-devel",
     "zlib-ng-compat-devel",

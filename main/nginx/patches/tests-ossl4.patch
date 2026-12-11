@@ -1,0 +1,137 @@
+from archlinux:
+
+  # OpenSSL 4.1 no longer falls back to the subject CN for hostname checks; give the CN-only test
+  # certificates a matching DNS SAN.
+
+diff --git a/nginx-tests/grpc_ssl.t b/nginx-tests/grpc_ssl.t
+index 227d0bb..3a16fbd 100644
+--- a/nginx-tests/grpc_ssl.t
++++ b/nginx-tests/grpc_ssl.t
+@@ -112,7 +112,7 @@ my $d = $t->testdir();
+ 
+ foreach my $name ('localhost') {
+ 	system('openssl req -x509 -new '
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.crt -keyout $d/$name.key "
+ 		. ">>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create certificate for $name: $!\n";
+@@ -123,7 +123,7 @@ foreach my $name ('client') {
+ 		. "-aes128 2048 >>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create private key: $!\n";
+ 	system('openssl req -x509 -new '
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.crt "
+ 		. "-key $d/$name.key -passin pass:$name"
+ 		. ">>$d/openssl.out 2>&1") == 0
+diff --git a/nginx-tests/proxy_ssl_crl.t b/nginx-tests/proxy_ssl_crl.t
+index 5c79b7a..a353974 100644
+--- a/nginx-tests/proxy_ssl_crl.t
++++ b/nginx-tests/proxy_ssl_crl.t
+@@ -124,6 +124,7 @@ default_md = sha256
+ policy = myca_policy
+ serial = $d/certserial
+ default_days = 1
++copy_extensions = copy
+ x509_extensions = myca_extensions
+ 
+ [ myca_policy ]
+@@ -136,7 +137,7 @@ EOF
+ 
+ foreach my $name ('root') {
+ 	system('openssl req -x509 -new '
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.crt -keyout $d/$name.key "
+ 		. ">>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create certificate for $name: $!\n";
+@@ -144,7 +145,7 @@ foreach my $name ('root') {
+ 
+ foreach my $name ('int', 'end') {
+ 	system("openssl req -new "
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.csr -keyout $d/$name.key "
+ 		. ">>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create certificate for $name: $!\n";
+diff --git a/nginx-tests/proxy_ssl_verify.t b/nginx-tests/proxy_ssl_verify.t
+index 5d8a3f5..ab26566 100644
+--- a/nginx-tests/proxy_ssl_verify.t
++++ b/nginx-tests/proxy_ssl_verify.t
+@@ -126,10 +126,14 @@ $t->write_file('openssl.2.example.com.conf', <<EOF);
+ prompt = no
+ default_bits = 2048
+ encrypt_key = no
++x509_extensions = v3_req
+ distinguished_name = req_distinguished_name
+ 
+ [ req_distinguished_name ]
+ commonName=2.example.com
++
++[ v3_req ]
++subjectAltName = DNS:2.example.com
+ EOF
+ 
+ my $d = $t->testdir();
+diff --git a/nginx-tests/ssl_cache.t b/nginx-tests/ssl_cache.t
+index ff97f7f..af50e68 100644
+--- a/nginx-tests/ssl_cache.t
++++ b/nginx-tests/ssl_cache.t
+@@ -122,6 +122,7 @@ default_md = sha256
+ policy = myca_policy
+ serial = $d/certserial
+ default_days = 1
++copy_extensions = copy
+ 
+ [ myca_policy ]
+ commonName = supplied
+@@ -129,7 +130,7 @@ EOF
+ 
+ foreach my $name ('root') {
+ 	system('openssl req -x509 -new '
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.crt -keyout $d/$name.key "
+ 		. ">>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create certificate for $name: $!\n";
+@@ -140,7 +141,7 @@ $t->write_file('certindex', '');
+ 
+ foreach my $name ('1.example.com', '2.example.com') {
+ 	system('openssl req -new '
+-		. "-config $d/openssl.conf -subj /CN=$name/ "
++		. "-config $d/openssl.conf -subj /CN=$name/ -addext subjectAltName=DNS:$name "
+ 		. "-out $d/$name.csr -keyout $d/$name.key "
+ 		. ">>$d/openssl.out 2>&1") == 0
+ 		or die "Can't create certificate for $name: $!\n";
+diff --git a/nginx-tests/ssl_certificate_compression.t b/nginx-tests/ssl_certificate_compression.t
+index 9eeb515..b250dfc 100644
+--- a/nginx-tests/ssl_certificate_compression.t
++++ b/nginx-tests/ssl_certificate_compression.t
+@@ -255,7 +255,6 @@ sub cb {
+ 			for (my $k = 1; $k < $len; $k += 2) {
+ 				my $algo = unpack("n", substr($buf, $n + $k));
+ 				$has_zlib = 1 if $algo == 1;
+-				last;
+ 			}
+ 
+ 			last;
+diff --git a/nginx-tests/stream_proxy_ssl_verify.t b/nginx-tests/stream_proxy_ssl_verify.t
+index 697e058..a3a4504 100644
+--- a/nginx-tests/stream_proxy_ssl_verify.t
++++ b/nginx-tests/stream_proxy_ssl_verify.t
+@@ -130,10 +130,14 @@ $t->write_file('openssl.2.example.com.conf', <<EOF);
+ prompt = no
+ default_bits = 2048
+ encrypt_key = no
++x509_extensions = v3_req
+ distinguished_name = req_distinguished_name
+ 
+ [ req_distinguished_name ]
+ commonName=2.example.com
++
++[ v3_req ]
++subjectAltName = DNS:2.example.com
+ EOF
+ 
+ my $d = $t->testdir();

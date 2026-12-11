@@ -1,6 +1,6 @@
 pkgname = "libomemo-c"
 pkgver = "0.5.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "meson",
@@ -9,7 +9,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "check-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "protobuf-c-devel",
 ]
 pkgdesc = "Fork of libsignal-protocol-c with OMEMO 0.4.0+ support"

@@ -1,6 +1,6 @@
 pkgname = "neomutt"
 pkgver = "2026.06.16"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--gpgme",
@@ -26,7 +26,7 @@ makedepends = [
     "lmdb-devel",
     "ncurses-devel",
     "notmuch-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "zlib-ng-compat-devel",
 ]

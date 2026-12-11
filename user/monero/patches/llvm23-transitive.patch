@@ -1,0 +1,12 @@
+diff --git a/contrib/epee/include/memwipe.h b/contrib/epee/include/memwipe.h
+index ebb9373..37afa8d 100644
+--- a/contrib/epee/include/memwipe.h
++++ b/contrib/epee/include/memwipe.h
+@@ -33,6 +33,7 @@
+ #ifdef __cplusplus
+ #include <array>
+ #include <cstddef>
++#include <type_traits>
+ 
+ extern "C" {
+ #endif

@@ -1,0 +1,232 @@
+From c6de5297430e66a50beb07d985d7fa6ef2ec345e Mon Sep 17 00:00:00 2001
+From: David Seifert <soap@gentoo.org>
+Date: Fri, 4 Dec 2026 16:21:39 +0100
+Subject: [PATCH 1/3] [tls] Report the negotiated key exchange group for
+ NID-less OpenSSL groups
+
+OpenSSL has no NID for the ML-KEM groups, so OBJ_nid2sn() returns nullptr
+and the negotiated group was never reported. Use SSL_group_to_name() for
+those instead, which also keeps OBJ_R_UNKNOWN_NID off the OpenSSL error
+queue. BoringSSL is unchanged.
+---
+ src/core/tsi/ssl_transport_security.cc       | 15 +++++++++++++--
+ test/core/tsi/ssl_transport_security_test.cc | 10 +++++++++-
+ test/cpp/end2end/tls_credentials_test.cc     | 12 ++++++++++--
+ 3 files changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/src/core/tsi/ssl_transport_security.cc b/src/core/tsi/ssl_transport_security.cc
+index 2114d1eb29637..634940ed053dc 100644
+--- a/src/core/tsi/ssl_transport_security.cc
++++ b/src/core/tsi/ssl_transport_security.cc
+@@ -2498,8 +2498,19 @@ static tsi_result ssl_handshaker_result_extract_peer(
+   if (!impl->exported_keying_material_label.empty()) new_property_count++;
+ #if defined(OPENSSL_IS_BORINGSSL) || OPENSSL_VERSION_NUMBER >= 0x30000000L
+   int nid = SSL_get_negotiated_group(impl->ssl);
+-  const char* negotiated_group_name =
+-      (nid != NID_undef && nid != 0) ? OBJ_nid2sn(nid) : nullptr;
++  const char* negotiated_group_name = nullptr;
++  if (nid != NID_undef && nid != 0) {
++#if !defined(OPENSSL_IS_BORINGSSL)
++    // Groups without an OpenSSL NID (e.g. X25519MLKEM768, MLKEM1024) come back
++    // as TLSEXT_nid_unknown | group_id. Avoid OBJ_nid2sn() for those, as it
++    // pushes OBJ_R_UNKNOWN_NID onto the thread-local OpenSSL error queue.
++    negotiated_group_name = (nid & TLSEXT_nid_unknown) != 0
++                                ? SSL_group_to_name(impl->ssl, nid)
++                                : OBJ_nid2sn(nid);
++#else
++    negotiated_group_name = OBJ_nid2sn(nid);
++#endif
++  }
+   if (negotiated_group_name != nullptr) new_property_count++;
+ #endif
+   tsi_peer_property* new_properties = static_cast<tsi_peer_property*>(
+diff --git a/test/core/tsi/ssl_transport_security_test.cc b/test/core/tsi/ssl_transport_security_test.cc
+index f0bcb6482fa68..3c301c90c63ca 100644
+--- a/test/core/tsi/ssl_transport_security_test.cc
++++ b/test/core/tsi/ssl_transport_security_test.cc
+@@ -2203,6 +2203,14 @@ TEST_P(SslTransportSecurityTest,
+   DoHandshake();
+ }
+ 
++// BoringSSL reports the short name of NID_ML_KEM_1024; OpenSSL has no NID for
++// the TLS group and reports its group name instead.
++#if defined(OPENSSL_IS_BORINGSSL)
++constexpr char kMlkem1024GroupName[] = "id-alg-ml-kem-1024";
++#else
++constexpr char kMlkem1024GroupName[] = "MLKEM1024";
++#endif
++
+ TEST_P(SslTransportSecurityTest, SuccessfulHandshakeMlkem1024) {
+   auto tls_version = std::get<0>(GetParam());
+   SetUpSslFixture(tls_version,
+@@ -2210,7 +2218,7 @@ TEST_P(SslTransportSecurityTest, SuccessfulHandshakeMlkem1024) {
+   if (tls_version == TSI_TLS1_3) {
+     ssl_fixture_->OverrideClientKeyExchangeGroups({GRPC_TLS_GROUP_MLKEM1024});
+     ssl_fixture_->OverrideServerKeyExchangeGroups({GRPC_TLS_GROUP_MLKEM1024});
+-    ssl_fixture_->SetExpectedNegotiatedGroup("id-alg-ml-kem-1024");
++    ssl_fixture_->SetExpectedNegotiatedGroup(kMlkem1024GroupName);
+   }
+   DoHandshake();
+ }
+diff --git a/test/cpp/end2end/tls_credentials_test.cc b/test/cpp/end2end/tls_credentials_test.cc
+index e9bca0eea5d24..85126536c68b3 100644
+--- a/test/cpp/end2end/tls_credentials_test.cc
++++ b/test/cpp/end2end/tls_credentials_test.cc
+@@ -510,6 +510,14 @@ TEST_F(TlsCredentialsTest, KeyExchangeGroupMlkem) {
+         /*expected_key_exchange_group=*/"X25519MLKEM768");
+ }
+ 
++// BoringSSL reports the short name of NID_ML_KEM_1024; OpenSSL has no NID for
++// the TLS group and reports its group name instead.
++#if defined(OPENSSL_IS_BORINGSSL)
++constexpr char kMlkem1024GroupName[] = "id-alg-ml-kem-1024";
++#else
++constexpr char kMlkem1024GroupName[] = "MLKEM1024";
++#endif
++
+ TEST_F(TlsCredentialsTest, KeyExchangeGroupMlkem1024) {
+   server_addr_ = absl::StrCat("localhost:",
+                               std::to_string(grpc_pick_unused_port_or_die()));
+@@ -522,7 +530,7 @@ TEST_F(TlsCredentialsTest, KeyExchangeGroupMlkem1024) {
+   TlsChannelCredentialsOptions tls_options;
+   tls_options.set_certificate_verifier(
+       ExternalCertificateVerifier::Create<KeyExchangeGroupCheckingVerifier>(
+-          "id-alg-ml-kem-1024"));
++          kMlkem1024GroupName));
+   tls_options.set_check_call_host(false);
+   tls_options.set_key_exchange_groups({GRPC_TLS_GROUP_MLKEM1024});
+   std::string root_cert = grpc_core::testing::GetFileContents(kCaCertPath);
+@@ -532,7 +540,7 @@ TEST_F(TlsCredentialsTest, KeyExchangeGroupMlkem1024) {
+   tls_options.set_root_certificate_provider(client_certificate_provider);
+   tls_options.set_sni_override("foo.test.google.fr");
+   DoRpc(server_addr_, tls_options,
+-        /*expected_key_exchange_group=*/"id-alg-ml-kem-1024");
++        /*expected_key_exchange_group=*/kMlkem1024GroupName);
+ }
+ 
+ struct MldsaTestParam {
+
+From 9c588aa54d007dda4c6e8e74e79520f1795f2ee4 Mon Sep 17 00:00:00 2001
+From: David Seifert <soap@gentoo.org>
+Date: Fri, 4 Dec 2026 16:21:40 +0100
+Subject: [PATCH 2/3] [alts] Keep the first OpenSSL error in AES-GCM error
+ details
+
+aes_gcm_format_errors() popped the first error and dropped it. Peek
+instead. Also fix the swapped message arguments in aes_gcm_test.cc, which
+OpenSSL 4 exposed by queuing an error on GCM tag mismatch.
+---
+ src/core/tsi/alts/crypt/aes_gcm.cc       | 3 ++-
+ test/core/tsi/alts/crypt/aes_gcm_test.cc | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/core/tsi/alts/crypt/aes_gcm.cc b/src/core/tsi/alts/crypt/aes_gcm.cc
+index 18cf3190a49f6..0c2e2271153f2 100644
+--- a/src/core/tsi/alts/crypt/aes_gcm.cc
++++ b/src/core/tsi/alts/crypt/aes_gcm.cc
+@@ -161,7 +161,8 @@ static void aes_gcm_format_errors(const char* error_msg, char** error_details) {
+   if (error_details == nullptr) {
+     return;
+   }
+-  unsigned long error = ERR_get_error();
++  // Peek, don't pop: aes_gcm_get_openssl_errors() prints the whole queue.
++  unsigned long error = ERR_peek_error();
+   if (error == 0 && error_msg != nullptr) {
+     *error_details = static_cast<char*>(gpr_malloc(strlen(error_msg) + 1));
+     memcpy(*error_details, error_msg, strlen(error_msg) + 1);
+diff --git a/test/core/tsi/alts/crypt/aes_gcm_test.cc b/test/core/tsi/alts/crypt/aes_gcm_test.cc
+index 85d95eafe9553..0e80e8439488b 100644
+--- a/test/core/tsi/alts/crypt/aes_gcm_test.cc
++++ b/test/core/tsi/alts/crypt/aes_gcm_test.cc
+@@ -148,8 +148,8 @@ static void gsec_test_random_encrypt_decrypt(gsec_aead_crypter* crypter,
+           plaintext_length, &plaintext_bytes_written, &error_message);
+ 
+       ASSERT_TRUE(gsec_test_expect_compare_code_and_substr(
+-          status, GRPC_STATUS_FAILED_PRECONDITION, "Checking tag failed.",
+-          error_message));
++          status, GRPC_STATUS_FAILED_PRECONDITION, error_message,
++          "Checking tag failed."));
+       ASSERT_EQ(plaintext_bytes_written, 0);
+       if (plaintext_length != 0) {
+         ASSERT_EQ(memcmp(zero_message, plaintext, plaintext_length), 0);
+
+From 06d5032b10e3c91efb8dc56ea5f4a2ec05386316 Mon Sep 17 00:00:00 2001
+From: David Seifert <soap@gentoo.org>
+Date: Fri, 4 Dec 2026 16:21:42 +0100
+Subject: [PATCH 3/3] [tsi] Fix X509SubjectRfc2253() and its tests with OpenSSL
+ 4
+
+X509_get_subject_name() returns a const pointer in OpenSSL 4. The tests
+no longer modify the certificate's subject in place, and PrintExFailure
+uses a lone UTF-16 surrogate, since OpenSSL 4 rejects odd-length
+BMPStrings.
+---
+ src/core/tsi/ssl_transport_security_utils.cc  |  2 +-
+ .../tsi/ssl_transport_security_utils_test.cc  | 24 ++++++++++++++++++-
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/src/core/tsi/ssl_transport_security_utils.cc b/src/core/tsi/ssl_transport_security_utils.cc
+index ff3079c2ea4eb..f240d809609a5 100644
+--- a/src/core/tsi/ssl_transport_security_utils.cc
++++ b/src/core/tsi/ssl_transport_security_utils.cc
+@@ -510,7 +510,7 @@ absl::StatusOr<std::string> X509SubjectRfc2253(X509* cert) {
+   if (cert == nullptr) {
+     return absl::InvalidArgumentError("cert is null");
+   }
+-  X509_NAME* subject_name = X509_get_subject_name(cert);
++  const X509_NAME* subject_name = X509_get_subject_name(cert);
+   if (subject_name == nullptr) {
+     return absl::NotFoundError("Could not get subject name from certificate.");
+   }
+diff --git a/test/core/tsi/ssl_transport_security_utils_test.cc b/test/core/tsi/ssl_transport_security_utils_test.cc
+index 1e44079dcba8f..2a534eb3d9834 100644
+--- a/test/core/tsi/ssl_transport_security_utils_test.cc
++++ b/test/core/tsi/ssl_transport_security_utils_test.cc
+@@ -1141,6 +1141,22 @@ TEST(X509SubjectRfc2253, MultipleAttributesInSubject) {
+ TEST(X509SubjectRfc2253, PrintExFailure) {
+   X509* cert = X509_new();
+   ASSERT_NE(cert, nullptr);
++#if !defined(OPENSSL_IS_BORINGSSL) && OPENSSL_VERSION_NUMBER >= 0x40000000L
++  // OpenSSL 4 makes ASN1_STRING opaque and rejects odd-length BMPStrings on
++  // construction, and X509_set_subject_name() re-validates via DER. A lone
++  // UTF-16 surrogate, added to the cert's own (const-returned but mutable)
++  // subject as an unvalidated V_ASN1_* type, still makes
++  // X509_NAME_print_ex fail.
++  const unsigned char lone_surrogate_bmp[] = {0xd8, 0x00};
++  X509_NAME* name = const_cast<X509_NAME*>(X509_get_subject_name(cert));
++  ASSERT_NE(name, nullptr);
++  ASSERT_EQ(X509_NAME_add_entry_by_txt(name, "CN", V_ASN1_BMPSTRING,
++                                       lone_surrogate_bmp,
++                                       sizeof(lone_surrogate_bmp), -1, 0),
++            1);
++#else
++  // BoringSSL validates string contents on every construction path, so the
++  // malformed value is written into an already-added entry.
+   X509_NAME* name = X509_get_subject_name(cert);
+   ASSERT_NE(name, nullptr);
+   ASSERT_EQ(X509_NAME_add_entry_by_txt(
+@@ -1157,6 +1173,7 @@ TEST(X509SubjectRfc2253, PrintExFailure) {
+   const unsigned char odd_length_bmp[] = {0x00, 0x41, 0x00};
+   ASSERT_EQ(ASN1_STRING_set(val, odd_length_bmp, sizeof(odd_length_bmp)), 1);
+   val->type = V_ASN1_BMPSTRING;
++#endif
+   EXPECT_EQ(X509SubjectRfc2253(cert).status().code(),
+             absl::StatusCode::kInternal);
+   X509_free(cert);
+@@ -1174,10 +1191,15 @@ absl::StatusOr<std::string> PrincipalOfCert(const std::vector<TestSan>& sans,
+   X509* cert = X509_new();
+   EXPECT_NE(cert, nullptr);
+   if (with_subject) {
++    // Built separately: OpenSSL 4's X509_get_subject_name() returns const.
++    X509_NAME* name = X509_NAME_new();
++    EXPECT_NE(name, nullptr);
+     EXPECT_EQ(X509_NAME_add_entry_by_txt(
+-                  X509_get_subject_name(cert), "CN", MBSTRING_ASC,
++                  name, "CN", MBSTRING_ASC,
+                   reinterpret_cast<const unsigned char*>("test"), 4, -1, 0),
+               1);
++    EXPECT_EQ(X509_set_subject_name(cert, name), 1);
++    X509_NAME_free(name);
+   }
+   if (!sans.empty()) {
+     GENERAL_NAMES* subject_alt_names = sk_GENERAL_NAME_new_null();

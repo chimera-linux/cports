@@ -1,6 +1,6 @@
 pkgname = "libzip"
 pkgver = "1.11.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DBUILD_EXAMPLES=OFF",
@@ -17,7 +17,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "bzip2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "xz-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",

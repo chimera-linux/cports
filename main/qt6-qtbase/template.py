@@ -1,7 +1,7 @@
 # rebuild qt6-qtbase-private-devel consumers on upgrades
 pkgname = "qt6-qtbase"
 pkgver = "6.12.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DBUILD_WITH_PCH=OFF",
@@ -55,7 +55,7 @@ makedepends = [
     "linux-headers",
     "mesa-gbm-devel",
     "mtdev-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "postgresql16-client-devel",
     "sqlite-devel",

@@ -1,6 +1,6 @@
 pkgname = "nushell"
 pkgver = "0.117.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 prepare_after_patch = True
 make_build_args = [
@@ -25,7 +25,7 @@ make_check_args = [
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "libgit2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
     "zstd-devel",
@@ -35,6 +35,8 @@ license = "MIT"
 url = "https://www.nushell.sh"
 source = f"https://github.com/nushell/nushell/archive/refs/tags/{pkgver}.tar.gz"
 sha256 = "ccb5640f8f88b48787c946daf87a349972b939c2edbc5a3b4ca6fc0921bddd6b"
+# error: profile name `build` is reserved
+options = ["!check"]
 _plugins = [
     "polars",
     "formats",

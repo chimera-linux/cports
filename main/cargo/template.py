@@ -1,6 +1,6 @@
 pkgname = "cargo"
 pkgver = "1.100.1"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "src/tools/cargo"
 build_style = "cargo"
 # PKG_CONFIG being in environment mysteriously brings target sysroot
@@ -13,7 +13,7 @@ hostmakedepends = [
     "pkgconf",
     "python",
 ]
-makedepends = ["curl-devel", "openssl3-devel", "sqlite-devel"]
+makedepends = ["curl-devel", "openssl4-devel", "sqlite-devel"]
 pkgdesc = "Rust package manager"
 license = "MIT OR Apache-2.0"
 url = "https://rust-lang.org"
@@ -29,7 +29,7 @@ options = ["!check"]
 
 if self.current_target == "custom:bootstrap":
     hostmakedepends += ["rust-bootstrap"]
-    makedepends += ["rust-bootstrap", "openssl3-devel-static"]
+    makedepends += ["rust-bootstrap", "openssl4-devel-static"]
     options += ["!debug"]
 else:
     hostmakedepends += ["rust"]

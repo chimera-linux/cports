@@ -1,13 +1,13 @@
 pkgname = "qca"
 pkgver = "2.3.12"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = [
     "libgcrypt-devel",
     "libsasl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pkcs11-helper-devel",
     "qt6-qt5compat-devel",
 ]

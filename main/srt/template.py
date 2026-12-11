@@ -1,6 +1,6 @@
 pkgname = "srt"
 pkgver = "1.5.4"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -16,7 +16,7 @@ hostmakedepends = [
 makedepends = [
     "gtest-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Secure Reliable Transport library"
 license = "MPL-2.0"

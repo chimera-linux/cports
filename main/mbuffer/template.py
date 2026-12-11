@@ -1,13 +1,13 @@
 pkgname = "mbuffer"
 pkgver = "20250429"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
 make_dir = "."
 hostmakedepends = ["cmake", "ninja"]
 makedepends = [
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Tool for buffering data streams"
 license = "GPL-3.0-only"

@@ -1,6 +1,6 @@
 pkgname = "prosody"
 pkgver = "13.0.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "makefile"
 make_check_target = "test"
 make_use_env = True
@@ -10,7 +10,7 @@ makedepends = [
     "libidn2-devel",
     "linux-headers",
     "lua5.4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = [
     "lua5.4",

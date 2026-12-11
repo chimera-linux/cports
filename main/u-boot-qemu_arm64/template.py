@@ -1,6 +1,6 @@
 pkgname = "u-boot-qemu_arm64"
 pkgver = "2026.10"
-pkgrel = 0
+pkgrel = 1
 build_style = "u_boot"
 hostmakedepends = [
     "bash",
@@ -9,7 +9,7 @@ hostmakedepends = [
     "flex",
     "gcc-aarch64-none-elf",
     "gnutls-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-setuptools",
     "util-linux-uuid-devel",
 ]

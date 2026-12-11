@@ -1,10 +1,10 @@
 pkgname = "agate"
 pkgver = "3.3.25"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = ["rust-std"]
-checkdepends = ["openssl3-devel"]
+checkdepends = ["openssl4-devel"]
 pkgdesc = "Server for the Gemini Protocol"
 license = "Apache-2.0 OR MIT"
 url = "https://github.com/mbrubeck/agate"

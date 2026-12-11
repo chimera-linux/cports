@@ -1,6 +1,6 @@
 pkgname = "postgresql16"
 pkgver = "16.16"
-pkgrel = 2
+pkgrel = 3
 # NOTE: version 16 doesn't work with meson + tarball
 # switch to meson for version 17
 build_style = "gnu_configure"
@@ -31,7 +31,7 @@ makedepends = [
     "libxml2-devel",
     "linux-headers",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "perl",
     "python-devel",
     "readline-devel",

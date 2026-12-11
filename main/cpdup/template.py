@@ -1,9 +1,9 @@
 pkgname = "cpdup"
 pkgver = "1.22"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 hostmakedepends = ["pkgconf"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "Comprehensive filesystem mirroring and backup program"
 license = "BSD-2-Clause"
 url = "https://github.com/DragonFlyBSD/cpdup"

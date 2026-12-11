@@ -1,5 +1,5 @@
 pkgname = "capnproto"
-pkgver = "1.2.0"
+pkgver = "1.6.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_SHARED_LIBS=ON"]
@@ -7,14 +7,14 @@ hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = [
     "libucontext-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Cap'n Proto serialization/RPC system"
 license = "MIT"
 url = "https://capnproto.org"
 source = f"{url}/capnproto-c++-{pkgver}.tar.gz"
-sha256 = "ed00e44ecbbda5186bc78a41ba64a8dc4a861b5f8d4e822959b0144ae6fd42ef"
+sha256 = "7df1c88ff3923b90355186751f6cbe0a4720965229c86602ab2dc24dd0e7ac50"
 
 
 if self.profile.cross:

@@ -1,6 +1,6 @@
 pkgname = "perf"
 pkgver = "6.18.4"
-pkgrel = 1
+pkgrel = 2
 build_wrksrc = "tools/perf"
 build_style = "makefile"
 make_build_args = [
@@ -45,7 +45,7 @@ makedepends = [
     "libtraceevent-devel",
     "linux-headers",
     "numactl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "perl",
     "python-devel",
     "slang-devel",

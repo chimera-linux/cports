@@ -1,0 +1,12 @@
+diff --git a/client/SDL/common/sdl_common_utils.hpp b/client/SDL/common/sdl_common_utils.hpp
+index b20b69c..90403bb 100644
+--- a/client/SDL/common/sdl_common_utils.hpp
++++ b/client/SDL/common/sdl_common_utils.hpp
+@@ -20,6 +20,7 @@
+ #pragma once
+ 
+ #include <memory>
++#include <cstdlib>
+ 
+ #include <freerdp/settings_types.h>
+ 

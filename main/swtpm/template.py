@@ -1,6 +1,6 @@
 pkgname = "swtpm"
 pkgver = "0.10.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-gnutls",
@@ -25,7 +25,7 @@ makedepends = [
     "libtasn1-devel",
     "libtpms-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 checkdepends = ["iproute2"]
 depends = ["gnutls-progs", "trousers"]

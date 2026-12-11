@@ -1,6 +1,6 @@
 pkgname = "spice-gtk"
 pkgver = "0.42"
-pkgrel = 3
+pkgrel = 4
 build_style = "meson"
 configure_args = [
     "-Dbuiltin-mjpeg=false",
@@ -45,7 +45,7 @@ makedepends = [
     "libusb-devel",
     "libva-devel",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "polkit-devel",
     "spice-devel",

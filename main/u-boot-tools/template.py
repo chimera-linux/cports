@@ -1,6 +1,6 @@
 pkgname = "u-boot-tools"
 pkgver = "2026.10"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_target = "tools-all"
 make_build_args = [
@@ -23,7 +23,7 @@ makedepends = [
     "gnutls-devel",
     "linux-headers",
     "ncurses-libtinfo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "util-linux-uuid-devel",
 ]

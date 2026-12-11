@@ -1,6 +1,6 @@
 pkgname = "stgit"
 pkgver = "2.7.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = [
     "asciidoc",
@@ -10,7 +10,7 @@ hostmakedepends = [
     "xmlto",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Manage git commits as a stack of patches"

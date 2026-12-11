@@ -1,6 +1,6 @@
 pkgname = "u-boot-sifive_unmatched"
 pkgver = "2026.10"
-pkgrel = 0
+pkgrel = 1
 archs = ["riscv64"]
 build_style = "u_boot"
 make_build_args = ["OPENSBI=/usr/lib/opensbi/generic/fw_dynamic.bin"]
@@ -12,7 +12,7 @@ hostmakedepends = [
     "gcc-riscv64-unknown-elf",
     "gnutls-devel",
     "opensbi",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "python-setuptools",
     "swig",

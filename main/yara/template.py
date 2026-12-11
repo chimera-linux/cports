@@ -1,5 +1,5 @@
 pkgname = "yara"
-pkgver = "4.5.5"
+pkgver = "4.6.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -17,7 +17,7 @@ makedepends = [
     "file-devel",
     "jansson-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "C library for pattern matching"
 license = "BSD-3-Clause"
@@ -25,7 +25,7 @@ url = "https://virustotal.github.io/yara"
 source = (
     f"https://github.com/VirusTotal/yara/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "d38e30fd9c1e1c7921d1c4568262d94f5c2d6b5da139fe49572a43ffbc5c53f6"
+sha256 = "61ab80084e3f83e1b73a95057058e2ae1db5f87f291e32654e191d410297f0e5"
 # tests may be disabled
 options = []
 

@@ -1,6 +1,6 @@
 pkgname = "telescope"
 pkgver = "0.11"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--with-default-editor=vi"]
 make_dir = "."
@@ -9,7 +9,7 @@ makedepends = [
     "libgrapheme-devel",
     "libretls-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Terminal browser for gemini/gopher/finger"
 license = "ISC AND Unicode-3.0 AND BSD-3-Clause AND MIT"

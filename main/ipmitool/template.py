@@ -1,6 +1,6 @@
 pkgname = "ipmitool"
 pkgver = "1.8.19"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-intf-free",
@@ -14,7 +14,7 @@ make_dir = "."
 hostmakedepends = ["automake", "libtool"]
 makedepends = [
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "readline-devel",
 ]
 pkgdesc = "CLI to manage IPMI systems"

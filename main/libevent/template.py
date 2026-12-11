@@ -1,11 +1,11 @@
 pkgname = "libevent"
 pkgver = "2.1.13"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 # regenerated configure gets stuck
 configure_gen = []
 hostmakedepends = ["pkgconf"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "Abstract asynchronous event notification library"
 license = "BSD-3-Clause"
 url = "https://libevent.org"

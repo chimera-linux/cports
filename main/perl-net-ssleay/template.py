@@ -1,9 +1,9 @@
 pkgname = "perl-net-ssleay"
 pkgver = "1.94"
-pkgrel = 3
+pkgrel = 4
 build_style = "perl_module"
 hostmakedepends = ["perl"]
-makedepends = ["perl", "zlib-ng-compat-devel", "openssl3-devel"]
+makedepends = ["perl", "zlib-ng-compat-devel", "openssl4-devel"]
 depends = ["perl"]
 pkgdesc = "Perl extension for using OpenSSL"
 license = "Artistic-2.0"

@@ -1,6 +1,6 @@
 pkgname = "kea"
 pkgver = "3.2.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Drunstatedir=run"]
 hostmakedepends = [
@@ -13,7 +13,7 @@ makedepends = [
     "gtest-devel",
     "heimdal-devel",
     "log4cplus",
-    "openssl3-devel",
+    "openssl4-devel",
     "postgresql16-client-devel",
     "python-devel",
 ]

@@ -1,6 +1,6 @@
 pkgname = "mise"
 pkgver = "2026.11.12"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",
@@ -14,7 +14,7 @@ hostmakedepends = [
 makedepends = [
     "libgit2-devel",
     "lua5.1-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "zstd-devel",
 ]

@@ -1,0 +1,13 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index d65bbf1..15d8294 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -61,7 +61,7 @@ features = [
+     "gzip",
+     "brotli",
+     "deflate",
+-    "rustls"
++    "native-tls"
+ ]
+ 
+ [build-dependencies]

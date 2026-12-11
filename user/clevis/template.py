@@ -1,6 +1,6 @@
 pkgname = "clevis"
 pkgver = "25"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Duser=_clevis",
@@ -19,7 +19,7 @@ makedepends = [
     "jansson-devel",
     "jose-devel",
     "luksmeta-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = [
     "bash",

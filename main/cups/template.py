@@ -1,6 +1,6 @@
 pkgname = "cups"
 pkgver = "2.4.20"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 configure_args = [
     "--enable-relro",
@@ -30,7 +30,7 @@ make_dir = "."
 make_check_args = ["-j1"]
 hostmakedepends = [
     "avahi-bootstrap",
-    "openssl3-devel",
+    "openssl4-devel",
     "pkgconf",
     "xdg-utils",
 ]
@@ -45,7 +45,7 @@ makedepends = [
     "libusb-devel",
     "linux-headers",
     "linux-pam-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = ["xdg-utils", "virtual:cups-filters!cups-filters-none"]
 pkgdesc = "Common Unix Printing System"

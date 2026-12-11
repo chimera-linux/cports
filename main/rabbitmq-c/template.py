@@ -1,6 +1,6 @@
 pkgname = "rabbitmq-c"
 pkgver = "0.15.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DBUILD_STATIC_LIBS=ON",
@@ -10,7 +10,7 @@ configure_args = [
     "-DBUILD_TOOLS=ON",
 ]
 hostmakedepends = ["cmake", "ninja", "pkgconf", "doxygen", "xmlto"]
-makedepends = ["openssl3-devel", "popt-devel"]
+makedepends = ["openssl4-devel", "popt-devel"]
 pkgdesc = "RabbitMQ C client"
 license = "MIT"
 url = "https://github.com/alanxz/rabbitmq-c"

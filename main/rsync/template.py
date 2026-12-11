@@ -1,6 +1,6 @@
 pkgname = "rsync"
 pkgver = "3.5.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-rrsync",
@@ -16,7 +16,7 @@ makedepends = [
     "libidn2-devel",
     "linux-headers",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "popt-devel",
     "xxhash-devel",
     "zlib-ng-compat-devel",

@@ -1,6 +1,6 @@
 pkgname = "wpa_supplicant"
 pkgver = "2.12"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = pkgname
 build_style = "makefile"
 make_build_args = ["V=1"]
@@ -11,7 +11,7 @@ makedepends = [
     "libedit-readline-devel",
     "libnl-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcsc-lite-devel",
 ]
 pkgdesc = "WPA/WPA2/IEEE 802.1X Supplicant"

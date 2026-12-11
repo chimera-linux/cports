@@ -1,7 +1,7 @@
 # mirrors changes in main/sqlite
 pkgname = "sqlcipher"
 pkgver = "4.19.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -20,7 +20,7 @@ make_check_target = "testfixture"
 hostmakedepends = ["pkgconf"]
 makedepends = [
     "libedit-readline-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["tcl-devel"]

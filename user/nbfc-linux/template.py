@@ -1,10 +1,10 @@
 pkgname = "nbfc-linux"
 pkgver = "0.3.19"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = ["confdir=/etc"]
 make_install_args = ["confdir=/etc"]
-makedepends = ["curl-devel", "dinit-chimera", "linux-headers", "openssl3-devel"]
+makedepends = ["curl-devel", "dinit-chimera", "linux-headers", "openssl4-devel"]
 pkgdesc = "NoteBook FanControl for Linux"
 license = "GPL-3.0-or-later"
 url = "https://github.com/nbfc-linux/nbfc-linux"

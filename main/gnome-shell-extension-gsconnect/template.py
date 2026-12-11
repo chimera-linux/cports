@@ -1,6 +1,6 @@
 pkgname = "gnome-shell-extension-gsconnect"
 pkgver = "74"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Dinstalled_tests=false"]
 make_check_wrapper = ["dbus-run-session", "--", "wlheadless-run", "--"]
@@ -15,7 +15,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = ["dbus-devel"]
-depends = ["evolution-data-server", "gnome-shell", "gsound", "openssl3"]
+depends = ["evolution-data-server", "gnome-shell", "gsound", "openssl4"]
 checkdepends = ["dbus", "gnome-shell", "xwayland-run"]
 pkgdesc = "KDE Connect implementation for GNOME"
 license = "GPL-2.0-or-later"

@@ -1,6 +1,6 @@
 pkgname = "sane-backends"
 pkgver = "1.4.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-locking",
@@ -29,7 +29,7 @@ makedepends = [
     "libusb-devel",
     "libxml2-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "v4l-utils-devel",
 ]
 pkgdesc = "Scanner Access Now Easy"

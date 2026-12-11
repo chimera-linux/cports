@@ -1,6 +1,6 @@
 pkgname = "libtorrent-rasterbar"
-pkgver = "2.0.11"
-pkgrel = 6
+pkgver = "2.1.3"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-Dpython-bindings=ON",
@@ -10,7 +10,7 @@ configure_args = [
 # known broken/flaky/conditionally broken tests
 make_check_args = [
     "-E",
-    "(test_upnp|test_flags|test_add_torrent|test_create_torrent|test_remove_torrent|test_privacy|test_copy_file|test_web_seed|test_url_seed|test_transfer|test_ssl|test_http_connection|test_lsd|test_priority)",
+    "(test_upnp|test_flags|test_add_torrent|test_create_torrent|test_remove_torrent|test_privacy|test_copy_file|test_web_seed|test_url_seed|test_transfer|test_ssl|test_http_connection|test_lsd|test_priority|test_webtorrent_transfer|test_rtc)",
 ]
 hostmakedepends = [
     "cmake",
@@ -19,12 +19,13 @@ hostmakedepends = [
     "python-devel",
     "python-setuptools",
 ]
-makedepends = ["openssl3-devel", "boost-devel", "python-devel", "linux-headers"]
+makedepends = ["openssl4-devel", "boost-devel", "python-devel", "linux-headers"]
+checkdepends = ["python-websockets"]
 pkgdesc = "C++ BitTorrent library"
 license = "BSD-3-Clause"
 url = "https://libtorrent.org"
 source = f"https://github.com/arvidn/libtorrent/releases/download/v{pkgver}/libtorrent-rasterbar-{pkgver}.tar.gz"
-sha256 = "f0db58580f4f29ade6cc40fa4ba80e2c9a70c90265cd77332d3cdec37ecf1e6d"
+sha256 = "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
 # loud build
 tool_flags = {
     "CXXFLAGS": ["-Wno-unsafe-buffer-usage", "-Wno-deprecated"],

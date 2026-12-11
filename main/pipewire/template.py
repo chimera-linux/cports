@@ -1,6 +1,6 @@
 pkgname = "pipewire"
 pkgver = "1.6.12"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "--auto-features=enabled",
@@ -57,7 +57,7 @@ makedepends = [
     "libva-devel",
     "lilv-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "sbc-devel",
     "spandsp-devel",
     "v4l-utils-devel",

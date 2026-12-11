@@ -1,6 +1,6 @@
 pkgname = "borg"
 pkgver = "1.4.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_build_env = {"SETUPTOOLS_SCM_PRETEND_VERSION": pkgver}
 make_check_args = [
@@ -34,7 +34,7 @@ makedepends = [
     "acl-devel",
     "linux-headers",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "python-devel",
     "xxhash-devel",
     "zstd-devel",

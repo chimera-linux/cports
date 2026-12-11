@@ -1,6 +1,6 @@
 pkgname = "ruby"
 pkgver = "3.4.13"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-shared",
@@ -21,7 +21,7 @@ makedepends = [
     "libedit-devel",
     "libffi8-devel",
     "libyaml-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Ruby scripting language"

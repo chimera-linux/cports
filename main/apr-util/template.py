@@ -1,6 +1,6 @@
 pkgname = "apr-util"
 pkgver = "1.6.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-apr=/usr",
@@ -17,7 +17,7 @@ hostmakedepends = ["apr-devel", "libtool", "pkgconf"]
 makedepends = [
     "apr-devel",
     "libexpat-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "postgresql16-client-devel",
     "sqlite-devel",
     "unixodbc-devel",

@@ -1,6 +1,6 @@
 pkgname = "aria2"
 pkgver = "1.37.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--disable-libaria2",
@@ -41,7 +41,7 @@ makedepends = [
     "libssh2-devel",
     "libuv-devel",
     "libxml2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "sqlite-devel",
     "zlib-ng-compat-devel",
 ]

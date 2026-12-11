@@ -1,0 +1,24 @@
+diff --git a/src/capnp/dynamic.h b/src/capnp/dynamic.h
+index 8aab1f7..895517b 100644
+--- a/src/capnp/dynamic.h
++++ b/src/capnp/dynamic.h
+@@ -32,6 +32,7 @@
+ 
+ #pragma once
+ 
++#include <cstddef>
+ #include "schema.h"
+ #include "layout.h"
+ #include "message.h"
+diff --git a/src/kj/timer.c++ b/src/kj/timer.c++
+index 03526c5..f310ab6 100644
+--- a/src/kj/timer.c++
++++ b/src/kj/timer.c++
+@@ -23,6 +23,7 @@
+ #include "timer.h"
+ #include "debug.h"
+ #include <set>
++#include <algorithm>
+ 
+ namespace kj {
+ 

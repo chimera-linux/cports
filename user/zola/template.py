@@ -1,10 +1,10 @@
 pkgname = "zola"
 pkgver = "0.23.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 prepare_after_patch = True
 hostmakedepends = ["cargo-auditable", "pkgconf"]
-makedepends = ["rust-std", "openssl3-devel", "oniguruma-devel", "zstd-devel"]
+makedepends = ["rust-std", "openssl4-devel", "oniguruma-devel", "zstd-devel"]
 pkgdesc = "Static site generator"
 license = "MIT"
 url = "https://www.getzola.org"

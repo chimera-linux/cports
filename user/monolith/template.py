@@ -1,27 +1,19 @@
 pkgname = "monolith"
-pkgver = "2.10.1"
+pkgver = "2.12.0"
 pkgrel = 0
 build_style = "cargo"
+prepare_after_patch = True
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "CLI tool for saving complete web pages as a single HTML file"
 license = "CC0-1.0"
 url = "https://github.com/Y2Z/monolith"
 source = f"{url}/archive/v{pkgver}/monolith-{pkgver}.tar.gz"
-sha256 = "1afafc94ba693597f591206938e998fcf2c78fd6695e7dfd8c19e91061f7b44a"
+sha256 = "57e452913097c13614ef9c76d95264571a8580f30f6d4d52e6eea70437f6dbb8"
 
 
-def pre_prepare(self):
-    # the version that is in there is busted on loongarch
-    self.do(
-        "cargo",
-        "update",
-        "--package",
-        "libc",
-        "--precise",
-        "0.2.170",
-        allow_network=True,
-    )
+def post_install(self):
+    self.install_license("LICENSE")

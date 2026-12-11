@@ -1,6 +1,6 @@
 pkgname = "w3m"
 pkgver = "0.5.5"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_gen = []
 make_dir = "."
@@ -9,7 +9,7 @@ makedepends = [
     "imlib2-devel",
     "linux-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "TUI web browser and pager"
 license = "MIT"

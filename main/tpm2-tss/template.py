@@ -1,6 +1,6 @@
 pkgname = "tpm2-tss"
 pkgver = "4.2.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-unit",
@@ -24,7 +24,7 @@ makedepends = [
     "libftdi1-devel",
     "libusb-bootstrap",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "util-linux-uuid-devel",
 ]
 pkgdesc = "Implementation of TCG TPM2"

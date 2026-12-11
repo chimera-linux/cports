@@ -1,6 +1,6 @@
 pkgname = "ausweisapp"
-pkgver = "2.4.0"
-pkgrel = 6
+pkgver = "2.6.3"
+pkgrel = 0
 build_style = "cmake"
 # Enum in qmltypes is not scoped
 make_check_args = ["-E", "(qmllint|qmltypes)"]
@@ -12,7 +12,8 @@ hostmakedepends = [
     "qt6-qttools-devel",
 ]
 makedepends = [
-    "openssl3-devel",
+    "llhttp-devel",
+    "openssl4-devel",
     "pcsc-lite-devel",
     "qt6-qtbase-private-devel",
     "qt6-qtdeclarative-devel",
@@ -25,4 +26,8 @@ pkgdesc = "Authentication app for German ID cards"
 license = "EUPL-1.2"
 url = "https://www.ausweisapp.bund.de"
 source = f"https://github.com/Governikus/AusweisApp/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "411ef84496728239ff1e1e9bb79b8d9273ba5c15f8c0bcb12fa57d7ea2d9f787"
+sha256 = "970d0985ac5ecf6ae96ef78dd4b6a52095d3b6c626ef7897354ad40f4b56c432"
+
+
+def post_install(self):
+    self.install_license("LICENSE.txt")

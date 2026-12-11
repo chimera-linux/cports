@@ -1,0 +1,3016 @@
+From f8f3c42032e70067ab03ae16f407b1cde7c8f4f7 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Sun, 8 Nov 2026 08:10:43 -0800
+Subject: [PATCH] tests: Add a subjectAltName to server-self.pem
+
+server-self.pem only carries the host name in the subject commonName.
+OpenSSL 4.1 no longer falls back to the subject DN when a certificate
+has no subjectAltName (openssl/openssl#31982), so verifying it against
+server.example.com now also reports G_TLS_CERTIFICATE_BAD_IDENTITY and
+/tls/openssl/database/verify-bad-ca fails:
+
+  assertion failed (errors == G_TLS_CERTIFICATE_UNKNOWN_CA): (3 == 1)
+
+Generate the self-signed certificate with the same extensions as
+server.pem, and update the copy in non-ca.pem.
+
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ tls/tests/certificate.h                       |   4 +-
+ tls/tests/connection.c                        |   2 +-
+ tls/tests/files/ca-alternative.pem            |  34 ++--
+ tls/tests/files/ca-key.pem                    |  52 +++---
+ tls/tests/files/ca-roots-bad.pem              |  36 ++--
+ tls/tests/files/ca-roots.pem                  |  36 ++--
+ tls/tests/files/ca.pem                        |  36 ++--
+ tls/tests/files/chain.pem                     | 102 +++++------
+ tls/tests/files/client-and-key-fullchain.pem  | 122 ++++++------
+ .../files/client-and-key-password-enckey.p12  | Bin 2874 -> 2882 bytes
+ tls/tests/files/client-and-key-password.p12   | Bin 2658 -> 2666 bytes
+ tls/tests/files/client-and-key.p12            | Bin 2530 -> 2537 bytes
+ tls/tests/files/client-and-key.pem            |  86 ++++-----
+ tls/tests/files/client-csr.pem                |  24 +--
+ tls/tests/files/client-future.pem             |  36 ++--
+ tls/tests/files/client-key.pem                |  52 +++---
+ tls/tests/files/client-past.pem               |  38 ++--
+ tls/tests/files/client.pem                    |  34 ++--
+ tls/tests/files/client2-and-key.pem           |  86 ++++-----
+ tls/tests/files/client2-csr.pem               |  24 +--
+ tls/tests/files/client2-key.pem               |  52 +++---
+ tls/tests/files/client2.pem                   |  34 ++--
+ tls/tests/files/create-files.sh               |   2 +-
+ tls/tests/files/cyclic-a-csr.pem              |  24 +--
+ tls/tests/files/cyclic-a-key.pem              |  52 +++---
+ tls/tests/files/cyclic-a-selfsigned.pem       |  30 +--
+ tls/tests/files/cyclic-a.pem                  |  32 ++--
+ tls/tests/files/cyclic-b-csr.pem              |  24 +--
+ tls/tests/files/cyclic-b-key.pem              |  52 +++---
+ tls/tests/files/cyclic-b-selfsigned.pem       |  30 +--
+ tls/tests/files/cyclic-b.pem                  |  32 ++--
+ tls/tests/files/intermediate-ca-csr.pem       |  28 +--
+ tls/tests/files/intermediate-ca-key.pem       |  52 +++---
+ tls/tests/files/intermediate-ca.pem           |  36 ++--
+ tls/tests/files/non-ca.pem                    | 173 +++++++++---------
+ tls/tests/files/old-ca-key.pem                |  52 +++---
+ tls/tests/files/old-ca.pem                    |  38 ++--
+ tls/tests/files/root-ca-csr.pem               |  28 +--
+ tls/tests/files/server-and-key.pem            |  84 ++++-----
+ tls/tests/files/server-csr.pem                |  24 +--
+ tls/tests/files/server-intermediate-csr.pem   |  24 +--
+ tls/tests/files/server-intermediate-key.pem   |  52 +++---
+ tls/tests/files/server-intermediate.pem       |  30 +--
+ tls/tests/files/server-key-pkcs8.der          | Bin 1218 -> 1217 bytes
+ tls/tests/files/server-key-pkcs8.pem          |  52 +++---
+ tls/tests/files/server-key.der                | Bin 1218 -> 1217 bytes
+ tls/tests/files/server-key.pem                |  52 +++---
+ tls/tests/files/server-self.pem               |  33 ++--
+ .../files/server-with-invalid-purpose.pem     |  35 ++--
+ tls/tests/files/server.der                    | Bin 988 -> 988 bytes
+ tls/tests/files/server.pem                    |  32 ++--
+ 51 files changed, 997 insertions(+), 996 deletions(-)
+
+diff --git a/tls/tests/certificate.h b/tls/tests/certificate.h
+index be0db66f..737cfcd6 100644
+--- a/tls/tests/certificate.h
++++ b/tls/tests/certificate.h
+@@ -1,4 +1,4 @@
+ /* This file is generated from update-certificate-test.py */
+ 
+-#define EXPECTED_NOT_VALID_BEFORE "2026-05-29T21:49:37Z"
+-#define EXPECTED_NOT_VALID_AFTER "2051-05-23T21:49:37Z"
++#define EXPECTED_NOT_VALID_BEFORE "2026-11-10T04:50:43Z"
++#define EXPECTED_NOT_VALID_AFTER "2051-11-04T04:50:43Z"
+diff --git a/tls/tests/connection.c b/tls/tests/connection.c
+index 32882b67..8118fa51 100644
+--- a/tls/tests/connection.c
++++ b/tls/tests/connection.c
+@@ -3109,7 +3109,7 @@ test_connection_binding_match_tls_unique (TestConnection *test,
+  * please make sure the string below matches the output of
+  * openssl x509 -outform der -in files/server.pem | openssl sha256 -binary | base64
+  **/
+-#define SERVER_CERT_DIGEST_B64 "kG3pcjyoH61s5hcYxGBABV2CMei4MQ3SmYSNSywAKSs="
++#define SERVER_CERT_DIGEST_B64 "pdUlnpwF/79jWge2ohosv6cCukt4WoqDA19dmOahmUc="
+ static void
+ test_connection_binding_match_tls_server_end_point (TestConnection *test,
+                                                     gconstpointer   data)
+diff --git a/tls/tests/files/ca-alternative.pem b/tls/tests/files/ca-alternative.pem
+index 92fab778..feacf5ff 100644
+--- a/tls/tests/files/ca-alternative.pem
++++ b/tls/tests/files/ca-alternative.pem
+@@ -3,27 +3,27 @@ MIIFAjCCA+qgAwIBAgIBATANBgkqhkiG9w0BAQsFADCBnzETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxLDAqBgNVBAsMI09sZCBV
+ bnRydXN0ZWQgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSIwIAYDVQQDDBlvbmNlLndh
+ cy5hLmNhLmV4YW1wbGUuY29tMR0wGwYJKoZIhvcNAQkBFg5jYUBleGFtcGxlLmNv
+-bTAgFw0yNjA1MjkyMTQ5MzdaGA8yMDU2MDUyMTIxNDkzN1owgYYxEzARBgoJkiaJ
++bTAgFw0yNjExMTAwNDUwNDNaGA8yMDU2MTEwMjA0NTA0M1owgYYxEzARBgoJkiaJ
+ k/IsZAEZFgNDT00xFzAVBgoJkiaJk/IsZAEZFgdFWEFNUExFMR4wHAYDVQQLDBVD
+ ZXJ0aWZpY2F0ZSBBdXRob3JpdHkxFzAVBgNVBAMMDmNhLmV4YW1wbGUuY29tMR0w
+ GwYJKoZIhvcNAQkBFg5jYUBleGFtcGxlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQAD
+-ggEPADCCAQoCggEBAJgWq54kPAJMSLJaOcte3ZlkokxD8gh4fCwhPGWSilFfxaPr
+-gLuVrn5jYjRhoAmk1z6aUayHmTinBFRDVz9IEpnpb0W3LVXZmQPHnw0RmR1SYpLe
+-BtbzdbrGXAReBVtSuP/cc0Y5iDXNz8UOnyb2ogucEzIHtaAqvyeB+bEtG2W/GkO7
+-01A8MczOpL3Km5irm6ylM0DWT1VbauQc2YJ7sF1PMn/Nhy86ebqv+m+u1lNIgAFV
+-KZUtU0qVTC0+sURZ4zthoX7ceyTxdkUKLlPbPkvwAn80w61HYsagx9I5H4X9RLGB
+-eeWO0b1CvqsGGK8rQBJfKmchFLm2Uij94hkcJBECAwEAAaOCAVwwggFYMB0GA1Ud
+-DgQWBBTVGe/Jdx6NuDgZY3IABp/GC8HVfzCB3wYDVR0jBIHXMIHUgBTEI6tDWFBb
+-hbq1W/APNHMHDAscx6GBpaSBojCBnzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUG
++ggEPADCCAQoCggEBALyhNdvUVwO6iNgcXnHq/Y/XvEhcEjC3GjrIuZQ5RZ3jImWf
++mTKcUr9ZowGKzgHaTa7reM9iFfJ51zCQJRuzlhAg2wF6YkthkouMwrwqF3SPjnZL
++WJyxzYDD0C2kB0YNXfRUwnmDuaTrZntD/uIPJjQgaA7oAcbK6irEn0V4EA7hHqBc
++V0YPnK4T0UBQJcLofFpC3qKwY+okNNtA4yTwWaT14Y2M92SV7gew+tMaH3npsQa1
++ffhPdjomS0J1ahU03kH56TqF6N/ja8tX7OHliyln+gbDxzQ28v7r6CdkIMCApG1j
++hX9RnhHXRJ8o/siHQ4vWNCizlWgP1j1ghwLc2LECAwEAAaOCAVwwggFYMB0GA1Ud
++DgQWBBRrDGdb9JJZq2ru2fcgWCpMdQKS8jCB3wYDVR0jBIHXMIHUgBSkHw9nT7PW
++jSnrLILwMctwNyv0maGBpaSBojCBnzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUG
+ CgmSJomT8ixkARkWB0VYQU1QTEUxLDAqBgNVBAsMI09sZCBVbnRydXN0ZWQgQ2Vy
+ dGlmaWNhdGUgQXV0aG9yaXR5MSIwIAYDVQQDDBlvbmNlLndhcy5hLmNhLmV4YW1w
+-bGUuY29tMR0wGwYJKoZIhvcNAQkBFg5jYUBleGFtcGxlLmNvbYIUe1Y5fmqjhV9D
+-JfXpTCYWjhhJZPQwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwGQYD
++bGUuY29tMR0wGwYJKoZIhvcNAQkBFg5jYUBleGFtcGxlLmNvbYIUX4CJWoKmpPBl
++Dt8FNXa4hpYp36wwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwGQYD
+ VR0RBBIwEIEOY2FAZXhhbXBsZS5jb20wGQYDVR0SBBIwEIEOY2FAZXhhbXBsZS5j
+-b20wDQYJKoZIhvcNAQELBQADggEBAMWTjXkqXjwJuxCk2uzguI/0JzRxqAR6aX8d
+-RV6fRlz9pktK/Dg3TqPJY8pnpqejVzhzdJsGb/SVBaEBTYmGU2IbOSXrzHeX7lny
+-tnQjvDv9kqeS2/vUk31zZO9K2iZ7/Xa+3J/4dlNpKNC+v0tk1fW7lJSZN3vVlwLU
+-fJMTSe6LTU8fyKOKg1vwf2jmbgxIB87d/OUBR7rSK5Ep8RM06zUsMRZFbhWaHVLD
+-gE09vs7zQ7Ns17FZHaDqPErUvwyJCIcLsrhOcmadL4P9briLwsdaH8gsOWbwSWOF
+-1/IEjt9mj4ZUUIT5playaZflh8PrdGPvmjpoFPzYeqSYM+IByMo=
++b20wDQYJKoZIhvcNAQELBQADggEBAHB/4UoU+Lqz9/hXkyPxZ1i5YpLpCMsvcNoD
++CP1w3p7etQuB3E7zRzC/QXWRRfVvyh7+tgZ14qDtb7FiGShJKTgNL2ghXn6S4L43
++o9ljFybaqY/xtOSAyhZ1nAms5cxW13A9+XmCG4AvPOiKgVkG+daogMSMprPY7gER
++U6LLXREvNCdX8uYdWHhW2agfquObQ2n2PcIn4PdMmUogEF8nk780kV9fV1gOH1lv
++FjP+R8kiObf0fBpe8UXUZCxWyRWnf3nYkV38kGFmi6pRD6f01XJgua3j0Lz62j3p
++fD/GsJ64t4SphOAO0itBfnTN961py/LEyuWXdKwBfrsSFXoAKJc=
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/ca-key.pem b/tls/tests/files/ca-key.pem
+index 6bf11990..afe936d0 100644
+--- a/tls/tests/files/ca-key.pem
++++ b/tls/tests/files/ca-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCYFqueJDwCTEiy
+-WjnLXt2ZZKJMQ/IIeHwsITxlkopRX8Wj64C7la5+Y2I0YaAJpNc+mlGsh5k4pwRU
+-Q1c/SBKZ6W9Fty1V2ZkDx58NEZkdUmKS3gbW83W6xlwEXgVbUrj/3HNGOYg1zc/F
+-Dp8m9qILnBMyB7WgKr8ngfmxLRtlvxpDu9NQPDHMzqS9ypuYq5uspTNA1k9VW2rk
+-HNmCe7BdTzJ/zYcvOnm6r/pvrtZTSIABVSmVLVNKlUwtPrFEWeM7YaF+3Hsk8XZF
+-Ci5T2z5L8AJ/NMOtR2LGoMfSOR+F/USxgXnljtG9Qr6rBhivK0ASXypnIRS5tlIo
+-/eIZHCQRAgMBAAECggEADJuTK39pIsRMdyMyolDMFvti1uaqXu26AXXZ32OyqASZ
+-SjmWHjbOKc0MUYz8QCsUQCzOc3p5hwWVaXTRppMkyPHd1w4p1HGUP94hqcAujLc3
+-07aoeNONjBJbLhjV4dhYMgxbg/6gnjE1tZS84x/T7Bl1SpLytAMx0yZxBVvYvGo7
+-2/lvqYUO6pQFY48DANC2MRjKkLF+kuKTMxL4k6KvrhMNPgiqBlCm9ULOgfgRjPkS
+-1UIF/MrKX+8TSt9RoBB4uxlk1bHjDFU095dRhQ5u4DD1ISoMT+IubCWulUBAPrQn
+-IqrhNiHgl0ym46PmTzjWjG+6KhavtAR5I6yh+rP6CQKBgQDUnPMQa+PyNTY5cSJj
+-k9LKLUfoRm7X/zppKptAP6hbW7Djv6mCnhKkb8y3uGqRUzOyQZIz26hbFgcffpOl
+-L9eLEWjOQl21vNgyOQdhYVqLHNvcOYAm5O8G75S/6OMnil1VfNVRv5rywWpEM+iv
+-2rLqN24Y4t3B1w+u9GCLAiOX5QKBgQC3H+D9n1VokLHzzhBKT1vIX3jj5uKsuufa
+-Wx92WOesZTycbuSZI+O9C4lzgyW59dWfrDqWmKW39AaQzQxMB1eXgb6WOeytUUe4
+-ggUGlwMKH7umMSMAim+7ZMIYYCKrf/3+y6etnh1VslFVqG/VjEAVdZ5l3SfetP+I
+-FJtQijEAvQKBgDJ/rMPDvHp05RIzquVX4QMgSioDQKSQ/ICqHAHgnM5GMveFOG/L
+-t8XSwB8K8FTgHDFEncMvcwdfbgWu/MaJXHqtgeUrojJeTkNvhC8+/lB4ZEgkaCnU
+-ymktUnlaiUmE9bIuWkR2bAkoo2LbqXLLUR+MVtwWVnGJ8TGu3ZdmxKl5AoGAf7cZ
+-CGl2fJ3lrj7594mPXpjPTEr7rjIQf6Zrs/NfaEmW0xc4EWIJdBA2xbwitKYyXdEV
+-b3B4q2niplyLhf7c5QqU7FrrqRj150Wu0aDCeu4Uxlygp8DlGhG0mKF7rJZwg6Jv
+-iFOs69aYiSAXFx1gmFbWqP5rzxP232ZXx/0JHhUCgYAUmVu6Xb4ctiW6kNDZOe0W
+-b2McmgwLJKEa0v8xfCi20Qad18tcjU6krgmycGa8T0a+tlWtkcja8Kx8mZfL9AO3
+-dMdjj3bEU1zqEo0/BG1seuJ5Vf4RiBWFtDnZpF/4B3xZUNCxparSEY4zqj4GtPR2
+-fOhNolYOgloQ9YKuv+ZTUQ==
++MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC8oTXb1FcDuojY
++HF5x6v2P17xIXBIwtxo6yLmUOUWd4yJln5kynFK/WaMBis4B2k2u63jPYhXyedcw
++kCUbs5YQINsBemJLYZKLjMK8Khd0j452S1icsc2Aw9AtpAdGDV30VMJ5g7mk62Z7
++Q/7iDyY0IGgO6AHGyuoqxJ9FeBAO4R6gXFdGD5yuE9FAUCXC6HxaQt6isGPqJDTb
++QOMk8Fmk9eGNjPdkle4HsPrTGh956bEGtX34T3Y6JktCdWoVNN5B+ek6hejf42vL
++V+zh5YspZ/oGw8c0NvL+6+gnZCDAgKRtY4V/UZ4R10SfKP7Ih0OL1jQos5VoD9Y9
++YIcC3NixAgMBAAECggEABHo4pK9PgfKGb0fMG5zh+C09JkQON/sOq7TKR+kMnJzw
++uvQM/0Er6ygZ6Q5WCb/4blWfTF/mCLeI6rmPMe9DOX6IKEqzBNpL79VPZYdDv4Pt
++VCRBdhW33K25Ni4hsJFeaK9u3tLIQDCIwhYI+a11oRDgW3M5IJJ+OLXqWGwrSGkX
++4IFZBSMAivTM6SQaxkyPYSYRwUwCWGruG+ldBSor0y27vUhG77703/Np2rxRhLaC
++zX8Jq5mJuaar87Dr7CqI4D+Mt+sv6owdiyn/cuD6HxTDYcDboIGyDDY3TeufzsIF
++CJUeihs9oYOc94i3S9bpbU1r8PkLqNYpBlSdxhXAyQKBgQDjJWYGIjdQVz8NjC83
++yczVAmBILN86aNmd7AHF1Okt9U5lJwOcS3JY8Angc9VhgVEfCmNi1SOusz5/IIQl
++QA7Z/grRCMZBasctQn20Z6hN+jWBvFU4xGLk0kMMSYoIcojCTgF+ZDC4fUJ1dp5B
++POmk/YgRubMCPDHTmtJ4YHEnaQKBgQDUl0q78dWYMINzWCKBvzVrcuHNI1j3PiUg
++VJob7gTo21DbP6KPUqv3MBWOvE0SjUZY6/5QwzytEBDmoSFSzl4F8l0R56tRBdGU
++NLZTu6+sNuORR/xT1UpuAdRc4gocMPN+tYXCXQLIncb72rwYryXa6mda4Dl4wfVx
++Pn9Pv4YGCQKBgAEc0Mgc6Mpy8vMdCaorSd6NOW2BEsLVeqNkYYnXhiDcf7rNGx5r
++3C6FVncL+jKVEJGnWl9Ejf0wEZFL1nncO3Zj4Seu9FGjtUAKgFUe4Nso65QsGPrD
++M3zNbtijj5KFBRh2i1lUIkz1CBtNLm9BXh+Zwk3b6/2Jz/CqZHeEeWlpAoGAbayH
++f6JpgRQ2HIFxe+I7Gu2vk/cSZKsI2D8NKi+HFOJgOlv/71TFJscFuBdo45NCoYlO
++MDgoy1eogHLMED4qv4KjhSMxfKE11/HBxjzjikLe8AplIJK+zTXgavKqKJUQaWQY
++V4dIclsDVtcnhsyFCQU4wOdAfw4BI6UMZQX3jJECgYBbwi1ucwITnvHOst4aL5Ro
++x3BMckRZq9G1rhX4YUsa3R9tr6S+NMg+eflOtMf0LoQVYkV8cpWvhewknX6dX8xR
++FO7JuITBrA49tIxV+DU0JpdqugRS/G/OiH98Vt/w6DBqQiOv/UVH+kHlFH/MgpPL
++HaW+HT11J+0A8PSzRAUwRg==
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/ca-roots-bad.pem b/tls/tests/files/ca-roots-bad.pem
+index 32c5435f..ac09d07a 100644
+--- a/tls/tests/files/ca-roots-bad.pem
++++ b/tls/tests/files/ca-roots-bad.pem
+@@ -1,31 +1,31 @@
+ -----BEGIN CERTIFICATE-----
+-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
+-iaQ16BccZw==
++EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAVpJmb0D/YE91
++Q1eM0GQf7mqAdpqsWjep/vpvON5TDYKcJh6LZq8Oo6LNX2/qTAwlq9mrdTziYa3i
++npw0Am5vnttKVfZrpHDebDXFD29l4xm3PsoFRer0FSfIo39GIAVmztCE1Uic8VqU
++2OFfC6WiL4kZmCdAX7gDdTf4OtpXOuguuWuJxfcppRiOOjm3pwh0aquhYXej3sCy
++d+XEuRke0RyUYhXGNQX/4RpXftomN6WU1vMg1QB/SbHfOZVGcZyYi5rnnTIp/9lk
++Blp61AeYyhxf57BSPmbs+TgdErlZivpkxcLXR1Rx4Mzd/k477s/7faKxwu9scCqM
++nwLG0LymCA==
+ -----END CERTIFICATE-----
+ -----BEGIN CERTIFICATE-----
+ MIIHPTCCBSWgAwIBAgIBADANBgkqhkiG9w0BAQQFADB5MRAwDgYDVQQKEwdSb290
+diff --git a/tls/tests/files/ca-roots.pem b/tls/tests/files/ca-roots.pem
+index e18744e9..308a497b 100644
+--- a/tls/tests/files/ca-roots.pem
++++ b/tls/tests/files/ca-roots.pem
+@@ -1,33 +1,33 @@
+ These are some CA certificates
+ 
+ -----BEGIN CERTIFICATE-----
+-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
+-iaQ16BccZw==
++EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAVpJmb0D/YE91
++Q1eM0GQf7mqAdpqsWjep/vpvON5TDYKcJh6LZq8Oo6LNX2/qTAwlq9mrdTziYa3i
++npw0Am5vnttKVfZrpHDebDXFD29l4xm3PsoFRer0FSfIo39GIAVmztCE1Uic8VqU
++2OFfC6WiL4kZmCdAX7gDdTf4OtpXOuguuWuJxfcppRiOOjm3pwh0aquhYXej3sCy
++d+XEuRke0RyUYhXGNQX/4RpXftomN6WU1vMg1QB/SbHfOZVGcZyYi5rnnTIp/9lk
++Blp61AeYyhxf57BSPmbs+TgdErlZivpkxcLXR1Rx4Mzd/k477s/7faKxwu9scCqM
++nwLG0LymCA==
+ -----END CERTIFICATE-----
+ 
+ GLib shouldn't care about this comment
+diff --git a/tls/tests/files/ca.pem b/tls/tests/files/ca.pem
+index 51d0805e..37c94a30 100644
+--- a/tls/tests/files/ca.pem
++++ b/tls/tests/files/ca.pem
+@@ -1,29 +1,29 @@
+ -----BEGIN CERTIFICATE-----
+-MIIE4zCCA8ugAwIBAgIUK0vLogBH+R8LaShUmvAARLX2MRMwDQYJKoZIhvcNAQEL
++MIIE4zCCA8ugAwIBAgIUXvrxGsBah+KkV4qOecj/Ryeg+WowDQYJKoZIhvcNAQEL
+ BQAwgYYxEzARBgoJkiaJk/IsZAEZFgNDT00xFzAVBgoJkiaJk/IsZAEZFgdFWEFN
+ UExFMR4wHAYDVQQLDBVDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxFzAVBgNVBAMMDmNh
+ LmV4YW1wbGUuY29tMR0wGwYJKoZIhvcNAQkBFg5jYUBleGFtcGxlLmNvbTAgFw0y
+-NjA1MjkyMTQ5MzdaGA8yMDU2MDUyMTIxNDkzN1owgYYxEzARBgoJkiaJk/IsZAEZ
++NjExMTAwNDUwNDNaGA8yMDU2MTEwMjA0NTA0M1owgYYxEzARBgoJkiaJk/IsZAEZ
+ FgNDT00xFzAVBgoJkiaJk/IsZAEZFgdFWEFNUExFMR4wHAYDVQQLDBVDZXJ0aWZp
+ Y2F0ZSBBdXRob3JpdHkxFzAVBgNVBAMMDmNhLmV4YW1wbGUuY29tMR0wGwYJKoZI
+ hvcNAQkBFg5jYUBleGFtcGxlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+-AQoCggEBAJgWq54kPAJMSLJaOcte3ZlkokxD8gh4fCwhPGWSilFfxaPrgLuVrn5j
+-YjRhoAmk1z6aUayHmTinBFRDVz9IEpnpb0W3LVXZmQPHnw0RmR1SYpLeBtbzdbrG
+-XAReBVtSuP/cc0Y5iDXNz8UOnyb2ogucEzIHtaAqvyeB+bEtG2W/GkO701A8MczO
+-pL3Km5irm6ylM0DWT1VbauQc2YJ7sF1PMn/Nhy86ebqv+m+u1lNIgAFVKZUtU0qV
+-TC0+sURZ4zthoX7ceyTxdkUKLlPbPkvwAn80w61HYsagx9I5H4X9RLGBeeWO0b1C
+-vqsGGK8rQBJfKmchFLm2Uij94hkcJBECAwEAAaOCAUMwggE/MB0GA1UdDgQWBBTV
+-Ge/Jdx6NuDgZY3IABp/GC8HVfzCBxgYDVR0jBIG+MIG7gBTVGe/Jdx6NuDgZY3IA
+-Bp/GC8HVf6GBjKSBiTCBhjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT
++AQoCggEBALyhNdvUVwO6iNgcXnHq/Y/XvEhcEjC3GjrIuZQ5RZ3jImWfmTKcUr9Z
++owGKzgHaTa7reM9iFfJ51zCQJRuzlhAg2wF6YkthkouMwrwqF3SPjnZLWJyxzYDD
++0C2kB0YNXfRUwnmDuaTrZntD/uIPJjQgaA7oAcbK6irEn0V4EA7hHqBcV0YPnK4T
++0UBQJcLofFpC3qKwY+okNNtA4yTwWaT14Y2M92SV7gew+tMaH3npsQa1ffhPdjom
++S0J1ahU03kH56TqF6N/ja8tX7OHliyln+gbDxzQ28v7r6CdkIMCApG1jhX9RnhHX
++RJ8o/siHQ4vWNCizlWgP1j1ghwLc2LECAwEAAaOCAUMwggE/MB0GA1UdDgQWBBRr
++DGdb9JJZq2ru2fcgWCpMdQKS8jCBxgYDVR0jBIG+MIG7gBRrDGdb9JJZq2ru2fcg
++WCpMdQKS8qGBjKSBiTCBhjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT
+ 8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRpZmljYXRlIEF1dGhvcml0eTEX
+ MBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkqhkiG9w0BCQEWDmNhQGV4YW1w
+-bGUuY29tghQrS8uiAEf5HwtpKFSa8ABEtfYxEzAPBgNVHRMBAf8EBTADAQH/MA4G
++bGUuY29tghRe+vEawFqH4qRXio55yP9HJ6D5ajAPBgNVHRMBAf8EBTADAQH/MA4G
+ A1UdDwEB/wQEAwIBBjAZBgNVHREEEjAQgQ5jYUBleGFtcGxlLmNvbTAZBgNVHRIE
+-EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAQIZSet96ErYq
+-eCIXVYMXQVorljUviM/kLMQ537JkzVwL3j9cr39LxyIH/YTci6tKB+HSU8y63g95
+-XrPdZWUHzERN5PD0yhelWWl/cMvPtjzuVgyN4iIPwpzQ/arpDKxjxocL1OB1lgQ6
+-PXLyFFWn82lkx7tccuRsD4XvQRy94QO5zIw8eFzMjgGpkaR6Rx3d+3rHkbtAPrIx
+-8dxuneTlq2aFYB+gjtB1W7BAfAC0hbarT4UtGTHaVUG/h9o+yT6bbKceR/+OP3Lz
+-aP1trw8oi3i2CA02b7pnnbE8QPP6Nu19ox7I08bpXokTMv7Zmry+9xB09Q5WhRfH
+-iaQ16BccZw==
++EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAVpJmb0D/YE91
++Q1eM0GQf7mqAdpqsWjep/vpvON5TDYKcJh6LZq8Oo6LNX2/qTAwlq9mrdTziYa3i
++npw0Am5vnttKVfZrpHDebDXFD29l4xm3PsoFRer0FSfIo39GIAVmztCE1Uic8VqU
++2OFfC6WiL4kZmCdAX7gDdTf4OtpXOuguuWuJxfcppRiOOjm3pwh0aquhYXej3sCy
++d+XEuRke0RyUYhXGNQX/4RpXftomN6WU1vMg1QB/SbHfOZVGcZyYi5rnnTIp/9lk
++Blp61AeYyhxf57BSPmbs+TgdErlZivpkxcLXR1Rx4Mzd/k477s/7faKxwu9scCqM
++nwLG0LymCA==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/chain.pem b/tls/tests/files/chain.pem
+index 704d4337..aa7d7984 100644
+--- a/tls/tests/files/chain.pem
++++ b/tls/tests/files/chain.pem
+@@ -3,80 +3,80 @@ MIID/zCCAuegAwIBAgIBATANBgkqhkiG9w0BAQsFADCBrTETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxKzApBgNVBAsMIkludGVy
+ bWVkaWF0ZSBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxJDAiBgNVBAMMG2ludGVybWVk
+ aWF0ZS1jYS5leGFtcGxlLmNvbTEqMCgGCSqGSIb3DQEJARYbaW50ZXJtZWRpYXRl
+-LWNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEwNTIzMjE0OTM3
++LWNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTExMTA0MDQ1MDQ0
+ WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYHRVhBTVBM
+ RTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEF
+-AAOCAQ8AMIIBCgKCAQEA0nqBqzn1OEovfpGq7koM50H7ycIgJfcaAYHnejKNoMtz
+-KchwpwC6PMV2aCRCPIv62KxzTwWHTKwXYQ1BTiHcW6Ov2Z6uiLKq2FrpMhLZs+ef
+-SXng3P1mU76BXjtd9i7Td2+RVkiM4+n+6tzxSwmwzWefIm4NRHsCtfgFUipyDF3B
+-nW9YYpG0UgVvVmywa5PM+D/Er3zfFe9+mlvMZLEL+6YDVUwd4hsU+EDX3Yh9Tw+0
+-pXq0P317C7bmpPj6zPLKAzU7+kyf1a9KIeVzRu9q6xoTReF43EGD+EzoMgoNIR3w
+-LVKqnOAdi/3UiE+joEvyrwVf1oAERpBnjz9u6O3ZTQIDAQABo4GIMIGFMAkGA1Ud
++AAOCAQ8AMIIBCgKCAQEA8eToPhHrzzw8qbgjr3O4id8ShGozCo8F3ext7mawuHxH
++u6EN2sL8jOhd3EIHluveZlAGDBWkId07Vk5Cp5v/4HWcZdapeMIXG/M/utiP4fNj
++jW5ZOvIwnZh0XLh1fR59DfOtwpPbRYDFAIllZavv5o7UVAxh+UH2VjIAzETnGlAm
++2FsblvV4fWqAPkkyvCz0/W2SWKRdQrKQLmkG+dbScranZrBq49omUgiIuz5jOe7z
++wD97nf3YTUONdTwTdoM3r+Z01oqmTZzbL8/wXMQbn0Bfr2F5OQb7u8A9iopSV+MN
++2QwD96QC0Q7WdYftDFJykvjo7p6B1Z2y38Px0NRR8wIDAQABo4GIMIGFMAkGA1Ud
+ EwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwIwYDVR0RBBwwGocEwKgBFoISc2Vy
+-dmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBTPKLW+/TuP/Zsqku4MukfvqReROTAf
+-BgNVHSMEGDAWgBT3RnEO0U+0fAZWewS/rbngyzzRaTANBgkqhkiG9w0BAQsFAAOC
+-AQEARxT2sksXQIbf48QkxXe8KyN7VqJ1QZzyM4hkac96sMLVg6cRc+tk1n3XJ8N9
+-ikUN59ptcLKTpyyh1Z3nrxZde85cA4MXqePZGBKf8JoPHczeQbWYUiRO6y3nwhcg
+-IptDniKIKcjvJcH1Y9WC2xt3Z2xVERBmJby/F5fuwu4Ste5CFnUDt3QsTbShAJYV
+-989HfjEkH5IXnDepM/jPaGeY9X+SKQXEi99QKIlh2TqSXq4JNuIiO7TfXBnxO3X9
+-DetfX5mHxt7t1k3iPrtBAg0v/xQBeTwbty0/QPyvv9BZkl4yfH7Beo7NQfnN3ZSM
+-DfmRwKevcHxMxBLZ06TtZKgO6A==
++dmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBQJnyGQKqH0PFCWFXwszuhJJ2uyUzAf
++BgNVHSMEGDAWgBSNEMLz+UziTIOL+0opCqBd+dN9FzANBgkqhkiG9w0BAQsFAAOC
++AQEAV9YH1PMnSIWP6+XhZ4RVl2NGJvoroysHmMwR1R9RD3BKz29kQWdd+ROKU4a9
++aAC2uvw8YjzDRtbtFqmpmdL1hwpCoErdNXA5+6Ck9CryLTqhgVeT/L+Neh2BZ1Rq
++GhMHbJ8z4cwBlkeX83BL+gog/O7QmYV7X6pfP6a6LDkgukan2+IJ8cnTjA5z0+vi
++sgO3IoWEvpdJNzGc9RvxTqSd8tfQWJw9mxPXri2azWC8u0a9Qmjedpu6jLbeHO7K
++sSKHgcqAgB1H2IJ4LZJtvtWFVtl6V23BRkmE8wFl3Takb0v8BHGwYrlkXbccbYVE
++/tXldGvO29r+2Mp8ebX9mQv9EA==
+ -----END CERTIFICATE-----
+ -----BEGIN CERTIFICATE-----
+-MIIFBDCCA+ygAwIBAgIBBzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIFBDCCA+ygAwIBAgIBCDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjCBrTETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjCBrTETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxKzApBgNVBAsMIkludGVybWVkaWF0ZSBDZXJ0aWZpY2F0ZSBB
+ dXRob3JpdHkxJDAiBgNVBAMMG2ludGVybWVkaWF0ZS1jYS5leGFtcGxlLmNvbTEq
+ MCgGCSqGSIb3DQEJARYbaW50ZXJtZWRpYXRlLWNhQGV4YW1wbGUuY29tMIIBIjAN
+-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoTfm+ZLH+pHltwEeqfKEtJvXFkiw
+-3bpbAD0SizxVPxLp7P3RnvYH731A6e4OlVmugwD2ht1aC/wiv7uG9zvGxUbdt+15
+-dIJ9FsfNhL16K2RhmdpQen3vK66EC8CUUuDnc9+3AI6q2vRcAHo5Vxbb9z//8QW7
+-nJLISomKY41REtL2wAhNrMPDvZ80tJ+J4ONGQn8WbaQ3m4GddAihHtM5xxRswYcn
+-tzTB6qT5IZZrUu2egXdttNm10ZeuTIrBOGuSp6lvTjpJREN8FHat3fR4ULd0Tg9n
+-8NbyUkR8b3CQHS5h5lXGZzjusHklVUyb2QpRnRUF+QhOz6SLYQsZA8b+pQIDAQAB
+-o4IBUDCCAUwwHQYDVR0OBBYEFPdGcQ7RT7R8BlZ7BL+tueDLPNFpMIHGBgNVHSME
+-gb4wgbuAFNUZ78l3Ho24OBljcgAGn8YLwdV/oYGMpIGJMIGGMRMwEQYKCZImiZPy
++BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAigiw7GAZjLbAaCf2extePIelTfE1
++XCDtCfxAx7rrXkXTSqnyMxiYJxKPU3OQYn6iVufVxi+kppsygu9P358YCwPgdbg+
++uQYH9eZIt/NXOno70B8WzD6dZL4e+lRJ4u52XKOscn1w9NQd3yM1d4ls2SZyv3Z6
++enD4fMH+wlDKj3/569fZGfPxEVYQp53nP4BwvPqMCD8hA8KF8p3Gjgy4CUvoxlks
++/17I7IsmD9LBC6JAvXcP9CQqdGcD1DuNtbug18D8XwK7dRQrMP4VvzWE25EYM/s8
++mbSu/Vth3Gvjh42RDqTVtgLP/5Q2GEDQce4Si1igQMkJ0YM2S3sq/GLQ1QIDAQAB
++o4IBUDCCAUwwHQYDVR0OBBYEFI0QwvP5TOJMg4v7SikKoF35030XMIHGBgNVHSME
++gb4wgbuAFGsMZ1v0klmrau7Z9yBYKkx1ApLyoYGMpIGJMIGGMRMwEQYKCZImiZPy
+ LGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYHRVhBTVBMRTEeMBwGA1UECwwVQ2Vy
+ dGlmaWNhdGUgQXV0aG9yaXR5MRcwFQYDVQQDDA5jYS5leGFtcGxlLmNvbTEdMBsG
+-CSqGSIb3DQEJARYOY2FAZXhhbXBsZS5jb22CFCtLy6IAR/kfC2koVJrwAES19jET
++CSqGSIb3DQEJARYOY2FAZXhhbXBsZS5jb22CFF768RrAWofipFeKjnnI/0cnoPlq
+ MA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMCYGA1UdEQQfMB2BG2lu
+ dGVybWVkaWF0ZS1jYUBleGFtcGxlLmNvbTAZBgNVHRIEEjAQgQ5jYUBleGFtcGxl
+-LmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAUFRIZQ8mD9ABySwtYya/+ZufH+wzKAPb
+-FbUQYTcHAJH1uEJBFL8QwUtfT2dxpyztrlXL34cGbZBFVJJSVmz6gHTfC7Vg/E6O
+-D1f/wE2Dr4LPv5zyQGEUmygS/aDmZwypt/K92OwhBJNWEDSBV6WUAttwkcX7Ene7
+-+Jr/LdjgANnHYGSYkh0rzkwmudRGTsMNgiZ91BgsauhUcY4v6hDH3NW4B9iLtyYW
+-4ONlbBWtYPcC6/KFQlevY65MfWhq2w2UBi/zHBBNZsF45jrlDx5wAIoZXtTPLQfw
+-PRh+xf0QkknkW+niYDXooypTSvbUfTUKtWm32tfFstZpeJ+RGSKwww==
++LmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAkzCTvzcU8xJ36CHQVAdfpAXFAL9iAglf
++6XQhbb15tdD36ceYa7juwyNB7YrFuHDYLqvsqAaMg4tR8W94yIJQGBFJx1D55OvN
++pOpb1p7kC7hv60W1bT2sWaY72j8nORpNnWEngV3FLIcqXoxKmBf7KwrXNk6b1Rr5
++yWLZMVPiRrPWvyJIdIzM1YlPBlFuAwKNsxESO7NSCefQvbUhBJvqdevjV0k/hr3n
++YqUXJoekAOLmStZmlAfLf4Py7fb3a4e5Cgtij25e0oSGfLVn2FmK2MiDZf53Lepg
++SxszZHvMbv2OVd7F4K0V+6xalTOJmnPGi/FiJqk+NOLME8AFhDZBQA==
+ -----END CERTIFICATE-----
+ -----BEGIN CERTIFICATE-----
+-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
+-iaQ16BccZw==
++EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAVpJmb0D/YE91
++Q1eM0GQf7mqAdpqsWjep/vpvON5TDYKcJh6LZq8Oo6LNX2/qTAwlq9mrdTziYa3i
++npw0Am5vnttKVfZrpHDebDXFD29l4xm3PsoFRer0FSfIo39GIAVmztCE1Uic8VqU
++2OFfC6WiL4kZmCdAX7gDdTf4OtpXOuguuWuJxfcppRiOOjm3pwh0aquhYXej3sCy
++d+XEuRke0RyUYhXGNQX/4RpXftomN6WU1vMg1QB/SbHfOZVGcZyYi5rnnTIp/9lk
++Blp61AeYyhxf57BSPmbs+TgdErlZivpkxcLXR1Rx4Mzd/k477s/7faKxwu9scCqM
++nwLG0LymCA==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/client-and-key-fullchain.pem b/tls/tests/files/client-and-key-fullchain.pem
+index bcda5791..f63effe8 100644
+--- a/tls/tests/files/client-and-key-fullchain.pem
++++ b/tls/tests/files/client-and-key-fullchain.pem
+@@ -1,79 +1,79 @@
+ -----BEGIN CERTIFICATE-----
+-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
+-iaQ16BccZw==
++EjAQgQ5jYUBleGFtcGxlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAVpJmb0D/YE91
++Q1eM0GQf7mqAdpqsWjep/vpvON5TDYKcJh6LZq8Oo6LNX2/qTAwlq9mrdTziYa3i
++npw0Am5vnttKVfZrpHDebDXFD29l4xm3PsoFRer0FSfIo39GIAVmztCE1Uic8VqU
++2OFfC6WiL4kZmCdAX7gDdTf4OtpXOuguuWuJxfcppRiOOjm3pwh0aquhYXej3sCy
++d+XEuRke0RyUYhXGNQX/4RpXftomN6WU1vMg1QB/SbHfOZVGcZyYi5rnnTIp/9lk
++Blp61AeYyhxf57BSPmbs+TgdErlZivpkxcLXR1Rx4Mzd/k477s/7faKxwu9scCqM
++nwLG0LymCA==
+ -----END CERTIFICATE-----
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDH
+-YiI6QwhL/crojOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQ
+-iKgHcaQ0co/rI5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+u
+-ocm2dIOiVRpMUkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQ
+-ShHQqG4hVJb+5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqq
+-TvAHu7Dq+h5l/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMf
+-PrDac0nuvYc2HXtRvJlVAgMBAAGjQjBAMB0GA1UdDgQWBBT3g8EjIz6zRypIkuuK
+-LW5ChA1akjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAGt4AvyDxLnY/2UwkconCqMfSOHWp3CzsSxzEBpV0PDczqfyH
+-8BEUU4674otbZOJml53ld1u/EDl5Pf0S5gCRidni0oXPs2MiBoK1AXWmfJ6bIaK3
+-SoaISRi2NpQP77bu7NLsruGPSG/F3kRGnlP9E3w/9Nv4mdTiLEjcANVeolH2dDSO
+-RBFxxvfQNZgZKAWnqcckMXvlhImEP85cq/T3M83vnKJOLRHuRpThBpi8Akugi+rm
+-dxU9RyqalaWydWAt4WA6YBFPxxCdwRfwGGYm2Xv7QpnL6roCLoQkMt2mrBjyvI32
+-L9UNBCfipP5jIGIpX3lnSP2b83lKLPz6QotoVQ==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCY
++9nW1uGpDWZwtT9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZ
++jUkJp/wveGC6gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1
++AtA1I+ZnHWlB6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr
++/2kDq4zC6a6jJqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawF
++QGW+IEHQy7nT3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHD
++XgQuae0poxZN5DKJ16gJAgMBAAGjQjBAMB0GA1UdDgQWBBQwju9zdzQa/yKelSmq
++oDl9SjnnIjAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEArtNJeFktFbgokES6lvi3vkXu6YmI/r171yNwlo8s7upbKOWo
++EZhTXG7mi6O/g697Tr95Noyq9YQGiBXz9MYKHizlDemmNGXFBrflt/bqA+UkvvKe
++Iwyl3+9R50Tuo1bMsiKtCxqmb3/35v7OSm5YpEmZdZq7HZ5n5uuVyoRAAlugx1jY
++BewtBhY+eCxA3aanW55uuquRsG2WErnNS6k6+WZi1IHqQUOOSBPuK377RI3e8aVo
++x5xHN4XE/vHWfQj/hQ2Y3qponuzNTUvP5XdJevI9Bm7IJ11zGafblTjb3SVEX/2n
++ewIt7C1vBe4W1TKriwzSfK7TjFQ1N1WPrRiKzQ==
+ -----END CERTIFICATE-----
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHYiI6QwhL/cro
+-jOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQiKgHcaQ0co/r
+-I5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+uocm2dIOiVRpM
+-UkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQShHQqG4hVJb+
+-5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqqTvAHu7Dq+h5l
+-/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMfPrDac0nuvYc2
+-HXtRvJlVAgMBAAECggEAKbM30uUhp1kTdstAj1Q0eBpEaXURR1eaBdeo3zl0gN2H
+-BxrR25Ai0PtO/Ml7E0DSvGk0cWgebny2ZnioD10yT5ST12zlq0xi+5Y+zuG3unGX
+-aPt7nyqPgDQr7M5TNUy53/GFAVTBkjJH34YF6/B/pRvBls7c0CZdSBx8j3j4/bWP
+-6TRE9RIxWNX4cK4tYh1NKYOQXEwtqjvJgNsx3Ev5T7h0uXE9V0s6dyg00Q+udlmA
+-DN2VZcczTcdRDM/EEXuuP0UREA/GHsezXq6lZaabXUXigcVej2J+RJH9xcQGw1YS
+-GUzzjLGoN4uBgspIFE/vrASPJw1blB0JjyYMBdMzEQKBgQDvJswWgOCnpO4X6bGg
+-EUvFnP4A0+HQbdCVHT98ItyYYp19jlKcWOSnA1rqmF2unmQ9MQbVi8wRBbhsrKjs
+-OuCXjE0guhSGumc2nZBz5hSJc2juuMV3oZbRFm9sI4PAvwVdyNad+75bEm/vwTno
+-sOjsJYYiJHkx3WlSHUO1COIF5QKBgQDVbhlsLMg2ENWlUPncilPZdZWXJqrfRKtB
+-1VBa7WROUR9b3mzQMwOkAN26Fe9X4/NqABbv7v43O7lmgfD3YW6YTtiWl9YMwjEe
+-mhRCSYGLrFjhgWZmqsRq9iPquc+f5YAjqbaxe2lQ3MluHTUyGVOuFEB5wzktdT5h
+-VHTEOlQOsQKBgFM22MTry0AKL566fkgIPKliWy/GikiQLYf1SWXUa5XKmqpZn30v
+-oUBL9pKyucZM7uwr5wjfP/6cUvPdkFnCkuuosh21IfdPXSKv6NerM3Iwak7GlE9w
+-Np5ChDrIkMu8rA1aGPOX6UCfRbvTLGc/R40D8YxnzJQBSuh7rleL47nRAoGAb4ys
+-0uIQ/lkMIOxSu1a8/mI7fhWipzDPxYfFCNEcZOZ3Wl/FRYf0NiqRuKmwP6KPXW6Q
+-jnS9/4ZCn3X4yILu98H157eSE3cHjzP+tKqQf7zjc3FbYPuNz024df0JrEuaDoms
+-R9T1tWLAEMJJRFcCanCBRmKnpr+pi9tFcC4AMvECgYEAmX/fKAMxfoAMK4RroxJw
+-xf2c/X6sWEtx8LXvLxMTSxn0CWCJU8JB3OlzH/WsjOBXe3bdzEo9tmqYQvhvbogb
+-9Y6kwl2c/mDKQCdL09QymHcqYFbtGGZtHd7oOBz8cvwAR2hkT5nXUWRmc4ZVregL
+-EZxs6gFejbFdqzW1DecrWFc=
++MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCY9nW1uGpDWZwt
++T9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZjUkJp/wveGC6
++gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1AtA1I+ZnHWlB
++6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr/2kDq4zC6a6j
++JqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawFQGW+IEHQy7nT
++3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHDXgQuae0poxZN
++5DKJ16gJAgMBAAECggEADDZHDQhJYZGmrJ5uux5JdVZiOMXbA0GSXgVw1hCA6yOc
++8qqs5l2+0whkTYlGd9q3Qhgrz9vLwD132YP+hZy7r7Io4EP6Y3NkSwyS8X8OFNKt
++ebdQOah88CFcyUATVJ8WOZ1tIoT4eNyKAgOConrmXLWDWJwOfZU4KvQkTm1B6SeQ
++ul9eB7+zUEyw11E9bhGxi8kTavbDIScWqxz+q5SNp7U9aUaSRIADMgZ0tAWc9NC1
++ayb/BXnFsKyNxCoWpHli1bbc0auGYtqBB3p+cmkn+oF4pUV6gPPSVK4FpsiUDUQ2
++wMTcHjz3VQ7rwgnTy6+famo/JdWF8WTLiH0FmER0NQKBgQDQeKZj+FbJvKXo5u5L
++boe7IL2dM7aTsDb82rtfPEh4eMhB2LrjkqTzj/hF7oOtkq9/fJ7Z0+/Nq/30x8OE
++hQg8Cm0uVCsYiBd5wElcun3kcsjjGub+pwZeoOgMgMG883zYfA5cWxGRIN1ANtlM
++GrMuJrLSSeelFb5mfXpT2zcitQKBgQC71hLNOKVL188/6jYIyvewCaxTUIqWj+FR
++mBhrkiKZqT1Lzj3eZtnMN70WG9fd7ztlNe6auR8iPSFf9H1mggC/4qt2HNf2DQGD
++JPz1KDTOSlY+7IybjohBmYG88sSz6aCfdH4ykrQKMr+zq4JaR0rcbLlnu7H1vLFz
++gnH2l+wghQKBgC/2ciGx8xW651jsOIr2RRgSck2GpkzYT+5gzJceoXXGJByyJl1R
++Uc4Po4lDVNxMUUA9hbaMAjIJjgYRJ7SHftuBcpkkGD4uoWgLi1VgOrKijgFiIR8Z
++gmenEXw+61PzmRedgxhQg3wmWYD6nYfa5LqLgLzM8BSVKhcea1R7rPW5AoGAGlzL
++Or5OhLx/O+s1Njq2VKCm7PKK4OLErtz34HEcJhDYp4EEseghfUX9ZdL2kxF2dpgB
++Kvn8YqPNwVfhGbf5PvUjN2qI7OGaaruQPSAteR55yE8O1O5GNV7EFK7F6LJLdtW0
++uIhaeGvy99aEbwM+gH1J8EMpkOGwzhNqxz8/RrkCgYBO2ac9TYlFbtzOeoiq1QF9
++jLpk99ov6Yls4oajZBx5O7ADolXTZ5RaUO/U8gkm4q0h+HCVWTNgzOvweVf90m+M
++5jHpj9AGjmtfReCLPeK/SPzFrceq9HQxc5zzpUD+FKq7+iBq69V9hJrgLcWYqiQT
++6tDKZGHPjIikzQU1y8QTQg==
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/client-and-key-password-enckey.p12 b/tls/tests/files/client-and-key-password-enckey.p12
+index 2ce7cca3d5973a15db60c023ad7327a03534b3ed..53c72ef393087f07eef8765a0c6d8404dce65df8 100644
+GIT binary patch
+delta 2589
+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
+
+delta 2581
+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
+
+diff --git a/tls/tests/files/client-and-key-password.p12 b/tls/tests/files/client-and-key-password.p12
+index 8158e01b848cf99636a7eba7a0463bb27492abdf..f82c4c5981d710b577400adb44eed3316a254a98 100644
+GIT binary patch
+delta 2077
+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
+Hn)gL1sXFl|
+
+delta 2069
+zcmV+w2<rFh6yg*FFoFtRkpy)C1Ce^39xydBIWjRcIWsp}7!NWqH8C(XGBYwUG&wUj
+zS}<afj4zXA0aSm-Vj?<22uuCS=#1=*-IahOWNWiKo~KgxZ*((u2S?bJ^>C#B$I2du
+zpEt_Hr(Cd5h^Pl~q%?Am>m!iuzEK8~tx-A3_;YQ&kE1*5wWe^@eD1<43ta_Ggf316
+z>_k7Vp~<#%gQ8U$Oj1JfUU)DgPx}DH&b}{}p49QW4dH)avqu{imyC!Qb2%~yvnQ8@
+zP)ZTdsBR%tmj33{`R7WKKH!IoHknM%{1|8oxDC^gASQ-5?Xq`GY-h=oFN@i#s!s3+
+zyRho|9%cMrkzHQQF&gK&b4bDEDH_i@Xkv<7f-+(_P1&LmM!P1{nojs5A3m_!b4l*K
+zhc+F1QM`YdRRRM600E;yFhDRJ1_M<c4g?ki6!(L{BO^YuM=D5?>xwOILWB)kk}w|z
+z163U(1Q;+DfE3jk@5y%_jkq`&V{!lnpT-Np)qgMz1_>&LNQU<f0RamI00V*n0RS4_
+z0KXvdE_OfJOeAuN!l=j6ICZJqEbL1h#0HggJU4$csr-lV5foF7yW)#mWa4I*o#l61
+zzYsZjJ^d2q0FjB=;?jlBvtuF#g0%s4rhJ~8A)>cRhKNZRwl<Ux@3!vj((JC`k4SID
+z-b6;8Q~eWsKlI!9nbhJeNZbI`UZPR<bTp1c5pl-%&^4GDC<Ujf$0RX(<%EfZKh9jM
+z^!H&i&F`F|PAw7cMwH<On7jf@po{9}cNINHDw>t0vUOlB;b1yo5l_buoxvCI7-lBf
+zd;3C}%j&uUE`%g9-KMM<^1O}qFVzhMC*q|3V<2KFUwLOp{hRZ7N-X^PLW^islhFwi
+z6fcMGBXyX!wbdEA$9>QkQrJPeXOleye-Lad+BI{m{j3BX`uTZHB6E|>1R;OH+UQnq
+z7br!;J1zH}Y;Dp6f&|cNtwoB+L$w(brcIf&X@kGvNrQRe*}F<RSRIHm$-bkG`1L;s
+z<KB=mOCm4AbeA?ce=bk<rj|C^a#Qe3u*XLCF~X3#`HwCx{6U~qv3q7>7ii+I(iyrj
+zdF*Jw$m%ig+7T=$A9EnR*))GqG5>Ml-4LtBOqjr>3qqx2Rp`N<^y5pL*>>Lgs=(=?
+z8;aPY;YzB;P+*!bORng2d@qUef(j^h`?;>$!C^pW!0cx>Qd@<8%%6~I`~rDrbB=A+
+zgp&<-BN^G#p6j5mDV^AMB%|Y#1+w3-b>^_}3hBC#jYl8;;vgVI|DAt%;$a(pQSU|y
+zB$Prf1Rp(=NnvE{I<>tVD+l7ScU`aqF;;OQoi(mo58egaSN~lo0;&2UFVY&cfUtrp
+zf4;yL`=x|~l^(9s&YR)P^PsW%Q~Y01GB-Z|gK<WH#IqSDh87>Mc<Da6z1o)5pVXP6
+z@Knaejb!sqHS9zlrXqi!PP^)^bSTrAEaHBbU1&<-v|OjUnR#{TReG1)0_F8Emc>P$
+z&D-$(?arfBsvZZz<01ArW0dm(N<R8O?LRF0XXh4HfpTF4Yp5=JHc*UP0+;3Oz!aa;
+zy7b=PS-8mE43ZE45uN<7f*Om&S8R-1At(kHIs?qQlEKelvLk<BJfY081%f-IY|RAP
+zN+xC8c#HPIVP;?@3iBq_Y&-5KUwlH>=t72|QL(Wlq3>oFfl)hNJjcFzzG5kpof8n6
+z>UPxclYlqTXCb3~X(tsPJ233b8K%{1wWV?pu;ojmZ^Fhh_x)(Y_ZL`$)t-hD+og;G
+zg6?nZh7_aqUe$lh<h9TCGL`v~{3+vTHpds5?cqf9na$0Gf9di&eu#tTTb}}p5pPLA
+z+a<TD2Z4ojWpq?#ZQ?(%GVUcqm+bBs=j9S@Qa&;K0MsIhbFu%kX1@Lo>03KRDZPmA
+z%oFd?aS^DT38u|Yj-|^)ffejs#C}IZ<j|)KeaHMs?}vZPGsvjMr+O<GmtsKvxEH@F
+zTzDcDFK!Ph^^T$u<}}fEiRQ!u3I9@%H)o2LrhX>g(yF90?3LoTOT9lKCq#0)i_oIc
+z)$4GR^tg%{orvJNk`@Mc2vlO#;Yz-<0u27j-cShOS^*rdeh);z&Sj(?-8t;QxXnj#
+zu{xc*ar1wL+w%u!*+c4icU*$dJkwk<VkW`=;2hRMe9-LYkE(YlIPQ*%Xp;oKR)-3H
+z=KTn}fFbRc+;`R$mt|M}{CwCfC)SqQv`ImxSK8?i(Ca!~FsM;kJ*!ZrNukRofUVoj
+z%p~UPuc~S#f^$XPbdeIft`x6I&Y*VlGtG{26DWTo3~l`k9{(*?P<j9mGEQ0wK?_KM
+z6RBfG^cQRzvV7gu6NACH@oQf*76ObSbC%4A0bKzB^mv#XhFaLVJr+j?zokbnp6P^i
+z5Pt3RE+*uFV0@%(Rm_2F^_FeutDPC&oa1H=4M`n$Cb{R0oS=~}>AJd&>Tz{$mSAt)
+z$lGl%UP>H2ne8BERP2Ad;K^g0=Q=4FMg}f%szEwWqtv_AfRZgYE<n%J2$^^0sPM1u
+z1B=ZJa0zlELS)1mF_5L7BlpiKcF`QPYPqgBWj}7VH6*j6Bc};v0+VT%s;QJ#7VD=+
+zCw*XiYPS#ilhFwi6fcMGBXyX!wbdEA$9>QkQrJPeXOleyEIvIjF)$4V31Egu0c8UO
+z0s#d81R#z5rKX`g!i);K3@zW}?x6+df5vd3>B?Bua=$iO{}coWAIgHTU2F=PMDOa_
+
+diff --git a/tls/tests/files/client-and-key.p12 b/tls/tests/files/client-and-key.p12
+index ddb4558e992f125bd5cb5da70307df9d80bfc299..e328abf0e0b0102294b1583382f4e0cd06aea0c2 100644
+GIT binary patch
+literal 2537
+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
+V_kKHZ>*4D6H9Pj~xIVdR{@*g{H<$nb
+
+literal 2530
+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
+J=N!wc`Wr7=Bu@YU
+
+diff --git a/tls/tests/files/client-and-key.pem b/tls/tests/files/client-and-key.pem
+index 4ed6e959..5dfdff74 100644
+--- a/tls/tests/files/client-and-key.pem
++++ b/tls/tests/files/client-and-key.pem
+@@ -1,50 +1,50 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDH
+-YiI6QwhL/crojOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQ
+-iKgHcaQ0co/rI5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+u
+-ocm2dIOiVRpMUkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQ
+-ShHQqG4hVJb+5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqq
+-TvAHu7Dq+h5l/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMf
+-PrDac0nuvYc2HXtRvJlVAgMBAAGjQjBAMB0GA1UdDgQWBBT3g8EjIz6zRypIkuuK
+-LW5ChA1akjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAGt4AvyDxLnY/2UwkconCqMfSOHWp3CzsSxzEBpV0PDczqfyH
+-8BEUU4674otbZOJml53ld1u/EDl5Pf0S5gCRidni0oXPs2MiBoK1AXWmfJ6bIaK3
+-SoaISRi2NpQP77bu7NLsruGPSG/F3kRGnlP9E3w/9Nv4mdTiLEjcANVeolH2dDSO
+-RBFxxvfQNZgZKAWnqcckMXvlhImEP85cq/T3M83vnKJOLRHuRpThBpi8Akugi+rm
+-dxU9RyqalaWydWAt4WA6YBFPxxCdwRfwGGYm2Xv7QpnL6roCLoQkMt2mrBjyvI32
+-L9UNBCfipP5jIGIpX3lnSP2b83lKLPz6QotoVQ==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCY
++9nW1uGpDWZwtT9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZ
++jUkJp/wveGC6gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1
++AtA1I+ZnHWlB6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr
++/2kDq4zC6a6jJqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawF
++QGW+IEHQy7nT3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHD
++XgQuae0poxZN5DKJ16gJAgMBAAGjQjBAMB0GA1UdDgQWBBQwju9zdzQa/yKelSmq
++oDl9SjnnIjAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEArtNJeFktFbgokES6lvi3vkXu6YmI/r171yNwlo8s7upbKOWo
++EZhTXG7mi6O/g697Tr95Noyq9YQGiBXz9MYKHizlDemmNGXFBrflt/bqA+UkvvKe
++Iwyl3+9R50Tuo1bMsiKtCxqmb3/35v7OSm5YpEmZdZq7HZ5n5uuVyoRAAlugx1jY
++BewtBhY+eCxA3aanW55uuquRsG2WErnNS6k6+WZi1IHqQUOOSBPuK377RI3e8aVo
++x5xHN4XE/vHWfQj/hQ2Y3qponuzNTUvP5XdJevI9Bm7IJ11zGafblTjb3SVEX/2n
++ewIt7C1vBe4W1TKriwzSfK7TjFQ1N1WPrRiKzQ==
+ -----END CERTIFICATE-----
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHYiI6QwhL/cro
+-jOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQiKgHcaQ0co/r
+-I5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+uocm2dIOiVRpM
+-UkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQShHQqG4hVJb+
+-5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqqTvAHu7Dq+h5l
+-/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMfPrDac0nuvYc2
+-HXtRvJlVAgMBAAECggEAKbM30uUhp1kTdstAj1Q0eBpEaXURR1eaBdeo3zl0gN2H
+-BxrR25Ai0PtO/Ml7E0DSvGk0cWgebny2ZnioD10yT5ST12zlq0xi+5Y+zuG3unGX
+-aPt7nyqPgDQr7M5TNUy53/GFAVTBkjJH34YF6/B/pRvBls7c0CZdSBx8j3j4/bWP
+-6TRE9RIxWNX4cK4tYh1NKYOQXEwtqjvJgNsx3Ev5T7h0uXE9V0s6dyg00Q+udlmA
+-DN2VZcczTcdRDM/EEXuuP0UREA/GHsezXq6lZaabXUXigcVej2J+RJH9xcQGw1YS
+-GUzzjLGoN4uBgspIFE/vrASPJw1blB0JjyYMBdMzEQKBgQDvJswWgOCnpO4X6bGg
+-EUvFnP4A0+HQbdCVHT98ItyYYp19jlKcWOSnA1rqmF2unmQ9MQbVi8wRBbhsrKjs
+-OuCXjE0guhSGumc2nZBz5hSJc2juuMV3oZbRFm9sI4PAvwVdyNad+75bEm/vwTno
+-sOjsJYYiJHkx3WlSHUO1COIF5QKBgQDVbhlsLMg2ENWlUPncilPZdZWXJqrfRKtB
+-1VBa7WROUR9b3mzQMwOkAN26Fe9X4/NqABbv7v43O7lmgfD3YW6YTtiWl9YMwjEe
+-mhRCSYGLrFjhgWZmqsRq9iPquc+f5YAjqbaxe2lQ3MluHTUyGVOuFEB5wzktdT5h
+-VHTEOlQOsQKBgFM22MTry0AKL566fkgIPKliWy/GikiQLYf1SWXUa5XKmqpZn30v
+-oUBL9pKyucZM7uwr5wjfP/6cUvPdkFnCkuuosh21IfdPXSKv6NerM3Iwak7GlE9w
+-Np5ChDrIkMu8rA1aGPOX6UCfRbvTLGc/R40D8YxnzJQBSuh7rleL47nRAoGAb4ys
+-0uIQ/lkMIOxSu1a8/mI7fhWipzDPxYfFCNEcZOZ3Wl/FRYf0NiqRuKmwP6KPXW6Q
+-jnS9/4ZCn3X4yILu98H157eSE3cHjzP+tKqQf7zjc3FbYPuNz024df0JrEuaDoms
+-R9T1tWLAEMJJRFcCanCBRmKnpr+pi9tFcC4AMvECgYEAmX/fKAMxfoAMK4RroxJw
+-xf2c/X6sWEtx8LXvLxMTSxn0CWCJU8JB3OlzH/WsjOBXe3bdzEo9tmqYQvhvbogb
+-9Y6kwl2c/mDKQCdL09QymHcqYFbtGGZtHd7oOBz8cvwAR2hkT5nXUWRmc4ZVregL
+-EZxs6gFejbFdqzW1DecrWFc=
++MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCY9nW1uGpDWZwt
++T9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZjUkJp/wveGC6
++gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1AtA1I+ZnHWlB
++6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr/2kDq4zC6a6j
++JqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawFQGW+IEHQy7nT
++3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHDXgQuae0poxZN
++5DKJ16gJAgMBAAECggEADDZHDQhJYZGmrJ5uux5JdVZiOMXbA0GSXgVw1hCA6yOc
++8qqs5l2+0whkTYlGd9q3Qhgrz9vLwD132YP+hZy7r7Io4EP6Y3NkSwyS8X8OFNKt
++ebdQOah88CFcyUATVJ8WOZ1tIoT4eNyKAgOConrmXLWDWJwOfZU4KvQkTm1B6SeQ
++ul9eB7+zUEyw11E9bhGxi8kTavbDIScWqxz+q5SNp7U9aUaSRIADMgZ0tAWc9NC1
++ayb/BXnFsKyNxCoWpHli1bbc0auGYtqBB3p+cmkn+oF4pUV6gPPSVK4FpsiUDUQ2
++wMTcHjz3VQ7rwgnTy6+famo/JdWF8WTLiH0FmER0NQKBgQDQeKZj+FbJvKXo5u5L
++boe7IL2dM7aTsDb82rtfPEh4eMhB2LrjkqTzj/hF7oOtkq9/fJ7Z0+/Nq/30x8OE
++hQg8Cm0uVCsYiBd5wElcun3kcsjjGub+pwZeoOgMgMG883zYfA5cWxGRIN1ANtlM
++GrMuJrLSSeelFb5mfXpT2zcitQKBgQC71hLNOKVL188/6jYIyvewCaxTUIqWj+FR
++mBhrkiKZqT1Lzj3eZtnMN70WG9fd7ztlNe6auR8iPSFf9H1mggC/4qt2HNf2DQGD
++JPz1KDTOSlY+7IybjohBmYG88sSz6aCfdH4ykrQKMr+zq4JaR0rcbLlnu7H1vLFz
++gnH2l+wghQKBgC/2ciGx8xW651jsOIr2RRgSck2GpkzYT+5gzJceoXXGJByyJl1R
++Uc4Po4lDVNxMUUA9hbaMAjIJjgYRJ7SHftuBcpkkGD4uoWgLi1VgOrKijgFiIR8Z
++gmenEXw+61PzmRedgxhQg3wmWYD6nYfa5LqLgLzM8BSVKhcea1R7rPW5AoGAGlzL
++Or5OhLx/O+s1Njq2VKCm7PKK4OLErtz34HEcJhDYp4EEseghfUX9ZdL2kxF2dpgB
++Kvn8YqPNwVfhGbf5PvUjN2qI7OGaaruQPSAteR55yE8O1O5GNV7EFK7F6LJLdtW0
++uIhaeGvy99aEbwM+gH1J8EMpkOGwzhNqxz8/RrkCgYBO2ac9TYlFbtzOeoiq1QF9
++jLpk99ov6Yls4oajZBx5O7ADolXTZ5RaUO/U8gkm4q0h+HCVWTNgzOvweVf90m+M
++5jHpj9AGjmtfReCLPeK/SPzFrceq9HQxc5zzpUD+FKq7+iBq69V9hJrgLcWYqiQT
++6tDKZGHPjIikzQU1y8QTQg==
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/client-csr.pem b/tls/tests/files/client-csr.pem
+index 1ac412f9..ab1bdc9b 100644
+--- a/tls/tests/files/client-csr.pem
++++ b/tls/tests/files/client-csr.pem
+@@ -2,16 +2,16 @@
+ MIICpzCCAY8CAQAwYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxDzANBgNVBAMMBkNsaWVudDEhMB8GCSqGSIb3DQEJARYSY2xp
+ ZW50QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA
+-x2IiOkMIS/3K6Izsjd2VgCRka7M7nqdS9290M3YHR9iW9XCk/8fKHoefN8rEp1yw
+-UIioB3GkNHKP6yOQ7b5RBpOtUTnK+HNtvY+jO+u1pnDVfO7CKwtdBU2ELk4F7EQ/
+-rqHJtnSDolUaTFJC8l54MCNP+wDFzr4vlp7U8boN4WCzRxsWl4yIGHM5MgizJ5eF
+-UEoR0KhuIVSW/ubU+edKkj7gh4s2mUzP/BhoCrgN05AgJoY47bJ3TWxnyZQvi9mq
+-qk7wB7uw6voeZfxfkV1ezDEa57lzSMHlKRrPOmhiilyCMmI4TdmiEUa7JtOaTvgj
+-Hz6w2nNJ7r2HNh17UbyZVQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAKBBiEsQ
+-trK/9aNRogXdALJPdMXe3eNAnM/FtXM43zEsH048qXp/LpUB3Oz/gzSGGQpe0s8C
+-w9z0yctlTfA4ex7dJuJW/pey4+hKIMzfN2xm4gkTn873MDxbqDT979lZS+BbJqnO
+-oHdgDW879d8+8YqbOgpor69qP0q2m7Q1v1xQD3WAPthzBFWVL4qA5YunKtSPjoz8
+-rrJr0v4yA3yhBNL3GFLLe51fXlX0hG7RDZG30ZmqHK3gpNGGWiH7qqvOxH7PEgLf
+-Xcm/573Ssd1P+buBMYBPJK8MzVV2V/rUNY0fGpp0+kejOjmYbR/yLRE43XuIokAl
+-oJPv8Klml9KuTdQ=
++mPZ1tbhqQ1mcLU/asgXgAfMJgwTYdb9sBhtFH1FgppMasPnmSmzyLe3KfpQtNxbE
++2Y1JCaf8L3hguoDaGUiPxPxxrdHFbjXU/W/iWn2ytpwE9f8LBP0hVmh673fQkxiQ
++9QLQNSPmZx1pQesQ/VKqz4Tmy9OUMgnYvonEgfqDHvaxVInG3Z+zSPBEeTk1Zz0U
++K/9pA6uMwumuoyaqHUNqHfShW8UBx4FNjIOGp7Lqda56w1SZFgt1jZEby20aLAms
++BUBlviBB0Mu5096zS5ELAvaBlXT8XcRQIlu2SWXSoArXI59aZdsdHqliKhbyph6h
++w14ELmntKaMWTeQyideoCQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAJiDd5FE
++Lbqg1GtNS6ePdeXFEtZOIkeXYf2VIhZuLA17AI5uP+6IEMG4rf2fdqzE4t5yOYb5
++U455DY76xQilgyU4ELyva74hXb0U5jgpdX2NFzx+lVw28HkFudRBV8+0nEB6N2AE
++Q+80cb4Z3dm7uMgja0ynU53iz7cZexal9SNvrews023BJDbelXaqgFJtxdiMFyG4
++INdgFl0vEcrbg88o57ThiNuVVLYIxmWly+h8qQrIRFrFVBaqYDfDKXwVVgrC2mR6
++Pp6tINYFGFx1w8bPhGij6fQhs2RQcFvLNalWoVdZV5pBXCDGHrcKJ9k1WGAaIGmg
++hbPOA/XuJkAI4EY=
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/client-future.pem b/tls/tests/files/client-future.pem
+index 8d073852..46077d97 100644
+--- a/tls/tests/files/client-future.pem
++++ b/tls/tests/files/client-future.pem
+@@ -1,24 +1,24 @@
+-notBefore=Jul 17 23:00:00 2060 GMT
+-notAfter=Jul 17 23:00:00 2061 GMT
++notBefore=Jul 18 01:00:00 2060 GMT
++notAfter=Jul 18 01:00:00 2061 GMT
+ -----BEGIN CERTIFICATE-----
+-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
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/client-key.pem b/tls/tests/files/client-key.pem
+index 68dc8450..497fa52a 100644
+--- a/tls/tests/files/client-key.pem
++++ b/tls/tests/files/client-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHYiI6QwhL/cro
+-jOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQiKgHcaQ0co/r
+-I5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+uocm2dIOiVRpM
+-UkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQShHQqG4hVJb+
+-5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqqTvAHu7Dq+h5l
+-/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMfPrDac0nuvYc2
+-HXtRvJlVAgMBAAECggEAKbM30uUhp1kTdstAj1Q0eBpEaXURR1eaBdeo3zl0gN2H
+-BxrR25Ai0PtO/Ml7E0DSvGk0cWgebny2ZnioD10yT5ST12zlq0xi+5Y+zuG3unGX
+-aPt7nyqPgDQr7M5TNUy53/GFAVTBkjJH34YF6/B/pRvBls7c0CZdSBx8j3j4/bWP
+-6TRE9RIxWNX4cK4tYh1NKYOQXEwtqjvJgNsx3Ev5T7h0uXE9V0s6dyg00Q+udlmA
+-DN2VZcczTcdRDM/EEXuuP0UREA/GHsezXq6lZaabXUXigcVej2J+RJH9xcQGw1YS
+-GUzzjLGoN4uBgspIFE/vrASPJw1blB0JjyYMBdMzEQKBgQDvJswWgOCnpO4X6bGg
+-EUvFnP4A0+HQbdCVHT98ItyYYp19jlKcWOSnA1rqmF2unmQ9MQbVi8wRBbhsrKjs
+-OuCXjE0guhSGumc2nZBz5hSJc2juuMV3oZbRFm9sI4PAvwVdyNad+75bEm/vwTno
+-sOjsJYYiJHkx3WlSHUO1COIF5QKBgQDVbhlsLMg2ENWlUPncilPZdZWXJqrfRKtB
+-1VBa7WROUR9b3mzQMwOkAN26Fe9X4/NqABbv7v43O7lmgfD3YW6YTtiWl9YMwjEe
+-mhRCSYGLrFjhgWZmqsRq9iPquc+f5YAjqbaxe2lQ3MluHTUyGVOuFEB5wzktdT5h
+-VHTEOlQOsQKBgFM22MTry0AKL566fkgIPKliWy/GikiQLYf1SWXUa5XKmqpZn30v
+-oUBL9pKyucZM7uwr5wjfP/6cUvPdkFnCkuuosh21IfdPXSKv6NerM3Iwak7GlE9w
+-Np5ChDrIkMu8rA1aGPOX6UCfRbvTLGc/R40D8YxnzJQBSuh7rleL47nRAoGAb4ys
+-0uIQ/lkMIOxSu1a8/mI7fhWipzDPxYfFCNEcZOZ3Wl/FRYf0NiqRuKmwP6KPXW6Q
+-jnS9/4ZCn3X4yILu98H157eSE3cHjzP+tKqQf7zjc3FbYPuNz024df0JrEuaDoms
+-R9T1tWLAEMJJRFcCanCBRmKnpr+pi9tFcC4AMvECgYEAmX/fKAMxfoAMK4RroxJw
+-xf2c/X6sWEtx8LXvLxMTSxn0CWCJU8JB3OlzH/WsjOBXe3bdzEo9tmqYQvhvbogb
+-9Y6kwl2c/mDKQCdL09QymHcqYFbtGGZtHd7oOBz8cvwAR2hkT5nXUWRmc4ZVregL
+-EZxs6gFejbFdqzW1DecrWFc=
++MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCY9nW1uGpDWZwt
++T9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZjUkJp/wveGC6
++gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1AtA1I+ZnHWlB
++6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr/2kDq4zC6a6j
++JqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawFQGW+IEHQy7nT
++3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHDXgQuae0poxZN
++5DKJ16gJAgMBAAECggEADDZHDQhJYZGmrJ5uux5JdVZiOMXbA0GSXgVw1hCA6yOc
++8qqs5l2+0whkTYlGd9q3Qhgrz9vLwD132YP+hZy7r7Io4EP6Y3NkSwyS8X8OFNKt
++ebdQOah88CFcyUATVJ8WOZ1tIoT4eNyKAgOConrmXLWDWJwOfZU4KvQkTm1B6SeQ
++ul9eB7+zUEyw11E9bhGxi8kTavbDIScWqxz+q5SNp7U9aUaSRIADMgZ0tAWc9NC1
++ayb/BXnFsKyNxCoWpHli1bbc0auGYtqBB3p+cmkn+oF4pUV6gPPSVK4FpsiUDUQ2
++wMTcHjz3VQ7rwgnTy6+famo/JdWF8WTLiH0FmER0NQKBgQDQeKZj+FbJvKXo5u5L
++boe7IL2dM7aTsDb82rtfPEh4eMhB2LrjkqTzj/hF7oOtkq9/fJ7Z0+/Nq/30x8OE
++hQg8Cm0uVCsYiBd5wElcun3kcsjjGub+pwZeoOgMgMG883zYfA5cWxGRIN1ANtlM
++GrMuJrLSSeelFb5mfXpT2zcitQKBgQC71hLNOKVL188/6jYIyvewCaxTUIqWj+FR
++mBhrkiKZqT1Lzj3eZtnMN70WG9fd7ztlNe6auR8iPSFf9H1mggC/4qt2HNf2DQGD
++JPz1KDTOSlY+7IybjohBmYG88sSz6aCfdH4ykrQKMr+zq4JaR0rcbLlnu7H1vLFz
++gnH2l+wghQKBgC/2ciGx8xW651jsOIr2RRgSck2GpkzYT+5gzJceoXXGJByyJl1R
++Uc4Po4lDVNxMUUA9hbaMAjIJjgYRJ7SHftuBcpkkGD4uoWgLi1VgOrKijgFiIR8Z
++gmenEXw+61PzmRedgxhQg3wmWYD6nYfa5LqLgLzM8BSVKhcea1R7rPW5AoGAGlzL
++Or5OhLx/O+s1Njq2VKCm7PKK4OLErtz34HEcJhDYp4EEseghfUX9ZdL2kxF2dpgB
++Kvn8YqPNwVfhGbf5PvUjN2qI7OGaaruQPSAteR55yE8O1O5GNV7EFK7F6LJLdtW0
++uIhaeGvy99aEbwM+gH1J8EMpkOGwzhNqxz8/RrkCgYBO2ac9TYlFbtzOeoiq1QF9
++jLpk99ov6Yls4oajZBx5O7ADolXTZ5RaUO/U8gkm4q0h+HCVWTNgzOvweVf90m+M
++5jHpj9AGjmtfReCLPeK/SPzFrceq9HQxc5zzpUD+FKq7+iBq69V9hJrgLcWYqiQT
++6tDKZGHPjIikzQU1y8QTQg==
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/client-past.pem b/tls/tests/files/client-past.pem
+index 57f28377..312135b8 100644
+--- a/tls/tests/files/client-past.pem
++++ b/tls/tests/files/client-past.pem
+@@ -1,24 +1,24 @@
+-notBefore=Jul 17 23:00:00 2000 GMT
+-notAfter=Jul 17 23:00:00 2001 GMT
++notBefore=Jul 18 01:00:00 2000 GMT
++notAfter=Jul 18 01:00:00 2001 GMT
+ -----BEGIN CERTIFICATE-----
+-MIIDpjCCAo6gAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDpjCCAo6gAwIBAgIBBTANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMB4XDTAwMDcxNzIzMDAwMFoXDTAxMDcx
+-NzIzMDAwMFowYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkW
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMB4XDTAwMDcxODAxMDAwMFoXDTAxMDcx
++ODAxMDAwMFowYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkW
+ B0VYQU1QTEUxDzANBgNVBAMMBkNsaWVudDEhMB8GCSqGSIb3DQEJARYSY2xpZW50
+-QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx2Ii
+-OkMIS/3K6Izsjd2VgCRka7M7nqdS9290M3YHR9iW9XCk/8fKHoefN8rEp1ywUIio
+-B3GkNHKP6yOQ7b5RBpOtUTnK+HNtvY+jO+u1pnDVfO7CKwtdBU2ELk4F7EQ/rqHJ
+-tnSDolUaTFJC8l54MCNP+wDFzr4vlp7U8boN4WCzRxsWl4yIGHM5MgizJ5eFUEoR
+-0KhuIVSW/ubU+edKkj7gh4s2mUzP/BhoCrgN05AgJoY47bJ3TWxnyZQvi9mqqk7w
+-B7uw6voeZfxfkV1ezDEa57lzSMHlKRrPOmhiilyCMmI4TdmiEUa7JtOaTvgjHz6w
+-2nNJ7r2HNh17UbyZVQIDAQABo0IwQDAdBgNVHQ4EFgQU94PBIyM+s0cqSJLrii1u
+-QoQNWpIwHwYDVR0jBBgwFoAU1RnvyXcejbg4GWNyAAafxgvB1X8wDQYJKoZIhvcN
+-AQELBQADggEBAGVknQfgF2GMcVYQC7J9L8kc8QGUc20H3gcSjXYmJ+lbClbCS5xk
+-22+uks4WCi5EqjqAsVocO5MqM+qcKhWLOU6ocMvsrwOIr+7Z4939V1+kVmzOSwq8
+-i4nR1grDH2CYbtRYtxU5LuZdcDzWdlyktB3c5UPMoPkayFPuk47ews6HIDOd6Qi9
+-byJtWJG8KUoDEuS7uY090cnBmicy/rJ8HN8K7Kr2sW+rsSM2YWkXTPk8bLSDm5h9
+-+Puy/apDuP8EG3U5NPA/mJ6He5NSEd4IIU5YfyWtm/gKFB9EyF97sBvMDD67C3FD
+-Hx7kxEImKxdo6B9MAhSfr56dJAq/0loT41Q=
++QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmPZ1
++tbhqQ1mcLU/asgXgAfMJgwTYdb9sBhtFH1FgppMasPnmSmzyLe3KfpQtNxbE2Y1J
++Caf8L3hguoDaGUiPxPxxrdHFbjXU/W/iWn2ytpwE9f8LBP0hVmh673fQkxiQ9QLQ
++NSPmZx1pQesQ/VKqz4Tmy9OUMgnYvonEgfqDHvaxVInG3Z+zSPBEeTk1Zz0UK/9p
++A6uMwumuoyaqHUNqHfShW8UBx4FNjIOGp7Lqda56w1SZFgt1jZEby20aLAmsBUBl
++viBB0Mu5096zS5ELAvaBlXT8XcRQIlu2SWXSoArXI59aZdsdHqliKhbyph6hw14E
++LmntKaMWTeQyideoCQIDAQABo0IwQDAdBgNVHQ4EFgQUMI7vc3c0Gv8inpUpqqA5
++fUo55yIwHwYDVR0jBBgwFoAUawxnW/SSWatq7tn3IFgqTHUCkvIwDQYJKoZIhvcN
++AQELBQADggEBAF8plgPIhNiQVq2qnaudG5zma9rskJh2/SL3c4vd1JHzbj3OfPPL
++yx1EvxCUtx6fN+A9zYPtk9r/a2N0l7D3rQd9UVJZ+MzIO/1ni9cBn18oi90MImbB
++QNVxP6iiPsn7+al0HyE8fcaFuhjIWwvHyvscSzGqncgEzkMbRsCnfJtOWBRnJPbr
++kNXl5/ddZORM6HFEOSvrHUm+lqe64SpDvVM92XbtgLYa4EMh7/Zxf0duCJShZJpx
++mHo7L01nC4iTDua+5qZGqJclto87JuX6rL8sEzMXcH1iHrwSPjeUcTQ/lPa1h/9E
++OKONvOTh/yHEJrs7MQpNvyxXH3lTpH5mVpM=
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/client.pem b/tls/tests/files/client.pem
+index 1a064537..36787531 100644
+--- a/tls/tests/files/client.pem
++++ b/tls/tests/files/client.pem
+@@ -1,22 +1,22 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDH
+-YiI6QwhL/crojOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQ
+-iKgHcaQ0co/rI5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+u
+-ocm2dIOiVRpMUkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQ
+-ShHQqG4hVJb+5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqq
+-TvAHu7Dq+h5l/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMf
+-PrDac0nuvYc2HXtRvJlVAgMBAAGjQjBAMB0GA1UdDgQWBBT3g8EjIz6zRypIkuuK
+-LW5ChA1akjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAGt4AvyDxLnY/2UwkconCqMfSOHWp3CzsSxzEBpV0PDczqfyH
+-8BEUU4674otbZOJml53ld1u/EDl5Pf0S5gCRidni0oXPs2MiBoK1AXWmfJ6bIaK3
+-SoaISRi2NpQP77bu7NLsruGPSG/F3kRGnlP9E3w/9Nv4mdTiLEjcANVeolH2dDSO
+-RBFxxvfQNZgZKAWnqcckMXvlhImEP85cq/T3M83vnKJOLRHuRpThBpi8Akugi+rm
+-dxU9RyqalaWydWAt4WA6YBFPxxCdwRfwGGYm2Xv7QpnL6roCLoQkMt2mrBjyvI32
+-L9UNBCfipP5jIGIpX3lnSP2b83lKLPz6QotoVQ==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCY
++9nW1uGpDWZwtT9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZ
++jUkJp/wveGC6gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1
++AtA1I+ZnHWlB6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr
++/2kDq4zC6a6jJqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawF
++QGW+IEHQy7nT3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHD
++XgQuae0poxZN5DKJ16gJAgMBAAGjQjBAMB0GA1UdDgQWBBQwju9zdzQa/yKelSmq
++oDl9SjnnIjAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEArtNJeFktFbgokES6lvi3vkXu6YmI/r171yNwlo8s7upbKOWo
++EZhTXG7mi6O/g697Tr95Noyq9YQGiBXz9MYKHizlDemmNGXFBrflt/bqA+UkvvKe
++Iwyl3+9R50Tuo1bMsiKtCxqmb3/35v7OSm5YpEmZdZq7HZ5n5uuVyoRAAlugx1jY
++BewtBhY+eCxA3aanW55uuquRsG2WErnNS6k6+WZi1IHqQUOOSBPuK377RI3e8aVo
++x5xHN4XE/vHWfQj/hQ2Y3qponuzNTUvP5XdJevI9Bm7IJ11zGafblTjb3SVEX/2n
++ewIt7C1vBe4W1TKriwzSfK7TjFQ1N1WPrRiKzQ==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/client2-and-key.pem b/tls/tests/files/client2-and-key.pem
+index 9b70bb73..f2aad41b 100644
+--- a/tls/tests/files/client2-and-key.pem
++++ b/tls/tests/files/client2-and-key.pem
+@@ -1,50 +1,50 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBBjANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC5
+-+UHgE3bGzQ693N/66zD+BKf+heo+Wtg7HLa13sBvjEuXfuH7j1CngOOx/DkvWjUH
+-By83a7JoMJuPFxMMJrLdMHRpcIXQsn9PxkIo22JvsXuOmBxJE9V4MnJ5zJBKpEkH
+-yhScREPjBzxqvtjW5GHa2WwQBWpbfQTyp/BJo9LMUcKhuMoHzBE+4SL+5/UchbPU
+-4vFANV9KVYNdzonYvKe5gqkFzby3lzIhIhXV0/W8oZ+wb/q9f1qsLqaLQvjhQ1Aa
+-EKkfQcKe1D21dv65tGPgCCytCQMcNYxpo8o2dV2z/SCpsmY8QwDQUZf4SR5WZO+H
+-chRcKO2tMp8C38ZZvVc1AgMBAAGjQjBAMB0GA1UdDgQWBBRn8Oa8mSPIkS/Wb3ut
+-sDKhRXAVdjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAQY30mce5tF+NZnaOYTtuCcpCXkRV6fSmPuJB/1JXI5R968Vs
+-SAPylcm7zlirPvmGBRRnpOhC1FQM4ibW1Z+B/IfE47UGztac9Wm+8HvCQncRraRv
+-ukSTFQxqQ0hlYFIC5YTfGMyjLVfKXA0q8CWAw7mlbOENkmAo6qEosc/IxRLnYdMW
+-h261IzGAkzUmMsb3/ZHrNgjiLthUcbrjqkfFbvXiHfGDdo77h166s3TvKep5x4fw
+-G0xsxlfBN4Hg+r1yD3OgN+Jw8OTWK5MLrcuC4QbmV9TdzpVV5+wJVUJT0FDJXgXR
+-sxROZY7BBg19vFNzAeBJ9g7TnADOkfijbyVwAA==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDX
++nZl/D7WMo3UbbNz3vAwUdVBfwWByWqVlsWD+cFf+X0PHrUicAy+JM4WBMYZnWIim
++RFUzbPYPw8kI39ZT03MWR8T0JISTem1r0yaXqCmtBW0zeRHPmlcvZ344hYxw8Ku6
++Ijzsb8SucdzKDyHlPGKejQYl2EYtVD3rAsBAho655wxnr5hgC+tgBo9pnlGcX859
++PMMrUsZusDv0OuyxO1fWGlVvER0EStirn8i9o0fJntWC2Ejs+fjDPcq+uMS9YRkD
++k4Jo43GxO4JRi8DaGIPET439jGvWCBzW2+nxMtySe5lFzCza8sHW13yfnRFTAhvt
++NBrGOdH9aAiD7uPPsPWZAgMBAAGjQjBAMB0GA1UdDgQWBBRWH50PgIUJdrDn2HU8
++NWnetjq0STAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAJWn3n12R/Tgxxr0ceOUevFu1B09i1IGXrURsoRIEz3H98mKc
++hfiq1kn9E9AsEueParC/wgJ3pLt9VXCCxQvwptTdIsvep9/Omy757hW+G/rDkPrN
++VFSAs56KxdFFNoYFWBufJVBhFpYYwtunS+k/F9bZf8kydThgC0mcx2JE6y32QDtq
++7e1L86SgSoGJg0S6JGr5HkGdqGg06h3PgD+7AMsDGolZv82vWbDco/whtdgfpxPN
++Ef/7jwYB2h2PvcZXA0/rG6gY3iouzHnmSgEnl3QPbCUT0goBTS5GDhEi41tqbkA8
++F89hdr7vkJD5o/tQ3psldrsQilSVBwwwWpw6+g==
+ -----END CERTIFICATE-----
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC5+UHgE3bGzQ69
+-3N/66zD+BKf+heo+Wtg7HLa13sBvjEuXfuH7j1CngOOx/DkvWjUHBy83a7JoMJuP
+-FxMMJrLdMHRpcIXQsn9PxkIo22JvsXuOmBxJE9V4MnJ5zJBKpEkHyhScREPjBzxq
+-vtjW5GHa2WwQBWpbfQTyp/BJo9LMUcKhuMoHzBE+4SL+5/UchbPU4vFANV9KVYNd
+-zonYvKe5gqkFzby3lzIhIhXV0/W8oZ+wb/q9f1qsLqaLQvjhQ1AaEKkfQcKe1D21
+-dv65tGPgCCytCQMcNYxpo8o2dV2z/SCpsmY8QwDQUZf4SR5WZO+HchRcKO2tMp8C
+-38ZZvVc1AgMBAAECggEAIV/C26SCj0CjYZ0usMfePee2Ai4kEFabMViAzXiRDjOe
+-KSzC/zMD5VtzATDjTkUg+QboCUkRdjMq523bpDWZqaoVagqgaQhvYnCQ1OYx7xtp
+-sfhIMzEVAQIEmykDx/FdjcFNG5IAoNBenkVrgnzvtqeIBgQCxzJTXfyXWY/Ft5ay
+-Lb6G70N6llmUlmAmrJNAhCFJ1tC2r42dQtZwZ+R2J9MjnaC6AzT8gbEq4MYlpQqA
+-1t26SqZ2lRjxrdm5SfUXj7UCNaPkQy5IlfipRZpkysl2lVCMzi1R5JJwM1O4Jadn
+-hi7TJVbm7sxrw4RqoGcg47vZPI37JQ0HBroll0gQjQKBgQDljMu0B08nN8vfrkHD
+-nXkNjuqFAGllSpy2w2p0CRRsyn9TnPFajlOs/s29tBVD4NTJkeIWb/yWQkNkT2JP
+-7PVunjHoU6hJ3k6ZVbplvso5HIjRnG2eUXN1kW+QgrQWVxqIytq8dE2y0Rke553y
+-O+KlR+rxMTSoAKakaeB69QMrhwKBgQDPZw8SLO1HJmbj2LgxhiWiyEVkIL7GYkaS
+-IKI5ah4eU2U1qCbExDjWuSi7m407OaJDVl+4iw0Rm8wSWe3ISKR61fNj0KAc2c2h
+-UjE9qZRJxwo4X5MCyCS2nZm1GoSgQCQQZw1Ej8bkTbnXxigh9tEO09/szqLe4+Vq
+-z6Zp25TuYwKBgBwmgRCp2M4hbJIYx53aoO7FuQLogwRV+xP6sQJb3rJcvvKdC4gk
+-biSH9uktvXHej5nMlyJTR3GR3LvfdFoC4DJZmhs4rymn5pGtTreNhzUrx6eU/Ghu
+-6q7fUAQz0yvuMKXX4q07wg+MzvzYQKllKK1GPYyokSGNOuJszYempmXfAoGBAMv3
+-O1ARlMvrDTa30/UISwz6TZu5xEQPM/3TUBaMsM/8DcWl93J80rUAZPmTcWI0PMpi
+-MEKppRGTGS9W90yHfBI9RF3+NugInnwu+7P7iJTBxOBJxabvs4NQHHCJgrKiQZVL
+-8zVg/CVb9w8nliJIu7IMVeRqFqyCjQTs72idhKqnAoGAHf6CsdPfcWkvw+VryHQ0
+-a9ylgKhB3RrsOkifLdkXII3ZjmJGDaSK5yRJjw4Idgdpo4x1PY10SVk1l/Ia0vme
+-dHjnUt4rAw4yzOoci2/ZMtrxTFG8sJ2/xI6dYWOYk9q4WmHh9GogGx0EXT8AX6de
+-zhV49kNFHCUQt+zvTQjMXoM=
++MIIEuwIBADANBgkqhkiG9w0BAQEFAASCBKUwggShAgEAAoIBAQDXnZl/D7WMo3Ub
++bNz3vAwUdVBfwWByWqVlsWD+cFf+X0PHrUicAy+JM4WBMYZnWIimRFUzbPYPw8kI
++39ZT03MWR8T0JISTem1r0yaXqCmtBW0zeRHPmlcvZ344hYxw8Ku6Ijzsb8SucdzK
++DyHlPGKejQYl2EYtVD3rAsBAho655wxnr5hgC+tgBo9pnlGcX859PMMrUsZusDv0
++OuyxO1fWGlVvER0EStirn8i9o0fJntWC2Ejs+fjDPcq+uMS9YRkDk4Jo43GxO4JR
++i8DaGIPET439jGvWCBzW2+nxMtySe5lFzCza8sHW13yfnRFTAhvtNBrGOdH9aAiD
++7uPPsPWZAgMBAAECgf9UpQodV41uKL1Qhuw4VRpo7aUf8kpqmitUQM5TFMd2lO+G
++9AANPzLqKc+/aDHbYGZE346TIbN3fOTvFvCM9/W2SXaIYc2qF+Xc7oe4AcxaoEa+
++bkkPtweDFJ34knUP4WuJJufD6hzMXubObCJiW9JbbAF92emy4d9s4yeWLTzavaCW
++spTQmaOiGBVg7aApW0x17dXrGpePCRULlk/hpYSPX1NDdhYpFJWsA0Nyr2EtTo44
++BZzvPq3iMNBehL+IxORfMvelOvqV6MnMDWLP87tvJaXH0PQ2F2CVAr/kDMCgvnUY
+++Mh3W3snWlblJS59R3IQS66qrF64JD7ZVE1uaqMCgYEA/jtfuRQhx8AyBh3YqRBe
++VO+Vf3ALA9YBwcofaaJb/ID/Gzcsb3MmtLXsAbRNf5PoDr9gwrmOj+1Xs8O013i5
++neKvHX5QuJGB7tqL4oPGUMK1YwrVBYMluM9tcLrTkmaOcPiIRGAuNddQf0Brn30P
++/TXFlXABwTqYVaZ3QipnxBsCgYEA2R15eBnH3kD8vZWc5C3NW3OZxgfaM4kSvDAL
++UXdqcHU6FjXjyUbYXy1+cxOnu9MrW7aIgn2m+vnkUCQywI57F20T7ZdIiTHXMN6R
++3q6dOvAUOmqHrZO5aK6QBEn82um05noFzeQfG+PuK91SXR1ei2A12sQef9co8UwV
++LRTOwFsCgYBFN38ZUbzcuJwmBCw/41/7eftW5fdpxPNXgqNIzFaFCc3q5/umIFDS
++dJFb6W4MJQXSNhKvEXwZ/YGaRNdQruLCdLw+qGxrw9n/YOsi8cOlq01dOM7EoG89
++wOPIBGWj/14ard/T1efe6s9UxgJHOvKGewRfak5gAIcHErp3fjogLwKBgEwhLaqT
++P6YLG5ROlcjc1pkum8j4j+ZqNguOvSk/ui7crBWFp+23zb7x8NjhF3ugvB9Yjd1T
++ue1fGlOPncwvKbI5KTeySFjzBQW5xWRTzgYQkMc6+4A9wFGYhB884lDQigIW31om
++l1HsRmNTI8JKvhAZGEkxY5BoHY8eon5AQY7pAoGBALCppq8GnWWI/tZty3gWl74P
++zLnmJt7MVCaN3J6dYmx++pjRB/YNqL4dx7xjb38IANsxqDiw/gd3wbLoYGxPp0rx
++5kIzE8CS+Wi43IqS4haCIk3YHnd5acydMY85tMYuQGzQ8oj4YpOvj2SvuvzAhX4F
++RdcR8twGcwEWzD3P9iMY
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/client2-csr.pem b/tls/tests/files/client2-csr.pem
+index e9f53549..6ecd8c64 100644
+--- a/tls/tests/files/client2-csr.pem
++++ b/tls/tests/files/client2-csr.pem
+@@ -2,16 +2,16 @@
+ MIICpzCCAY8CAQAwYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxDzANBgNVBAMMBkNsaWVudDEhMB8GCSqGSIb3DQEJARYSY2xp
+ ZW50QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA
+-uflB4BN2xs0Ovdzf+usw/gSn/oXqPlrYOxy2td7Ab4xLl37h+49Qp4Djsfw5L1o1
+-BwcvN2uyaDCbjxcTDCay3TB0aXCF0LJ/T8ZCKNtib7F7jpgcSRPVeDJyecyQSqRJ
+-B8oUnERD4wc8ar7Y1uRh2tlsEAVqW30E8qfwSaPSzFHCobjKB8wRPuEi/uf1HIWz
+-1OLxQDVfSlWDXc6J2LynuYKpBc28t5cyISIV1dP1vKGfsG/6vX9arC6mi0L44UNQ
+-GhCpH0HCntQ9tXb+ubRj4AgsrQkDHDWMaaPKNnVds/0gqbJmPEMA0FGX+EkeVmTv
+-h3IUXCjtrTKfAt/GWb1XNQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAF5h8gsy
+-2isuWeg04x0nyx0SfNgla2hy3Ar96Z5kaeoLooOAq5Z5CQAiH5+2YozqL4Uzbp0o
+-RSXlqyJkcE/FfEAaExg0/ZRQ0IxiGZBepvsRzSIO8I1RLRkxTtoKUmUxECSyQeqa
+-uaG9ljF6dj2ZXT7v7GB2x7Lcyna1b1fJwY3SWWxkz1UXyOLt5yyw90aoqnX4qa1i
+-KvIO7NKvbBfpDKSx2WkmMOKpIa/jNs1B3FQHsTkdl233mJgUNf6K9fsDc9spQDyQ
+-qU1aKzVySE0kOly7L56jUJTlzTV2npvz6lS8BsgzorkI8ATykoZW6tbqtHNxjjPi
+-pbXnnsSO0cESevs=
++152Zfw+1jKN1G2zc97wMFHVQX8FgclqlZbFg/nBX/l9Dx61InAMviTOFgTGGZ1iI
++pkRVM2z2D8PJCN/WU9NzFkfE9CSEk3pta9Mml6gprQVtM3kRz5pXL2d+OIWMcPCr
++uiI87G/ErnHcyg8h5Txino0GJdhGLVQ96wLAQIaOuecMZ6+YYAvrYAaPaZ5RnF/O
++fTzDK1LGbrA79DrssTtX1hpVbxEdBErYq5/IvaNHyZ7VgthI7Pn4wz3KvrjEvWEZ
++A5OCaONxsTuCUYvA2hiDxE+N/Yxr1ggc1tvp8TLcknuZRcws2vLB1td8n50RUwIb
++7TQaxjnR/WgIg+7jz7D1mQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAH1t/wuu
++UMjvxRSIaw/zaSJDEWNoMJtsZkF7YFBPfjc1+ErKTLo4r0ftB3COjJOaehnMNoiH
++XthEftGhgF2W1XwHqKKo1WIlZdTnbUiP8j+i2MmrkZt6S6UOlhhe1X8H1bgE7OxS
++24soS4vD96cByN9++g4J+3bLh3JjLykFjkghjJSZIX61m/kIhHL+g9NY41922NIF
++FLrlTkbfbiEz1NhqAr6K7o53ojsm+BhYqDgbQ0iTpjpHUw7LLk6fueiaa1wXHFTs
++ZsEOmXtGWQ8oHz4gQab4oUFeTvjbS6a2eLbEVQBVpj78IC8kOG5AZmQ+gy48199+
++hCdELvrAtVm9Dbo=
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/client2-key.pem b/tls/tests/files/client2-key.pem
+index f597662a..896743b5 100644
+--- a/tls/tests/files/client2-key.pem
++++ b/tls/tests/files/client2-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC5+UHgE3bGzQ69
+-3N/66zD+BKf+heo+Wtg7HLa13sBvjEuXfuH7j1CngOOx/DkvWjUHBy83a7JoMJuP
+-FxMMJrLdMHRpcIXQsn9PxkIo22JvsXuOmBxJE9V4MnJ5zJBKpEkHyhScREPjBzxq
+-vtjW5GHa2WwQBWpbfQTyp/BJo9LMUcKhuMoHzBE+4SL+5/UchbPU4vFANV9KVYNd
+-zonYvKe5gqkFzby3lzIhIhXV0/W8oZ+wb/q9f1qsLqaLQvjhQ1AaEKkfQcKe1D21
+-dv65tGPgCCytCQMcNYxpo8o2dV2z/SCpsmY8QwDQUZf4SR5WZO+HchRcKO2tMp8C
+-38ZZvVc1AgMBAAECggEAIV/C26SCj0CjYZ0usMfePee2Ai4kEFabMViAzXiRDjOe
+-KSzC/zMD5VtzATDjTkUg+QboCUkRdjMq523bpDWZqaoVagqgaQhvYnCQ1OYx7xtp
+-sfhIMzEVAQIEmykDx/FdjcFNG5IAoNBenkVrgnzvtqeIBgQCxzJTXfyXWY/Ft5ay
+-Lb6G70N6llmUlmAmrJNAhCFJ1tC2r42dQtZwZ+R2J9MjnaC6AzT8gbEq4MYlpQqA
+-1t26SqZ2lRjxrdm5SfUXj7UCNaPkQy5IlfipRZpkysl2lVCMzi1R5JJwM1O4Jadn
+-hi7TJVbm7sxrw4RqoGcg47vZPI37JQ0HBroll0gQjQKBgQDljMu0B08nN8vfrkHD
+-nXkNjuqFAGllSpy2w2p0CRRsyn9TnPFajlOs/s29tBVD4NTJkeIWb/yWQkNkT2JP
+-7PVunjHoU6hJ3k6ZVbplvso5HIjRnG2eUXN1kW+QgrQWVxqIytq8dE2y0Rke553y
+-O+KlR+rxMTSoAKakaeB69QMrhwKBgQDPZw8SLO1HJmbj2LgxhiWiyEVkIL7GYkaS
+-IKI5ah4eU2U1qCbExDjWuSi7m407OaJDVl+4iw0Rm8wSWe3ISKR61fNj0KAc2c2h
+-UjE9qZRJxwo4X5MCyCS2nZm1GoSgQCQQZw1Ej8bkTbnXxigh9tEO09/szqLe4+Vq
+-z6Zp25TuYwKBgBwmgRCp2M4hbJIYx53aoO7FuQLogwRV+xP6sQJb3rJcvvKdC4gk
+-biSH9uktvXHej5nMlyJTR3GR3LvfdFoC4DJZmhs4rymn5pGtTreNhzUrx6eU/Ghu
+-6q7fUAQz0yvuMKXX4q07wg+MzvzYQKllKK1GPYyokSGNOuJszYempmXfAoGBAMv3
+-O1ARlMvrDTa30/UISwz6TZu5xEQPM/3TUBaMsM/8DcWl93J80rUAZPmTcWI0PMpi
+-MEKppRGTGS9W90yHfBI9RF3+NugInnwu+7P7iJTBxOBJxabvs4NQHHCJgrKiQZVL
+-8zVg/CVb9w8nliJIu7IMVeRqFqyCjQTs72idhKqnAoGAHf6CsdPfcWkvw+VryHQ0
+-a9ylgKhB3RrsOkifLdkXII3ZjmJGDaSK5yRJjw4Idgdpo4x1PY10SVk1l/Ia0vme
+-dHjnUt4rAw4yzOoci2/ZMtrxTFG8sJ2/xI6dYWOYk9q4WmHh9GogGx0EXT8AX6de
+-zhV49kNFHCUQt+zvTQjMXoM=
++MIIEuwIBADANBgkqhkiG9w0BAQEFAASCBKUwggShAgEAAoIBAQDXnZl/D7WMo3Ub
++bNz3vAwUdVBfwWByWqVlsWD+cFf+X0PHrUicAy+JM4WBMYZnWIimRFUzbPYPw8kI
++39ZT03MWR8T0JISTem1r0yaXqCmtBW0zeRHPmlcvZ344hYxw8Ku6Ijzsb8SucdzK
++DyHlPGKejQYl2EYtVD3rAsBAho655wxnr5hgC+tgBo9pnlGcX859PMMrUsZusDv0
++OuyxO1fWGlVvER0EStirn8i9o0fJntWC2Ejs+fjDPcq+uMS9YRkDk4Jo43GxO4JR
++i8DaGIPET439jGvWCBzW2+nxMtySe5lFzCza8sHW13yfnRFTAhvtNBrGOdH9aAiD
++7uPPsPWZAgMBAAECgf9UpQodV41uKL1Qhuw4VRpo7aUf8kpqmitUQM5TFMd2lO+G
++9AANPzLqKc+/aDHbYGZE346TIbN3fOTvFvCM9/W2SXaIYc2qF+Xc7oe4AcxaoEa+
++bkkPtweDFJ34knUP4WuJJufD6hzMXubObCJiW9JbbAF92emy4d9s4yeWLTzavaCW
++spTQmaOiGBVg7aApW0x17dXrGpePCRULlk/hpYSPX1NDdhYpFJWsA0Nyr2EtTo44
++BZzvPq3iMNBehL+IxORfMvelOvqV6MnMDWLP87tvJaXH0PQ2F2CVAr/kDMCgvnUY
+++Mh3W3snWlblJS59R3IQS66qrF64JD7ZVE1uaqMCgYEA/jtfuRQhx8AyBh3YqRBe
++VO+Vf3ALA9YBwcofaaJb/ID/Gzcsb3MmtLXsAbRNf5PoDr9gwrmOj+1Xs8O013i5
++neKvHX5QuJGB7tqL4oPGUMK1YwrVBYMluM9tcLrTkmaOcPiIRGAuNddQf0Brn30P
++/TXFlXABwTqYVaZ3QipnxBsCgYEA2R15eBnH3kD8vZWc5C3NW3OZxgfaM4kSvDAL
++UXdqcHU6FjXjyUbYXy1+cxOnu9MrW7aIgn2m+vnkUCQywI57F20T7ZdIiTHXMN6R
++3q6dOvAUOmqHrZO5aK6QBEn82um05noFzeQfG+PuK91SXR1ei2A12sQef9co8UwV
++LRTOwFsCgYBFN38ZUbzcuJwmBCw/41/7eftW5fdpxPNXgqNIzFaFCc3q5/umIFDS
++dJFb6W4MJQXSNhKvEXwZ/YGaRNdQruLCdLw+qGxrw9n/YOsi8cOlq01dOM7EoG89
++wOPIBGWj/14ard/T1efe6s9UxgJHOvKGewRfak5gAIcHErp3fjogLwKBgEwhLaqT
++P6YLG5ROlcjc1pkum8j4j+ZqNguOvSk/ui7crBWFp+23zb7x8NjhF3ugvB9Yjd1T
++ue1fGlOPncwvKbI5KTeySFjzBQW5xWRTzgYQkMc6+4A9wFGYhB884lDQigIW31om
++l1HsRmNTI8JKvhAZGEkxY5BoHY8eon5AQY7pAoGBALCppq8GnWWI/tZty3gWl74P
++zLnmJt7MVCaN3J6dYmx++pjRB/YNqL4dx7xjb38IANsxqDiw/gd3wbLoYGxPp0rx
++5kIzE8CS+Wi43IqS4haCIk3YHnd5acydMY85tMYuQGzQ8oj4YpOvj2SvuvzAhX4F
++RdcR8twGcwEWzD3P9iMY
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/client2.pem b/tls/tests/files/client2.pem
+index f57e59cd..2dbc9978 100644
+--- a/tls/tests/files/client2.pem
++++ b/tls/tests/files/client2.pem
+@@ -1,22 +1,22 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBBjANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC5
+-+UHgE3bGzQ693N/66zD+BKf+heo+Wtg7HLa13sBvjEuXfuH7j1CngOOx/DkvWjUH
+-By83a7JoMJuPFxMMJrLdMHRpcIXQsn9PxkIo22JvsXuOmBxJE9V4MnJ5zJBKpEkH
+-yhScREPjBzxqvtjW5GHa2WwQBWpbfQTyp/BJo9LMUcKhuMoHzBE+4SL+5/UchbPU
+-4vFANV9KVYNdzonYvKe5gqkFzby3lzIhIhXV0/W8oZ+wb/q9f1qsLqaLQvjhQ1Aa
+-EKkfQcKe1D21dv65tGPgCCytCQMcNYxpo8o2dV2z/SCpsmY8QwDQUZf4SR5WZO+H
+-chRcKO2tMp8C38ZZvVc1AgMBAAGjQjBAMB0GA1UdDgQWBBRn8Oa8mSPIkS/Wb3ut
+-sDKhRXAVdjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAQY30mce5tF+NZnaOYTtuCcpCXkRV6fSmPuJB/1JXI5R968Vs
+-SAPylcm7zlirPvmGBRRnpOhC1FQM4ibW1Z+B/IfE47UGztac9Wm+8HvCQncRraRv
+-ukSTFQxqQ0hlYFIC5YTfGMyjLVfKXA0q8CWAw7mlbOENkmAo6qEosc/IxRLnYdMW
+-h261IzGAkzUmMsb3/ZHrNgjiLthUcbrjqkfFbvXiHfGDdo77h166s3TvKep5x4fw
+-G0xsxlfBN4Hg+r1yD3OgN+Jw8OTWK5MLrcuC4QbmV9TdzpVV5+wJVUJT0FDJXgXR
+-sxROZY7BBg19vFNzAeBJ9g7TnADOkfijbyVwAA==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDX
++nZl/D7WMo3UbbNz3vAwUdVBfwWByWqVlsWD+cFf+X0PHrUicAy+JM4WBMYZnWIim
++RFUzbPYPw8kI39ZT03MWR8T0JISTem1r0yaXqCmtBW0zeRHPmlcvZ344hYxw8Ku6
++Ijzsb8SucdzKDyHlPGKejQYl2EYtVD3rAsBAho655wxnr5hgC+tgBo9pnlGcX859
++PMMrUsZusDv0OuyxO1fWGlVvER0EStirn8i9o0fJntWC2Ejs+fjDPcq+uMS9YRkD
++k4Jo43GxO4JRi8DaGIPET439jGvWCBzW2+nxMtySe5lFzCza8sHW13yfnRFTAhvt
++NBrGOdH9aAiD7uPPsPWZAgMBAAGjQjBAMB0GA1UdDgQWBBRWH50PgIUJdrDn2HU8
++NWnetjq0STAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAJWn3n12R/Tgxxr0ceOUevFu1B09i1IGXrURsoRIEz3H98mKc
++hfiq1kn9E9AsEueParC/wgJ3pLt9VXCCxQvwptTdIsvep9/Omy757hW+G/rDkPrN
++VFSAs56KxdFFNoYFWBufJVBhFpYYwtunS+k/F9bZf8kydThgC0mcx2JE6y32QDtq
++7e1L86SgSoGJg0S6JGr5HkGdqGg06h3PgD+7AMsDGolZv82vWbDco/whtdgfpxPN
++Ef/7jwYB2h2PvcZXA0/rG6gY3iouzHnmSgEnl3QPbCUT0goBTS5GDhEi41tqbkA8
++F89hdr7vkJD5o/tQ3psldrsQilSVBwwwWpw6+g==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/create-files.sh b/tls/tests/files/create-files.sh
+index 05e3b6bc..36e55afb 100755
+--- a/tls/tests/files/create-files.sh
++++ b/tls/tests/files/create-files.sh
+@@ -88,7 +88,7 @@ openssl pkcs8 -topk8 -in server-key.pem -outform DER -nocrypt -out server-key-pk
+ #######################################################################
+ 
+ msg "Creating server self-signed certificate"
+-openssl x509 -req -days 9125 -in server-csr.pem -signkey server-key.pem -out server-self.pem
++openssl x509 -req -days 9125 -in server-csr.pem -signkey server-key.pem -extfile ssl/server.conf -extensions v3_req_ext -out server-self.pem
+ 
+ #######################################################################
+ ### Client
+diff --git a/tls/tests/files/cyclic-a-csr.pem b/tls/tests/files/cyclic-a-csr.pem
+index a57b46b9..4449db8c 100644
+--- a/tls/tests/files/cyclic-a-csr.pem
++++ b/tls/tests/files/cyclic-a-csr.pem
+@@ -1,15 +1,15 @@
+ -----BEGIN CERTIFICATE REQUEST-----
+ MIICbDCCAVQCAQAwJzESMBAGA1UECgwJQWxwaGEtT3JnMREwDwYDVQQDDAhBbHBo
+-YS1DQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAIFDGMhgur/nNsmd
+-AIgzGLZ3Fwpe7SbazkGEXRZCmFzuWe8C6q2mhDCWYGZ3tVTYdmDpna2YgWuXiPSA
+-7qN+yiEiaO2M/yKJYilyfjbg5oWUgcPhSAoXLTWXjbIJ+BUnppAW008YBI2m+Liw
+-45rix21LUbMCikfIu2c1YkaOeJQoyAkIHqG68fDg/uUAqATEejGXFfoQ2ez7LmNh
+-lw3yZ2R5O1lHF/MciiowjjLTchL1/niRcACLUXHLc4+ZMEmJb7VvnUbXoL0tLUC8
+-Sx6MzmgXm+C+lx848JtNUZHyWiQFda1TgBNrMDDqMsz+dazIEmzdKnuPzh0jVZig
+-NY3mSpECAwEAAaAAMA0GCSqGSIb3DQEBCwUAA4IBAQBSzdl7q1gHlgSEGj18NjGQ
+-GsnpTUN5WShld2oDxp0PLAA9FG9jNILqNWLYeUkYHnMUangPzWpF8K2R7KADBjQu
+-y+TFz68/kTPOct62GO59RL+nTdl6uwFuZUrEnLKpMWAnlbGx4RFS8/QRh2UNTZnI
+-wvCDpkDgxPtF1hCo9N5bhV4inytUpCoo0SjXjhvbohFK3wewIv9uVt5RI4dOaeZA
+-pb6cCzmMKZP1me14FIsW+ybMItZ6AP6c9Xg+cIH/Wyt8fPaLf7p3p/WSiWsqcmXn
+-hp2WgR07GXD4UpslOo0JVVZfMfF61u6Fyt/jPOjmsYZ8cmsk8PYqnRYux8chPK9l
++YS1DQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAM/p/h4+rhSWUGb2
++pJc5Lb0zEQswyWrh4Uzz3Br3IuG82xGbAA5xvdoqeYVEKzgIxEqMbmBsABlfwGx2
++Wxxrq19I1/23shzzrq5IlGXHn2j1HcfLO0WEaPhAiAk3KTGvLLOTSdYIzz9ImwZu
++OC3Cu4dikJH4vZSwBOk7JEPv4Tj76NNPZWl3jF5job5YxBLC28g6+ert/Uix4Jms
++Y8/IIGQdpClFZn5IRXAo1WIsdXQTbCItWJgz4dD6wA98RGubpyf1x8NA1EGAUYVQ
++RE7Bv1TrFXcVH/epC7llKpskl5M1CR+IDisSdTHyFGKCf1t9Wp4FIZXG28hIjW55
++JII/1uECAwEAAaAAMA0GCSqGSIb3DQEBCwUAA4IBAQBz3WnDwv9yDOlR6779F2Eu
++0eiNNiD0g3OE/dEuaAlToxp5G6C1X5k6rZWdFa7/H1+VH7s39H0vsOaklU8WIFbC
++GY06ONHU1ufAH+57xnnNgeN1JMyVEZqhtdykWr06jUegrv4zUQJFc0QPPKUfS3yO
++Ldg1K+paikpB6rbSrELE6j/fDLoXOZn6mXqhRdck1p89EV/tgo6gue40xwZkWCAz
++KDW1f9jvBwnVEanqlUZu9rBCTweEcKbsJi4BeoR7OgARPd8vHLWUcM+3QQCzKbzz
+++HfNiu51rY8WyoTeqBP3IEMXoOUjYu+AIKZYMkwvj7iegk0rYZWOYOMZN4IWjBjI
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/cyclic-a-key.pem b/tls/tests/files/cyclic-a-key.pem
+index 998d1a99..dc201818 100644
+--- a/tls/tests/files/cyclic-a-key.pem
++++ b/tls/tests/files/cyclic-a-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCBQxjIYLq/5zbJ
+-nQCIMxi2dxcKXu0m2s5BhF0WQphc7lnvAuqtpoQwlmBmd7VU2HZg6Z2tmIFrl4j0
+-gO6jfsohImjtjP8iiWIpcn424OaFlIHD4UgKFy01l42yCfgVJ6aQFtNPGASNpvi4
+-sOOa4sdtS1GzAopHyLtnNWJGjniUKMgJCB6huvHw4P7lAKgExHoxlxX6ENns+y5j
+-YZcN8mdkeTtZRxfzHIoqMI4y03IS9f54kXAAi1Fxy3OPmTBJiW+1b51G16C9LS1A
+-vEsejM5oF5vgvpcfOPCbTVGR8lokBXWtU4ATazAw6jLM/nWsyBJs3Sp7j84dI1WY
+-oDWN5kqRAgMBAAECggEAFDj4Dpk7fjxhEOe0Jpq/2gQFocS6G2MN86gOnCXtClTr
+-0v3E00gC1EsiZ8WAo/Z9hqnl1jvOu5NohMALFZ8HZmmousldPPz7U3qrDlDfH7Td
+-HFUJXTLFCuZb76epnT2nzFEV3ADo7XRa4yIhaaDjDFFFRdk24wYfc4Uhi+JMMPl7
+-bq9Nqrb5oTb1rc1nMWaJPJXCL8FMfNNS8DTm4oI27BX0m0E0s4bQnzSw8p2RYxO/
+-foihOnb9U8izUrHsvwt5a3NQ+fxQ+WqEHCha/0WLm0OoET7ultdRHwDSJR5/XYbW
+-sv6clvkusSsVHDWBhBJ1ctpt1agEZKWpcJ5pV9isJQKBgQC2w90s3V8xj2ChVm+N
+-C18CL3OZeeQLY9t82qxcNJWBkw1h59Z9A6ur8RLvRLFDohy3ojhiRt/+gOsUn7rF
+-Q9fgdDsuk7gFqAWY+IC/IHjXYbT66kzIvQVhmj/JinepqWEYgMBMea/xyRxdMfzw
+-FvvQ//EObVKOUDngJ5nmTbFfGwKBgQC1Dt5Ibnn0XDGEqce8cvlKSdKepP28R9yC
+-ewEbNDhVWA2tOBFAm09OlHeHILTYW+WfKwmJF16tLpjvEbHWr7J/LU/JeharC0em
+-fgCxVFR2Cx9n4zgPAdnfmAM9oAtkv+YmWQ+N2KhAUbzZV+z60mWF4Xo2RSxYLYm0
+-AUuSlXkbwwKBgG4AYx2+u63jowBYOtnEj1GMZ+JnB8eHObLjFryEdbvAW1yjImiq
+-Deh2N7RFPv/7EZfBDniwOd8/jr4iCVLzq3oP2xMEm8zjvUK9xxfCHplb2IbxAHgN
+-tLBzG5NdQPqf1K3fyF3/G9PF/Mlm7ds/qh63/Ul2qSq4xKzSiQGhn3EjAoGABfY9
+-X4kzvtYiU0n757qpdsbDhrHMIR0Ep89BFBI+IKFLof6MouH6VI4S+YIcMlukTf9u
+-yvLYDT/RjV25y2XxrLpjPDEm+e7fJx5TC4PJXDG1kQgsWmInOHOa97aDaYfgHjck
+-ifkuYR/P5iA9D21KJoRsL8lLUoP9Ws4IHQWK/V0CgYBDzfWlWpIaGAotfApmby2s
+-bdJjz05zTKPOgAbMpAxTDX5FREIZagOA72zINXu8hKc+HBnMdLlR7QYf7dq2VEUP
+-zQlkpv68JVWMcqVHMm8Pm6OFfcI7bP/zAErpiWs0Xq2AuU/RBchL9wQnsfdplVDY
+-w5Dre95xNT1S839b7nc7wA==
++MIIEugIBADANBgkqhkiG9w0BAQEFAASCBKQwggSgAgEAAoIBAQDP6f4ePq4UllBm
++9qSXOS29MxELMMlq4eFM89wa9yLhvNsRmwAOcb3aKnmFRCs4CMRKjG5gbAAZX8Bs
++dlsca6tfSNf9t7Ic866uSJRlx59o9R3HyztFhGj4QIgJNykxryyzk0nWCM8/SJsG
++bjgtwruHYpCR+L2UsATpOyRD7+E4++jTT2Vpd4xeY6G+WMQSwtvIOvnq7f1IseCZ
++rGPPyCBkHaQpRWZ+SEVwKNViLHV0E2wiLViYM+HQ+sAPfERrm6cn9cfDQNRBgFGF
++UEROwb9U6xV3FR/3qQu5ZSqbJJeTNQkfiA4rEnUx8hRign9bfVqeBSGVxtvISI1u
++eSSCP9bhAgMBAAECgf9q71z8Dh2+CPGhg3ANnbygqwgBF9gzv0MzYqYgvsT6Em0g
++fCnM3am/8K8Mk/S50gh8/AcCulZZHQTJkRybXLIi3kLF0LOTOhVSt/goJ3WEQU3n
++2YD96EEoLeIwNM0pkk3Z4c9mfj5AIwYlvVq3obvB9J5Wwl1l508fUuovTWYq+YP8
++TI5AHlAxwrvpyITE47vcsL78KhCm0ihGeUaGvwo9luSmRXrrjyw92xngMnK2ZZTx
++k0Nw03wOvfRCFgxsWW1sB0Q+Vk1E5pWfi9y5QjjM1fP4qsCugW1vn1EVgCJedioq
++BIlktPd22bHciTyjGHtxdFnlE0zMZxyP8IO3D8ECgYEA/ktW8xzGeXwjvibIYfxh
++Yv1uAHJ0g4cnbFXr+VmliG2uUz1qKfflswPshnNo/obN2/JwO/gJDEp5t38scq/j
++B3dOkxE3feeil0SuumSo3z088eiQbQLN6qe10SDZTqO29oCdyDRZlKoLB6VwxjXf
++2UZ3jew65zhTvQAbcgvNaaECgYEA0U8C5uJOKBBLYL6fVB7Yv04pfnVCLE50eoSb
++DD/GVJIQtdBtDEAewTq8CXXrHib3PpHi8D2pXoG/5U+yIDDX7/vJug3oiWmY/ZAU
++aa+IsR8EZdF75BaiRAWFfmHfPr0encfdNWdYMNMc4FyfNXNGPicU2TU0CSAR9XPR
++7Lu75UECgYAYB6SKyrBSsJFsGZwb7k6BnTM05ZvvBemKyj/HS1piHwM3KHmMx7k0
++Bm3mcqd8Td7MJwfGEvU/7RW9ak4X9Fj+zp5lNV5KDoaFxt7ADF0M42uL7I8hTf+J
++ahm7TmBalwvmFVdToObKLptmOJMEl/i0Pn1zstwKF3+KP6VYTJc3oQKBgC05NRdN
++rjVZz++HQEWcpJgw+yYnj7Si/ue53wY2gVOke5fNAMK01/BIEHi60aIiKSmLu8zM
++hdu1jRCut33dD8r6TAu3FZcbCcM/bimnk5ExcnHNYUdW3Jh12PIFk4aqtgLBPDpd
++qeBivMp9OKkDzxl+uDJ2HFgcZcTy0Vik92QBAoGAW/QRTuci96R6G+Q2sgSAMqpo
++icdbHwNf95hLQRCqk8T1eenLkRDxzAcWqqA+gO2O5bbP/DqURUfi3nSeAFUXn0hC
++6PuAqUMzCfNYAVLSA1BsPWMOlZPNlhh96lH4fNnEZVX2ihqncDvh2Qj5xz1O3RCr
++03t0lxXs1OsVC8WD1wg=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/cyclic-a-selfsigned.pem b/tls/tests/files/cyclic-a-selfsigned.pem
+index 79426c17..8b750fc7 100644
+--- a/tls/tests/files/cyclic-a-selfsigned.pem
++++ b/tls/tests/files/cyclic-a-selfsigned.pem
+@@ -1,19 +1,19 @@
+ -----BEGIN CERTIFICATE-----
+-MIIC/TCCAeWgAwIBAgIUaBxdvAGzyN8GQnJl+/PNF1spiuMwDQYJKoZIhvcNAQEL
++MIIC/TCCAeWgAwIBAgIUOB/NyGRiSqtvLMmlQVm8bOb9RhowDQYJKoZIhvcNAQEL
+ BQAwJzESMBAGA1UECgwJQWxwaGEtT3JnMREwDwYDVQQDDAhBbHBoYS1DQTAeFw0y
+-NjA1MjkyMTQ5MzhaFw0yNzA1MjkyMTQ5MzhaMCcxEjAQBgNVBAoMCUFscGhhLU9y
++NjExMTAwNDUwNDRaFw0yNzExMTAwNDUwNDRaMCcxEjAQBgNVBAoMCUFscGhhLU9y
+ ZzERMA8GA1UEAwwIQWxwaGEtQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+-AoIBAQCBQxjIYLq/5zbJnQCIMxi2dxcKXu0m2s5BhF0WQphc7lnvAuqtpoQwlmBm
+-d7VU2HZg6Z2tmIFrl4j0gO6jfsohImjtjP8iiWIpcn424OaFlIHD4UgKFy01l42y
+-CfgVJ6aQFtNPGASNpvi4sOOa4sdtS1GzAopHyLtnNWJGjniUKMgJCB6huvHw4P7l
+-AKgExHoxlxX6ENns+y5jYZcN8mdkeTtZRxfzHIoqMI4y03IS9f54kXAAi1Fxy3OP
+-mTBJiW+1b51G16C9LS1AvEsejM5oF5vgvpcfOPCbTVGR8lokBXWtU4ATazAw6jLM
+-/nWsyBJs3Sp7j84dI1WYoDWN5kqRAgMBAAGjITAfMB0GA1UdDgQWBBQ0zfKyi7Xw
+-yCtaGe8x8zkfaNO4OzANBgkqhkiG9w0BAQsFAAOCAQEAan0F5sQp8WRtFoQZWgk1
+-RAxwfJUSxANljpMRu69IhrS3ihPvhFiHNn5fAgOlH6Hg8B6kZnBMGabnrI4e9etc
+-mjM+j+SSqyvZZJX/Ri5BxrFRuaQKEMMZGVO0kBYArkowB3o1rlT4EqeEwOzvP2EW
+-wcgON/V8Ar+oQaka6D+Y0CjaD9i2grrk0nIl8ia7ilWioAEhtHb2iUSA5FsXEz9V
+-f2KtLfccOiBgx5eykieLqs1IUMTzznKloQkBfZ7HoEedDHzakrP+AEmnhdDzI5Y8
+-SmVr5zaYfyy7wb47ZBB1neiMSKlGw7S5c9naxGjloLIVvyKYVP22zV2LDe0xnJLc
+-xQ==
++AoIBAQDP6f4ePq4UllBm9qSXOS29MxELMMlq4eFM89wa9yLhvNsRmwAOcb3aKnmF
++RCs4CMRKjG5gbAAZX8Bsdlsca6tfSNf9t7Ic866uSJRlx59o9R3HyztFhGj4QIgJ
++Nykxryyzk0nWCM8/SJsGbjgtwruHYpCR+L2UsATpOyRD7+E4++jTT2Vpd4xeY6G+
++WMQSwtvIOvnq7f1IseCZrGPPyCBkHaQpRWZ+SEVwKNViLHV0E2wiLViYM+HQ+sAP
++fERrm6cn9cfDQNRBgFGFUEROwb9U6xV3FR/3qQu5ZSqbJJeTNQkfiA4rEnUx8hRi
++gn9bfVqeBSGVxtvISI1ueSSCP9bhAgMBAAGjITAfMB0GA1UdDgQWBBSW7pqOUlrs
++sk3e9oSvDXjN2gRzXTANBgkqhkiG9w0BAQsFAAOCAQEAz1gJp7DT4l4GiVCxnM4j
++KiWl+QwvY+mwBnNXB397yU3bckOccARa5zx+OjG56xFxXl7u0GqmSgN9JoC5Ab66
++RsVTajixD9JNjueu2J+uS8ZCIXW7gLNE5rcLoq4YSs65SPK04onKfF7SBgFW/6VE
++5jNBZMecXFqKjbZq4oK9uIGfgYn4P2kYI55EmiVeqK+h5ar9KzVeRraQfsxjd9cp
++bcvoKvwDv6Y3WMEnRtts1wkWOhHQ31FNK6S8FEo0iIQGczt6Sy+tFezQ1mX/uGYw
++lraHEQln5645sDG/+1Du2OhJKqxE9JoKjZNZoqseyPsi9qQH2zqXwqmw9zFmhv7B
++5A==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/cyclic-a.pem b/tls/tests/files/cyclic-a.pem
+index d327cb0a..2bd1c4ab 100644
+--- a/tls/tests/files/cyclic-a.pem
++++ b/tls/tests/files/cyclic-a.pem
+@@ -1,19 +1,19 @@
+ -----BEGIN CERTIFICATE-----
+ MIIDCTCCAfGgAwIBAgIBATANBgkqhkiG9w0BAQsFADAlMREwDwYDVQQKDAhCZXRh
+-LU9yZzEQMA4GA1UEAwwHQmV0YS1DQTAeFw0yNjA1MjkyMTQ5MzhaFw0yNzA1Mjky
+-MTQ5MzhaMCcxEjAQBgNVBAoMCUFscGhhLU9yZzERMA8GA1UEAwwIQWxwaGEtQ0Ew
+-ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCBQxjIYLq/5zbJnQCIMxi2
+-dxcKXu0m2s5BhF0WQphc7lnvAuqtpoQwlmBmd7VU2HZg6Z2tmIFrl4j0gO6jfsoh
+-ImjtjP8iiWIpcn424OaFlIHD4UgKFy01l42yCfgVJ6aQFtNPGASNpvi4sOOa4sdt
+-S1GzAopHyLtnNWJGjniUKMgJCB6huvHw4P7lAKgExHoxlxX6ENns+y5jYZcN8mdk
+-eTtZRxfzHIoqMI4y03IS9f54kXAAi1Fxy3OPmTBJiW+1b51G16C9LS1AvEsejM5o
+-F5vgvpcfOPCbTVGR8lokBXWtU4ATazAw6jLM/nWsyBJs3Sp7j84dI1WYoDWN5kqR
+-AgMBAAGjQjBAMB0GA1UdDgQWBBQ0zfKyi7XwyCtaGe8x8zkfaNO4OzAfBgNVHSME
+-GDAWgBSAkOheHZ0K/hdNBsF+ssTFRd8z5TANBgkqhkiG9w0BAQsFAAOCAQEA0aZR
+-v5pJx4RpeB84jWndf+3rOJ98jmgONpwQg8Uibu61wdKULl1Byazcl/UbWBkWR//t
+-oA6r19WoobO4jtWONZd5rvShRd6ZIrL+XSzV1mM35zrWnSxgOp3VmBNYaBRsNtqm
+-JMp5RrUWzqQgJGyE1AgpoUgl31atxpYS1zopypHkILbcIbFsxpvOnyIqYRW3I32i
+-1gPQxkKPXw+MZS3QqrkHP1rQMkHVyFNmzmhqU+qK5wDqDOADR4M3vyA1FWAK2dpP
+-TkOnCf870uEJZ146kP85HnARMUyuTj4MakKjDaqkfV/u78S+RawkEaMlDgjgsRl2
+-VZDmWtcD/huae7Pvhg==
++LU9yZzEQMA4GA1UEAwwHQmV0YS1DQTAeFw0yNjExMTAwNDUwNDRaFw0yNzExMTAw
++NDUwNDRaMCcxEjAQBgNVBAoMCUFscGhhLU9yZzERMA8GA1UEAwwIQWxwaGEtQ0Ew
++ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDP6f4ePq4UllBm9qSXOS29
++MxELMMlq4eFM89wa9yLhvNsRmwAOcb3aKnmFRCs4CMRKjG5gbAAZX8Bsdlsca6tf
++SNf9t7Ic866uSJRlx59o9R3HyztFhGj4QIgJNykxryyzk0nWCM8/SJsGbjgtwruH
++YpCR+L2UsATpOyRD7+E4++jTT2Vpd4xeY6G+WMQSwtvIOvnq7f1IseCZrGPPyCBk
++HaQpRWZ+SEVwKNViLHV0E2wiLViYM+HQ+sAPfERrm6cn9cfDQNRBgFGFUEROwb9U
++6xV3FR/3qQu5ZSqbJJeTNQkfiA4rEnUx8hRign9bfVqeBSGVxtvISI1ueSSCP9bh
++AgMBAAGjQjBAMB0GA1UdDgQWBBSW7pqOUlrssk3e9oSvDXjN2gRzXTAfBgNVHSME
++GDAWgBTkIAM5ROwofoIIxvyYZ9Q5AZbmsDANBgkqhkiG9w0BAQsFAAOCAQEAWkXs
++E/x2fke83MAVSzOt7OZXE2L4MUs0T/3H/NQ3uOnKOoP/gj2ALVR5ElmyYsp8HcVt
++7HSpr4TY8SPNWy4yaPRtJANlBKpmrv8qTThf+WyCCebiGz50usLQpBzDEPxFPty+
++u7ioFBc409jMFEozQ9WR4497ocHFqMRlKw+lvmx2fzbSPwjSkQYNKH4MfhBWS5P8
++hLDTqFukDAGczT1o/e89HN1w7cMC3L2kcSYvvu6pvSupM1QyzqeKglyM6jyYpM2O
++i+aQBuv4VqvJVpfqArQgP8BMwNsCgc+Np1ejbNREZtr3+BsCKNCDWgq9qOrK4o7a
++TGYyinsiHnFMfdlY4Q==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/cyclic-b-csr.pem b/tls/tests/files/cyclic-b-csr.pem
+index a81a76ce..76c168c8 100644
+--- a/tls/tests/files/cyclic-b-csr.pem
++++ b/tls/tests/files/cyclic-b-csr.pem
+@@ -1,15 +1,15 @@
+ -----BEGIN CERTIFICATE REQUEST-----
+ MIICajCCAVICAQAwJTERMA8GA1UECgwIQmV0YS1PcmcxEDAOBgNVBAMMB0JldGEt
+-Q0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDSLcm2e45tFK+ApZAB
+-bP9IlNRJqOLbD5826sJnMx7O7PQrVwy6ehOqiroQEnujjbOBelkjrneON9Nhm6GD
+-kIZ01aZaOh4LEeElqawk8Pc38+Iawg5Yepit+q9RfRtbIhwPlfRuLdzocULsCuh0
+-nhZQxAg96Gh2d61WMq1YLHy2XvCWvDSZi03dyGYGS+7fPS4y/Q+Ad8vu2ITQ60FV
+-9lhZuXblfQEhAG8kE3abILDYxVUcCXqQ/lLw36Qank+qqy4TNyEukGC++2uJZikX
+-5Dsoj+v0d3lciImonvH0GBknoyloonmtsyRItBVTLA53EW0/3d/2FPGivGrvHM4X
+-5YpRAgMBAAGgADANBgkqhkiG9w0BAQsFAAOCAQEAvHK6+KrWq9Z4S/z1vNv2OMhW
+-JmfyeZXh9UrmN3rhvVrz41jhP43k/GSBlzZkAfQ76Wg9nfbPO7VAVNDL077sdWGb
+-mHqR+XTcrSZjJUIL/JgOZdhYmBkMrmRfIlAmLC9QuqFmbeDLc8iEqnYn1VPEADvM
+-Vx2DwAv40rKrJ5ckSswn1iKSm3R7iPmQzJaYuwrTLKOp/slODFJikfKeYHGNPHtC
+-1fKTeYPpXvUKhUSV+FTbRxuW5tHCVQWMtXEXi4Rk4oEx0MvDSPlwoGM76QNfp6TV
+-oiK0Co1EqO0ink6/72up3ngfB86MNP93EX8M9GBfDy1UjpQCW3NqMmmVbFyeWA==
++Q0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUwURv39Hj6m8RHsrK
++trQfuPhPqble82w4nq4EG/0kolbWQ6c9h2jLbluyiWOkneT1vdPTiJuTbHjw5qlp
++Y8Jaj7xLfA6dVgahDiHumPi9Es24ztqJnTpSooEZlsr7nfZxLu85UUVvyGjVXHdP
+++jSKNju5KkdGYmm2CmPBGf39aG9RcxCA40cgIqDkIBuX+x0CRzHiqmvW8w514HjK
++bYMB9MKRWsqu/5NdFPc62C9hbdT6rY2X68oAJuxHOOZ1gYtQ5/XCvZnQoT4bAG5B
++Hzf29CeKsTV1wW10N+3DniLLSUtjJntuy5va3LAQMqHgtW/iEVBFzG4Eoc3YQXNy
++GZYFAgMBAAGgADANBgkqhkiG9w0BAQsFAAOCAQEAERW+n9BezGQ/4WQrnzz+MCTa
++z5ohdjodSAJm91ODvOOHJuGnvbyRYPDeb3bhp1OHf/NONXSYNoNSND4hsaxUL2Oy
++/9Ki+b2hqNwQgR4WOgW7N0gBAh/fJpC5OQm5E2UjVC6WIYtIxDty1u7BABMx9F40
++CyfapR2SCbBq7mOqtMj5xu0/WzNRRICLjFhH2VbEBP4Y/K4M1FkbaI6HElH9jBZ0
++qbyhQpZWrZD5Mr9BCYOcjetNj3elf8caTYpbOLCGeQCYPxJooecaZiivvaTM+B1H
++3zsRKudhVThfkPGE1Vz3UuwDS7hsKqYXpFBnemxeShRNXgOfl++RnnBPKwHA5g==
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/cyclic-b-key.pem b/tls/tests/files/cyclic-b-key.pem
+index 4995dafc..66d5f528 100644
+--- a/tls/tests/files/cyclic-b-key.pem
++++ b/tls/tests/files/cyclic-b-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDSLcm2e45tFK+A
+-pZABbP9IlNRJqOLbD5826sJnMx7O7PQrVwy6ehOqiroQEnujjbOBelkjrneON9Nh
+-m6GDkIZ01aZaOh4LEeElqawk8Pc38+Iawg5Yepit+q9RfRtbIhwPlfRuLdzocULs
+-Cuh0nhZQxAg96Gh2d61WMq1YLHy2XvCWvDSZi03dyGYGS+7fPS4y/Q+Ad8vu2ITQ
+-60FV9lhZuXblfQEhAG8kE3abILDYxVUcCXqQ/lLw36Qank+qqy4TNyEukGC++2uJ
+-ZikX5Dsoj+v0d3lciImonvH0GBknoyloonmtsyRItBVTLA53EW0/3d/2FPGivGrv
+-HM4X5YpRAgMBAAECggEABDA5ZtOLgQz6elvSRNUBOVcN6/Hbo3XqPFPtT9Uq9gCu
+-1PZFIKoyHiHpl0xm/llijF/9ysI9S649HiLV0yNcKpPfXsjttFbE39VDwvCyXIEV
+-rmbTllvLExx9xefyVZyWZpEcb92mG1O2e7Gz9C76Tt25NFKfUk0MPT2BStKIIbI1
+-ZYr0ucuq8UkD8VA25dY94N5NFFaGLdJXO6S2S/Bkn8peJ86N+Fix0DMjsj1KJalL
+-Ie4+cRQYNGQFewOGCM+9nR2TUqPZ7ymMoz9TDwo6cUuntYX9fpsrCbpePrt7X6Tn
+-e/oOZUCbrpiFF95on8ktIis0x+J+UJOPmJoxMY+NYQKBgQDudRrKaMGffjFiAp0+
+-3i/+OeRMwhDEi9UzuZXneubUQnqcdvQ74CzwXejfLjNG41O8A+DWGlvMPqGi7yzP
+-Yy4qIIRfsRA9DAGwhePZsBLl7NlCc5XjS1x7yL6+Kre9imGV0+SAVpZVfkSVY6GA
+-Y2PbizyjRQ1AlIg++rAP3TvDxQKBgQDhpBwR1cIWd+eI2bQieAHfx6o3cghyWFN6
+-QhOAJc3veQ9taUxwyeiiRiz2z+tgwWmaB9DA0qiMFvOK9ravpmfDGBnGi2I7aihs
+-DuKw84XFcvi4K3njks5tWxd8GQNspKaAMtKt0A4eh7/toTtEVfio9tFFfpl9fSyw
+-bmPEKHu5HQKBgQDEHMVy0GLllDhy/elrCfr4n44WXsjBjKtEhg42OUrcKOyEAATv
+-tXfgG6vo2StM0qtMBviDvVvgB2aSBRiaW1xdQy77MDlFq7k7/3Gb2AZC2N75muwb
+-6h/eogPVjHZeyQ9m1MSplAzBtT4cirsJRzSaG9I8CQ9UHJRND4l7Ep0TbQKBgQCl
+-OjzrunGTbl33UiOcEfCdY2H7k98njBIktnn9HrG8KBPp9G9rMA7PtT97xCkCAt9H
+-UW3FpPyTCMNyANMpsFrO+7j0MGDQTR4ocoYBOXG9ckE662sn//p1DX0W/GILjk32
+-FkE70dxk8tbSNXxmv+WEJKh9kQToZV7yGwOnQlXG6QKBgHRG73bu4FFxqdAhHL7S
+-7krAZtX/HPne0e54NB5JRKJrPaRx+Cgseks0wW3ZhWAfBARueu5QziWma2TZLvm+
+-gV1v2oWqXKBHbeS9nnUqLWFYwvJPI6Yx9rTQeUATSbEimDQ4pZMt8W/o4kaDwUVA
+-u9OH3MSyPAWIAY84HjUM7rTX
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCUwURv39Hj6m8R
++HsrKtrQfuPhPqble82w4nq4EG/0kolbWQ6c9h2jLbluyiWOkneT1vdPTiJuTbHjw
++5qlpY8Jaj7xLfA6dVgahDiHumPi9Es24ztqJnTpSooEZlsr7nfZxLu85UUVvyGjV
++XHdP+jSKNju5KkdGYmm2CmPBGf39aG9RcxCA40cgIqDkIBuX+x0CRzHiqmvW8w51
++4HjKbYMB9MKRWsqu/5NdFPc62C9hbdT6rY2X68oAJuxHOOZ1gYtQ5/XCvZnQoT4b
++AG5BHzf29CeKsTV1wW10N+3DniLLSUtjJntuy5va3LAQMqHgtW/iEVBFzG4Eoc3Y
++QXNyGZYFAgMBAAECggEAJyNOeUzfMWMuA8ghPQKjE7GcC4GxVw0ezSrayBQBH5Fi
++3Y8BQowNA3EuySOixt4QLqPaRs6reDdS/rcBncv0h9VHimjCg5zts5Q/U0KGN2Dq
++JZSvJQPsI2/EHdJx54/hFlht8puydD27b1+buLww9KheQFKiXB9qhs3m/xhynihk
++Pmpkr8vYxxn/qn0qAc1SIWVp4g1vQ7txAMWS3AMZloWGjgfoFR0LFOrsQaAT+fPq
++ANfBHNY1ddpsZNfcyMcQkD8NfIlU7LDfxKqkUTCZkscVIFwAUkPnOFMjFZUwEUM6
++sGXpnWew0qDBKXaMW5lKP8DbIErOMmD3qNB4f9PIJQKBgQDOodPabU/du3lb/KsW
++ET06edKi86lJIySk5DDlh97vlc3Q3+rHqKuWyWH+NqPoC+MmBS/yz4UIr4qTcaRl
++HFflng5IvySquvCC5ZGmfNqIbiIHUIzJZJC0lpHMasUB/b4tNnb8yglBKa7/hWkv
++4zV0TmKVXJ30OCUTe0F3pZSIFwKBgQC4S4RDXIJfxfvop6ntchXShIrl+OrQ/8BE
++eqZzNlqHlJuA8JLEGsFQapLuYMwqUsv28Ft5En76+mm/ATIT61g3S28+l1LlSR86
++TW8A1uq4AZpg2Qsob9lT651CwY6l3cf9Wq+sM/6kmAFBwOg1yPpV+irGeWM7vLuH
++Tx3ORljIQwKBgHNxmFI1tmRUZJZPESrwELxF6bfe2FqjRsrVLrhec+B5WpbzM1G/
++W7aP5q7HykVPtuW8CjDnXhUfNhXwbP+MmVMRPjvIhuzYKp2HMxvIL7P/jAV4LGAs
++TmiGowiJMm5NXN4Xytyq6Aa/CiV6XO1DTM8hKBT4vMsAPz6mI0p8eQKbAoGBAK4y
++YxAwzuKsBtIAOLRBk7LqqUd6oqluNFQGAnMAO03P/7Q+sNs/1t2l/r/nKtQOctA0
++nKGyA+hC7dUm0ijV2Qpa+QmWizpChYvcSUHn4vCOQ1erj8pm/ms+V+UTgzvwh+pH
++36jLdLQrIXT/W/4Ku+Ssk+YKMuvyFudstuWUxLJ1AoGAfdi07SVb+Ga2uGUS+K8C
++zPv8dRiBBzQxuQx4K0J+XcTozCH/qqjveTqiH0S9AhnVXvwGN6xRajN/E3f5PZ9d
++n9bIBLJ5l3s0f8+2ZzfPEuYoBzKQaLzXRiG3f143ZBRZTsp4FYXe/Wa4tAumFWPr
++tkk08SYURzuR0HzMKz3PhOk=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/cyclic-b-selfsigned.pem b/tls/tests/files/cyclic-b-selfsigned.pem
+index 00a46eee..1a8a9c03 100644
+--- a/tls/tests/files/cyclic-b-selfsigned.pem
++++ b/tls/tests/files/cyclic-b-selfsigned.pem
+@@ -1,18 +1,18 @@
+ -----BEGIN CERTIFICATE-----
+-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
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/cyclic-b.pem b/tls/tests/files/cyclic-b.pem
+index a0357b58..490e95e5 100644
+--- a/tls/tests/files/cyclic-b.pem
++++ b/tls/tests/files/cyclic-b.pem
+@@ -1,19 +1,19 @@
+ -----BEGIN CERTIFICATE-----
+ MIIDCTCCAfGgAwIBAgIBAjANBgkqhkiG9w0BAQsFADAnMRIwEAYDVQQKDAlBbHBo
+-YS1PcmcxETAPBgNVBAMMCEFscGhhLUNBMB4XDTI2MDUyOTIxNDkzOFoXDTI3MDUy
+-OTIxNDkzOFowJTERMA8GA1UECgwIQmV0YS1PcmcxEDAOBgNVBAMMB0JldGEtQ0Ew
+-ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDSLcm2e45tFK+ApZABbP9I
+-lNRJqOLbD5826sJnMx7O7PQrVwy6ehOqiroQEnujjbOBelkjrneON9Nhm6GDkIZ0
+-1aZaOh4LEeElqawk8Pc38+Iawg5Yepit+q9RfRtbIhwPlfRuLdzocULsCuh0nhZQ
+-xAg96Gh2d61WMq1YLHy2XvCWvDSZi03dyGYGS+7fPS4y/Q+Ad8vu2ITQ60FV9lhZ
+-uXblfQEhAG8kE3abILDYxVUcCXqQ/lLw36Qank+qqy4TNyEukGC++2uJZikX5Dso
+-j+v0d3lciImonvH0GBknoyloonmtsyRItBVTLA53EW0/3d/2FPGivGrvHM4X5YpR
+-AgMBAAGjQjBAMB0GA1UdDgQWBBSAkOheHZ0K/hdNBsF+ssTFRd8z5TAfBgNVHSME
+-GDAWgBQ0zfKyi7XwyCtaGe8x8zkfaNO4OzANBgkqhkiG9w0BAQsFAAOCAQEAZRxk
+-PHtuch10uBLm+YJCKLKi4vPNFvptSxPN/h6yKGJYADg9MmbUqry3QKHiUVO5lbrX
+-bWPuwGozHeMCHhp/64aGBG13Iin4gzMqaUovF27Az5Wa2FmtS8mIaNxVMwvbAKXa
+-Uic92/tWvzRuSN0ziIxjWQi2dk6Wbc8mbrT2LfkO5RCazz4on7iUgxpcEHrSQAD6
+-IV28wCSwKKhdOe0EdENoVuXDgojprDbdyYLvxlcbJE9uWpzau5I4trXhn9qSDl8E
+-GRgeXQyBdALSH7lHc1vB4Jc/1EqYWKwlw+fW8awWQzFcTpokQYKvIVHVbMlD/0VJ
+-EFmorDmqJtEUox/Kxg==
++YS1PcmcxETAPBgNVBAMMCEFscGhhLUNBMB4XDTI2MTExMDA0NTA0NFoXDTI3MTEx
++MDA0NTA0NFowJTERMA8GA1UECgwIQmV0YS1PcmcxEDAOBgNVBAMMB0JldGEtQ0Ew
++ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCUwURv39Hj6m8RHsrKtrQf
++uPhPqble82w4nq4EG/0kolbWQ6c9h2jLbluyiWOkneT1vdPTiJuTbHjw5qlpY8Ja
++j7xLfA6dVgahDiHumPi9Es24ztqJnTpSooEZlsr7nfZxLu85UUVvyGjVXHdP+jSK
++Nju5KkdGYmm2CmPBGf39aG9RcxCA40cgIqDkIBuX+x0CRzHiqmvW8w514HjKbYMB
++9MKRWsqu/5NdFPc62C9hbdT6rY2X68oAJuxHOOZ1gYtQ5/XCvZnQoT4bAG5BHzf2
++9CeKsTV1wW10N+3DniLLSUtjJntuy5va3LAQMqHgtW/iEVBFzG4Eoc3YQXNyGZYF
++AgMBAAGjQjBAMB0GA1UdDgQWBBTkIAM5ROwofoIIxvyYZ9Q5AZbmsDAfBgNVHSME
++GDAWgBSW7pqOUlrssk3e9oSvDXjN2gRzXTANBgkqhkiG9w0BAQsFAAOCAQEAzNxd
++HJ951LWJCtdinIQOJaQyWvDYMxElZaR8s/hDTYkXppWReozJVmoayvU1+WHdkl5B
++F/pZ/XrruQ7y2SDQEFhlwEEipSCjQifANEaVvUIyYveeUY8sK7bWMAlJPLIopqdp
++MTMHfgqZu/he9LSQPWfO2nDeYd36hZwAbLfF+iAeGCAqQCPc5HqUFU0Wgei/OoJb
++3Izh/NXwt15+kBvqEzOHiQ0xhoyZvr5K2cGdfHmot/8lGwEZMa5A20hgWPiWd30X
++KVXdZmaVtz/aj35DU4TkkYCoY8RuhMo1Y0mY/AoWXEqlY74L5mHrAoolHKyt5l5c
++GAyfCUvAFwWLrHZDiA==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/intermediate-ca-csr.pem b/tls/tests/files/intermediate-ca-csr.pem
+index b13d4449..606e2ae7 100644
+--- a/tls/tests/files/intermediate-ca-csr.pem
++++ b/tls/tests/files/intermediate-ca-csr.pem
+@@ -3,18 +3,18 @@ MIIDRDCCAiwCAQAwga0xEzARBgoJkiaJk/IsZAEZFgNDT00xFzAVBgoJkiaJk/Is
+ ZAEZFgdFWEFNUExFMSswKQYDVQQLDCJJbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUg
+ QXV0aG9yaXR5MSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtY2EuZXhhbXBsZS5jb20x
+ KjAoBgkqhkiG9w0BCQEWG2ludGVybWVkaWF0ZS1jYUBleGFtcGxlLmNvbTCCASIw
+-DQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKE35vmSx/qR5bcBHqnyhLSb1xZI
+-sN26WwA9Eos8VT8S6ez90Z72B+99QOnuDpVZroMA9obdWgv8Ir+7hvc7xsVG3bft
+-eXSCfRbHzYS9eitkYZnaUHp97yuuhAvAlFLg53PftwCOqtr0XAB6OVcW2/c///EF
+-u5ySyEqJimONURLS9sAITazDw72fNLSfieDjRkJ/Fm2kN5uBnXQIoR7TOccUbMGH
+-J7c0weqk+SGWa1LtnoF3bbTZtdGXrkyKwThrkqepb046SURDfBR2rd30eFC3dE4P
+-Z/DW8lJEfG9wkB0uYeZVxmc47rB5JVVMm9kKUZ0VBfkITs+ki2ELGQPG/qUCAwEA
+-AaBRME8GCSqGSIb3DQEJDjFCMEAwHQYDVR0OBBYEFPdGcQ7RT7R8BlZ7BL+tueDL
+-PNFpMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMA0GCSqGSIb3DQEB
+-CwUAA4IBAQB8S+wnO2C6OcifFMI9JVXQXPQuHQK15qhtBjjjk6aybTFi5BsltaK6
+-V8D1u6n8CKq6C7yEmcoXnOQghYVThaOJsGl14EdbthqHzZ5VLlq7KMUESO/0CRSw
+-J6IfRL/OvOCkNqwKNt+QH/JOGxTDRMvjkF8iQ+JJVjzKATzmt0pPe3ZmyMArdZ0X
+-cZ5FuwjPg7uDhyHsuxB08Bb4s0LjGKcMxJKDL04SUk/UXkJzNj2G16XXfkEbhbOR
+-Po8rwUg0WHqCdfIyR7XRZDOehLde4v1fhfZJlcFYHtzq2STdcT4jNj3ZscAtEigN
+-cE6tH/uwd92QFR4wJu1sLehF69pCE/qd
++DQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAIoIsOxgGYy2wGgn9nsbXjyHpU3x
++NVwg7Qn8QMe6615F00qp8jMYmCcSj1NzkGJ+olbn1cYvpKabMoLvT9+fGAsD4HW4
++PrkGB/XmSLfzVzp6O9AfFsw+nWS+HvpUSeLudlyjrHJ9cPTUHd8jNXeJbNkmcr92
++enpw+HzB/sJQyo9/+evX2Rnz8RFWEKed5z+AcLz6jAg/IQPChfKdxo4MuAlL6MZZ
++LP9eyOyLJg/SwQuiQL13D/QkKnRnA9Q7jbW7oNfA/F8Cu3UUKzD+Fb81hNuRGDP7
++PJm0rv1bYdxr44eNkQ6k1bYCz/+UNhhA0HHuEotYoEDJCdGDNkt7Kvxi0NUCAwEA
++AaBRME8GCSqGSIb3DQEJDjFCMEAwHQYDVR0OBBYEFI0QwvP5TOJMg4v7SikKoF35
++030XMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMA0GCSqGSIb3DQEB
++CwUAA4IBAQAxcIm0MVfucR7h6yxy/WIiuSVoLA4klCesmZwFlr0eAI1fmlOTYBtM
++dBWGKyNyBDOM5kgsB3oApn+0ypuTw7DB36+d8NpoDzRiFDcxx2zjk6BybPBKOSKH
++0wk1KqTetrTVtte2yPTH01uMBlWVsdhksXKyddDBRmaYnqsVvr/vMFiGmHK7YBtt
++AuSEDoxis6MrFzg5adl6jMafUdHypmkRo9ieohAxgVjVcrU5fkPNxJIuaSfyREdl
++Hgyv9IXq2xuGFhG233HbhpPTo7RCwIvg2svv6WcEppjL8hsZ3otg19LQSFKTyLab
++PBrcdennZz8NlTTpmzgctZSV1bbkg2xg
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/intermediate-ca-key.pem b/tls/tests/files/intermediate-ca-key.pem
+index 25363dad..4afe08d1 100644
+--- a/tls/tests/files/intermediate-ca-key.pem
++++ b/tls/tests/files/intermediate-ca-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQChN+b5ksf6keW3
+-AR6p8oS0m9cWSLDdulsAPRKLPFU/Euns/dGe9gfvfUDp7g6VWa6DAPaG3VoL/CK/
+-u4b3O8bFRt237Xl0gn0Wx82EvXorZGGZ2lB6fe8rroQLwJRS4Odz37cAjqra9FwA
+-ejlXFtv3P//xBbuckshKiYpjjVES0vbACE2sw8O9nzS0n4ng40ZCfxZtpDebgZ10
+-CKEe0znHFGzBhye3NMHqpPkhlmtS7Z6Bd2202bXRl65MisE4a5KnqW9OOklEQ3wU
+-dq3d9HhQt3ROD2fw1vJSRHxvcJAdLmHmVcZnOO6weSVVTJvZClGdFQX5CE7PpIth
+-CxkDxv6lAgMBAAECggEAJGFeEPGriQLFaL+q8MTWZ39HUTMEHnUANhSSC7OItRwK
+-h71bQVjZv5RvQprC1bcQJ2XfO93VhSDXopapxT7LAxeTzv6ayszrd2mNGig72nDj
+-iXl3cbzbbOsLxy8lCXLRKBfSzyBis9gyrrTmHZ3981SQ6A3YIWQKKK/S99Ya9nkj
+-FXW0ZULzpufWry0p7mRf2fgHak+v9D5SzjojE5Yf3jX5Jdce7UJNfV7gTbcYVyqN
+-n/JxTwTump4arUKAiz4GgyjCULZGRUWKSBBE5JIlUI4H5ZXPBwJcPFRAYeZT3xyn
+-YzAsQX+ltgA1ZNeEDgqIAGAowbce5N/1UcFQ9SDOYQKBgQDRFfQCpGTHtIxUfhqa
+-iS0OPWxmyNrhAszM/7LvjUP90BOg3MzRXrBaCbcroSWSyNA/0Du+K/5Z7L3NgRUY
+-pAmuC2p35bQrjNMWj+bgSIhsBkV0txQ5B6GMXbcgYoDQp0Z08uqvWKWID8R3Dcwh
+-WUYKGpLp2TuZfRe+++hHqCurfQKBgQDFZGjWo8aR7TaTlKMjqWA3vKY7Nau3StK1
+-RJgkX9dbmh6ZLYwNz0LN+siyBS9/wEwg1Z4xgjSiTVuLHtbtfuzc/ZxmAxfrfYXD
+-2QaafKIcEMd32aFihAYjJLfKsclFd97G9TEKmWwaas2nCvPV0V+9vWUGyG/3mmgz
+-jSD4eJr4SQKBgBjtGhL6kD0yrAwioH9N3T42WmcCiP2MPOgvj6B5YeKvXLevuwc2
+-16VURS8BXh5arGD/LTAlxIPp8lK+kcpHPBQwrjeu/cS3XC7zZt3UJ9dhBAS/Er0d
+-yMeYII3O0HaPipnEn+/ZjJpk7tIWpgBPyUbJFjyktjM9M4iENZPdW59tAoGAY4/h
+-0WGKJtCfVpECOFqWTYa50eOgWTNEVGnk03QEDBAQnvJ6UfzYlUyJLkGvU6CKxYT5
+-5b7nDXY3VlSX0/LRRiYlXM7yobUOY1p0GjgDDGTqN2luHWK6Nb+vdG14N7HejDvg
+-IJiCDlEQqdC8bHzO7cU5z9IJp7oaFOZ6Wtl6UQECgYBppeM2B0ozw7F1UaRpxAJj
+-GaaJ9GzCsNajiWnnHx26t4q0MN41A1yh0ojeMG1ilG93x5pvIiinWdqum9mLk2cB
+-+T27/CaSwuiwptFQW2i/8lqPQAbGwkY2zhpmXCYJpoqspinsf7tm1rzG7zCzy0nj
+-Qxrlrq2Qr7fC3bafRd+nFA==
++MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCKCLDsYBmMtsBo
++J/Z7G148h6VN8TVcIO0J/EDHuuteRdNKqfIzGJgnEo9Tc5BifqJW59XGL6SmmzKC
++70/fnxgLA+B1uD65Bgf15ki381c6ejvQHxbMPp1kvh76VEni7nZco6xyfXD01B3f
++IzV3iWzZJnK/dnp6cPh8wf7CUMqPf/nr19kZ8/ERVhCnnec/gHC8+owIPyEDwoXy
++ncaODLgJS+jGWSz/XsjsiyYP0sELokC9dw/0JCp0ZwPUO421u6DXwPxfArt1FCsw
++/hW/NYTbkRgz+zyZtK79W2Hca+OHjZEOpNW2As//lDYYQNBx7hKLWKBAyQnRgzZL
++eyr8YtDVAgMBAAECggEAH3xOBw0ApvVEvD1pXrlmbH4wea/skQA9sYplqGl9qLpa
++sOxE/9y7UCZOpSV2KNFj7FjjjVpuv0YlZnJ6ELM0g8a1m4SUYhX7GN8XdUY/fmpF
++XHrK83nQ4xru7ADv/aCRRR5chp0Qd/gufCiG2KZzOrEneX7n/yfntmV13BMbsVGV
++BYY4d7vI8AzBEuMyJtvaeKZav0pBwY+zBu403nirAkdO1WlzgqQIe9rzjHk9bWyg
++BhgTY3zkZHimd2Mc8cAJ8Amt7+OJ65nkzW3fy2oYb5cOmKqSt31tnqLVZh3lXSWc
++RZEd+kHMXvd+fRLR8icrXRJLgipiizNfxMfg90fpfQKBgQC/iVqKHVP4o80w4Lok
++r5vpoZaKAl9RgO/xnLQFfZAOcVwzjLDzpVGB9vIiy6A9+mJ8JRf9pbITnoD5wPQq
++B6Pp7uLxt+6Twa4f3FZ4pmFg3E4qjBh3YBuQ1zM2jX4jlR9QEZN+zZFYGGglEw0P
++TQ+cKbXR+CerOSi0WUSidZzS1wKBgQC4fZgTK5x7ifM8FhIQppDiVvz+sI7X42HN
++TKCd/4Ys+gFT1zxJhB5QdzEBodth2dCeprhnX4xySxnB8dLzmZgsdB3MSot3q+9y
++jdK69TX15vytyOHxHXE7ZbMaUj7yoszlXgoRt4411tZZPk7yzoGV1e/bnbnLae3r
++UB1l9zewMwKBgEDL28hbsZus9m6xp+dfTVSVaNMZiFuPTh0j0TcGSmTIbtO1petX
++IyLfgvzIfFZbTVQITHxvwLWoaqOTZkaNvSMXwMjbW6e63whCRzKbvtfAz+TO7jv8
++VHcEhnvPFDw/Z49z0r0UGDaAU0Mvlbx2anB/H9Z/qBPhy2ZvyKtZNIuTAoGBAJDa
++xAnhRydUpC98YMjED6Q3isNq22008nigfsgvdilgTqSGraZHXwns3ASdEkSdIgk/
++fDBmPD8NKnc2KVztLydQMIlTyne2/vXh1yDGIY0mxSSqQoTvihWJ/3teMmCOZPR+
++xscsaTNqsLg3jQNmEycTaBX2nIfTb2RAbiS+W/IzAoGBAJNcV4wiUgizhxvJuHo0
++gm9G+pLUuX0qFil3omcr7u0umN+AW8wH7qACz8nzP25rT8UVcRuPMlpefkNCfGM6
++RpGn/ZzOvOgoaFipx7yt24Y5Nsu3gGvRE/3vEK8GxSRat9oi+73BXzPJRYLWaKVg
++0VIFZNwv3ODMSFB8cM+8H38d
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/intermediate-ca.pem b/tls/tests/files/intermediate-ca.pem
+index dff04144..7d53e7d5 100644
+--- a/tls/tests/files/intermediate-ca.pem
++++ b/tls/tests/files/intermediate-ca.pem
+@@ -1,29 +1,29 @@
+ -----BEGIN CERTIFICATE-----
+-MIIFBDCCA+ygAwIBAgIBBzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIFBDCCA+ygAwIBAgIBCDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjCBrTETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjCBrTETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxKzApBgNVBAsMIkludGVybWVkaWF0ZSBDZXJ0aWZpY2F0ZSBB
+ dXRob3JpdHkxJDAiBgNVBAMMG2ludGVybWVkaWF0ZS1jYS5leGFtcGxlLmNvbTEq
+ MCgGCSqGSIb3DQEJARYbaW50ZXJtZWRpYXRlLWNhQGV4YW1wbGUuY29tMIIBIjAN
+-BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoTfm+ZLH+pHltwEeqfKEtJvXFkiw
+-3bpbAD0SizxVPxLp7P3RnvYH731A6e4OlVmugwD2ht1aC/wiv7uG9zvGxUbdt+15
+-dIJ9FsfNhL16K2RhmdpQen3vK66EC8CUUuDnc9+3AI6q2vRcAHo5Vxbb9z//8QW7
+-nJLISomKY41REtL2wAhNrMPDvZ80tJ+J4ONGQn8WbaQ3m4GddAihHtM5xxRswYcn
+-tzTB6qT5IZZrUu2egXdttNm10ZeuTIrBOGuSp6lvTjpJREN8FHat3fR4ULd0Tg9n
+-8NbyUkR8b3CQHS5h5lXGZzjusHklVUyb2QpRnRUF+QhOz6SLYQsZA8b+pQIDAQAB
+-o4IBUDCCAUwwHQYDVR0OBBYEFPdGcQ7RT7R8BlZ7BL+tueDLPNFpMIHGBgNVHSME
+-gb4wgbuAFNUZ78l3Ho24OBljcgAGn8YLwdV/oYGMpIGJMIGGMRMwEQYKCZImiZPy
++BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAigiw7GAZjLbAaCf2extePIelTfE1
++XCDtCfxAx7rrXkXTSqnyMxiYJxKPU3OQYn6iVufVxi+kppsygu9P358YCwPgdbg+
++uQYH9eZIt/NXOno70B8WzD6dZL4e+lRJ4u52XKOscn1w9NQd3yM1d4ls2SZyv3Z6
++enD4fMH+wlDKj3/569fZGfPxEVYQp53nP4BwvPqMCD8hA8KF8p3Gjgy4CUvoxlks
++/17I7IsmD9LBC6JAvXcP9CQqdGcD1DuNtbug18D8XwK7dRQrMP4VvzWE25EYM/s8
++mbSu/Vth3Gvjh42RDqTVtgLP/5Q2GEDQce4Si1igQMkJ0YM2S3sq/GLQ1QIDAQAB
++o4IBUDCCAUwwHQYDVR0OBBYEFI0QwvP5TOJMg4v7SikKoF35030XMIHGBgNVHSME
++gb4wgbuAFGsMZ1v0klmrau7Z9yBYKkx1ApLyoYGMpIGJMIGGMRMwEQYKCZImiZPy
+ LGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYHRVhBTVBMRTEeMBwGA1UECwwVQ2Vy
+ dGlmaWNhdGUgQXV0aG9yaXR5MRcwFQYDVQQDDA5jYS5leGFtcGxlLmNvbTEdMBsG
+-CSqGSIb3DQEJARYOY2FAZXhhbXBsZS5jb22CFCtLy6IAR/kfC2koVJrwAES19jET
++CSqGSIb3DQEJARYOY2FAZXhhbXBsZS5jb22CFF768RrAWofipFeKjnnI/0cnoPlq
+ MA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMCYGA1UdEQQfMB2BG2lu
+ dGVybWVkaWF0ZS1jYUBleGFtcGxlLmNvbTAZBgNVHRIEEjAQgQ5jYUBleGFtcGxl
+-LmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAUFRIZQ8mD9ABySwtYya/+ZufH+wzKAPb
+-FbUQYTcHAJH1uEJBFL8QwUtfT2dxpyztrlXL34cGbZBFVJJSVmz6gHTfC7Vg/E6O
+-D1f/wE2Dr4LPv5zyQGEUmygS/aDmZwypt/K92OwhBJNWEDSBV6WUAttwkcX7Ene7
+-+Jr/LdjgANnHYGSYkh0rzkwmudRGTsMNgiZ91BgsauhUcY4v6hDH3NW4B9iLtyYW
+-4ONlbBWtYPcC6/KFQlevY65MfWhq2w2UBi/zHBBNZsF45jrlDx5wAIoZXtTPLQfw
+-PRh+xf0QkknkW+niYDXooypTSvbUfTUKtWm32tfFstZpeJ+RGSKwww==
++LmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAkzCTvzcU8xJ36CHQVAdfpAXFAL9iAglf
++6XQhbb15tdD36ceYa7juwyNB7YrFuHDYLqvsqAaMg4tR8W94yIJQGBFJx1D55OvN
++pOpb1p7kC7hv60W1bT2sWaY72j8nORpNnWEngV3FLIcqXoxKmBf7KwrXNk6b1Rr5
++yWLZMVPiRrPWvyJIdIzM1YlPBlFuAwKNsxESO7NSCefQvbUhBJvqdevjV0k/hr3n
++YqUXJoekAOLmStZmlAfLf4Py7fb3a4e5Cgtij25e0oSGfLVn2FmK2MiDZf53Lepg
++SxszZHvMbv2OVd7F4K0V+6xalTOJmnPGi/FiJqk+NOLME8AFhDZBQA==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/non-ca.pem b/tls/tests/files/non-ca.pem
+index 66c605ce..2b175292 100644
+--- a/tls/tests/files/non-ca.pem
++++ b/tls/tests/files/non-ca.pem
+@@ -1,77 +1,77 @@
+ client.pem:
+ -----BEGIN CERTIFICATE-----
+-MIIDqDCCApCgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDqDCCApCgAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTEx
++MTA0MDQ1MDQ0WjBiMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEPMA0GA1UEAwwGQ2xpZW50MSEwHwYJKoZIhvcNAQkBFhJjbGll
+-bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDH
+-YiI6QwhL/crojOyN3ZWAJGRrszuep1L3b3QzdgdH2Jb1cKT/x8oeh583ysSnXLBQ
+-iKgHcaQ0co/rI5DtvlEGk61ROcr4c229j6M767WmcNV87sIrC10FTYQuTgXsRD+u
+-ocm2dIOiVRpMUkLyXngwI0/7AMXOvi+WntTxug3hYLNHGxaXjIgYczkyCLMnl4VQ
+-ShHQqG4hVJb+5tT550qSPuCHizaZTM/8GGgKuA3TkCAmhjjtsndNbGfJlC+L2aqq
+-TvAHu7Dq+h5l/F+RXV7MMRrnuXNIweUpGs86aGKKXIIyYjhN2aIRRrsm05pO+CMf
+-PrDac0nuvYc2HXtRvJlVAgMBAAGjQjBAMB0GA1UdDgQWBBT3g8EjIz6zRypIkuuK
+-LW5ChA1akjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAGt4AvyDxLnY/2UwkconCqMfSOHWp3CzsSxzEBpV0PDczqfyH
+-8BEUU4674otbZOJml53ld1u/EDl5Pf0S5gCRidni0oXPs2MiBoK1AXWmfJ6bIaK3
+-SoaISRi2NpQP77bu7NLsruGPSG/F3kRGnlP9E3w/9Nv4mdTiLEjcANVeolH2dDSO
+-RBFxxvfQNZgZKAWnqcckMXvlhImEP85cq/T3M83vnKJOLRHuRpThBpi8Akugi+rm
+-dxU9RyqalaWydWAt4WA6YBFPxxCdwRfwGGYm2Xv7QpnL6roCLoQkMt2mrBjyvI32
+-L9UNBCfipP5jIGIpX3lnSP2b83lKLPz6QotoVQ==
++bnRAZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCY
++9nW1uGpDWZwtT9qyBeAB8wmDBNh1v2wGG0UfUWCmkxqw+eZKbPIt7cp+lC03FsTZ
++jUkJp/wveGC6gNoZSI/E/HGt0cVuNdT9b+JafbK2nAT1/wsE/SFWaHrvd9CTGJD1
++AtA1I+ZnHWlB6xD9UqrPhObL05QyCdi+icSB+oMe9rFUicbdn7NI8ER5OTVnPRQr
++/2kDq4zC6a6jJqodQ2od9KFbxQHHgU2Mg4ansup1rnrDVJkWC3WNkRvLbRosCawF
++QGW+IEHQy7nT3rNLkQsC9oGVdPxdxFAiW7ZJZdKgCtcjn1pl2x0eqWIqFvKmHqHD
++XgQuae0poxZN5DKJ16gJAgMBAAGjQjBAMB0GA1UdDgQWBBQwju9zdzQa/yKelSmq
++oDl9SjnnIjAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEArtNJeFktFbgokES6lvi3vkXu6YmI/r171yNwlo8s7upbKOWo
++EZhTXG7mi6O/g697Tr95Noyq9YQGiBXz9MYKHizlDemmNGXFBrflt/bqA+UkvvKe
++Iwyl3+9R50Tuo1bMsiKtCxqmb3/35v7OSm5YpEmZdZq7HZ5n5uuVyoRAAlugx1jY
++BewtBhY+eCxA3aanW55uuquRsG2WErnNS6k6+WZi1IHqQUOOSBPuK377RI3e8aVo
++x5xHN4XE/vHWfQj/hQ2Y3qponuzNTUvP5XdJevI9Bm7IJ11zGafblTjb3SVEX/2n
++ewIt7C1vBe4W1TKriwzSfK7TjFQ1N1WPrRiKzQ==
+ -----END CERTIFICATE-----
+ 
+ client-future.pem:
+-notBefore=Jul 17 23:00:00 2060 GMT
+-notAfter=Jul 17 23:00:00 2061 GMT
++notBefore=Jul 18 01:00:00 2060 GMT
++notAfter=Jul 18 01:00:00 2061 GMT
+ -----BEGIN CERTIFICATE-----
+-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
+ -----END CERTIFICATE-----
+ 
+ client-past.pem:
+-notBefore=Jul 17 23:00:00 2000 GMT
+-notAfter=Jul 17 23:00:00 2001 GMT
++notBefore=Jul 18 01:00:00 2000 GMT
++notAfter=Jul 18 01:00:00 2001 GMT
+ -----BEGIN CERTIFICATE-----
+-MIIDpjCCAo6gAwIBAgIBBDANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIIDpjCCAo6gAwIBAgIBBTANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMB4XDTAwMDcxNzIzMDAwMFoXDTAxMDcx
+-NzIzMDAwMFowYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkW
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMB4XDTAwMDcxODAxMDAwMFoXDTAxMDcx
++ODAxMDAwMFowYjETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkW
+ B0VYQU1QTEUxDzANBgNVBAMMBkNsaWVudDEhMB8GCSqGSIb3DQEJARYSY2xpZW50
+-QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx2Ii
+-OkMIS/3K6Izsjd2VgCRka7M7nqdS9290M3YHR9iW9XCk/8fKHoefN8rEp1ywUIio
+-B3GkNHKP6yOQ7b5RBpOtUTnK+HNtvY+jO+u1pnDVfO7CKwtdBU2ELk4F7EQ/rqHJ
+-tnSDolUaTFJC8l54MCNP+wDFzr4vlp7U8boN4WCzRxsWl4yIGHM5MgizJ5eFUEoR
+-0KhuIVSW/ubU+edKkj7gh4s2mUzP/BhoCrgN05AgJoY47bJ3TWxnyZQvi9mqqk7w
+-B7uw6voeZfxfkV1ezDEa57lzSMHlKRrPOmhiilyCMmI4TdmiEUa7JtOaTvgjHz6w
+-2nNJ7r2HNh17UbyZVQIDAQABo0IwQDAdBgNVHQ4EFgQU94PBIyM+s0cqSJLrii1u
+-QoQNWpIwHwYDVR0jBBgwFoAU1RnvyXcejbg4GWNyAAafxgvB1X8wDQYJKoZIhvcN
+-AQELBQADggEBAGVknQfgF2GMcVYQC7J9L8kc8QGUc20H3gcSjXYmJ+lbClbCS5xk
+-22+uks4WCi5EqjqAsVocO5MqM+qcKhWLOU6ocMvsrwOIr+7Z4939V1+kVmzOSwq8
+-i4nR1grDH2CYbtRYtxU5LuZdcDzWdlyktB3c5UPMoPkayFPuk47ews6HIDOd6Qi9
+-byJtWJG8KUoDEuS7uY090cnBmicy/rJ8HN8K7Kr2sW+rsSM2YWkXTPk8bLSDm5h9
+-+Puy/apDuP8EG3U5NPA/mJ6He5NSEd4IIU5YfyWtm/gKFB9EyF97sBvMDD67C3FD
+-Hx7kxEImKxdo6B9MAhSfr56dJAq/0loT41Q=
++QGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmPZ1
++tbhqQ1mcLU/asgXgAfMJgwTYdb9sBhtFH1FgppMasPnmSmzyLe3KfpQtNxbE2Y1J
++Caf8L3hguoDaGUiPxPxxrdHFbjXU/W/iWn2ytpwE9f8LBP0hVmh673fQkxiQ9QLQ
++NSPmZx1pQesQ/VKqz4Tmy9OUMgnYvonEgfqDHvaxVInG3Z+zSPBEeTk1Zz0UK/9p
++A6uMwumuoyaqHUNqHfShW8UBx4FNjIOGp7Lqda56w1SZFgt1jZEby20aLAmsBUBl
++viBB0Mu5096zS5ELAvaBlXT8XcRQIlu2SWXSoArXI59aZdsdHqliKhbyph6hw14E
++LmntKaMWTeQyideoCQIDAQABo0IwQDAdBgNVHQ4EFgQUMI7vc3c0Gv8inpUpqqA5
++fUo55yIwHwYDVR0jBBgwFoAUawxnW/SSWatq7tn3IFgqTHUCkvIwDQYJKoZIhvcN
++AQELBQADggEBAF8plgPIhNiQVq2qnaudG5zma9rskJh2/SL3c4vd1JHzbj3OfPPL
++yx1EvxCUtx6fN+A9zYPtk9r/a2N0l7D3rQd9UVJZ+MzIO/1ni9cBn18oi90MImbB
++QNVxP6iiPsn7+al0HyE8fcaFuhjIWwvHyvscSzGqncgEzkMbRsCnfJtOWBRnJPbr
++kNXl5/ddZORM6HFEOSvrHUm+lqe64SpDvVM92XbtgLYa4EMh7/Zxf0duCJShZJpx
++mHo7L01nC4iTDua+5qZGqJclto87JuX6rL8sEzMXcH1iHrwSPjeUcTQ/lPa1h/9E
++OKONvOTh/yHEJrs7MQpNvyxXH3lTpH5mVpM=
+ -----END CERTIFICATE-----
+ 
+ server.pem:
+@@ -79,44 +79,45 @@ server.pem:
+ MIID2DCCAsCgAwIBAgIBAjANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0M1oYDzIwNTEx
++MTA0MDQ1MDQzWjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkq
+-hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0AW8OlH4KfUVofBeW+RG4YqCY5JSpuYQ
+-MYR+ucalGr+OIdmtOWspfkYoAit/nveIAwx9ptuEHKBpfUMd3YQtHxTAGgf4T/KZ
+-cJPgTn6elXB45Wd6VUTRexBwHzG+tW4ts3uhsm9vhXKZWo3on9SMyss9OeymtBmH
+-hx5QfmakspPevW67OchV/LL1dnQEGpLy5v2a66LHDN472P9il2dBw220lXiJcQrt
+-WBP1YOdZ27FrqxJbPrXdqngxovKSYWp9yvq00aRjXnlyFkSw65RhOSH73rEBbD/f
+-Tl2uGgts5G9B0rrJnkAN565/axC9Q80YYyXnJfXkEMgFuy/BbQVMYQIDAQABo4GI
++hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4IA18QbGb4xK+MX2Un7inf9TsMC/XtYC
++igamaFlYG6pfU4wPF/ttM24o3Tln/Wlf6uci2V1/ryfwOsZ8JN9wl8ZKhYRfUqXt
++OqCsafgFlF6drGTdawfFaYKhtZqWDyVIDeNdD6G39n5y15xo+hNiKoDUFhqY3e4J
++iOjWjAm9dbCvv5UnliydP4FACimELpwaLYiKKay3O0nm4CEw6fTS51GYK/e6C7iB
++R4ELxNSABlAMjC7EW0DEQhcV7uzi/YfFpZiSA53FTFsHjKP3fP3BLUroi46fHyzg
++1RxAwVkLbQ2QrK6S1CtimC0tCYWUOk5BfQSrCmJBXkECZnpApl0AFQIDAQABo4GI
+ MIGFMAkGA1UdEwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwIwYDVR0RBBwwGocE
+-wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRmQGwgI9sYVjm4DX6f
+-GOtvpl8fFjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEASryUiaas1DcoO/90531NTN0/Y57DJ8LkEe4CoTF9ZZGWUF0M
+-7lAQ99av0ZzPvEKZmEqcFor2e3Kd+7iGOB4upY+ewHIX1lCmFfPAibQ1y+gPU0m5
+-dcEPHMqulEoS3gk4v8h1RZwgtn5LJ5sfGXeH2xQ3ZYdDW+QKeSs7bibIQocxhbLV
+-X1tB3Wprgr62lfnUa7o4LO1dpGfZWT8KPyvUfEXu1Da7jUt2loOGLvt4HtrUds3C
+-ptlNNdh2O3uTrbZQCpn4NOdjRjemhNfP4L1kvk9KtzSereVbzIybK2G3OIqCg1mN
+-Bmjwkx6t3AjGii6iSeTy/1UJQvVbq/tgVcAHig==
++wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRyXJyuBW3jzVPs0Zs8
++KzzYQ3msRTAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAeg3ipBxgtiVxsxvy6t98WiMjjLZSGaX7Etu6iE8oymJLx7OV
++pwuayyT+QGJ/4oM4StF8VySRjkH+EYgue+Lv9nemj4oA2WLxIvyV3+y5n8kAQJTt
++r0mWX3cBBwjYNazeg/rQd6+AtzGOBqykNSePNi4OrUoYSDj+a4cKqTc2Iw3bT16z
++ASj/ln1ipIKOH6QtMQISD3929Q7r05HcD5TPwaetYZy6m8UjITTS79nPImZA9XjG
++wlkPhXUhxGn+v/bG7CnndsImP+o0Ab7JRsHtbNWj9gCp6A6bhLoFcYme9C5u1Pbt
++ccC8nK4ejU/jm/b9cKLjUlGqBdP14f+Wd/rlcQ==
+ -----END CERTIFICATE-----
+ 
+ server-self.pem:
+ -----BEGIN CERTIFICATE-----
+-MIIDRzCCAi+gAwIBAgIUaH6pHw9hwrmQ1I7VLy28fE6G7kwwDQYJKoZIhvcNAQEL
++MIIDjDCCAnSgAwIBAgIUTKnMVADsJ16iPQQ+v/PNuhCE/4owDQYJKoZIhvcNAQEL
+ BQAwSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1Q
+-TEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTAgFw0yNjA1MjkyMTQ5Mzda
+-GA8yMDUxMDUyMzIxNDkzN1owSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmS
++TEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTAgFw0yNjExMTAwNDUwNDRa
++GA8yMDUxMTEwNDA0NTA0NFowSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmS
+ JomT8ixkARkWB0VYQU1QTEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTCC
+-ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANAFvDpR+Cn1FaHwXlvkRuGK
+-gmOSUqbmEDGEfrnGpRq/jiHZrTlrKX5GKAIrf573iAMMfabbhBygaX1DHd2ELR8U
+-wBoH+E/ymXCT4E5+npVweOVnelVE0XsQcB8xvrVuLbN7obJvb4VymVqN6J/UjMrL
+-PTnsprQZh4ceUH5mpLKT3r1uuznIVfyy9XZ0BBqS8ub9muuixwzeO9j/YpdnQcNt
+-tJV4iXEK7VgT9WDnWduxa6sSWz613ap4MaLykmFqfcr6tNGkY155chZEsOuUYTkh
+-+96xAWw/305drhoLbORvQdK6yZ5ADeeuf2sQvUPNGGMl5yX15BDIBbsvwW0FTGEC
+-AwEAAaMhMB8wHQYDVR0OBBYEFGZAbCAj2xhWObgNfp8Y62+mXx8WMA0GCSqGSIb3
+-DQEBCwUAA4IBAQAPuwday2FnYkbWOHqxZqs3DJ1sJeOiwHvHaDvOkBDiNN/4ESFx
+-d5mag5w2P8I+Ntc0s1+2JiHwecA1cvqhsQsKqqs3G1vFqs8uLT4gz4Ycdh1RqUCI
+-Whsohfmfs4fJBrSw8UppKz0Iqkt7HigJHZFFYDKmRgGVyN1LVlCO5ziGg1mA8XDH
+-Hy3Tz/VDsfO9uVetr4I1CIodezhd8c77WkGSVaoSf9k5YDqPfqUwuBmuSqp9T3is
+-DxdUjYEfQPHYCam2DQHKd4bQ5WiL4net9oc4dnpz3hUmkJF5Q3Z4dz+Lm8WU08bg
+-eKpdhHu657xSFs00t8lX/dRB7zy9WfxcgMZ8
++ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOCANfEGxm+MSvjF9lJ+4p3/
++U7DAv17WAooGpmhZWBuqX1OMDxf7bTNuKN05Z/1pX+rnItldf68n8DrGfCTfcJfG
++SoWEX1Kl7TqgrGn4BZRenaxk3WsHxWmCobWalg8lSA3jXQ+ht/Z+ctecaPoTYiqA
++1BYamN3uCYjo1owJvXWwr7+VJ5YsnT+BQAophC6cGi2IiimstztJ5uAhMOn00udR
++mCv3ugu4gUeBC8TUgAZQDIwuxFtAxEIXFe7s4v2HxaWYkgOdxUxbB4yj93z9wS1K
++6IuOnx8s4NUcQMFZC20NkKyuktQrYpgtLQmFlDpOQX0EqwpiQV5BAmZ6QKZdABUC
++AwEAAaNmMGQwCQYDVR0TBAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAjBgNVHREE
++HDAahwTAqAEKghJzZXJ2ZXIuZXhhbXBsZS5jb20wHQYDVR0OBBYEFHJcnK4FbePN
++U+zRmzwrPNhDeaxFMA0GCSqGSIb3DQEBCwUAA4IBAQCn46JHgthYOytiCTGill81
++mHP0qeLww2KzVCvNXC3kkkEZCWNWZ/uBdJukq6IRbSblpxsNS27YManZkQGS1EZF
++5dhFyN5bX0prPTJcPSkna5j+FbHVr/H3dl+BP1loltX/HnjtY0EdF0ppFeBW2HCu
++amm+kM5fpbeVGggxTR260cWfY/n+oWIPjfIjCcV/pc1vMnBeYRhzsEaa6XdvEoZt
++2i15Yts9KZR1zS80m3KoQ49uTXkOzGFIDxJn7WsWXR7e2m5Nz88UCpK1u+VnBIw6
++2+s9OqO90iN0WZnm8wPraxW54vbVmZSEVQDke61Zek24+uOGZMsBbC7LSUAA9qhk
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/old-ca-key.pem b/tls/tests/files/old-ca-key.pem
+index 5506afa8..faa847f5 100644
+--- a/tls/tests/files/old-ca-key.pem
++++ b/tls/tests/files/old-ca-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQD65Fu9V7GACUDt
+-Nh5jhAb22kYyR767TTxJq61GUG6w7PeWltnPNFAoNQqijYFHVpe05CVQjZjEd78R
+-6Ms1Rxj+tldf084iommFhAttuqiSDsSxBTkdeltgiDBWdZbc7SEt+XXVLOXz+HfE
+-lzM8FsjQQbb+YlF7spuMYj1AgMTuvonzuszxJ5ac5RxEvJ6nSRSNQJ/oYjGUqLlc
+-iiUB9PnQFlxT9LneqPsfpSSazdSUKroJo0XMpOqgzSm7EdWcIclImrxcr9X5zL6i
+-tmurjIPpRmM/fKdmr0aWsziTUFV0dRXMQyKJGVaiEq9H0qXTIddP++YhmATUV5m0
+-fFOjN9GLAgMBAAECggEABBoas+BMqyK7mIVDfu4ILR4JesX4hNhw7WVsqlMjVCoz
+-rBcgTYZ17wpa96hnnjJ4vYDjaUs/Xar1iUXsmJzmeDej+xGb864DGqc7hppAKk8q
+-gRhsRCKdftkLLUaz5j3MRpOnDQq0YcZEswaj1E4tD1abttIFsgeMCoIKrVTNo3ea
+-wUmSTug+ed+kPDUmeDq1pb3thGM7pF9UcGH/g9LNrdxLzHXhREPTQ/isAxX4H0Fa
+-GheC8xn7PU7Icl2W7Dw3cqTCN7kZx4dQnSlKpfcfuz3WnnP0Wxl575PTyCgdtr+c
+-xfDEAika2cbSjiSqwjawztX+IDO8ROx40EBjkgvjfQKBgQD9k+ofl4gW30TM/Wh3
+-MsQ3RC3J7sW/o4xlHcBw2wcdU3F7W/viYw731Nw1CFWNZSWhQIhKYsbwC4fx4h2h
+-fzCbm9K3DA1ddXFZJ9c8lgurGlHv517A7xC+E6i2M3NpNGK4ZYO4R2ZNdmKKna23
+-JbA27rHNrqhgT1cuGuJJJ2ZdNwKBgQD9SeBNqzNqsBlqMWAtVl9iQSvcOyJZ58yx
+-+DPtS8QM1Bf/uknmYWsO7Z8/qtgIxchyJ3NfInKBBkXfxVqhVxXO+kK87Whpyu9A
+-kqqq5rrbWWQO7eaEYPZTssL8tDmnWt87OTmDmXl0O+SgMXAYZalKAUrSR7mnd822
+-kRJg3iR4TQKBgAnM/r6L18myhXE61h/NSYItU2u7m88FXjbGSJrUDFlY0UkITBr6
+-4yg3BO/Ty6K0ZxjtapcdbDz45R83Mxf714AcLK/Aen/DO0dL3+jKj9bkJIiWM7ZX
+-RxlhnyKzqGFHkg04dzfXIqAZ1EMxRvaOMVpeLWcaug1G48K3bUmQiUdPAoGAFowf
+-BYr59sNaX9OpZh/MOejnSKGS+0HhPO6FYNhfyWyP/lnM/k8pwphwlrBUruM8Zr0Q
+-TiW437d5PORKnxYrgNNSYZMYumIwTiVAQBpuA9y/RXz0ClC/XNAK/4fjofw65wC/
+-F/Hvl+NFBOWhvuo92bKnwHRWGIxXqarcYfckc/kCgYEAtSlXVVXmgatik3PL9mag
+-SagnYrmjd/HhyCOg59ATWqsUMzFo8zkM2E7yuvfhmPCLRacvaJGGX87OLRJeb+af
+-wzhCiw56OnP0EE+FICFj1aN9m33U/E1ZpnrIcHsrzU2YIVuMpvKfhFFsRIAy+gxh
+-RMZ8pytUN+XjzzB583IkgtA=
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQClnMBhTzwmwKbE
++Nvyb8BBMRgun6o5qqa1JF8vEgHtQcoGCSL/HPdL9QXkSJktYd4DpaYJbP+FqyMRd
++js/NDib2s/3rihjvndkAsmrRn9G+/idu3Gy5Urp2PEZBMXNj0w0mcWX6CYL87sD9
++7qhKS98IyWXZ0+wno5B+burowJbYN7Gnszu6867tVZHoEj3IHWQbqMy0laLl7cg9
++086MCtUpDBtaeYDd6Z7LsJ/TjDAVI47ikveGW8QvlmY+11OPV99nnMVYGm6SMuEv
++zzIxeXeIvVzDxbAaMZaG6UrxcQV7rvzEGR0Y9ZIp52RS+j71C38s+gv3LaJUqHki
++MD9RdwyXAgMBAAECggEAJ0JxmJ/f8o/Y+MrQN2dBddNlD/laqY5vtdQeSgbrNLbw
++XKJCVEkjq0XKHbNWSTKLLMoGTPtnxJizdDpWqJWiRvmESEIEh0k0GCYzjF4GqvA1
++COLYI1apPT4sqWe/ovp1M5fOROfcVXmD5q6c1oAF719O9cR3Ry5PIqnIpkSBfd/U
++Y0UnF9SjwE+Uxp36NI1eiSJXxhWpDfOsfphq98Xc/bWOLY9nNqjhyCppyr25uCUZ
++yQGeaaTGABNVB7ysPzktFtajVufrDwsVAbOYb+B9t5xKH7Qt9z8JfI9icNPM7a57
++rHND8XyWM7/X/+rjM2XGUvcsuTqd4mYGAhsvcU7xgQKBgQDUAbEcvdaLj1u7QQR6
++CzTbpT3EwlNlWQWrzeEhsvCpXrowERSozTGMWLkHzmXorb6QnsdZ0rAsrJSFUlMl
++zgksOfJkVmfDGVxxgAFqE8Ri/zvUsEru31PsZFgTFxrQkRJLJv45sEj13H+dD24k
++FHJF785p4HqfYqSZBe/TzaD3tQKBgQDH+ns6MaZOhf7DkWOzFijPzaub+fJetdNf
++5Kl83IQUANpKrNQGGnjr8IZ1IkpTK9R7ypgVNh9WkzMYomdgLdcQxbpLKh0meth6
++jJjir+I0CocKHpShZ3itG5D4kwyvwD2gj2m2P0Xs+PBqumdoJ18Ps9or9/7TAtL2
++YuOXVoQKmwKBgGpEVtTDS1E1EJPx6R6Lk3ktgKKpjUfVsYQGdHyBxyP+eXEyfpqG
++D/n7VvPUvzw8KrMvA1nAw9IAx4l0VH00o2Bpw1gL/4LJqY6yzQKw2dWNfh4EJ+tI
++QjbRrVwUTrqQnQzShMfB1zB1z/mYDGtFXGo1488qWAygU0TotugBwFepAoGBAIoN
++vqJHAlN1J5JlPVm1s4j5qD3uiEaf6YNqvSLorPmOOSSSOXDZN59SFdCpUnwmZvLq
++wqDqEypWRlD8VLdODgmTJu+a7DLTXb0EcMsVtuhMWDtBL0RZxTJkNGmWQozV/vVn
++7AeXmLNmi7pyYs7BV1vkwnnWI4ISkgbr78hbPp5/AoGAT0Sp3AiwRB6DbNjjH8W5
++YQzSrtfV+UM4o3nUjWJjTQqbUCCqi0T2GUrAyLMb3vLxBxYaGvYSfHhc3AGuafyO
++ZFAglClEIs4ZZQ0V6OxdxlV7wZ3ZAmF/rLmRifq+9DAGAy8kcJ4uTdlUko7CPrYw
++ihXVIDFlBGHtrivgX/D51hM=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/old-ca.pem b/tls/tests/files/old-ca.pem
+index da006b60..58e92cf0 100644
+--- a/tls/tests/files/old-ca.pem
++++ b/tls/tests/files/old-ca.pem
+@@ -1,30 +1,30 @@
+ -----BEGIN CERTIFICATE-----
+-MIIFLjCCBBagAwIBAgIUe1Y5fmqjhV9DJfXpTCYWjhhJZPQwDQYJKoZIhvcNAQEL
++MIIFLjCCBBagAwIBAgIUX4CJWoKmpPBlDt8FNXa4hpYp36wwDQYJKoZIhvcNAQEL
+ BQAwgZ8xEzARBgoJkiaJk/IsZAEZFgNDT00xFzAVBgoJkiaJk/IsZAEZFgdFWEFN
+ UExFMSwwKgYDVQQLDCNPbGQgVW50cnVzdGVkIENlcnRpZmljYXRlIEF1dGhvcml0
+ eTEiMCAGA1UEAwwZb25jZS53YXMuYS5jYS5leGFtcGxlLmNvbTEdMBsGCSqGSIb3
+-DQEJARYOY2FAZXhhbXBsZS5jb20wIBcNMjYwNTI5MjE0OTM3WhgPMjA1NjA1MjEy
+-MTQ5MzdaMIGfMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYH
++DQEJARYOY2FAZXhhbXBsZS5jb20wIBcNMjYxMTEwMDQ1MDQzWhgPMjA1NjExMDIw
++NDUwNDNaMIGfMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYH
+ RVhBTVBMRTEsMCoGA1UECwwjT2xkIFVudHJ1c3RlZCBDZXJ0aWZpY2F0ZSBBdXRo
+ b3JpdHkxIjAgBgNVBAMMGW9uY2Uud2FzLmEuY2EuZXhhbXBsZS5jb20xHTAbBgkq
+ hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+-MIIBCgKCAQEA+uRbvVexgAlA7TYeY4QG9tpGMke+u008SautRlBusOz3lpbZzzRQ
+-KDUKoo2BR1aXtOQlUI2YxHe/EejLNUcY/rZXX9POIqJphYQLbbqokg7EsQU5HXpb
+-YIgwVnWW3O0hLfl11Szl8/h3xJczPBbI0EG2/mJRe7KbjGI9QIDE7r6J87rM8SeW
+-nOUcRLyep0kUjUCf6GIxlKi5XIolAfT50BZcU/S53qj7H6Ukms3UlCq6CaNFzKTq
+-oM0puxHVnCHJSJq8XK/V+cy+orZrq4yD6UZjP3ynZq9GlrM4k1BVdHUVzEMiiRlW
+-ohKvR9Kl0yHXT/vmIZgE1FeZtHxTozfRiwIDAQABo4IBXDCCAVgwHQYDVR0OBBYE
+-FMQjq0NYUFuFurVb8A80cwcMCxzHMIHfBgNVHSMEgdcwgdSAFMQjq0NYUFuFurVb
+-8A80cwcMCxzHoYGlpIGiMIGfMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZIm
++MIIBCgKCAQEApZzAYU88JsCmxDb8m/AQTEYLp+qOaqmtSRfLxIB7UHKBgki/xz3S
++/UF5EiZLWHeA6WmCWz/hasjEXY7PzQ4m9rP964oY753ZALJq0Z/Rvv4nbtxsuVK6
++djxGQTFzY9MNJnFl+gmC/O7A/e6oSkvfCMll2dPsJ6OQfm7q6MCW2Dexp7M7uvOu
++7VWR6BI9yB1kG6jMtJWi5e3IPdPOjArVKQwbWnmA3emey7Cf04wwFSOO4pL3hlvE
++L5ZmPtdTj1ffZ5zFWBpukjLhL88yMXl3iL1cw8WwGjGWhulK8XEFe678xBkdGPWS
++KedkUvo+9Qt/LPoL9y2iVKh5IjA/UXcMlwIDAQABo4IBXDCCAVgwHQYDVR0OBBYE
++FKQfD2dPs9aNKessgvAxy3A3K/SZMIHfBgNVHSMEgdcwgdSAFKQfD2dPs9aNKess
++gvAxy3A3K/SZoYGlpIGiMIGfMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZIm
+ iZPyLGQBGRYHRVhBTVBMRTEsMCoGA1UECwwjT2xkIFVudHJ1c3RlZCBDZXJ0aWZp
+ Y2F0ZSBBdXRob3JpdHkxIjAgBgNVBAMMGW9uY2Uud2FzLmEuY2EuZXhhbXBsZS5j
+-b20xHTAbBgkqhkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tghR7Vjl+aqOFX0Ml9elM
+-JhaOGElk9DAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAZBgNVHREE
++b20xHTAbBgkqhkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tghRfgIlagqak8GUO3wU1
++driGlinfrDAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAZBgNVHREE
+ EjAQgQ5jYUBleGFtcGxlLmNvbTAZBgNVHRIEEjAQgQ5jYUBleGFtcGxlLmNvbTAN
+-BgkqhkiG9w0BAQsFAAOCAQEAPvrc/k8GMqHCKXvyETTBINUp/bfC6s1wqwjEQtwu
+-cjVixwiEukvd/orZrrcLI9ivI2a4a5UlRn3iq5NrQ9tD4bk72McShxdvI/9nhFRk
+-iiu7+DbtWz7GT+omJRBIHNdU8+vCubQ9WADWO6GcNnoJi7+pIRXXyvHwW5UmQljP
+-aY1KsPU3ouOXckH4AgaeywSwto8XOBHdPsOyXR9aDSmsidTn4okPOhonploMNP5W
+-BD6apQo+pRJouoAf8gqMNZYh70nsLkkInMNNmWwFW5YtSl5TyHSEtxsiJXt9KW81
+-/gAGOJPNyaEBAFxhwBAzDHjslXAfg4x+ZMQ7IhKoajNLhg==
++BgkqhkiG9w0BAQsFAAOCAQEAdyQTbROtbd505isUNWYVMHRIrhvSYoHsnnShA4oD
++I1ATnA0Ysrm1M3iB8lZ9rgWPkq2bSaB2xG/zpTv1ZQN+FpgBj8s8+b8n+197PMdl
++wMMbLUP4ZCowin6We7KVym4nXoAdHKYz6rtp6R1S7oqP73Kqz45wCH22Pw/GrkeI
++fEQd3r9JGeExlg+I6ZsRFRiD3vTG5OYvlbhWxbhEFz79T0oyq+hnihGuFdHs5gQW
++5S8o/RyFx32LYv9i8N6xofQi0dPWPAxvC4VVIahTYCkrIWFBaxEr5R5BPnaa2l54
++nUvTnPO7ufQ2YVPnQlpk2dXcIqIj+094vHHFQ2LO0vboRg==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/root-ca-csr.pem b/tls/tests/files/root-ca-csr.pem
+index acda04a4..51e331e3 100644
+--- a/tls/tests/files/root-ca-csr.pem
++++ b/tls/tests/files/root-ca-csr.pem
+@@ -2,18 +2,18 @@
+ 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
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/server-and-key.pem b/tls/tests/files/server-and-key.pem
+index 46d69825..9348f4f9 100644
+--- a/tls/tests/files/server-and-key.pem
++++ b/tls/tests/files/server-and-key.pem
+@@ -2,50 +2,50 @@
+ MIID2DCCAsCgAwIBAgIBAjANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0M1oYDzIwNTEx
++MTA0MDQ1MDQzWjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkq
+-hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0AW8OlH4KfUVofBeW+RG4YqCY5JSpuYQ
+-MYR+ucalGr+OIdmtOWspfkYoAit/nveIAwx9ptuEHKBpfUMd3YQtHxTAGgf4T/KZ
+-cJPgTn6elXB45Wd6VUTRexBwHzG+tW4ts3uhsm9vhXKZWo3on9SMyss9OeymtBmH
+-hx5QfmakspPevW67OchV/LL1dnQEGpLy5v2a66LHDN472P9il2dBw220lXiJcQrt
+-WBP1YOdZ27FrqxJbPrXdqngxovKSYWp9yvq00aRjXnlyFkSw65RhOSH73rEBbD/f
+-Tl2uGgts5G9B0rrJnkAN565/axC9Q80YYyXnJfXkEMgFuy/BbQVMYQIDAQABo4GI
++hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4IA18QbGb4xK+MX2Un7inf9TsMC/XtYC
++igamaFlYG6pfU4wPF/ttM24o3Tln/Wlf6uci2V1/ryfwOsZ8JN9wl8ZKhYRfUqXt
++OqCsafgFlF6drGTdawfFaYKhtZqWDyVIDeNdD6G39n5y15xo+hNiKoDUFhqY3e4J
++iOjWjAm9dbCvv5UnliydP4FACimELpwaLYiKKay3O0nm4CEw6fTS51GYK/e6C7iB
++R4ELxNSABlAMjC7EW0DEQhcV7uzi/YfFpZiSA53FTFsHjKP3fP3BLUroi46fHyzg
++1RxAwVkLbQ2QrK6S1CtimC0tCYWUOk5BfQSrCmJBXkECZnpApl0AFQIDAQABo4GI
+ MIGFMAkGA1UdEwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwIwYDVR0RBBwwGocE
+-wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRmQGwgI9sYVjm4DX6f
+-GOtvpl8fFjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEASryUiaas1DcoO/90531NTN0/Y57DJ8LkEe4CoTF9ZZGWUF0M
+-7lAQ99av0ZzPvEKZmEqcFor2e3Kd+7iGOB4upY+ewHIX1lCmFfPAibQ1y+gPU0m5
+-dcEPHMqulEoS3gk4v8h1RZwgtn5LJ5sfGXeH2xQ3ZYdDW+QKeSs7bibIQocxhbLV
+-X1tB3Wprgr62lfnUa7o4LO1dpGfZWT8KPyvUfEXu1Da7jUt2loOGLvt4HtrUds3C
+-ptlNNdh2O3uTrbZQCpn4NOdjRjemhNfP4L1kvk9KtzSereVbzIybK2G3OIqCg1mN
+-Bmjwkx6t3AjGii6iSeTy/1UJQvVbq/tgVcAHig==
++wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRyXJyuBW3jzVPs0Zs8
++KzzYQ3msRTAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAeg3ipBxgtiVxsxvy6t98WiMjjLZSGaX7Etu6iE8oymJLx7OV
++pwuayyT+QGJ/4oM4StF8VySRjkH+EYgue+Lv9nemj4oA2WLxIvyV3+y5n8kAQJTt
++r0mWX3cBBwjYNazeg/rQd6+AtzGOBqykNSePNi4OrUoYSDj+a4cKqTc2Iw3bT16z
++ASj/ln1ipIKOH6QtMQISD3929Q7r05HcD5TPwaetYZy6m8UjITTS79nPImZA9XjG
++wlkPhXUhxGn+v/bG7CnndsImP+o0Ab7JRsHtbNWj9gCp6A6bhLoFcYme9C5u1Pbt
++ccC8nK4ejU/jm/b9cKLjUlGqBdP14f+Wd/rlcQ==
+ -----END CERTIFICATE-----
+ -----BEGIN PRIVATE KEY-----
+-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDQBbw6Ufgp9RWh
+-8F5b5EbhioJjklKm5hAxhH65xqUav44h2a05ayl+RigCK3+e94gDDH2m24QcoGl9
+-Qx3dhC0fFMAaB/hP8plwk+BOfp6VcHjlZ3pVRNF7EHAfMb61bi2ze6Gyb2+Fcpla
+-jeif1IzKyz057Ka0GYeHHlB+ZqSyk969brs5yFX8svV2dAQakvLm/ZrroscM3jvY
+-/2KXZ0HDbbSVeIlxCu1YE/Vg51nbsWurEls+td2qeDGi8pJhan3K+rTRpGNeeXIW
+-RLDrlGE5IfvesQFsP99OXa4aC2zkb0HSusmeQA3nrn9rEL1DzRhjJecl9eQQyAW7
+-L8FtBUxhAgMBAAECggEAS24I9szKQ8yO742NaZy45wemiByCw+ogbRQyL4MMU0qq
+-azPXUD6/aP5fe4nyWN5A/3oEBgELQqYYGkfACJbpFaAcmFPTgonhgaTdbRkUv/Ns
+-oyKGhWzS2OD5BxaupHMzNyXZWC54LdeELAXRGEOmWdKgfOSG/j9TmXcwkOT/S5ET
+-dI5eiI32VTfnou3MCkI3iN3Ps7w/ziTRN+v+TCcmhislodW1sbyoqMQhFwM+CcyZ
+-aQ7Nk6uy3NkxrqfDXYvAmCWe1TpH1Za29hHrZzaWj9GW0bgCp4fTVQT3OCtyd8Zt
+-BMS82D7UAxHH99JGCKd0QHK7DEfaqRSWhJNh87QIkQKBgQDvx1JHoGDCX6EZm6Np
+-77iP6p4TUn+mJgYQX839OjH6p7kccaLg1nnAs+ofe6aOsF426DYb4QwPD5bJe66q
+-nk1lyGvXXHii/M5l5i3/gGyCf6UyUsbza/2uQUsH0CZI3u7gAeMhY1gKEdIUdWZW
+-5HZKQchbSU33qVPmbPZWibWNUwKBgQDeGG887ds+QqRbXyxPRpQ3WFtM+oWjWokQ
+-D1mTS//cJMeOZBbnDDbUw718fgFEXwxUt2VgN5nLENF6rxISMS0OqRQcje+V+2Mf
+-swflrM3Vx2dt247UDKRSF6B1HDvPZn0DMq6IEvcM/kKughKzpSEl3Qj3H+OHY+Kc
+-QVHdmrnU+wKBgQCJKeqFktcHGhFcRs46YamgmkQHJaBj+UhqwYNiopHIo32fKdpU
+-6BwKAmGh1Og4o+ehXUDmvdxaGT7Wz2vhqmD4IqieMAXKpvejDwOtL1fjZwWnPfcV
+-dOdPcYZsV8Qu12iquCmoBd5tFDiq/2Wlu1d3rx3gKpTxYene3OImKuyyhQKBgF4V
+-tdH25WDbtGqsx8WRnapQeOUEX+aSrOurxQOcN3iX8B3HEtiwGO5LOZNqgbjoFv4w
+-bvaytykKJ+O0FJC2WmMSh12NV0iPJS/BlP/cE5qTjaJBV6FG9bl9HtFds4yp2x2m
+-s78bYaMUd0Ub/zYxJvi2SVz/GlE5pD8TgM3DBSRPAoGBANoOtGpdb/p2kUt9gslj
+-RIlFsxZklC7xDbzcWRM/Ugxgswc4HgYGf8mGJRIwd7YDyzmXB6tqxd3jwkaPfXEV
+-/4ZguarDmDKfCA++nuLOR7UZEe6VHR4u5ULYngG8Z6T/A4vn/4qB146teXaeRfsX
+-6sddHo0OWebUn1tloTYoE+IK
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDggDXxBsZvjEr4
++xfZSfuKd/1OwwL9e1gKKBqZoWVgbql9TjA8X+20zbijdOWf9aV/q5yLZXX+vJ/A6
++xnwk33CXxkqFhF9Spe06oKxp+AWUXp2sZN1rB8VpgqG1mpYPJUgN410Pobf2fnLX
++nGj6E2IqgNQWGpjd7gmI6NaMCb11sK+/lSeWLJ0/gUAKKYQunBotiIoprLc7Sebg
++ITDp9NLnUZgr97oLuIFHgQvE1IAGUAyMLsRbQMRCFxXu7OL9h8WlmJIDncVMWweM
++o/d8/cEtSuiLjp8fLODVHEDBWQttDZCsrpLUK2KYLS0JhZQ6TkF9BKsKYkFeQQJm
++ekCmXQAVAgMBAAECggEAHSV4G1k6VQwdRawJ3U784+9csbNshQb64GmZnC2RS1I0
++uxeRdBcf58/y/TmxPwy5t7kXZKoHZDmmrjLLtkvOBd5oGWqEp6nEIVrv13gsXUVl
++ahbUSkuBfT/I99dgiQnZj3gHwnpH9HgZN9XmKSVwFr2QC2iblSCM21oDVL4E+2zd
++Og3F2bwn8ARwmxc+clAvzDYnjxX67ouQ97ADxSmelJC+S63XqU4eZrbFzNnKXIPu
++QRo3dotBvuvbKcX0shVGNpD5BfE6VqMbFywjuEPPCiw5v7NQQdjVrr2DQ7PW3Ke4
++9S62iUpGcW++rqxK/sfau8XgZ//nix8RHQLMLEa4dwKBgQD0FoMhj/VZkHI0B+t7
++pdl3QpCkR6JfwaqFHZEKsIwadJWJfoqvwp30yY14o8hYQ++EU2uB3Py0spBdi4Kz
++qS1VQ0WI2FVSLk58ed2tD2mwam7E280DY+uN5+6+cl2C6lhGSrLQYtT9MHCdMVsi
++rF0u0vcax2R+WqYbvJXHajyTlwKBgQDrdP0lSPcFsr+JbYYm75xRCaEG7Uq+W9YB
++ZZ+Ge+vCcl0ioLmOwbOF1Sevmm7Z5gWk/943Wl1iwy77fqfOHYy4sHTGvQEp7vax
++Xc5Xp4ayiuOafVAHcKpUILJj/SQqIEYwWEZqTRZwIARoS/k69VeUrw8q9emhxDzD
++2ZlW40BPMwKBgD6jME+Ck+HCEayMg7+dVesm59tgjqioGExExB3MJIf9dwprsMdd
++2A8jUeytixIrjOGWTrZqsWblk+qNjKLyPTHuK3/slCicvYNv+pUYqXSeO4LFLR07
++nQ0zga7Zxml8Hd8b+DtFwYaf0aZlLg/9z4Pem48BsCZEuO/RO1aLSrRNAoGAPUU+
++MpugHE19ZieoBy3HAZd93a2WC58eO1LUhkxs9zaHYeFtJ+bj7mmfYCTRv8YJpfwn
++OUQ8lNyxtyQoSoyJ9+2DFcxNJzpV26XLcifX91IJFESTtLvutuGjSj2vUX8AhMgT
++2smgkyDhxLowatU5Kym6yrUfTMciANz4+BE+xN0CgYEAnz5fRv1de5wwmKTKIp27
++Bvrgro1eQSspL55ul8L1gXEXyfDwTlmewFXIdP8/GQw3UEwtVivDjZt3G+A1CVnR
++kqXA54LCSr4cDNDPpemq3+gFpWpmIf7vUzKBFeqF+Is/LP+SMRU4eEzCXbXLWhWD
++OFBKaOctVaIWyA5F3tr+ML4=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/server-csr.pem b/tls/tests/files/server-csr.pem
+index abf29252..3fc0d48e 100644
+--- a/tls/tests/files/server-csr.pem
++++ b/tls/tests/files/server-csr.pem
+@@ -1,17 +1,17 @@
+ -----BEGIN CERTIFICATE REQUEST-----
+ MIICwTCCAakCAQAwSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTCCASIwDQYJ
+-KoZIhvcNAQEBBQADggEPADCCAQoCggEBANAFvDpR+Cn1FaHwXlvkRuGKgmOSUqbm
+-EDGEfrnGpRq/jiHZrTlrKX5GKAIrf573iAMMfabbhBygaX1DHd2ELR8UwBoH+E/y
+-mXCT4E5+npVweOVnelVE0XsQcB8xvrVuLbN7obJvb4VymVqN6J/UjMrLPTnsprQZ
+-h4ceUH5mpLKT3r1uuznIVfyy9XZ0BBqS8ub9muuixwzeO9j/YpdnQcNttJV4iXEK
+-7VgT9WDnWduxa6sSWz613ap4MaLykmFqfcr6tNGkY155chZEsOuUYTkh+96xAWw/
+-305drhoLbORvQdK6yZ5ADeeuf2sQvUPNGGMl5yX15BDIBbsvwW0FTGECAwEAAaAx
++KoZIhvcNAQEBBQADggEPADCCAQoCggEBAOCANfEGxm+MSvjF9lJ+4p3/U7DAv17W
++AooGpmhZWBuqX1OMDxf7bTNuKN05Z/1pX+rnItldf68n8DrGfCTfcJfGSoWEX1Kl
++7TqgrGn4BZRenaxk3WsHxWmCobWalg8lSA3jXQ+ht/Z+ctecaPoTYiqA1BYamN3u
++CYjo1owJvXWwr7+VJ5YsnT+BQAophC6cGi2IiimstztJ5uAhMOn00udRmCv3ugu4
++gUeBC8TUgAZQDIwuxFtAxEIXFe7s4v2HxaWYkgOdxUxbB4yj93z9wS1K6IuOnx8s
++4NUcQMFZC20NkKyuktQrYpgtLQmFlDpOQX0EqwpiQV5BAmZ6QKZdABUCAwEAAaAx
+ MC8GCSqGSIb3DQEJDjEiMCAwCQYDVR0TBAIwADATBgNVHSUEDDAKBggrBgEFBQcD
+-ATANBgkqhkiG9w0BAQsFAAOCAQEAawzma6iE/gEE5yU+Y0bjilkSCZqF9TUGaEbB
+-DY97KHCOFyYPz894ciHjkLqxo84zVHqNxEfaDu6I0kBsbxTC86Y+lV+Mu3AlysUT
+-Yo3DvNv1qU+LmFqHHcmdzPRVBKZkJdn9o4RKnZNVczARvvn4aEyyDBUcGK3K6GMf
+-dZ1sML2uNq3cJcLXmdA/OLEZ7iZcEb10byWqsMoFHOrpnHIhBiE1hcJoQF+pgE+x
+-2WXZnRc2LxUgzFMx3+0HNULvoKZrA+MY8g7Oe7G6GqfA2FRfKauqzBu4amZE7faI
+-scezCj6bgihG08xkaCtmvA0INtZ4oDtzxJY8uAIFYgvgFbVffg==
++ATANBgkqhkiG9w0BAQsFAAOCAQEAzWkw5JHN1wOG22oxW0zb+JIEVLEKp6n43wvP
++bOpjhxzkJgOHse2VdQlo8BZCudwZkNUoX9RgJ6/7Gz1tXWk0dlOlUdevNSRfqdgh
++bqLgiH0x7tSj8sz1MgYHUQA4DJ7Px2fle6CDifAymoboEHW2vrZmab5UuASJN+gV
++gZwUIzh/6+wZQJAgCiXRIO9TLqvKrvaQdo6omtfNv9sn1tJSynB5sF6W6pMIl07z
++KMkse1phfK5CZ1o0VM/QFdK0ani3zbEZRBAPYyenAjtRxoPPVAk3byrLnNPMZptZ
++xl09TGbbOe5AITJoPvcPZPALIIrTjicjSQlutWq4ewWdMKtUcg==
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/server-intermediate-csr.pem b/tls/tests/files/server-intermediate-csr.pem
+index 6e18e387..de8837da 100644
+--- a/tls/tests/files/server-intermediate-csr.pem
++++ b/tls/tests/files/server-intermediate-csr.pem
+@@ -1,17 +1,17 @@
+ -----BEGIN CERTIFICATE REQUEST-----
+ MIICwTCCAakCAQAwSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixk
+ ARkWB0VYQU1QTEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTCCASIwDQYJ
+-KoZIhvcNAQEBBQADggEPADCCAQoCggEBANJ6gas59ThKL36Rqu5KDOdB+8nCICX3
+-GgGB53oyjaDLcynIcKcAujzFdmgkQjyL+tisc08Fh0ysF2ENQU4h3Fujr9meroiy
+-qtha6TIS2bPnn0l54Nz9ZlO+gV47XfYu03dvkVZIjOPp/urc8UsJsM1nnyJuDUR7
+-ArX4BVIqcgxdwZ1vWGKRtFIFb1ZssGuTzPg/xK983xXvfppbzGSxC/umA1VMHeIb
+-FPhA192IfU8PtKV6tD99ewu25qT4+szyygM1O/pMn9WvSiHlc0bvausaE0XheNxB
+-g/hM6DIKDSEd8C1SqpzgHYv91IhPo6BL8q8FX9aABEaQZ48/bujt2U0CAwEAAaAx
++KoZIhvcNAQEBBQADggEPADCCAQoCggEBAPHk6D4R6888PKm4I69zuInfEoRqMwqP
++Bd3sbe5msLh8R7uhDdrC/IzoXdxCB5br3mZQBgwVpCHdO1ZOQqeb/+B1nGXWqXjC
++FxvzP7rYj+HzY41uWTryMJ2YdFy4dX0efQ3zrcKT20WAxQCJZWWr7+aO1FQMYflB
++9lYyAMxE5xpQJthbG5b1eH1qgD5JMrws9P1tklikXUKykC5pBvnW0nK2p2awauPa
++JlIIiLs+Yznu88A/e5392E1DjXU8E3aDN6/mdNaKpk2c2y/P8FzEG59AX69heTkG
+++7vAPYqKUlfjDdkMA/ekAtEO1nWH7QxScpL46O6egdWdst/D8dDUUfMCAwEAAaAx
+ MC8GCSqGSIb3DQEJDjEiMCAwCQYDVR0TBAIwADATBgNVHSUEDDAKBggrBgEFBQcD
+-ATANBgkqhkiG9w0BAQsFAAOCAQEAEdMqD73INhnoLfu9Pjw7VKPo8F5tJsdGwvPO
+-Uzia7Jnton/Dzq+ptBxN4a2klG1nVkQpVGy3+/QdwoCMoQATSUWW4IlBj086c4hI
+-h1Bb8x/+m3hD/2gbc8efZBBqp0i7dK1+v5koWuIiAxXNMbMMrENjh88hLlT5rk9s
+-W9bYmnUxMl/Bp7KEqZYmELlLt1AzILvFLCO46ZrS99koe3RkjfnwTcQXxe8WkION
+-09uvoK1BxC7lsE/NUx2CLM9FUFOX5/8YJCBNuhqTtRiJKJHwwFLYpoLZVIcokaKO
+-6/DWUMQpv2JqqstusuDhJR08ntIc8z5kliA//lsR0BdO5Z/UBw==
++ATANBgkqhkiG9w0BAQsFAAOCAQEA51t109gZ3fEAzcTua2VXaVm6iCwEPXbqGMq0
++Zz0oNhTMwiwNax0OzBydMYRPdY0r2V+LYcGpiBnhVyNccPa/dkdD1Jj4r0zgTG0m
++HQA1K/IWmGP5HOwPyvgh/Eg3pLlyR547bG7r+fnItKyu/Kwa4rtf/8qdDG9JqPYV
++2KrGlhJahToWBfmtTaTSlPRGT5wbq5uhqoJg1L2Qv8rTLpygJXtHjSeUbE2zQb4c
++xPbq5ndmZ4ZejN5nUeIQ4twyByx0LmhPZ6ncN+I4IfaMEZ5IakwNPwjzWeAb4I0T
++B6rq1hm3/miy/Q+I7Kfe8fZhGa/rh/66dGF0qMod/VGW0cSe2w==
+ -----END CERTIFICATE REQUEST-----
+diff --git a/tls/tests/files/server-intermediate-key.pem b/tls/tests/files/server-intermediate-key.pem
+index cd97b351..25912d9d 100644
+--- a/tls/tests/files/server-intermediate-key.pem
++++ b/tls/tests/files/server-intermediate-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDSeoGrOfU4Si9+
+-karuSgznQfvJwiAl9xoBged6Mo2gy3MpyHCnALo8xXZoJEI8i/rYrHNPBYdMrBdh
+-DUFOIdxbo6/Znq6IsqrYWukyEtmz559JeeDc/WZTvoFeO132LtN3b5FWSIzj6f7q
+-3PFLCbDNZ58ibg1EewK1+AVSKnIMXcGdb1hikbRSBW9WbLBrk8z4P8SvfN8V736a
+-W8xksQv7pgNVTB3iGxT4QNfdiH1PD7SlerQ/fXsLtuak+PrM8soDNTv6TJ/Vr0oh
+-5XNG72rrGhNF4XjcQYP4TOgyCg0hHfAtUqqc4B2L/dSIT6OgS/KvBV/WgARGkGeP
+-P27o7dlNAgMBAAECggEARi4K5mjg1vAFfhJcCDAwtTtPFSrhRUdrKG2EHT6V8rNj
+-pt7qkQSxFGpS3M6aN04FShHWMNcLEgmfkgC1cbPgob2meM1sLLBGPvWxI70dUds9
+-RWaaD5V+dRXkVOM+pUNfx0cwErEGKUhwcydQXVDR3utaKETBr7/EW6BjRc5ZUL2n
+-aNvGuP8vr6vnR6l6URCSb6wevUwuFaObojEP2F4a9zfWOrfZe0/Nt8R8qwPtynOz
+-AyFas5fV6boGNXrEP5CtZ7ENPNxhuX1RxKLJIog+//iICeloJ1KqT45AGlL5TjFb
+-SLOITxYFu4XATfXKpB+uSfC2a5joAWOHqa3MOlAfkQKBgQDs28KucL6ibUmVYjxx
+-EJ+7/6q4mhrWExwWCZyLwzzLQywAgNKAphtQveQM3/4s/JpBgua1ODSRQoWirwAy
+-QpN0GSPe6QsuhbirT5uxklfM+tzFZ24I1t3dHMtEhUdjCu2ULt/dGK4+1BwwmPgj
+-qeRwzYZ21hwXwh0lIr1mtLpfZwKBgQDjfPx491Tps0zxw6HEjOt/Iz4LpSoLPTHF
+-YBj3guDKPcMwxTiRt2pE0Zpc36Lb/Gez0QlEXwZyddP3cXA2BtLV+vSshU+EdNqb
+-PLPIHCNibD0F3L8750WMTurweQl5qnjJ57AhscNQ5lOPjczU/gPya9cZB7VfWJgU
+-ZHpHFvS1KwKBgHaqe1TuA3RZEJ6ZAvMagwyrQJsQChXqqQ2ZbybOf+zOEIOIBu6R
+-Seof2NtidXOQcrATpwZvzFZiX5Vr28tSc5Gc7s3FL+b089pQHg7O5NI7dNQpx4UC
+-MVGQFX6Uz3kdhn3RJjMdJF8x4ZWvbdJgUaT6Mz3ic1yr0fJC/2UvcphNAoGAfZw2
+-4ChZh41MkDYgbaIOKq5wBQgW1gvdHon4XzqyGpnN3HEZ0kP/dq5x2JRXnbaaIEzt
+-HAaITc1H1Fqbxgkwg5zFWzlk9dN8Hbl/35/B3ge8Di+cnFwQJ/Avg8ahd7+sYHgA
+-5in8mgAD5cE7d+Qmk8X+CEEcYeBOYPw2FGjVh+8CgYEA2xk38Yw1Lf7WlaoDbqAG
+-/LSVfQA0lDvjCGH0xUW3fX4+JPwnEO89zupGEYduK69nxSY0C+YpJvC6WDLByMv3
+-AmWnL1x8oKw9djVM9y58AKuFTLXTWuvv8vMFHBGwYMFHGALNHlq0LKXOxq/Xwmox
+-vzSjO91gsCS7iUsvGrhUmUM=
++MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDx5Og+EevPPDyp
++uCOvc7iJ3xKEajMKjwXd7G3uZrC4fEe7oQ3awvyM6F3cQgeW695mUAYMFaQh3TtW
++TkKnm//gdZxl1ql4whcb8z+62I/h82ONblk68jCdmHRcuHV9Hn0N863Ck9tFgMUA
++iWVlq+/mjtRUDGH5QfZWMgDMROcaUCbYWxuW9Xh9aoA+STK8LPT9bZJYpF1CspAu
++aQb51tJytqdmsGrj2iZSCIi7PmM57vPAP3ud/dhNQ411PBN2gzev5nTWiqZNnNsv
++z/BcxBufQF+vYXk5Bvu7wD2KilJX4w3ZDAP3pALRDtZ1h+0MUnKS+OjunoHVnbLf
++w/HQ1FHzAgMBAAECggEADXlNMGvqISx/Sordvf+pp1BcJTEPL8bgskhhpTZmIJiX
++nE1vyqAy1hx5YfPxnUf9JuDNPW4VKue6TufkEZcAbT3P3OJUpUvWYrGtephmh1T5
++1h5v7Pchmx2rWaDSton0uEq7Aowe2iO+lXWRxtSJc+O/0wCvkmVItetqHPa3ksEJ
++d2kJqpgYK+YzGhfUSplF3fC8wnn5cBPJH508k6BBntFQINe881LZEPYhcx/15uqp
++vNhtjkWo9b3dGwXJtbIAZZvJAhATi6I5v8/wZg/97OJW6GJ0fTnj5Rlcv+ruYtPO
++iemwFfjrDOUthxwn8rET9s7jcK6c9222TNxS1RM6XQKBgQD7uxnkhp7r/bv1Gk6c
++Rx0FWr19UhomaGJjgOhUpJUMNNvJX/40fyEtPFkVBrC/O9TdH2N905knnba6P4Jh
++AMzeqwm0PmomoBVVKqACLQhxE23kejny3EjRlyR90kt1+aavz4BOFK4Qw6udS9K3
++53m0GbHkuMf16EgpSJClKeMMhQKBgQD1/xmEgqCeqYWWy9VkrACmlTdPCnxVxnyN
++EymD0Cq4YuMKedrLsLg+jyrP8J+pVLRkkwhalxR7th6PeYvITkA2MWpdy6EsxcZC
++uvqwXnsLb5PNT6MZIE0uUPsh+8zz4LG8IgEalAg2TKBhOHTuiU1j15LybZXp7g7V
++QMJ8an0KFwKBgQCgt5oWb2SzovIH0N3zpOuAaailhG+xqd93S+wJbnLCslTIwwLX
++nXsfGHJ/nB/oWFjVPJ8WzKvxwR3S1410RUCHwYeWjmrTck1sbKRv/zRujUsSHn80
++8TOErQzdUBBhqBymDsMKFuXzShodeTV1uNHZDLapIth3xe+ce/ntmUqeyQKBgQCr
++LkJukIv+/M5mWh97t6mYQjvDt/M/qSig7xWzkRc5Si7d6l/T4HzFo9DR9IrWRYhm
++eF6W041AbUIk6xrXX4SVcZun+3yD8Hh/lSe/tW+ATLuYYnOHl4+9zEKFqng7uT9V
++QIBuI1b3mij8nlHYcBk3ghrSsmlg6PTPdwofk+bBLwKBgQDVPHbG4jzvjjvv70HK
++spnS87+yG79U7Y8kT66Zg2ggEjr/KB2+Mie/wjICFK1tI7+aL7uwMCbzHO/wyzHf
++l+EQr6hq6tE/QDZ8uIQ/RMX87MZqwbzu25MlRAUAmmp/QP/gk7S2TpS8+99mD9NN
++oCYqANZb2fNODi2jTBHOWBta+w==
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/server-intermediate.pem b/tls/tests/files/server-intermediate.pem
+index 93172d21..165c6c6b 100644
+--- a/tls/tests/files/server-intermediate.pem
++++ b/tls/tests/files/server-intermediate.pem
+@@ -3,22 +3,22 @@ MIID/zCCAuegAwIBAgIBATANBgkqhkiG9w0BAQsFADCBrTETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxKzApBgNVBAsMIkludGVy
+ bWVkaWF0ZSBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxJDAiBgNVBAMMG2ludGVybWVk
+ aWF0ZS1jYS5leGFtcGxlLmNvbTEqMCgGCSqGSIb3DQEJARYbaW50ZXJtZWRpYXRl
+-LWNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEwNTIzMjE0OTM3
++LWNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0NFoYDzIwNTExMTA0MDQ1MDQ0
+ WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQBGRYHRVhBTVBM
+ RTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEF
+-AAOCAQ8AMIIBCgKCAQEA0nqBqzn1OEovfpGq7koM50H7ycIgJfcaAYHnejKNoMtz
+-KchwpwC6PMV2aCRCPIv62KxzTwWHTKwXYQ1BTiHcW6Ov2Z6uiLKq2FrpMhLZs+ef
+-SXng3P1mU76BXjtd9i7Td2+RVkiM4+n+6tzxSwmwzWefIm4NRHsCtfgFUipyDF3B
+-nW9YYpG0UgVvVmywa5PM+D/Er3zfFe9+mlvMZLEL+6YDVUwd4hsU+EDX3Yh9Tw+0
+-pXq0P317C7bmpPj6zPLKAzU7+kyf1a9KIeVzRu9q6xoTReF43EGD+EzoMgoNIR3w
+-LVKqnOAdi/3UiE+joEvyrwVf1oAERpBnjz9u6O3ZTQIDAQABo4GIMIGFMAkGA1Ud
++AAOCAQ8AMIIBCgKCAQEA8eToPhHrzzw8qbgjr3O4id8ShGozCo8F3ext7mawuHxH
++u6EN2sL8jOhd3EIHluveZlAGDBWkId07Vk5Cp5v/4HWcZdapeMIXG/M/utiP4fNj
++jW5ZOvIwnZh0XLh1fR59DfOtwpPbRYDFAIllZavv5o7UVAxh+UH2VjIAzETnGlAm
++2FsblvV4fWqAPkkyvCz0/W2SWKRdQrKQLmkG+dbScranZrBq49omUgiIuz5jOe7z
++wD97nf3YTUONdTwTdoM3r+Z01oqmTZzbL8/wXMQbn0Bfr2F5OQb7u8A9iopSV+MN
++2QwD96QC0Q7WdYftDFJykvjo7p6B1Z2y38Px0NRR8wIDAQABo4GIMIGFMAkGA1Ud
+ EwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwIwYDVR0RBBwwGocEwKgBFoISc2Vy
+-dmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBTPKLW+/TuP/Zsqku4MukfvqReROTAf
+-BgNVHSMEGDAWgBT3RnEO0U+0fAZWewS/rbngyzzRaTANBgkqhkiG9w0BAQsFAAOC
+-AQEARxT2sksXQIbf48QkxXe8KyN7VqJ1QZzyM4hkac96sMLVg6cRc+tk1n3XJ8N9
+-ikUN59ptcLKTpyyh1Z3nrxZde85cA4MXqePZGBKf8JoPHczeQbWYUiRO6y3nwhcg
+-IptDniKIKcjvJcH1Y9WC2xt3Z2xVERBmJby/F5fuwu4Ste5CFnUDt3QsTbShAJYV
+-989HfjEkH5IXnDepM/jPaGeY9X+SKQXEi99QKIlh2TqSXq4JNuIiO7TfXBnxO3X9
+-DetfX5mHxt7t1k3iPrtBAg0v/xQBeTwbty0/QPyvv9BZkl4yfH7Beo7NQfnN3ZSM
+-DfmRwKevcHxMxBLZ06TtZKgO6A==
++dmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBQJnyGQKqH0PFCWFXwszuhJJ2uyUzAf
++BgNVHSMEGDAWgBSNEMLz+UziTIOL+0opCqBd+dN9FzANBgkqhkiG9w0BAQsFAAOC
++AQEAV9YH1PMnSIWP6+XhZ4RVl2NGJvoroysHmMwR1R9RD3BKz29kQWdd+ROKU4a9
++aAC2uvw8YjzDRtbtFqmpmdL1hwpCoErdNXA5+6Ck9CryLTqhgVeT/L+Neh2BZ1Rq
++GhMHbJ8z4cwBlkeX83BL+gog/O7QmYV7X6pfP6a6LDkgukan2+IJ8cnTjA5z0+vi
++sgO3IoWEvpdJNzGc9RvxTqSd8tfQWJw9mxPXri2azWC8u0a9Qmjedpu6jLbeHO7K
++sSKHgcqAgB1H2IJ4LZJtvtWFVtl6V23BRkmE8wFl3Takb0v8BHGwYrlkXbccbYVE
++/tXldGvO29r+2Mp8ebX9mQv9EA==
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/server-key-pkcs8.der b/tls/tests/files/server-key-pkcs8.der
+index 3571e80fcba493e736ffebd5489f89867ae4cdd7..7300a54caaae1785d3faa8dc7651ca6497aa5224 100644
+GIT binary patch
+literal 1217
+zcmV;y1U~yPf&{$+0RS)!1_>&LNQU<f0RaI800e>rr!ay9qXGc{0)hbn0N{W%@dn0k
+zj7s>$_ELW0o&Qs?z`tJB0*VHvXjxbrs$Wx#4;TAwGj1r|IcNQ8U+U)~*<F9HC-6GP
+zd?ep+m&QtkgkMsn?K+^WY4`<{UY)FD-D?NMX@a4(nwAeGNDbp%523gAesb5GX!;Xk
+zDuC1$8kpVg35e*{j0wGUu&=+BCzdRoKY>6BDTFSZ8ZC&5DXh0UN#@`oFzNKt=TVp|
+z_qq$Xfk%N0#MFQWPz;PN#9KhbLKhY8?Be~0#if{%1D(Z8TL+Az_k8`qElTK%j-MYa
+z;ME*J!C4D!4Unv^lGH0=m@O>{g_Jr@L45?P3SvQCK>}uaK&D*)6#@eR009Dm0RSB(
+zcpF(dRSX?PtO?yt{NwLjv9oN22KwM>nVc<=OHwqu7m;)qALq~V{W-Be47s<t7i6jj
+zWI3j;GRwA0&IR6R8ES;5sl*{#@7H)NT}5ST7Su{hfqg&7_t#*F3E7W$2f}(s^mrLJ
+z)#fQBa2CCg3uv2_AdK5u15~~Q`)u7h4aM2KC-4Mtn-@NEP%q3jCyy2S?u(H3umi;@
+zo|KTjORd+bP9A2q#mw2tT!ZdG8aH-}LB8wTDaG`%6-G9Y`33PhR-+piEF-u>&k8I#
+zzq3$5*wwDRgF~~{+^4wpF1CqEMsaVxuB=M_$J)Ea;Aj8miysjk0?aH%xOW19fdKRt
+zgCURgS&(ux2kU#K*>^&aq(`D(!K#HFkqWSk8g!M3eu}Tco%G3#c%#TzL+^xBYk}PS
+zw6c(0i-NPMEmcEBh}cz9E>3)T-K`I4uxf6^+sy-G>y78`zH(iH>R3ifve07G{V;Hy
+zF<T<6T`to18pmXQTBaMkmB(s4la~U4fdK1t{Uu2E1+u@1ZH6ZAoKXp(2JK3|Th;+(
+zpN4zu!g5_Apt+90vxU_subOVz<^`nx-ZxrZV#6-`ey7eIjJU9L#=QY4?)I@=&R3^~
+zvWnxHeNYE*s#GAdWBnv5AVx4)MrutKa3BO|OZhtWSCp?0D)s51#5}{<nO5UKPcs66
+zfIg!zPlA)-!V#>DgTI|s>n7*hV2-G$7)(UO9n2(${dWp$u*Y544<k|Rt&0*XjNz6}
+zwra6v<&)}-jH2>AG43mW?35^+y@PN1l^CgXo;!lYEgd_Z4KsnR*~V#n9p4-HJ4L~U
+zpV6jeE)V_BgWj8u0k9@SxbM+BR*OosO#*>{Jw-k;o1h#`eP$=92Q9||mwnx>mJ6RA
+zJ5tn!Ol<cyhhgDuC+6esX`f&u(Z9wCrTiy3L_Cz-v9}~BN{os3?SmD}O(!~4+oj8L
+zC)f8<2^2(=w7c%M;iF1DuTg&hgvb-x$)J-U;l#QyYSlR_DZ0wFA56z00NnWa5kAD-
+z0)c@5pFUqk{at&UFqovuBAvSi`rxjOUO_7<FP?6f!u5f17s>GOPFbG7RmgPzKN$=+
+zP)sdWE5nVOcN^d}30cvSrNHNc!b-jz4A9S|>8ju81*K|cA^z`EGJzH9h4_m<EdP=*
+f6*zcI!d<n?S`~vhP)ca$Emfix$PPu`+Ws)U!e2^R
+
+literal 1218
+zcmV;z1U>sOf&{(-0RS)!1_>&LNQU<f0RaI800e>rs4#*Aqyhl|0)hbn0MG@zI#Kv3
+z^%bG;UR&fw;fjJ|l2WGT5HW;)xyGd$zm6f<tvPEcenuz)D}SE%hyx6LrrU%ZplN+W
+z9o>X29~8hE2l!9&nQ)WfPJW)1aCqfsdR0Wxdk}CRF}}5KEwg)}vTtvNa+z9<=%3V#
+z%F8`D?54CChld_eerBYylis~<yE({J{Id0SbOaib^5*@T>!QaD-aFX;VwYz@!)>&c
+zc!_Ze?N}4_VCPxev1_XmTRyejs(3M?@{(a{eaiZ@(WGNud2$v+u<MjzIU)Pru>ov9
+z-%eew8VhXXZ$Z+!$(}$B=dOQi5WPdq7-J>pCH3SG$OXGE!EFUhVFCjI009Dm0RT&G
+z2=>g%L(Govjg4uXxaS9^h#Z2$>L6_tGB1M+Q%b69GuKc)zi9qndx`Q`-a!9)1O@>M
+zLZ%oRN5BY{=@p<Hm{Ze&iQ$2y-EA2Zzw>OPB8G)*(%9hn2NtfRb2B$3*;p=kE!TuB
+z1<@EordiUUeB_4yKU0}^Fp%W`OOX?Fj$Vk3_Ek6MqV3EILN|!r&$GNg&Lq({>;6n9
+zCWb2|q1Cmqyr`(eAr}Ka3Cx*k4$YIRvfSA*uBXFYi@=yAp4B=>)t0vQ5$k6*mXFbv
+z(YOMqhtpLA_c$wZcgAf5#Jt!()B_R6_tHiPr*uGay9`I#sT7uklVS6;2$2GTfdKEv
+zQb(X*!e5~oo1<y(xR2_d6H<SsCI%2+&HXwt`lq=ZaiZYXdBC&kAA6>buwFLkHXGp#
+z4-b~fd#<XUO=ZYy*Iam_{LW?OE&qUQf`6qlQpWRZ{jNbv2hb)+-tOQ5;~`^M3K7y2
+zb!JxNc1l6WTS-m#sZ-``_Ew3tjZ*@FfdJkZZ#?bWK0>5hUo1~Xls8ygO!|eRT8R)3
+zS(8iu+$6`2WESTPHq^tte0~8$Ukp^YWned%%Mj6euM!e5Ee@#^9F6al`(q!o2j#5I
+z)yHRT+m6%>q*524bsRg-W_<%Pu80!%4E{o{f)cZ(Atl`i_aEbjW8$1aQQexk)cXQ~
+zfdGjq>V=Zm2O1GvM$S56si2xf2PL3m`ABNPgJPnQ$fJFqDcV%%90~$qq15O&qvxSr
+zK<2&NS{Xjp&uihTVE7`ao-hT<ruU-{1FbJt<7Wk@J@*xK=TC8lY*)lC*J!G^DX0bB
+zZ4@}F|7E4SS9h-+;3|~yVd>u7;wCEWvV{VHfL;}~(e~wF+q7z|$HkGIs!(|41YhQo
+ztm~`A1DrQ_m+&3O64<a9?n^n7YJs@u7XC19_OiDr3Mb>V6p*%BV-km5jaNvIB`?90
+z|J)OrlZ~Q5SD{ArxqTkdU9*g-+a0E}zZ+qr6n8}%|28ou__j%0{~A#_q(2jY&BFyG
+zPXd8~0NM_;YF%&oc9Bbcg2`h<iAA#(WRx!P4ZPf06F*W6V6z7}9tH+~$%Z8oFn6{C
+z%Q=?^t7^sF<HAOdeQ_24hG4m>!<aIk2oJuV;?76484>Q49Ud;_LfD=Gyl15U1B>VX
+gih<XTt$B8yMf(@($6X$c4q4{ZpIc?2HYgL~3ce~zQUCw|
+
+diff --git a/tls/tests/files/server-key-pkcs8.pem b/tls/tests/files/server-key-pkcs8.pem
+index 944659cf..bb1dceea 100644
+--- a/tls/tests/files/server-key-pkcs8.pem
++++ b/tls/tests/files/server-key-pkcs8.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDQBbw6Ufgp9RWh
+-8F5b5EbhioJjklKm5hAxhH65xqUav44h2a05ayl+RigCK3+e94gDDH2m24QcoGl9
+-Qx3dhC0fFMAaB/hP8plwk+BOfp6VcHjlZ3pVRNF7EHAfMb61bi2ze6Gyb2+Fcpla
+-jeif1IzKyz057Ka0GYeHHlB+ZqSyk969brs5yFX8svV2dAQakvLm/ZrroscM3jvY
+-/2KXZ0HDbbSVeIlxCu1YE/Vg51nbsWurEls+td2qeDGi8pJhan3K+rTRpGNeeXIW
+-RLDrlGE5IfvesQFsP99OXa4aC2zkb0HSusmeQA3nrn9rEL1DzRhjJecl9eQQyAW7
+-L8FtBUxhAgMBAAECggEAS24I9szKQ8yO742NaZy45wemiByCw+ogbRQyL4MMU0qq
+-azPXUD6/aP5fe4nyWN5A/3oEBgELQqYYGkfACJbpFaAcmFPTgonhgaTdbRkUv/Ns
+-oyKGhWzS2OD5BxaupHMzNyXZWC54LdeELAXRGEOmWdKgfOSG/j9TmXcwkOT/S5ET
+-dI5eiI32VTfnou3MCkI3iN3Ps7w/ziTRN+v+TCcmhislodW1sbyoqMQhFwM+CcyZ
+-aQ7Nk6uy3NkxrqfDXYvAmCWe1TpH1Za29hHrZzaWj9GW0bgCp4fTVQT3OCtyd8Zt
+-BMS82D7UAxHH99JGCKd0QHK7DEfaqRSWhJNh87QIkQKBgQDvx1JHoGDCX6EZm6Np
+-77iP6p4TUn+mJgYQX839OjH6p7kccaLg1nnAs+ofe6aOsF426DYb4QwPD5bJe66q
+-nk1lyGvXXHii/M5l5i3/gGyCf6UyUsbza/2uQUsH0CZI3u7gAeMhY1gKEdIUdWZW
+-5HZKQchbSU33qVPmbPZWibWNUwKBgQDeGG887ds+QqRbXyxPRpQ3WFtM+oWjWokQ
+-D1mTS//cJMeOZBbnDDbUw718fgFEXwxUt2VgN5nLENF6rxISMS0OqRQcje+V+2Mf
+-swflrM3Vx2dt247UDKRSF6B1HDvPZn0DMq6IEvcM/kKughKzpSEl3Qj3H+OHY+Kc
+-QVHdmrnU+wKBgQCJKeqFktcHGhFcRs46YamgmkQHJaBj+UhqwYNiopHIo32fKdpU
+-6BwKAmGh1Og4o+ehXUDmvdxaGT7Wz2vhqmD4IqieMAXKpvejDwOtL1fjZwWnPfcV
+-dOdPcYZsV8Qu12iquCmoBd5tFDiq/2Wlu1d3rx3gKpTxYene3OImKuyyhQKBgF4V
+-tdH25WDbtGqsx8WRnapQeOUEX+aSrOurxQOcN3iX8B3HEtiwGO5LOZNqgbjoFv4w
+-bvaytykKJ+O0FJC2WmMSh12NV0iPJS/BlP/cE5qTjaJBV6FG9bl9HtFds4yp2x2m
+-s78bYaMUd0Ub/zYxJvi2SVz/GlE5pD8TgM3DBSRPAoGBANoOtGpdb/p2kUt9gslj
+-RIlFsxZklC7xDbzcWRM/Ugxgswc4HgYGf8mGJRIwd7YDyzmXB6tqxd3jwkaPfXEV
+-/4ZguarDmDKfCA++nuLOR7UZEe6VHR4u5ULYngG8Z6T/A4vn/4qB146teXaeRfsX
+-6sddHo0OWebUn1tloTYoE+IK
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDggDXxBsZvjEr4
++xfZSfuKd/1OwwL9e1gKKBqZoWVgbql9TjA8X+20zbijdOWf9aV/q5yLZXX+vJ/A6
++xnwk33CXxkqFhF9Spe06oKxp+AWUXp2sZN1rB8VpgqG1mpYPJUgN410Pobf2fnLX
++nGj6E2IqgNQWGpjd7gmI6NaMCb11sK+/lSeWLJ0/gUAKKYQunBotiIoprLc7Sebg
++ITDp9NLnUZgr97oLuIFHgQvE1IAGUAyMLsRbQMRCFxXu7OL9h8WlmJIDncVMWweM
++o/d8/cEtSuiLjp8fLODVHEDBWQttDZCsrpLUK2KYLS0JhZQ6TkF9BKsKYkFeQQJm
++ekCmXQAVAgMBAAECggEAHSV4G1k6VQwdRawJ3U784+9csbNshQb64GmZnC2RS1I0
++uxeRdBcf58/y/TmxPwy5t7kXZKoHZDmmrjLLtkvOBd5oGWqEp6nEIVrv13gsXUVl
++ahbUSkuBfT/I99dgiQnZj3gHwnpH9HgZN9XmKSVwFr2QC2iblSCM21oDVL4E+2zd
++Og3F2bwn8ARwmxc+clAvzDYnjxX67ouQ97ADxSmelJC+S63XqU4eZrbFzNnKXIPu
++QRo3dotBvuvbKcX0shVGNpD5BfE6VqMbFywjuEPPCiw5v7NQQdjVrr2DQ7PW3Ke4
++9S62iUpGcW++rqxK/sfau8XgZ//nix8RHQLMLEa4dwKBgQD0FoMhj/VZkHI0B+t7
++pdl3QpCkR6JfwaqFHZEKsIwadJWJfoqvwp30yY14o8hYQ++EU2uB3Py0spBdi4Kz
++qS1VQ0WI2FVSLk58ed2tD2mwam7E280DY+uN5+6+cl2C6lhGSrLQYtT9MHCdMVsi
++rF0u0vcax2R+WqYbvJXHajyTlwKBgQDrdP0lSPcFsr+JbYYm75xRCaEG7Uq+W9YB
++ZZ+Ge+vCcl0ioLmOwbOF1Sevmm7Z5gWk/943Wl1iwy77fqfOHYy4sHTGvQEp7vax
++Xc5Xp4ayiuOafVAHcKpUILJj/SQqIEYwWEZqTRZwIARoS/k69VeUrw8q9emhxDzD
++2ZlW40BPMwKBgD6jME+Ck+HCEayMg7+dVesm59tgjqioGExExB3MJIf9dwprsMdd
++2A8jUeytixIrjOGWTrZqsWblk+qNjKLyPTHuK3/slCicvYNv+pUYqXSeO4LFLR07
++nQ0zga7Zxml8Hd8b+DtFwYaf0aZlLg/9z4Pem48BsCZEuO/RO1aLSrRNAoGAPUU+
++MpugHE19ZieoBy3HAZd93a2WC58eO1LUhkxs9zaHYeFtJ+bj7mmfYCTRv8YJpfwn
++OUQ8lNyxtyQoSoyJ9+2DFcxNJzpV26XLcifX91IJFESTtLvutuGjSj2vUX8AhMgT
++2smgkyDhxLowatU5Kym6yrUfTMciANz4+BE+xN0CgYEAnz5fRv1de5wwmKTKIp27
++Bvrgro1eQSspL55ul8L1gXEXyfDwTlmewFXIdP8/GQw3UEwtVivDjZt3G+A1CVnR
++kqXA54LCSr4cDNDPpemq3+gFpWpmIf7vUzKBFeqF+Is/LP+SMRU4eEzCXbXLWhWD
++OFBKaOctVaIWyA5F3tr+ML4=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/server-key.der b/tls/tests/files/server-key.der
+index 3571e80fcba493e736ffebd5489f89867ae4cdd7..7300a54caaae1785d3faa8dc7651ca6497aa5224 100644
+GIT binary patch
+literal 1217
+zcmV;y1U~yPf&{$+0RS)!1_>&LNQU<f0RaI800e>rr!ay9qXGc{0)hbn0N{W%@dn0k
+zj7s>$_ELW0o&Qs?z`tJB0*VHvXjxbrs$Wx#4;TAwGj1r|IcNQ8U+U)~*<F9HC-6GP
+zd?ep+m&QtkgkMsn?K+^WY4`<{UY)FD-D?NMX@a4(nwAeGNDbp%523gAesb5GX!;Xk
+zDuC1$8kpVg35e*{j0wGUu&=+BCzdRoKY>6BDTFSZ8ZC&5DXh0UN#@`oFzNKt=TVp|
+z_qq$Xfk%N0#MFQWPz;PN#9KhbLKhY8?Be~0#if{%1D(Z8TL+Az_k8`qElTK%j-MYa
+z;ME*J!C4D!4Unv^lGH0=m@O>{g_Jr@L45?P3SvQCK>}uaK&D*)6#@eR009Dm0RSB(
+zcpF(dRSX?PtO?yt{NwLjv9oN22KwM>nVc<=OHwqu7m;)qALq~V{W-Be47s<t7i6jj
+zWI3j;GRwA0&IR6R8ES;5sl*{#@7H)NT}5ST7Su{hfqg&7_t#*F3E7W$2f}(s^mrLJ
+z)#fQBa2CCg3uv2_AdK5u15~~Q`)u7h4aM2KC-4Mtn-@NEP%q3jCyy2S?u(H3umi;@
+zo|KTjORd+bP9A2q#mw2tT!ZdG8aH-}LB8wTDaG`%6-G9Y`33PhR-+piEF-u>&k8I#
+zzq3$5*wwDRgF~~{+^4wpF1CqEMsaVxuB=M_$J)Ea;Aj8miysjk0?aH%xOW19fdKRt
+zgCURgS&(ux2kU#K*>^&aq(`D(!K#HFkqWSk8g!M3eu}Tco%G3#c%#TzL+^xBYk}PS
+zw6c(0i-NPMEmcEBh}cz9E>3)T-K`I4uxf6^+sy-G>y78`zH(iH>R3ifve07G{V;Hy
+zF<T<6T`to18pmXQTBaMkmB(s4la~U4fdK1t{Uu2E1+u@1ZH6ZAoKXp(2JK3|Th;+(
+zpN4zu!g5_Apt+90vxU_subOVz<^`nx-ZxrZV#6-`ey7eIjJU9L#=QY4?)I@=&R3^~
+zvWnxHeNYE*s#GAdWBnv5AVx4)MrutKa3BO|OZhtWSCp?0D)s51#5}{<nO5UKPcs66
+zfIg!zPlA)-!V#>DgTI|s>n7*hV2-G$7)(UO9n2(${dWp$u*Y544<k|Rt&0*XjNz6}
+zwra6v<&)}-jH2>AG43mW?35^+y@PN1l^CgXo;!lYEgd_Z4KsnR*~V#n9p4-HJ4L~U
+zpV6jeE)V_BgWj8u0k9@SxbM+BR*OosO#*>{Jw-k;o1h#`eP$=92Q9||mwnx>mJ6RA
+zJ5tn!Ol<cyhhgDuC+6esX`f&u(Z9wCrTiy3L_Cz-v9}~BN{os3?SmD}O(!~4+oj8L
+zC)f8<2^2(=w7c%M;iF1DuTg&hgvb-x$)J-U;l#QyYSlR_DZ0wFA56z00NnWa5kAD-
+z0)c@5pFUqk{at&UFqovuBAvSi`rxjOUO_7<FP?6f!u5f17s>GOPFbG7RmgPzKN$=+
+zP)sdWE5nVOcN^d}30cvSrNHNc!b-jz4A9S|>8ju81*K|cA^z`EGJzH9h4_m<EdP=*
+f6*zcI!d<n?S`~vhP)ca$Emfix$PPu`+Ws)U!e2^R
+
+literal 1218
+zcmV;z1U>sOf&{(-0RS)!1_>&LNQU<f0RaI800e>rs4#*Aqyhl|0)hbn0MG@zI#Kv3
+z^%bG;UR&fw;fjJ|l2WGT5HW;)xyGd$zm6f<tvPEcenuz)D}SE%hyx6LrrU%ZplN+W
+z9o>X29~8hE2l!9&nQ)WfPJW)1aCqfsdR0Wxdk}CRF}}5KEwg)}vTtvNa+z9<=%3V#
+z%F8`D?54CChld_eerBYylis~<yE({J{Id0SbOaib^5*@T>!QaD-aFX;VwYz@!)>&c
+zc!_Ze?N}4_VCPxev1_XmTRyejs(3M?@{(a{eaiZ@(WGNud2$v+u<MjzIU)Pru>ov9
+z-%eew8VhXXZ$Z+!$(}$B=dOQi5WPdq7-J>pCH3SG$OXGE!EFUhVFCjI009Dm0RT&G
+z2=>g%L(Govjg4uXxaS9^h#Z2$>L6_tGB1M+Q%b69GuKc)zi9qndx`Q`-a!9)1O@>M
+zLZ%oRN5BY{=@p<Hm{Ze&iQ$2y-EA2Zzw>OPB8G)*(%9hn2NtfRb2B$3*;p=kE!TuB
+z1<@EordiUUeB_4yKU0}^Fp%W`OOX?Fj$Vk3_Ek6MqV3EILN|!r&$GNg&Lq({>;6n9
+zCWb2|q1Cmqyr`(eAr}Ka3Cx*k4$YIRvfSA*uBXFYi@=yAp4B=>)t0vQ5$k6*mXFbv
+z(YOMqhtpLA_c$wZcgAf5#Jt!()B_R6_tHiPr*uGay9`I#sT7uklVS6;2$2GTfdKEv
+zQb(X*!e5~oo1<y(xR2_d6H<SsCI%2+&HXwt`lq=ZaiZYXdBC&kAA6>buwFLkHXGp#
+z4-b~fd#<XUO=ZYy*Iam_{LW?OE&qUQf`6qlQpWRZ{jNbv2hb)+-tOQ5;~`^M3K7y2
+zb!JxNc1l6WTS-m#sZ-``_Ew3tjZ*@FfdJkZZ#?bWK0>5hUo1~Xls8ygO!|eRT8R)3
+zS(8iu+$6`2WESTPHq^tte0~8$Ukp^YWned%%Mj6euM!e5Ee@#^9F6al`(q!o2j#5I
+z)yHRT+m6%>q*524bsRg-W_<%Pu80!%4E{o{f)cZ(Atl`i_aEbjW8$1aQQexk)cXQ~
+zfdGjq>V=Zm2O1GvM$S56si2xf2PL3m`ABNPgJPnQ$fJFqDcV%%90~$qq15O&qvxSr
+zK<2&NS{Xjp&uihTVE7`ao-hT<ruU-{1FbJt<7Wk@J@*xK=TC8lY*)lC*J!G^DX0bB
+zZ4@}F|7E4SS9h-+;3|~yVd>u7;wCEWvV{VHfL;}~(e~wF+q7z|$HkGIs!(|41YhQo
+ztm~`A1DrQ_m+&3O64<a9?n^n7YJs@u7XC19_OiDr3Mb>V6p*%BV-km5jaNvIB`?90
+z|J)OrlZ~Q5SD{ArxqTkdU9*g-+a0E}zZ+qr6n8}%|28ou__j%0{~A#_q(2jY&BFyG
+zPXd8~0NM_;YF%&oc9Bbcg2`h<iAA#(WRx!P4ZPf06F*W6V6z7}9tH+~$%Z8oFn6{C
+z%Q=?^t7^sF<HAOdeQ_24hG4m>!<aIk2oJuV;?76484>Q49Ud;_LfD=Gyl15U1B>VX
+gih<XTt$B8yMf(@($6X$c4q4{ZpIc?2HYgL~3ce~zQUCw|
+
+diff --git a/tls/tests/files/server-key.pem b/tls/tests/files/server-key.pem
+index 944659cf..bb1dceea 100644
+--- a/tls/tests/files/server-key.pem
++++ b/tls/tests/files/server-key.pem
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDQBbw6Ufgp9RWh
+-8F5b5EbhioJjklKm5hAxhH65xqUav44h2a05ayl+RigCK3+e94gDDH2m24QcoGl9
+-Qx3dhC0fFMAaB/hP8plwk+BOfp6VcHjlZ3pVRNF7EHAfMb61bi2ze6Gyb2+Fcpla
+-jeif1IzKyz057Ka0GYeHHlB+ZqSyk969brs5yFX8svV2dAQakvLm/ZrroscM3jvY
+-/2KXZ0HDbbSVeIlxCu1YE/Vg51nbsWurEls+td2qeDGi8pJhan3K+rTRpGNeeXIW
+-RLDrlGE5IfvesQFsP99OXa4aC2zkb0HSusmeQA3nrn9rEL1DzRhjJecl9eQQyAW7
+-L8FtBUxhAgMBAAECggEAS24I9szKQ8yO742NaZy45wemiByCw+ogbRQyL4MMU0qq
+-azPXUD6/aP5fe4nyWN5A/3oEBgELQqYYGkfACJbpFaAcmFPTgonhgaTdbRkUv/Ns
+-oyKGhWzS2OD5BxaupHMzNyXZWC54LdeELAXRGEOmWdKgfOSG/j9TmXcwkOT/S5ET
+-dI5eiI32VTfnou3MCkI3iN3Ps7w/ziTRN+v+TCcmhislodW1sbyoqMQhFwM+CcyZ
+-aQ7Nk6uy3NkxrqfDXYvAmCWe1TpH1Za29hHrZzaWj9GW0bgCp4fTVQT3OCtyd8Zt
+-BMS82D7UAxHH99JGCKd0QHK7DEfaqRSWhJNh87QIkQKBgQDvx1JHoGDCX6EZm6Np
+-77iP6p4TUn+mJgYQX839OjH6p7kccaLg1nnAs+ofe6aOsF426DYb4QwPD5bJe66q
+-nk1lyGvXXHii/M5l5i3/gGyCf6UyUsbza/2uQUsH0CZI3u7gAeMhY1gKEdIUdWZW
+-5HZKQchbSU33qVPmbPZWibWNUwKBgQDeGG887ds+QqRbXyxPRpQ3WFtM+oWjWokQ
+-D1mTS//cJMeOZBbnDDbUw718fgFEXwxUt2VgN5nLENF6rxISMS0OqRQcje+V+2Mf
+-swflrM3Vx2dt247UDKRSF6B1HDvPZn0DMq6IEvcM/kKughKzpSEl3Qj3H+OHY+Kc
+-QVHdmrnU+wKBgQCJKeqFktcHGhFcRs46YamgmkQHJaBj+UhqwYNiopHIo32fKdpU
+-6BwKAmGh1Og4o+ehXUDmvdxaGT7Wz2vhqmD4IqieMAXKpvejDwOtL1fjZwWnPfcV
+-dOdPcYZsV8Qu12iquCmoBd5tFDiq/2Wlu1d3rx3gKpTxYene3OImKuyyhQKBgF4V
+-tdH25WDbtGqsx8WRnapQeOUEX+aSrOurxQOcN3iX8B3HEtiwGO5LOZNqgbjoFv4w
+-bvaytykKJ+O0FJC2WmMSh12NV0iPJS/BlP/cE5qTjaJBV6FG9bl9HtFds4yp2x2m
+-s78bYaMUd0Ub/zYxJvi2SVz/GlE5pD8TgM3DBSRPAoGBANoOtGpdb/p2kUt9gslj
+-RIlFsxZklC7xDbzcWRM/Ugxgswc4HgYGf8mGJRIwd7YDyzmXB6tqxd3jwkaPfXEV
+-/4ZguarDmDKfCA++nuLOR7UZEe6VHR4u5ULYngG8Z6T/A4vn/4qB146teXaeRfsX
+-6sddHo0OWebUn1tloTYoE+IK
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDggDXxBsZvjEr4
++xfZSfuKd/1OwwL9e1gKKBqZoWVgbql9TjA8X+20zbijdOWf9aV/q5yLZXX+vJ/A6
++xnwk33CXxkqFhF9Spe06oKxp+AWUXp2sZN1rB8VpgqG1mpYPJUgN410Pobf2fnLX
++nGj6E2IqgNQWGpjd7gmI6NaMCb11sK+/lSeWLJ0/gUAKKYQunBotiIoprLc7Sebg
++ITDp9NLnUZgr97oLuIFHgQvE1IAGUAyMLsRbQMRCFxXu7OL9h8WlmJIDncVMWweM
++o/d8/cEtSuiLjp8fLODVHEDBWQttDZCsrpLUK2KYLS0JhZQ6TkF9BKsKYkFeQQJm
++ekCmXQAVAgMBAAECggEAHSV4G1k6VQwdRawJ3U784+9csbNshQb64GmZnC2RS1I0
++uxeRdBcf58/y/TmxPwy5t7kXZKoHZDmmrjLLtkvOBd5oGWqEp6nEIVrv13gsXUVl
++ahbUSkuBfT/I99dgiQnZj3gHwnpH9HgZN9XmKSVwFr2QC2iblSCM21oDVL4E+2zd
++Og3F2bwn8ARwmxc+clAvzDYnjxX67ouQ97ADxSmelJC+S63XqU4eZrbFzNnKXIPu
++QRo3dotBvuvbKcX0shVGNpD5BfE6VqMbFywjuEPPCiw5v7NQQdjVrr2DQ7PW3Ke4
++9S62iUpGcW++rqxK/sfau8XgZ//nix8RHQLMLEa4dwKBgQD0FoMhj/VZkHI0B+t7
++pdl3QpCkR6JfwaqFHZEKsIwadJWJfoqvwp30yY14o8hYQ++EU2uB3Py0spBdi4Kz
++qS1VQ0WI2FVSLk58ed2tD2mwam7E280DY+uN5+6+cl2C6lhGSrLQYtT9MHCdMVsi
++rF0u0vcax2R+WqYbvJXHajyTlwKBgQDrdP0lSPcFsr+JbYYm75xRCaEG7Uq+W9YB
++ZZ+Ge+vCcl0ioLmOwbOF1Sevmm7Z5gWk/943Wl1iwy77fqfOHYy4sHTGvQEp7vax
++Xc5Xp4ayiuOafVAHcKpUILJj/SQqIEYwWEZqTRZwIARoS/k69VeUrw8q9emhxDzD
++2ZlW40BPMwKBgD6jME+Ck+HCEayMg7+dVesm59tgjqioGExExB3MJIf9dwprsMdd
++2A8jUeytixIrjOGWTrZqsWblk+qNjKLyPTHuK3/slCicvYNv+pUYqXSeO4LFLR07
++nQ0zga7Zxml8Hd8b+DtFwYaf0aZlLg/9z4Pem48BsCZEuO/RO1aLSrRNAoGAPUU+
++MpugHE19ZieoBy3HAZd93a2WC58eO1LUhkxs9zaHYeFtJ+bj7mmfYCTRv8YJpfwn
++OUQ8lNyxtyQoSoyJ9+2DFcxNJzpV26XLcifX91IJFESTtLvutuGjSj2vUX8AhMgT
++2smgkyDhxLowatU5Kym6yrUfTMciANz4+BE+xN0CgYEAnz5fRv1de5wwmKTKIp27
++Bvrgro1eQSspL55ul8L1gXEXyfDwTlmewFXIdP8/GQw3UEwtVivDjZt3G+A1CVnR
++kqXA54LCSr4cDNDPpemq3+gFpWpmIf7vUzKBFeqF+Is/LP+SMRU4eEzCXbXLWhWD
++OFBKaOctVaIWyA5F3tr+ML4=
+ -----END PRIVATE KEY-----
+diff --git a/tls/tests/files/server-self.pem b/tls/tests/files/server-self.pem
+index 7f5700e8..3d3b3b04 100644
+--- a/tls/tests/files/server-self.pem
++++ b/tls/tests/files/server-self.pem
+@@ -1,20 +1,21 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDRzCCAi+gAwIBAgIUaH6pHw9hwrmQ1I7VLy28fE6G7kwwDQYJKoZIhvcNAQEL
++MIIDjDCCAnSgAwIBAgIUTKnMVADsJ16iPQQ+v/PNuhCE/4owDQYJKoZIhvcNAQEL
+ BQAwSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1Q
+-TEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTAgFw0yNjA1MjkyMTQ5Mzda
+-GA8yMDUxMDUyMzIxNDkzN1owSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmS
++TEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTAgFw0yNjExMTAwNDUwNDRa
++GA8yMDUxMTEwNDA0NTA0NFowSzETMBEGCgmSJomT8ixkARkWA0NPTTEXMBUGCgmS
+ JomT8ixkARkWB0VYQU1QTEUxGzAZBgNVBAMMEnNlcnZlci5leGFtcGxlLmNvbTCC
+-ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANAFvDpR+Cn1FaHwXlvkRuGK
+-gmOSUqbmEDGEfrnGpRq/jiHZrTlrKX5GKAIrf573iAMMfabbhBygaX1DHd2ELR8U
+-wBoH+E/ymXCT4E5+npVweOVnelVE0XsQcB8xvrVuLbN7obJvb4VymVqN6J/UjMrL
+-PTnsprQZh4ceUH5mpLKT3r1uuznIVfyy9XZ0BBqS8ub9muuixwzeO9j/YpdnQcNt
+-tJV4iXEK7VgT9WDnWduxa6sSWz613ap4MaLykmFqfcr6tNGkY155chZEsOuUYTkh
+-+96xAWw/305drhoLbORvQdK6yZ5ADeeuf2sQvUPNGGMl5yX15BDIBbsvwW0FTGEC
+-AwEAAaMhMB8wHQYDVR0OBBYEFGZAbCAj2xhWObgNfp8Y62+mXx8WMA0GCSqGSIb3
+-DQEBCwUAA4IBAQAPuwday2FnYkbWOHqxZqs3DJ1sJeOiwHvHaDvOkBDiNN/4ESFx
+-d5mag5w2P8I+Ntc0s1+2JiHwecA1cvqhsQsKqqs3G1vFqs8uLT4gz4Ycdh1RqUCI
+-Whsohfmfs4fJBrSw8UppKz0Iqkt7HigJHZFFYDKmRgGVyN1LVlCO5ziGg1mA8XDH
+-Hy3Tz/VDsfO9uVetr4I1CIodezhd8c77WkGSVaoSf9k5YDqPfqUwuBmuSqp9T3is
+-DxdUjYEfQPHYCam2DQHKd4bQ5WiL4net9oc4dnpz3hUmkJF5Q3Z4dz+Lm8WU08bg
+-eKpdhHu657xSFs00t8lX/dRB7zy9WfxcgMZ8
++ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOCANfEGxm+MSvjF9lJ+4p3/
++U7DAv17WAooGpmhZWBuqX1OMDxf7bTNuKN05Z/1pX+rnItldf68n8DrGfCTfcJfG
++SoWEX1Kl7TqgrGn4BZRenaxk3WsHxWmCobWalg8lSA3jXQ+ht/Z+ctecaPoTYiqA
++1BYamN3uCYjo1owJvXWwr7+VJ5YsnT+BQAophC6cGi2IiimstztJ5uAhMOn00udR
++mCv3ugu4gUeBC8TUgAZQDIwuxFtAxEIXFe7s4v2HxaWYkgOdxUxbB4yj93z9wS1K
++6IuOnx8s4NUcQMFZC20NkKyuktQrYpgtLQmFlDpOQX0EqwpiQV5BAmZ6QKZdABUC
++AwEAAaNmMGQwCQYDVR0TBAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAjBgNVHREE
++HDAahwTAqAEKghJzZXJ2ZXIuZXhhbXBsZS5jb20wHQYDVR0OBBYEFHJcnK4FbePN
++U+zRmzwrPNhDeaxFMA0GCSqGSIb3DQEBCwUAA4IBAQCn46JHgthYOytiCTGill81
++mHP0qeLww2KzVCvNXC3kkkEZCWNWZ/uBdJukq6IRbSblpxsNS27YManZkQGS1EZF
++5dhFyN5bX0prPTJcPSkna5j+FbHVr/H3dl+BP1loltX/HnjtY0EdF0ppFeBW2HCu
++amm+kM5fpbeVGggxTR260cWfY/n+oWIPjfIjCcV/pc1vMnBeYRhzsEaa6XdvEoZt
++2i15Yts9KZR1zS80m3KoQ49uTXkOzGFIDxJn7WsWXR7e2m5Nz88UCpK1u+VnBIw6
++2+s9OqO90iN0WZnm8wPraxW54vbVmZSEVQDke61Zek24+uOGZMsBbC7LSUAA9qhk
+ -----END CERTIFICATE-----
+diff --git a/tls/tests/files/server-with-invalid-purpose.pem b/tls/tests/files/server-with-invalid-purpose.pem
+index 2d020751..06114734 100644
+--- a/tls/tests/files/server-with-invalid-purpose.pem
++++ b/tls/tests/files/server-with-invalid-purpose.pem
+@@ -1,24 +1,23 @@
+ -----BEGIN CERTIFICATE-----
+-MIID2DCCAsCgAwIBAgIBYzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
++MIID2DCCAsCgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTAwODEwNTgxN1oYDzIwNTEx
+-MDAyMTA1ODE3WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0M1oYDzIwNTEx
++MTA0MDQ1MDQzWjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkq
+-hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0AW8OlH4KfUVofBeW+RG4YqCY5JSpuYQ
+-MYR+ucalGr+OIdmtOWspfkYoAit/nveIAwx9ptuEHKBpfUMd3YQtHxTAGgf4T/KZ
+-cJPgTn6elXB45Wd6VUTRexBwHzG+tW4ts3uhsm9vhXKZWo3on9SMyss9OeymtBmH
+-hx5QfmakspPevW67OchV/LL1dnQEGpLy5v2a66LHDN472P9il2dBw220lXiJcQrt
+-WBP1YOdZ27FrqxJbPrXdqngxovKSYWp9yvq00aRjXnlyFkSw65RhOSH73rEBbD/f
+-Tl2uGgts5G9B0rrJnkAN565/axC9Q80YYyXnJfXkEMgFuy/BbQVMYQIDAQABo4GI
++hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4IA18QbGb4xK+MX2Un7inf9TsMC/XtYC
++igamaFlYG6pfU4wPF/ttM24o3Tln/Wlf6uci2V1/ryfwOsZ8JN9wl8ZKhYRfUqXt
++OqCsafgFlF6drGTdawfFaYKhtZqWDyVIDeNdD6G39n5y15xo+hNiKoDUFhqY3e4J
++iOjWjAm9dbCvv5UnliydP4FACimELpwaLYiKKay3O0nm4CEw6fTS51GYK/e6C7iB
++R4ELxNSABlAMjC7EW0DEQhcV7uzi/YfFpZiSA53FTFsHjKP3fP3BLUroi46fHyzg
++1RxAwVkLbQ2QrK6S1CtimC0tCYWUOk5BfQSrCmJBXkECZnpApl0AFQIDAQABo4GI
+ MIGFMAkGA1UdEwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwIwIwYDVR0RBBwwGocE
+-wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRmQGwgI9sYVjm4DX6f
+-GOtvpl8fFjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEAMdcwE+Wbk+XEsIc86ijV/vL++Uli8g3anYSlkn+d0q+KmaOl
+-RBUv/OnnNsTvLCqc+bRTHJuiUek+0t1YBOA7p9IB9cXfg/PKw+6JkZ32uy9DOKlZ
+-2L/jaG1JSlp/mc5uiPl4eNSBteYtoC2XiAQSys+NRrg90O5rRDfS8PP6sFaIs7Oe
+-5TI+fmT4LS8o9apJ0n5y/75rbO5i0SpGtSkBdS4i8/xvw2db6NPOBSlH1W+GVYYj
+-iPeNOBWOL+ym/TTKRQQ8tGT1fFljdcq3nYAcyJKZf24F2xlhBF/VGFuoaQ76nHAU
+-3HoCoPXxt+iECWslihUOiim28tqYVwH/n34K5w==
++wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRyXJyuBW3jzVPs0Zs8
++KzzYQ3msRTAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAM7AhEGQivk3qgGaIrYYbLokZTt4nnxsNIZL7qysub9fgAx/1
++i8jHCKwx4QV3IEZX2mW+w8b9VHujzymcTmy1cefvHi8MVrBm84/awbqAyokyueQE
++R04v62ENqorMkLnRnFMbYswe+md56Yo+5aOGlrylLDYNvNh6T3gjcd651kAxfAdz
++whoFd/BUyacN5X+nsiKeOn+cGc654h5uHi1ZZ7ftGt6v9/0yE8cV4phT+rbzcFNs
++pEVyYKQ+o0kaqF8SP/u9DtUGl5IWQ8xtJII4IE94OzTHXLUuJ3DOpUcQnC8Vs8lp
++IO/7jozB5bRAKRSO/tIANdoidkWGtfJHDeS2PQ==
+ -----END CERTIFICATE-----
+-
+diff --git a/tls/tests/files/server.der b/tls/tests/files/server.der
+index 3db2350cb3d38f4951226a314f5b52355ba7a415..7633442a4c9ee94b1e515b8003238bf285a5381c 100644
+GIT binary patch
+delta 632
+zcmV-;0*C$F2iymct{X8iF)%PRH83<YS{M&9Ff}nTF)%bRG&L|ZGm*(}f8c;M@dn0k
+zj7s>$_ELW0o&Qs?z`tJB0*VHvXjxbrs$Wx#4;TAwGj1r|IcNQ8U+U)~*<F9HC-6GP
+zd?ep+m&QtkgkMsn?K+^WY4`<{UY)FD-D?NMX@a4(nwAeGNDbp%523gAesb5GX!;Xk
+zDuC1$8kpVg35e*{j0wGUf3UB=l_!=goj-v<3MqsxoEj~NiYctOJ4xo?Au#Fm(&tf_
+zEBCq!xPeE33&hlb22c!)F2q|v#6lMp?(E|IhsC9sk^`N^Oj`$xqxXFM!7WPYi;kZk
+zEa24~K*3oHZ4HpDu9DO%Vwf#035Aq8PC<PHs|sR4UO@t8dO)UK0ss}0I09RLa$KCQ
+z1#RQaQ|!^3JS#ldLwT%4Fdqg3RUIP)7%&!q6l)A;TlA7yt7`7q_aIm*Omza1@-Phs
+z2`Yw2hW8Bt0Sg5H1A+ko0D2ALq#R(jC2_MG^6KAwS|cNjwo)0T`x4u_h)*cWVoS%f
+zm8T1u%Ow6lVt?X;I7-ocS0s^tjzRtrh%S5L@Ah}5kBR`<V(}vUmEY{SpUD6~l<luc
+zmS1-P2ME|TtloqA(08wZw=s?etfVz3k2Wq2tx6b3IR0yg3aK|XBMsY6Ub6ux|CW7X
+zq=Jqgq%AQ55)XfN^$zRPk=zfI&%vjyVVt^~#Umj!((l>NB4$AKc*ep@Sr3JEA;f9^
+zzxKxLDd%>=CO_&l0lvvb!R>6-qxJx)=nk8Nx&?8Gp7btm)b{Ohz`UHU9*s}qoA&*1
+SqT^Cgss+>a;s2I*`sH!W1SjYK
+
+delta 632
+zcmV-;0*C$F2iymct{X5lGC49aG&wUjS{M&9Ff}nSH8L|YF*G?dH<8J2f6xWII#Kv3
+z^%bG;UR&fw;fjJ|l2WGT5HW;)xyGd$zm6f<tvPEcenuz)D}SE%hyx6LrrU%ZplN+W
+z9o>X29~8hE2l!9&nQ)WfPJW)1aCqfsdR0Wxdk}CRF}}5KEwg)}vTtvNa+z9<=%3V#
+z%F8`D?54CChld_eerBYyf0N$5Zo4_iRs6E`c60<9lJe&Ln(Ly+4Bk7~|6-SCLBnmd
+zm3WD93hh`E^<d{&+p%k_5?emC-KuyoqVkeqYJJN3w9%wvUU_mBM6m0WVL2iD-mw8}
+zKi^JWt{Mw$<ZnUJy2+kE4d<?ZYY@Fd%@|`P=Oy*z5Xc3)FTrgE0!(3(I09RLW<YEp
+zBik5OIk*jepBU?Jre7ZxFdqg3RUIP)7%&!q6xA8;$#))&xHuVOasURO#tXsKe=rRO
+z2`Yw2hW8Bt0Sg5H1A+ko07|@+iKeX7Hz+&*bmx6dOx-_Yp2H`?<Pq)yp)q}Bk(N+h
+z4DL`6_tvk`oX@;MnV3qP7K-+NdvcxoxP~|$E~Ss2z;YMXP^K00z=^aq%jgeNNx5~w
+z4;;#_lu8ob2{^yVbw!*Ywth<|n;#i>huai4Wrsss<O+E!J8mY(LWePhvejQ(LEUO=
+zg1)wu`P6H=I4td5q-WV#KMFr9)O<zm)Hb_~OLmrnhA#Vf9@^A)&BCTj*-bUrb~}5M
+zt+r4KnfNs4V@5ZogxAmDy=1;mO1Ctgt>s(HjGHTAw>XM|gISFRXz-IBt=tI4iY}r_
+S<nsSj2}1Q-tNUP8zz2#)uqK!Q
+
+diff --git a/tls/tests/files/server.pem b/tls/tests/files/server.pem
+index c43ca1db..6b9251c9 100644
+--- a/tls/tests/files/server.pem
++++ b/tls/tests/files/server.pem
+@@ -2,22 +2,22 @@
+ MIID2DCCAsCgAwIBAgIBAjANBgkqhkiG9w0BAQsFADCBhjETMBEGCgmSJomT8ixk
+ ARkWA0NPTTEXMBUGCgmSJomT8ixkARkWB0VYQU1QTEUxHjAcBgNVBAsMFUNlcnRp
+ ZmljYXRlIEF1dGhvcml0eTEXMBUGA1UEAwwOY2EuZXhhbXBsZS5jb20xHTAbBgkq
+-hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MDUyOTIxNDkzN1oYDzIwNTEw
+-NTIzMjE0OTM3WjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
++hkiG9w0BCQEWDmNhQGV4YW1wbGUuY29tMCAXDTI2MTExMDA0NTA0M1oYDzIwNTEx
++MTA0MDQ1MDQzWjBLMRMwEQYKCZImiZPyLGQBGRYDQ09NMRcwFQYKCZImiZPyLGQB
+ GRYHRVhBTVBMRTEbMBkGA1UEAwwSc2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkq
+-hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0AW8OlH4KfUVofBeW+RG4YqCY5JSpuYQ
+-MYR+ucalGr+OIdmtOWspfkYoAit/nveIAwx9ptuEHKBpfUMd3YQtHxTAGgf4T/KZ
+-cJPgTn6elXB45Wd6VUTRexBwHzG+tW4ts3uhsm9vhXKZWo3on9SMyss9OeymtBmH
+-hx5QfmakspPevW67OchV/LL1dnQEGpLy5v2a66LHDN472P9il2dBw220lXiJcQrt
+-WBP1YOdZ27FrqxJbPrXdqngxovKSYWp9yvq00aRjXnlyFkSw65RhOSH73rEBbD/f
+-Tl2uGgts5G9B0rrJnkAN565/axC9Q80YYyXnJfXkEMgFuy/BbQVMYQIDAQABo4GI
++hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4IA18QbGb4xK+MX2Un7inf9TsMC/XtYC
++igamaFlYG6pfU4wPF/ttM24o3Tln/Wlf6uci2V1/ryfwOsZ8JN9wl8ZKhYRfUqXt
++OqCsafgFlF6drGTdawfFaYKhtZqWDyVIDeNdD6G39n5y15xo+hNiKoDUFhqY3e4J
++iOjWjAm9dbCvv5UnliydP4FACimELpwaLYiKKay3O0nm4CEw6fTS51GYK/e6C7iB
++R4ELxNSABlAMjC7EW0DEQhcV7uzi/YfFpZiSA53FTFsHjKP3fP3BLUroi46fHyzg
++1RxAwVkLbQ2QrK6S1CtimC0tCYWUOk5BfQSrCmJBXkECZnpApl0AFQIDAQABo4GI
+ MIGFMAkGA1UdEwQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwIwYDVR0RBBwwGocE
+-wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRmQGwgI9sYVjm4DX6f
+-GOtvpl8fFjAfBgNVHSMEGDAWgBTVGe/Jdx6NuDgZY3IABp/GC8HVfzANBgkqhkiG
+-9w0BAQsFAAOCAQEASryUiaas1DcoO/90531NTN0/Y57DJ8LkEe4CoTF9ZZGWUF0M
+-7lAQ99av0ZzPvEKZmEqcFor2e3Kd+7iGOB4upY+ewHIX1lCmFfPAibQ1y+gPU0m5
+-dcEPHMqulEoS3gk4v8h1RZwgtn5LJ5sfGXeH2xQ3ZYdDW+QKeSs7bibIQocxhbLV
+-X1tB3Wprgr62lfnUa7o4LO1dpGfZWT8KPyvUfEXu1Da7jUt2loOGLvt4HtrUds3C
+-ptlNNdh2O3uTrbZQCpn4NOdjRjemhNfP4L1kvk9KtzSereVbzIybK2G3OIqCg1mN
+-Bmjwkx6t3AjGii6iSeTy/1UJQvVbq/tgVcAHig==
++wKgBCoISc2VydmVyLmV4YW1wbGUuY29tMB0GA1UdDgQWBBRyXJyuBW3jzVPs0Zs8
++KzzYQ3msRTAfBgNVHSMEGDAWgBRrDGdb9JJZq2ru2fcgWCpMdQKS8jANBgkqhkiG
++9w0BAQsFAAOCAQEAeg3ipBxgtiVxsxvy6t98WiMjjLZSGaX7Etu6iE8oymJLx7OV
++pwuayyT+QGJ/4oM4StF8VySRjkH+EYgue+Lv9nemj4oA2WLxIvyV3+y5n8kAQJTt
++r0mWX3cBBwjYNazeg/rQd6+AtzGOBqykNSePNi4OrUoYSDj+a4cKqTc2Iw3bT16z
++ASj/ln1ipIKOH6QtMQISD3929Q7r05HcD5TPwaetYZy6m8UjITTS79nPImZA9XjG
++wlkPhXUhxGn+v/bG7CnndsImP+o0Ab7JRsHtbNWj9gCp6A6bhLoFcYme9C5u1Pbt
++ccC8nK4ejU/jm/b9cKLjUlGqBdP14f+Wd/rlcQ==
+ -----END CERTIFICATE-----
+-- 
+GitLab
+

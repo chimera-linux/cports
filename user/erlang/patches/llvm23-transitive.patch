@@ -1,0 +1,12 @@
+diff --git a/erts/emulator/beam/jit/beam_jit_common.hpp b/erts/emulator/beam/jit/beam_jit_common.hpp
+index 9a71001..107aba7 100644
+--- a/erts/emulator/beam/jit/beam_jit_common.hpp
++++ b/erts/emulator/beam/jit/beam_jit_common.hpp
+@@ -29,6 +29,7 @@
+ #include <vector>
+ #include <unordered_map>
+ #include <map>
++#include <cstdlib>
+ 
+ extern "C"
+ {

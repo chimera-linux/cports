@@ -1,6 +1,6 @@
 pkgname = "kitinerary"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # extractortest: difference in AT/österreich key
 # knowledgedbtest: flaky SIBBUS crash in ki18n IsoCodesCache::subdivisionCount from accessing cache (weird pointer stuff)
@@ -21,7 +21,7 @@ makedepends = [
     "kpkpass-devel",
     "libphonenumber-devel",
     "libxml2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "poppler-devel",
     "qt6-qtdeclarative-devel",
     "shared-mime-info",

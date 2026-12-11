@@ -1,6 +1,6 @@
 pkgname = "snapper"
 pkgver = "0.13.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-systemd",
@@ -31,7 +31,7 @@ makedepends = [
     "libxml2-devel",
     "linux-pam-devel",
     "ncurses-libtinfo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "util-linux-mount-devel",
 ]
 pkgdesc = "Filesystem snapshot manager"

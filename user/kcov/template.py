@@ -1,9 +1,9 @@
 pkgname = "kcov"
 pkgver = "43"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 hostmakedepends = ["cmake", "ninja", "pkgconf", "python"]
-makedepends = ["curl-devel", "elfutils-devel", "openssl3-devel"]
+makedepends = ["curl-devel", "elfutils-devel", "openssl4-devel"]
 pkgdesc = "Code coverage tool"
 license = "GPL-2.0-only"
 url = "https://simonkagstrom.github.io/kcov"

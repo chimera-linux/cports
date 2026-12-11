@@ -1,5 +1,5 @@
 pkgname = "python-cryptography-vectors"
-pkgver = "50.0.2"
+pkgver = "51.0.1"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -14,7 +14,7 @@ url = "https://github.com/pyca/cryptography"
 source = (
     f"$(PYPI_SITE)/c/cryptography_vectors/cryptography_vectors-{pkgver}.tar.gz"
 )
-sha256 = "d99111fe5dd5a8d40650e300aad34b6e6910ca198c674b8008450ca69f8f05c4"
+sha256 = "e9ef6468fc2a3c4c930f670e82a1d352383784e20f61d3315d831d901cfacc25"
 # vectors for python-cryptography tests
 options = ["!check"]
 

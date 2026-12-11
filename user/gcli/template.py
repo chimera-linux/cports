@@ -1,6 +1,6 @@
 pkgname = "gcli"
 pkgver = "2.13.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = ["--prefix=/usr"]
 hostmakedepends = ["byacc", "flex", "kyua", "pkgconf"]
@@ -10,7 +10,7 @@ makedepends = [
     "libedit-devel",
     "lowdown-devel",
     "musl-bsd-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "CLI tool for interacting with Git(Hub|Lab|Tea)"
 license = "BSD-2-Clause"

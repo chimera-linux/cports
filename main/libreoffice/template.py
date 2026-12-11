@@ -1,6 +1,6 @@
 pkgname = "libreoffice"
 pkgver = "26.8.3.1"
-pkgrel = 0
+pkgrel = 1
 # riscv64: no handling of libcxxabi + likely too slow
 archs = ["x86_64", "ppc64le", "ppc64", "aarch64"]
 build_style = "gnu_configure"
@@ -149,7 +149,7 @@ makedepends = [
     "nss-devel",
     "openjpeg-devel",
     "openldap-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "poppler-devel",
     "postgresql16-client-devel",
     "python-devel",

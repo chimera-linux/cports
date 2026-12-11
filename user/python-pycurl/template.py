@@ -1,13 +1,13 @@
 pkgname = "python-pycurl"
 pkgver = "7.45.7"
-pkgrel = 1
+pkgrel = 2
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
     "python-installer",
     "python-setuptools",
 ]
-makedepends = ["curl-devel", "openssl3-devel", "python-devel"]
+makedepends = ["curl-devel", "openssl4-devel", "python-devel"]
 checkdepends = ["python-flask", "python-flaky", "python-pytest"]
 pkgdesc = "Python3 interface to libcurl"
 license = "LGPL-2.0-or-later AND MIT"

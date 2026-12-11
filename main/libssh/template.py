@@ -1,6 +1,6 @@
 pkgname = "libssh"
 pkgver = "0.12.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DUNIT_TESTING=ON",
@@ -15,7 +15,7 @@ hostmakedepends = [
 makedepends = [
     "cmocka-devel",
     "heimdal-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Library for accessing ssh client services through C libraries"
