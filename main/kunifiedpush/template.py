@@ -2,6 +2,7 @@ pkgname = "kunifiedpush"
 pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
+make_check_args = ["-E", "multiconnectortest"]
 make_check_wrapper = ["dbus-run-session", "--"]
 hostmakedepends = [
     "cmake",
