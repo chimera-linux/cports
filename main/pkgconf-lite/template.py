@@ -1,6 +1,6 @@
 pkgname = "pkgconf-lite"
 pkgver = "3.0.11"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = [
     "-f",
@@ -28,3 +28,4 @@ def install(self):
     self.install_license("COPYING")
     self.install_bin("pkgconf-lite", name="pkgconf")
     self.install_link("usr/bin/pkg-config", "pkgconf")
+    self.install_file("pkg.m4", "usr/share/aclocal")
