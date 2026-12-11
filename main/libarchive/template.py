@@ -1,6 +1,6 @@
 pkgname = "libarchive"
 pkgver = "3.8.11"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
@@ -31,7 +31,7 @@ options = ["bootstrap", "!check"]
 
 if self.stage > 0:
     configure_args += ["--with-openssl", "--with-zstd"]
-    makedepends += ["openssl3-devel", "zstd-devel"]
+    makedepends += ["openssl4-devel", "zstd-devel"]
 else:
     configure_args += ["--without-openssl", "--without-zstd"]
 
