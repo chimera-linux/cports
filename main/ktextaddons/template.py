@@ -1,5 +1,5 @@
 pkgname = "ktextaddons"
-pkgver = "2.1.2"
+pkgver = "2.3.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -41,7 +41,7 @@ pkgdesc = "KDE text handling addons library"
 license = "LGPL-2.1-or-later"
 url = "https://invent.kde.org/libraries/ktextaddons"
 source = f"$(KDE_SITE)/ktextaddons/ktextaddons-{pkgver}.tar.xz"
-sha256 = "f3b4448904f1656d6d7cd5a557d22fe1c50624eb32ed369f34726beff9ce0589"
+sha256 = "dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34"
 
 
 @split("devel")
