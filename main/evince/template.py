@@ -1,6 +1,6 @@
 pkgname = "evince"
-pkgver = "48.4"
-pkgrel = 1
+pkgver = "48.5"
+pkgrel = 0
 build_style = "meson"
 # dvi needs kpathsea, which is in texlive
 # does anyone actually need dvi?
@@ -44,11 +44,11 @@ makedepends = [
 ]
 pkgdesc = "GNOME document viewer"
 license = "GPL-2.0-or-later"
-url = "https://wiki.gnome.org/Apps/Evince"
+url = "https://gitlab.gnome.org/GNOME/evince"
 source = (
     f"$(GNOME_SITE)/evince/{pkgver[: pkgver.find('.')]}/evince-{pkgver}.tar.xz"
 )
-sha256 = "f296c5c662886635d4cd597e8ac0afcde7982be4486533c2b7f095b268be8668"
+sha256 = "0c7aba9485d0b6fb9f3e0ee75be916544744dc2ed9d58a2f9936a2e0434ac4a6"
 
 
 @split("libs")
