@@ -1,5 +1,5 @@
 pkgname = "glab"
-pkgver = "1.136.0"
+pkgver = "1.138.0"
 pkgrel = 0
 build_style = "go"
 make_build_args = [
@@ -19,7 +19,7 @@ pkgdesc = "Command-line frontend to interact with GitLab"
 license = "MIT"
 url = "https://gitlab.com/gitlab-org/cli"
 source = f"{url}/-/releases/v{pkgver}/downloads/glab_{pkgver}_source.tar.gz"
-sha256 = "d315d82ef1cf460481407e5ec40d1c9047d75d329674486712073f3490f8b5ce"
+sha256 = "9d94035b8f2e40c7a43bedc31db30ca35f3e7b46d59e19969c82ffc0716b8fda"
 # check may be disabled
 options = ["!cross"]
 
