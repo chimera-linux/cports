@@ -2,11 +2,8 @@ spanstream is only included in util.cc and its only invocation there is
 gated behind #ifdef _WIN32, so I guess just do the same here as LLVM hasn't
 implemented it yet.
 ---
- src/template_test.cc | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
 diff --git a/src/template_test.cc b/src/template_test.cc
-index de97442a..4beabccc 100644
+index 581e851..37cedd6 100644
 --- a/src/template_test.cc
 +++ b/src/template_test.cc
 @@ -25,9 +25,9 @@
@@ -19,7 +16,7 @@ index de97442a..4beabccc 100644
 -#endif // !defined(__APPLE__)
 +#endif // defined(_WIN32)
  
- #include "munitxx.h"
+ #include "template.h"
  
 @@ -136,7 +136,7 @@ void test_template_immutable_string(void) {
      assert_true(c != b);
@@ -32,7 +29,7 @@ index de97442a..4beabccc 100644
      ImmutableString a("foo");
 @@ -146,7 +146,7 @@ void test_template_immutable_string(void) {
  
-     assert_stdsv_equal("foo", std::string_view{ss.span()});
+     assert_eq("foo", as_string_view(ss.span()));
    }
 -#endif // !defined(__APPLE__)
 +#endif // !defined(_WIN32)

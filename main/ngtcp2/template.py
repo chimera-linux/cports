@@ -1,5 +1,5 @@
 pkgname = "ngtcp2"
-pkgver = "1.25.0"
+pkgver = "1.26.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--with-gnutls", "--with-openssl"]
@@ -13,7 +13,7 @@ pkgdesc = "C IETF QUIC protocol implementation"
 license = "MIT"
 url = "https://github.com/ngtcp2/ngtcp2"
 source = f"{url}/releases/download/v{pkgver}/ngtcp2-{pkgver}.tar.xz"
-sha256 = "2a34d2484ba17847a5d11965704e9dd0fac4c6d8efc75ffe1ec7de66d8c6b6fb"
+sha256 = "7804aa0fa1c39942ba322a90805824c37231f7675b08d0c3cc4332858a7b085e"
 
 
 def post_install(self):
