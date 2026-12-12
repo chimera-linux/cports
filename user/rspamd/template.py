@@ -1,6 +1,6 @@
 pkgname = "rspamd"
-pkgver = "4.2.3"
-pkgrel = 3
+pkgver = "4.3.4"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DCONFDIR=/etc/rspamd",
@@ -13,7 +13,7 @@ configure_args = [
     "-DHAVE_BUILTIN_CPU_SUPPORTS_EXITCODE=0",
     "-DHAVE_ATOMIC_BUILTINS_EXITCODE=0",
 ]
-make_build_args = ["--target", "all", "check"]
+make_build_args = ["--target", "all"]
 make_check_target = "run-test"
 hostmakedepends = ["cmake", "ninja", "perl", "pkgconf", "ragel"]
 makedepends = [
@@ -37,7 +37,7 @@ pkgdesc = "Spam filtering system"
 license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND CC0-1.0 AND LGPL-3.0-only AND MIT AND Zlib"
 url = "https://rspamd.com"
 source = f"https://github.com/rspamd/rspamd/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "9e75cad61e39ba93ebbfb85674ff9862aa5b1873f1bd80e96edc6c823b011702"
+sha256 = "e75e26d6e345727dcbd83751e7eab416374bbbe9cbcbcaed623a34fbbea40f90"
 # check may be disabled
 options = ["etcfiles"]
 
@@ -53,15 +53,41 @@ match self.profile.arch:
 
 
 def post_patch(self):
-    # tries to load itself at: /usr/share/rspamd/plugins/arc.lua
-    self.rm("test/lua/unit/arc.lua")
-
     self.rm("contrib/hiredis", recursive=True)
     self.rm("contrib/fmt", recursive=True)
     self.mkdir("contrib/fmt/include", parents=True)
     self.ln_s(
         self.profile.sysroot / "usr/include/fmt", "contrib/fmt/include/fmt"
     )
+
+
+def post_configure(self):
+    from cbuild.util import cmake
+
+    testroot = self.chroot_cwd / "testroot"
+    cargs = list(self.configure_args)
+    cargs += [
+        f"-DCMAKE_INSTALL_PREFIX={testroot}/usr",
+        f"-DCONFDIR={testroot}/etc/rspamd",
+        f"-DRUNDIR={testroot}/run/rspamd",
+    ]
+
+    cmake.configure(self, "build-test", extra_args=cargs)
+
+
+def post_build(self):
+    from cbuild.util import cmake
+
+    cmake.build(self, "build-test")
+    self.do("cmake", "--install", ".", wrksrc="build-test")
+
+
+def init_check(self):
+    self.make_dir = "build-test"
+
+
+def init_install(self):
+    self.make_dir = "build"
 
 
 def post_install(self):
