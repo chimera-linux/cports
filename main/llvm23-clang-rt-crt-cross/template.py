@@ -1,6 +1,6 @@
 pkgname = "llvm23-clang-rt-crt-cross"
 _musl_ver = "1.2.6"
-pkgver = "23.1.6"
+pkgver = "23.1.7"
 _llvm_majver = pkgver[0:2]
 pkgrel = 0
 build_style = "cmake"
@@ -49,7 +49,7 @@ source = [
 ]
 source_paths = [".", "musl"]
 sha256 = [
-    "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da",
+    "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c",
     "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
 ]
 tool_flags = {

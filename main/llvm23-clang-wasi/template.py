@@ -1,7 +1,7 @@
 pkgname = "llvm23-clang-wasi"
-pkgver = "23.1.6"
+pkgver = "23.1.7"
 _llvm_majver = pkgver[0:2]
-pkgrel = 1
+pkgrel = 0
 build_style = "meta"
 depends = [
     f"llvm{_llvm_majver}-clang-rt-crt-wasi",

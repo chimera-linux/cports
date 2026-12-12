@@ -1,6 +1,6 @@
 pkgname = "binutils"
 pkgver = "2.45.1"
-_llvmver = "23.1.6"
+_llvmver = "23.1.7"
 pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [

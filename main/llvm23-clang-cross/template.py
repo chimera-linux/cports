@@ -1,5 +1,5 @@
 pkgname = "llvm23-clang-cross"
-pkgver = "23.1.6"
+pkgver = "23.1.7"
 _llvm_majver = pkgver[0:2]
 pkgrel = 0
 build_style = "meta"

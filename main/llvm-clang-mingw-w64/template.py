@@ -1,7 +1,7 @@
 pkgname = "llvm-clang-mingw-w64"
-pkgver = "23.1.6"
+pkgver = "23.1.7"
 _llvmver = pkgver[0:2]
-pkgrel = 1
+pkgrel = 0
 build_style = "meta"
 depends = [f"llvm{_llvmver}-clang-mingw-w64"]
 renames = ["clang-mingw-w64"]
