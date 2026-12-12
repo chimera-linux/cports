@@ -1,6 +1,6 @@
 pkgname = "nginx"
-pkgver = "1.30.8"
-pkgrel = 1
+pkgver = "1.30.9"
+pkgrel = 0
 build_style = "configure"
 configure_args = [
     "--prefix=/var/lib/nginx",
@@ -81,12 +81,12 @@ license = "BSD-2-Clause"
 url = "https://nginx.org"
 source = [
     f"https://nginx.org/download/nginx-{pkgver}.tar.gz",
-    "https://github.com/nginx/nginx-tests/archive/cf2b5bf5f9.tar.gz",
+    "https://github.com/nginx/nginx-tests/archive/032f566.tar.gz",
 ]
 source_paths = [".", "nginx-tests"]
 sha256 = [
-    "f867314ada32e717b949930859656c48a72dc6657aec598db58af2f98a40e1c1",
-    "1555dad9e93eb55711dc4ea42b52f62b326ecd72c55add966ff71277d937070c",
+    "ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039",
+    "202f6bf7badbebf45dcda0d94649c570c0a98a71703eb9b597f1ca16843faece",
 ]
 file_modes = {
     # must be present in main package
