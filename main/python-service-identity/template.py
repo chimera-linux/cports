@@ -1,6 +1,6 @@
 pkgname = "python-service-identity"
-pkgver = "24.2.0"
-pkgrel = 2
+pkgver = "26.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = ["python-build", "python-installer", "python-hatch_vcs"]
 depends = [
@@ -15,7 +15,7 @@ pkgdesc = "Service identity verification for Python"
 license = "MIT"
 url = "https://github.com/pyca/service-identity"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "49fe780f8b15153f23aca32bca763926c1575e1fbabc241eed5634cd21a9202d"
+sha256 = "5f72da1413dd16fdbe3137237b22eeea78cebdeab1fb11c548829f6d54c238e1"
 
 
 def post_install(self):
