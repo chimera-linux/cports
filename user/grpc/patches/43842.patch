@@ -103,9 +103,9 @@ index e9bca0eea5d24..85126536c68b3 100644
 -        /*expected_key_exchange_group=*/"id-alg-ml-kem-1024");
 +        /*expected_key_exchange_group=*/kMlkem1024GroupName);
  }
+ #endif  // defined(OPENSSL_IS_BORINGSSL) || OPENSSL_VERSION_NUMBER >=
+         // 0x30500000L
  
- struct MldsaTestParam {
-
 From 9c588aa54d007dda4c6e8e74e79520f1795f2ee4 Mon Sep 17 00:00:00 2001
 From: David Seifert <soap@gentoo.org>
 Date: Fri, 4 Dec 2026 16:21:40 +0100
