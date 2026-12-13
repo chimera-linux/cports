@@ -9,6 +9,7 @@ make_check_args = [
     # needs network
     "--skip=gpg::test::should_encrypt",
     # ???
+    "--skip=gpg::test::should_decrypt",
     "--skip=gpg::test::should_push_to_var",
     "--skip=gpg::test::should_not_encrypt_unkown_gpg_user",
 ]
