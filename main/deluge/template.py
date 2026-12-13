@@ -1,7 +1,7 @@
 # TODO: improve services
 pkgname = "deluge"
 pkgver = "2.2.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "python_pep517"
 hostmakedepends = [
     "intltool",
@@ -38,14 +38,6 @@ options = ["!check"]
 def post_install(self):
     self.install_sysusers(self.files_path / "sysusers.conf")
     self.install_tmpfiles(self.files_path / "tmpfiles.conf")
-    self.install_file(
-        "deluge/ui/data/share/metainfo/deluge.metainfo.xml",
-        "usr/share/metainfo",
-    )
-    self.install_file(
-        "deluge/ui/data/share/applications/deluge.desktop",
-        "usr/share/applications",
-    )
     # default services
     self.install_service(self.files_path / "deluged")
     self.install_service(self.files_path / "deluge-web")
