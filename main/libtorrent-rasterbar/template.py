@@ -1,5 +1,5 @@
 pkgname = "libtorrent-rasterbar"
-pkgver = "2.1.3"
+pkgver = "2.0.16"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -25,7 +25,7 @@ pkgdesc = "C++ BitTorrent library"
 license = "BSD-3-Clause"
 url = "https://libtorrent.org"
 source = f"https://github.com/arvidn/libtorrent/releases/download/v{pkgver}/libtorrent-rasterbar-{pkgver}.tar.gz"
-sha256 = "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
+sha256 = "8463b8d786141c3923dbf54ab34e5c3312af9913b591239cb0e30f66ead34b9b"
 # loud build
 tool_flags = {
     "CXXFLAGS": ["-Wno-unsafe-buffer-usage", "-Wno-deprecated"],
