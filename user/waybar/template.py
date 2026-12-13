@@ -1,6 +1,6 @@
 pkgname = "waybar"
-pkgver = "0.15.0"
-pkgrel = 2
+pkgver = "0.16.0"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     "-Dcava=disabled",
@@ -49,6 +49,7 @@ makedepends = [
     "libpulse-devel",
     "libsigc++2-devel",
     "libxkbcommon-devel",
+    "modemmanager-devel",
     "pipewire-devel",
     "playerctl-devel",
     "spdlog-devel",
@@ -62,7 +63,7 @@ pkgdesc = "Wayland bar for Sway and wlroots-based compositors"
 license = "MIT"
 url = "https://github.com/Alexays/Waybar"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "21c2bbef88c40473c355003582f9331d2f9b8a01efdcce0935edfc5f6b023a3e"
+sha256 = "ce74962053002c35e80f569298baebd6887088c80454d0ce9a2c9ca5e21e97c7"
 options = ["etcfiles", "!cross"]
 
 
