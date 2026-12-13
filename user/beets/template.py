@@ -29,6 +29,7 @@ make_check_args = [
     "--ignore=test/plugins/test_plexupdate.py",
     "--ignore=test/plugins/test_subsonicupdate.py",
     "--ignore=test/plugins/test_tidal.py",
+    "--ignore=test/plugins/test_subsonicupdate.py",
     # requests_oauthlib
     "--ignore=test/plugins/test_beatport.py",
     # titlecase
