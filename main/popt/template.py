@@ -1,6 +1,6 @@
 pkgname = "popt"
 pkgver = "1.19"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_gen = ["./autogen.sh"]
 hostmakedepends = ["pkgconf", "automake", "libtool", "gettext-devel"]
