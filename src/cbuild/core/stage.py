@@ -14,6 +14,14 @@ def check_stage(arch, force=False, remote=False):
     replaced = {}
     revdeps = {}
 
+    if (
+        not remote
+        and not cli.get_network()
+        and (paths.distdir() / "CBUILD_STAGED").exists()
+    ):
+        logger.get().out("Cannot unstage repositories, staging forced.")
+        return None
+
     def _call_apk(*args):
         return subprocess.run(
             [

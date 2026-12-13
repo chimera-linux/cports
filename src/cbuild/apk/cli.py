@@ -15,6 +15,10 @@ def set_network(use_net):
     _use_net = use_net
 
 
+def get_network():
+    return _use_net
+
+
 def collect_repos(
     mrepo, intree, arch, use_altrepo, use_stage, use_net, use_local
 ):
