@@ -1,6 +1,6 @@
 type = process
 command = /usr/bin/nsd -dP ""
+smooth-recovery = true
 depends-on: local.target
 depends-on: pre-network.target
 before: network.target
-smooth-recovery = true
