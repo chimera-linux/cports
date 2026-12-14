@@ -1,6 +1,6 @@
 pkgname = "zug"
 pkgver = "0.1.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_target = "check"
 hostmakedepends = [

@@ -1,0 +1,13 @@
+diff --git a/XMPFiles/source/FileHandlers/SVG_Handler.cpp b/XMPFiles/source/FileHandlers/SVG_Handler.cpp
+index 214d323..20eb0f0 100644
+--- a/XMPFiles/source/FileHandlers/SVG_Handler.cpp
++++ b/XMPFiles/source/FileHandlers/SVG_Handler.cpp
+@@ -25,6 +25,8 @@
+ 
+ #include "XMPFiles/source/FileHandlers/SVG_Handler.hpp"
+ 
++#include <new>
++
+ using namespace std;
+ 
+ /*

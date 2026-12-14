@@ -1,5 +1,5 @@
 pkgname = "blender"
-pkgver = "5.3.0"
+pkgver = "5.3.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -81,7 +81,7 @@ pkgdesc = "3D creation suite"
 license = "GPL-2.0-or-later"
 url = "https://www.blender.org"
 source = f"https://download.blender.org/source/blender-{pkgver}.tar.xz"
-sha256 = "a8faedaef3e8bcf1465ec3f672733b94854ff75b8c1755dcf43424af8bcacab2"
+sha256 = "784779a55687f1aeefecf5505c53fb4dc33825835f8423893cca60100b454b4d"
 tool_flags = {
     "CFLAGS": ["-D_GNU_SOURCE"],
     # guilty until proven innocent

@@ -1,6 +1,6 @@
 pkgname = "kactivitymanagerd"
 pkgver = "6.8.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "gettext", "ninja"]
 makedepends = [

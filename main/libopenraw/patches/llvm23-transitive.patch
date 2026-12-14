@@ -1,0 +1,13 @@
+diff --git a/lib/ciff/ciffifd.cpp b/lib/ciff/ciffifd.cpp
+index e8bdd29..5eacd80 100644
+--- a/lib/ciff/ciffifd.cpp
++++ b/lib/ciff/ciffifd.cpp
+@@ -25,6 +25,8 @@
+ #include "ciffcontainer.hpp"
+ #include "crwfile.hpp"
+ 
++#include <time.h>
++
+ namespace OpenRaw {
+ namespace Internals {
+ namespace CIFF {

@@ -1,6 +1,6 @@
 pkgname = "i2pd"
 pkgver = "2.61.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "makefile"
 make_build_args = ["USE_UPNP=yes", "DEBUG=no"]
 make_check_target = "all"

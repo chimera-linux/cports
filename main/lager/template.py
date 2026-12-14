@@ -1,6 +1,6 @@
 pkgname = "lager"
 pkgver = "0.1.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-Dlager_BUILD_EXAMPLES=OFF",

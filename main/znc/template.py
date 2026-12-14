@@ -1,6 +1,6 @@
 pkgname = "znc"
 pkgver = "1.10.3"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 configure_args = [
     "-DWANT_PERL=ON",

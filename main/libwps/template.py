@@ -1,6 +1,6 @@
 pkgname = "libwps"
 pkgver = "0.4.14"
-pkgrel = 9
+pkgrel = 10
 build_style = "gnu_configure"
 configure_args = ["--disable-werror"]
 make_dir = "."

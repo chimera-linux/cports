@@ -1,0 +1,19 @@
+walking the thin line here
+
+c++17 removes std::binary_function, while
+boost 1.93 needs std::less with no arguments,
+added c++14
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 83a6f89..592c670 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,7 +21,7 @@ endif()
+ enable_testing()
+ 
+ add_definitions(
+-  -std=c++11
++  -std=c++14
+   -DBOOST_FILESYSTEM_NO_DEPRECATED
+ )
+ if (CYGWIN)

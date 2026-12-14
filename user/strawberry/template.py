@@ -1,6 +1,6 @@
 pkgname = "strawberry"
 pkgver = "1.2.19"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 configure_args = ["-DENABLE_GPOD=OFF", "-DENABLE_STREAMTAGREADER=OFF"]
 hostmakedepends = [

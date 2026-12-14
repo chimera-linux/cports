@@ -1,6 +1,6 @@
 pkgname = "lib2geom"
 pkgver = "1.4"
-pkgrel = 7
+pkgrel = 8
 build_style = "cmake"
 configure_args = [
     "-D2GEOM_BUILD_SHARED=ON",

@@ -1,6 +1,6 @@
 pkgname = "libpagemaker"
 pkgver = "0.0.4"
-pkgrel = 9
+pkgrel = 10
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = ["pkgconf", "automake", "slibtool"]

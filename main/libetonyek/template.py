@@ -1,6 +1,6 @@
 pkgname = "libetonyek"
 pkgver = "0.1.13"
-pkgrel = 3
+pkgrel = 4
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = [

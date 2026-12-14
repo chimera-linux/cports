@@ -1,6 +1,6 @@
 pkgname = "libktorrent"
 pkgver = "26.12.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 # flakes sometimes
 make_check_args = ["-E", "superseedtest"]

@@ -1,7 +1,7 @@
 pkgname = "poppler"
 pkgver = "26.12.0"
 _test_commit = "0ef006dca68d2206387eca1d36ae06733812e387"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DENABLE_UNSTABLE_API_ABI_HEADERS=ON",

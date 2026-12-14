@@ -1,6 +1,6 @@
 pkgname = "monero-gui"
 pkgver = "0.18.5.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DSTACK_TRACE=OFF",

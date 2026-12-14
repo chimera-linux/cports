@@ -1,6 +1,6 @@
 pkgname = "openvdb"
 pkgver = "13.0.0"
-pkgrel = 3
+pkgrel = 4
 build_style = "cmake"
 configure_args = [
     "-DOPENVDB_CORE_STATIC=OFF",  # 1.4gb lol
