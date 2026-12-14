@@ -1,0 +1,13 @@
+diff --git a/boost/archive/iterators/istream_iterator.hpp b/boost/archive/iterators/istream_iterator.hpp
+index 22c3af6c4..4755763db 100644
+--- a/boost/archive/iterators/istream_iterator.hpp
++++ b/boost/archive/iterators/istream_iterator.hpp
+@@ -76,7 +76,7 @@ public:
+ 
+     istream_iterator() :
+         m_istream(NULL),
+-        m_current_value(NULL)
++        m_current_value(0)
+     {}
+ 
+     istream_iterator(const istream_iterator<Elem> & rhs) :

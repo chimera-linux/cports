@@ -3,7 +3,7 @@ no idea why they fail but don't care about any of these
 --- a/tools/build/test/test_all.py
 +++ b/tools/build/test/test_all.py
 @@ -352,7 +352,6 @@
-     #         "debugger-mi",
+     "debugger-mi",
      "default_build",
      "default_features",
 -    "default_toolset",

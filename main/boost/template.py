@@ -1,6 +1,6 @@
 pkgname = "boost"
-pkgver = "1.91.0"
-pkgrel = 4
+pkgver = "1.93.0"
+pkgrel = 0
 hostmakedepends = ["pkgconf", "python"]
 makedepends = [
     "bzip2-devel",
@@ -16,7 +16,7 @@ pkgdesc = "Free peer-reviewed portable C++ source libraries"
 license = "BSL-1.0"
 url = "https://boost.org"
 source = f"https://archives.boost.io/release/{pkgver}/source/boost_{pkgver.replace('.', '_')}.tar.gz"
-sha256 = "5734305f40a76c30f951c9abd409a45a2a19fb546efe4162119250bbe4d3a463"
+sha256 = "63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2"
 options = ["empty"]
 
 # libs have semi-auto-generated subpkgs using this array
@@ -25,7 +25,6 @@ _libs = [
     "atomic",
     "charconv",
     "chrono",
-    "container",
     "context",
     "contract",
     "coroutine",
@@ -49,6 +48,7 @@ _libs = [
     "serialization",
     "stacktrace_addr2line",
     "stacktrace_basic",
+    "stacktrace_dump",
     "stacktrace_from_exception",
     "stacktrace_noop",
     "thread",
@@ -181,7 +181,7 @@ def _(self):
     self.depends = [self.parent, *makedepends]
     self.provides = [self.with_pkgver(f"boost{pkgver[:-2]}-devel")]
 
-    return self.default_devel()
+    return self.default_devel(extra=["usr/share/boost_predef"])
 
 
 def _gen_libp(libname):
