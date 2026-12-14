@@ -1,6 +1,6 @@
 pkgname = "libglvnd"
 pkgver = "1.7.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = ["-Dtls=false"]
 make_check_wrapper = ["wlheadless-run", "--", "xwayland-run", "--"]
@@ -31,6 +31,7 @@ license = "custom:glvnd"
 url = "https://gitlab.freedesktop.org/glvnd/libglvnd"
 source = f"{url}/-/archive/v{pkgver}/libglvnd-v{pkgver}.tar.gz"
 sha256 = "2b6e15b06aafb4c0b6e2348124808cbd9b291c647299eaaba2e3202f51ff2f3d"
+hardening = ["!int"]
 # cyclic checkdepends (xwayland-run needs compositor which needs gl headers...)
 options = ["!check"]
 
