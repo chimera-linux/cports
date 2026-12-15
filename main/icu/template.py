@@ -1,5 +1,5 @@
 pkgname = "icu"
-pkgver = "78.3"  # change path in build.patch when updating
+pkgver = "79.1"  # change path in build.patch when updating
 pkgrel = 0
 build_wrksrc = "source"
 build_style = "gnu_configure"
@@ -17,7 +17,7 @@ pkgdesc = "Robust and fully-featured Unicode libraries"
 license = "ICU"
 url = "https://home.unicode.org"
 source = f"https://github.com/unicode-org/icu/releases/download/release-{pkgver}/icu4c-{pkgver}-sources.tgz"
-sha256 = "3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0"
+sha256 = "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
 tool_flags = {"CFLAGS": ["-fPIC"], "CXXFLAGS": ["-fPIC"]}
 # FIXME int
 hardening = ["!int"]
