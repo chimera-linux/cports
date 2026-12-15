@@ -1,5 +1,5 @@
 pkgname = "noctalia"
-pkgver = "5.6.0"
+pkgver = "5.8.0"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
@@ -41,7 +41,7 @@ pkgdesc = "Desktop shell for Wayland"
 license = "MIT"
 url = "https://noctalia.dev"
 source = f"https://github.com/noctalia-dev/noctalia/archive/v{pkgver}.tar.gz"
-sha256 = "c2f0fcc30bae289ecc39ab495ae68120c5882902371cde14f4f08b8bf14210a1"
+sha256 = "94f50753f26c9ff382b09e9c9e63389a090bc547611e370e9d35a7bb5c3af0fc"
 # Generates completions by running the built executable
 options = ["!cross"]
 
