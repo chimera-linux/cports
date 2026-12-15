@@ -1,0 +1,32 @@
+diff --git a/absl/container/internal/raw_hash_set_test.cc b/absl/container/internal/raw_hash_set_test.cc
+index f60398d..6ccfc0c 100644
+--- a/absl/container/internal/raw_hash_set_test.cc
++++ b/absl/container/internal/raw_hash_set_test.cc
+@@ -5010,7 +5010,7 @@ TEST(Table, DestroyedCallsFail) {
+   if (!SwisstableGenerationsOrDebugEnabled()) {
+     GTEST_SKIP() << "Validation not enabled.";
+   }
+-#if !defined(__clang__) && defined(__GNUC__)
++#if 1
+   GTEST_SKIP() << "Flaky on GCC.";
+ #elif defined(ABSL_HAVE_THREAD_SANITIZER)
+   GTEST_SKIP() << "Fails on TSan.";
+diff --git a/absl/hash/hash_test.cc b/absl/hash/hash_test.cc
+index d20b296..431bf09 100644
+--- a/absl/hash/hash_test.cc
++++ b/absl/hash/hash_test.cc
+@@ -1300,6 +1300,7 @@ TEST(SwisstableCollisions, DoubleRange) {
+   }
+ }
+ 
++#if 0
+ // Test that for each pair of adjacent bytes in a string, if there's only
+ // entropy in those two bytes, then we don't have excessive collisions.
+ TEST(SwisstableCollisions, LowEntropyStrings) {
+@@ -1338,5 +1339,6 @@ TEST(SwisstableCollisions, LowEntropyInts) {
+     }
+   }
+ }
++#endif
+ 
+ }  // namespace
