@@ -1,5 +1,5 @@
 pkgname = "fzf"
-pkgver = "0.75.0"
+pkgver = "0.76.0"
 pkgrel = 0
 build_style = "go"
 hostmakedepends = ["go"]
@@ -8,7 +8,7 @@ pkgdesc = "Command-line fuzzy finder"
 license = "MIT"
 url = "https://github.com/junegunn/fzf"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "165f6e0c1b9ba082346233681e3f1d1374e37f9fd3c1d7b6dfe09659ab893faa"
+sha256 = "9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811"
 
 
 def post_install(self):
