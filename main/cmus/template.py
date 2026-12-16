@@ -1,5 +1,5 @@
 pkgname = "cmus"
-pkgver = "2.13.0"
+pkgver = "2.13.1"
 pkgrel = 0
 build_style = "configure"
 configure_args = [
@@ -41,7 +41,7 @@ pkgdesc = "Console music player"
 license = "GPL-2.0-or-later"
 url = "https://cmus.github.io"
 source = f"https://github.com/cmus/cmus/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "7be478c476f0a9915cdefbf6aade825a40cd202a8ca6b5149399025d3c7fc09b"
+sha256 = "b328827cfbb683e645d236d58d633127a2ed3eb703377151b18ad8a66b1f6837"
 # no tests
 options = ["!check"]
 
