@@ -1,5 +1,5 @@
 pkgname = "ksystemstats"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 # appended to below
@@ -37,7 +37,7 @@ pkgdesc = "KDE Plugin based system monitoring daemon"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/ksystemstats"
 source = f"$(KDE_SITE)/plasma/{pkgver}/ksystemstats-{pkgver}.tar.xz"
-sha256 = "7126e4174d064e48652e95d2f534daffb03b439c78b16385ed350616efa812e0"
+sha256 = "393a014fc24f6d9093e4ff1170f9d4de3667fd1ee367f9ac17ff2d55b9fdb1f0"
 # silence some ~600 lines of spam...
 tool_flags = {"CXXFLAGS": ["-Wno-deprecated-declarations"]}
 file_modes = {

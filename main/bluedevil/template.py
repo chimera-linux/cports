@@ -1,5 +1,5 @@
 pkgname = "bluedevil"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -29,7 +29,7 @@ pkgdesc = "KDE Plasma Bluetooth integration"
 license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/bluedevil"
 source = f"$(KDE_SITE)/plasma/{pkgver}/bluedevil-{pkgver}.tar.xz"
-sha256 = "52c3bdbe75f986b796fabf326c4414a07d0fecb5fb066844c5673c0b91fbb36b"
+sha256 = "f8c62e6cb25c35b6b0fafb9bd555347742d9966b570ffd7cfe2c15f57280b967"
 hardening = ["vis"]
 # needs the kcm installed
 options = ["!check"]

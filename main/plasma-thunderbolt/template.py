@@ -1,5 +1,5 @@
 pkgname = "plasma-thunderbolt"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 # fail to register on fakeserver for some reason
@@ -35,4 +35,4 @@ pkgdesc = "KDE integration for controlling Thunderbolt devices"
 license = "GPL-2.0-only OR GPL-3.0-only"
 url = "https://invent.kde.org/plasma/plasma-thunderbolt"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-thunderbolt-{pkgver}.tar.xz"
-sha256 = "a9988d8c3e2217a8579484a654d95101fe2477a333ef25316b7696fe4242e6d7"
+sha256 = "b35582ba7b838ecc31fa3fa8047f68b7e029a042509c52bfdd9c6ca3573c0ac7"

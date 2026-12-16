@@ -1,6 +1,6 @@
 pkgname = "spectacle"
-pkgver = "6.8.3"
-pkgrel = 2
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -42,7 +42,7 @@ pkgdesc = "KDE Screenshot capture utility"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/spectacle"
 source = f"$(KDE_SITE)/plasma/{pkgver}/spectacle-{pkgver}.tar.xz"
-sha256 = "2c412a5e3bd4ecfc5a0a251acb04876030acc6224e08973b0d980d3611b4cb59"
+sha256 = "4418a8b7e0fafcbf3360c9d431804be812abb22ee6f3e5eacba94c5a611db419"
 hardening = ["vis"]
 
 

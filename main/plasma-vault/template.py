@@ -1,5 +1,5 @@
 pkgname = "plasma-vault"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -30,7 +30,7 @@ pkgdesc = "KDE encrypted storage applet"
 license = "(GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only AND LGPL-3.0-only)"
 url = "https://invent.kde.org/plasma/plasma-vault"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-vault-{pkgver}.tar.xz"
-sha256 = "98552279fa15995a1329455f42b8dd1e4397df9f3b95d8ffdfbd2255ce49ebe6"
+sha256 = "497a4193a3c800e3321f1678b573227a51b0f6a54a819a0e0fd86e600af936ad"
 
 
 @split("none")

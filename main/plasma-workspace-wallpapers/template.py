@@ -1,5 +1,5 @@
 pkgname = "plasma-workspace-wallpapers"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -9,9 +9,9 @@ hostmakedepends = [
     "qt6-qtbase-devel",
 ]
 pkgdesc = "Wallpapers for Plasma Workspaces"
-license = "LGPL-3.0-only AND CC-BY-SA-4.0"
+license = "LGPL-3.0-only"
 url = "https://invent.kde.org/plasma/plasma-workspace-wallpapers"
 source = (
     f"$(KDE_SITE)/plasma/{pkgver}/plasma-workspace-wallpapers-{pkgver}.tar.xz"
 )
-sha256 = "fa4ff783f41c8fa08a58d32f094d7acc6c5ac268e23354bd49a40a35617463d6"
+sha256 = "49ae80af2ff660e9da764eae66c86e6bea6aab174da3951d1956d13735e97d69"

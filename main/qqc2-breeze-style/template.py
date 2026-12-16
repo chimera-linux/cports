@@ -1,5 +1,5 @@
 pkgname = "qqc2-breeze-style"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -23,7 +23,7 @@ pkgdesc = "Breeze inspired QQC2 style"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/qqc2-breeze-style"
 source = f"$(KDE_SITE)/plasma/{pkgver}/qqc2-breeze-style-{pkgver}.tar.xz"
-sha256 = "73501d76471781d1205c6f8e094cadbe9d65443de34246a218a1a802771a9d45"
+sha256 = "a98c73fd3b958110c092a69094d87992bcb72a420d14ad778993d5727c0cdfd4"
 hardening = ["vis"]
 
 

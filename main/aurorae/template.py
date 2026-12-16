@@ -1,5 +1,5 @@
 pkgname = "aurorae"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "gettext", "ninja"]
@@ -22,7 +22,7 @@ pkgdesc = "Themeable window decoration for KWin"
 license = "GPL-2.0-or-later"
 url = "https://develop.kde.org/docs/plasma/aurorae"
 source = f"$(KDE_SITE)/plasma/{pkgver}/aurorae-{pkgver}.tar.xz"
-sha256 = "cb9f38c36f32587a2821ec539974243d85f9c82909b8e4618b8fffd33761d299"
+sha256 = "6d91de8d57fdbbc52848aeda4338a5f7b1cd08b674e586dd42b28cf4952fd526"
 
 
 @split("devel")

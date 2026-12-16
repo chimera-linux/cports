@@ -1,5 +1,5 @@
 pkgname = "knighttime"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "gettext", "ninja"]
@@ -16,7 +16,7 @@ pkgdesc = "KDE helpers for scheduling the dark-light cycle"
 license = "LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/knighttime"
 source = f"$(KDE_SITE)/plasma/{pkgver}/knighttime-{pkgver}.tar.xz"
-sha256 = "b364a57af1a629d5e09c36a3c859075f8eafa2463201959548fbc362987d7c5f"
+sha256 = "4a18703f9957bf451d0729bfd5d58eef1fe9f09c79003f59201db6f8a249bd73"
 hardening = ["vis"]
 
 

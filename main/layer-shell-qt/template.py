@@ -1,6 +1,6 @@
 pkgname = "layer-shell-qt"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -18,7 +18,7 @@ pkgdesc = "Qt6 component exposing Wayland wl-layer-shell protocol"
 license = "GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)"
 url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{pkgver}/layer-shell-qt-{pkgver}.tar.xz"
-sha256 = "af3e56be10eb95a5993600449d6c811a08d491f7905c40a1203040b5baf98f9e"
+sha256 = "56a82dfa65ac139561bc27c68768746ba4ad521eb85112b3c41308bf301c9130"
 hardening = ["vis"]
 
 

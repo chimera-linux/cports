@@ -1,6 +1,6 @@
 pkgname = "oxygen"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_QT5=OFF"]
 make_check_args = ["-E", "oxygenstyleconfig_smoketest"]
@@ -35,7 +35,7 @@ pkgdesc = "Oxygen visual style for the KDE Plasma Desktop"
 license = "GPL-2.0-or-later"  # FIXME
 url = "https://invent.kde.org/plasma/oxygen"
 source = f"$(KDE_SITE)/plasma/{pkgver}/oxygen-{pkgver}.tar.xz"
-sha256 = "9356a9718daec6deb552c5b0629f670c7817ba08a83848ad0689d2c321c01b89"
+sha256 = "8648f1770dba40b48e03a3a5c6a3b18c14a981a62b67fd848bce5ea7342b463d"
 hardening = ["vis"]
 
 

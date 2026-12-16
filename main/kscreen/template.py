@@ -1,6 +1,6 @@
 pkgname = "kscreen"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 hostmakedepends = [
@@ -40,7 +40,7 @@ pkgdesc = "KDE screen management"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/kscreen"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kscreen-{pkgver}.tar.xz"
-sha256 = "866dead8b6bb3f974a64f18c930e219b358118213e510fcdaabafc37ee7a8a73"
+sha256 = "faf7c05ad5bcdb74413bd2a5d9918fb9ca3398bf79aea39a10880994d4406bec"
 hardening = ["vis"]
 
 

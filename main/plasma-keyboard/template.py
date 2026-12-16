@@ -1,6 +1,6 @@
 pkgname = "plasma-keyboard"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
 hostmakedepends = [
@@ -26,4 +26,4 @@ pkgdesc = "Plasma on-screen keyboard"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/plasma-keyboard"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-keyboard-{pkgver}.tar.xz"
-sha256 = "ec54e6b2d163daf5288cab20ccc7043823dc0e2a3fa431eb2499d7945fa820bb"
+sha256 = "8f18f37ea125fc27e0bf5db7f7c8cc05f936a50de184b5297eabbe52a5bd966e"

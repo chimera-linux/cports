@@ -1,6 +1,6 @@
 pkgname = "plasma5support"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 # needs plasma-workspace plugin and is circular with it
 make_check_args = ["-E", "pluginloadertest"]
@@ -36,7 +36,7 @@ pkgdesc = "KDE Support components for porting from Qt5/KF5 to Qt6/KF6"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/plasma5support"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma5support-{pkgver}.tar.xz"
-sha256 = "e97329a0b0d200df15ec30cbf14c8572c72869eef65629a96e8cb3706361d105"
+sha256 = "85004fe6883270e3ed319c64671f81f5cb96d6adee6b7ef94f9f5e528ad03a1b"
 hardening = ["vis"]
 
 

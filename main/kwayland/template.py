@@ -1,6 +1,6 @@
 pkgname = "kwayland"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -18,7 +18,7 @@ pkgdesc = "Qt-style Client and Server library wrapper for the Wayland libraries"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://invent.kde.org/frameworks/kwayland"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kwayland-{pkgver}.tar.xz"
-sha256 = "00090254b86f1774e296b4dc7d69d073ee08efb75419c9b5d0955eeae0378a56"
+sha256 = "fa2a755774a1682bfb7f3ace23fbfe277b1295518d6c02a90aca75da2382abab"
 
 
 @split("devel")

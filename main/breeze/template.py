@@ -1,5 +1,5 @@
 pkgname = "breeze"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_QT5=OFF"]
@@ -34,7 +34,7 @@ pkgdesc = "Breeze visual style for the KDE Plasma Desktop"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/breeze"
 source = f"$(KDE_SITE)/plasma/{pkgver}/breeze-{pkgver}.tar.xz"
-sha256 = "1d47a61f9f397f212d7a23d7ed7a7289b026757a050610304bb945dc067937e2"
+sha256 = "ebda867fc134719273291839ae05ea1e678989b5c822d724549d59612be907c5"
 hardening = ["vis"]
 # TODO: split qt6 theme?
 

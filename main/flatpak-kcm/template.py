@@ -1,5 +1,5 @@
 pkgname = "flatpak-kcm"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 # segfaults in libflatpak probably due to checking system-repo related stuff
@@ -28,5 +28,5 @@ pkgdesc = "KDE Flatpak permissions KCM"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/flatpak-kcm"
 source = f"$(KDE_SITE)/plasma/{pkgver}/flatpak-kcm-{pkgver}.tar.xz"
-sha256 = "3433d819c8bd449625ce90012317e47f669f23f91cdfdf28d5328024209a77b5"
+sha256 = "062d85f0ba7a6b0d63ea3dd08d6ce98f00ebbb4b210c52f30a7662dc66bc56c5"
 hardening = ["vis"]

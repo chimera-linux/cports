@@ -1,5 +1,5 @@
 pkgname = "milou"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,5 +21,5 @@ pkgdesc = "KDE Dedicated search application"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/milou"
 source = f"$(KDE_SITE)/plasma/{pkgver}/milou-{pkgver}.tar.xz"
-sha256 = "87706400f9f82277cba4aeffbcc8d67e74b89f33038a7d49c0e7db6db3138f86"
+sha256 = "92234f562f60a3020689ed23304efd9946fa0e44de5606c83051b5f5b76e0f17"
 hardening = ["vis"]

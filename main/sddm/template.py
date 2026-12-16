@@ -1,6 +1,6 @@
 pkgname = "sddm"
 pkgver = "0.21.0"
-pkgrel = 8
+pkgrel = 9
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -36,7 +36,6 @@ depends = [
     "openrc-settingsd",
     "turnstile",
     "virtual:sddm-compositor-default!sddm-default-none",
-    "virtual:sddm-theme-default!sddm-theme-none",
     "xrdb",
 ]
 pkgdesc = "QML based display manager"
@@ -50,6 +49,7 @@ sha256 = "f895de2683627e969e4849dbfbbb2b500787481ca5ba0de6d6dfdae5f1549abf"
 
 
 def post_install(self):
+    self.install_license("LICENSE.CC-BY-3.0")
     self.install_sysusers(self.files_path / "sysusers.conf")
     self.install_tmpfiles(self.files_path / "tmpfiles.conf")
     self.install_service(self.files_path / "sddm")
@@ -108,15 +108,6 @@ def _(self):
     self.subdesc = "custom compositor"
     self.provides = [self.with_pkgver("sddm-compositor-default")]
     self.provider_priority = 0
-    self.options = ["empty"]
-
-    return []
-
-
-@split("theme-none")
-def _(self):
-    self.subdesc = "no theme"
-    self.provides = ["sddm-theme-default=0"]
     self.options = ["empty"]
 
     return []

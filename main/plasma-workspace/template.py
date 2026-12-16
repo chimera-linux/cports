@@ -1,6 +1,6 @@
 pkgname = "plasma-workspace"
-pkgver = "6.8.3"
-pkgrel = 2
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DGLIBC_LOCALE_GEN=OFF",
@@ -136,7 +136,7 @@ pkgdesc = "KDE Plasma Workspace"
 license = "MIT AND GPL-3.0-only AND LGPL-3.0-only"
 url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{'.'.join(pkgver.split('.')[0:3])}/plasma-workspace-{pkgver}.tar.xz"
-sha256 = "3f984e2d960c252ee6353ef639807379c7d1bb2777fecedd047943209c52ffcb"
+sha256 = "3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918"
 hardening = ["vis"]
 options = ["etcfiles"]
 

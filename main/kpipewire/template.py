@@ -1,5 +1,5 @@
 pkgname = "kpipewire"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -24,7 +24,7 @@ pkgdesc = "KDE Components for Flatpak pipewire usage in Plasma"
 license = "LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/kpipewire"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kpipewire-{pkgver}.tar.xz"
-sha256 = "6b3175c928322e2084f8c40e51c05c24e3823b05195ff6de7db27c130a19c12f"
+sha256 = "46ac2f7ddb4e2b4ea7580174cc52341b0702904a4e40edfc6e3aad5d859f52ce"
 hardening = ["vis"]
 # only available test needs running pipewire
 options = ["!check"]

@@ -1,6 +1,6 @@
 pkgname = "plasma-desktop"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 # FIXME: missing layout memory xml file? QTemporaryFile broken?
 # tst_calibrationtool: broken on ppc64le
@@ -103,18 +103,12 @@ depends = [
     "xdg-user-dirs-gtk",
     "xdg-utils",
 ]
-# TODO: maybe we could split it? maybe with meta reorg
-provides = [
-    self.with_pkgver("sddm-theme-default"),
-    # transitional
-    self.with_pkgver("sddm-default-breeze"),
-]
 replaces = ["sddm<0.21.0-r7"]
 pkgdesc = "KDE Plasma Desktop"
 license = "GPL-2.0-only AND LGPL-2.1-only"
 url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-desktop-{pkgver}.tar.xz"
-sha256 = "aa050cfb1005d6f806dc347bb11bc583d5360dd11d51b4501f6328aa7b26d370"
+sha256 = "b97fd9e0d7dc188b3f1f52bc09ac2896d07c0f69dfe445789fae29ffce83b910"
 hardening = ["vis"]
 options = ["etcfiles"]
 

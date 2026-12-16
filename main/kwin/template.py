@@ -1,6 +1,6 @@
 pkgname = "kwin"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = [
     "-E",
@@ -112,6 +112,7 @@ makedepends = [
     "qt6-qtwayland-devel",
     "wayland-protocols",
     "xcb-util-devel",
+    "xwayland",
 ]
 depends = ["aurorae", "hwdata", "milou", "qt6-qtmultimedia", "xwayland"]
 checkdepends = ["breeze", "dbus", "mesa-demos-core", "xwayland-run", *depends]
@@ -121,7 +122,7 @@ license = (
 )
 url = "https://invent.kde.org/plasma/kwin"
 source = f"$(KDE_SITE)/plasma/{'.'.join(pkgver.split('.')[0:3])}/kwin-{pkgver}.tar.xz"
-sha256 = "fd5cb783f220ea4526a9afee2f72b582c3e87ef7f91b19bc5c7a6662ffe7fbdc"
+sha256 = "f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b"
 file_modes = {
     "usr/bin/kwin_wayland": ("root", "root", 0o755),
 }

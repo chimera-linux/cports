@@ -1,6 +1,6 @@
 pkgname = "plasma-nm"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-E", "(kcm_.*_smoketest|mobileproviderstest)"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -40,5 +40,5 @@ pkgdesc = "KDE Plasma NetworkManager integration"
 license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/plasma-nm"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-nm-{pkgver}.tar.xz"
-sha256 = "dd5e6e01efde63220110401f713165c77433ad7fb78664e3c94dc36bb4011554"
+sha256 = "74111ea898fa1fc5f72c895f22a261d1c8c2a4990ba6b4991be7458258570ced"
 hardening = ["vis"]

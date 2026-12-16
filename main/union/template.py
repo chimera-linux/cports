@@ -1,5 +1,5 @@
 pkgname = "union"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -28,7 +28,7 @@ pkgdesc = "Style engine for KDE Plasma"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://invent.kde.org/plasma/union"
 source = f"$(KDE_SITE)/plasma/{pkgver}/union-{pkgver}.tar.xz"
-sha256 = "cebe4d33d23ee3125191ea11130db41f19d4fb9d82fea8c50518906a7ca5279a"
+sha256 = "4a6df78894c1d6b6591316e291a69bf2451d6d3059e632a52e99921c1ba2f615"
 
 
 @split("devel")

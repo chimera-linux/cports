@@ -1,6 +1,6 @@
 pkgname = "kinfocenter"
-pkgver = "6.8.3"
-pkgrel = 1
+pkgver = "6.8.4"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -28,7 +28,7 @@ pkgdesc = "Utility providing information about your system"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/kinfocenter"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kinfocenter-{pkgver}.tar.xz"
-sha256 = "f14e80ce9c634ed5316dba727e3216ef734c7f0827dd2140596215009ba31a03"
+sha256 = "42a806cf7c70a0c8c205d9a77664596f554c4003027a2718d2939057b51198a0"
 # symlink to systemsettings, runtime dep provided
 broken_symlinks = ["usr/bin/kinfocenter"]
 hardening = ["vis"]

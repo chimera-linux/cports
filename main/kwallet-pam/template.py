@@ -1,5 +1,5 @@
 pkgname = "kwallet-pam"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
@@ -14,7 +14,7 @@ pkgdesc = "KDE KWallet PAM plugin"
 license = "LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/kwallet-pam"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kwallet-pam-{pkgver}.tar.xz"
-sha256 = "c72d451babc36b0b784ba8e2bad02dd52e416f21a89b7372444ec28afc772ea7"
+sha256 = "bcbb0ae9a6c2b28f79d8b33a656d411d042cf8436046bb0e66779f0695ea8210"
 options = ["etcfiles"]
 
 

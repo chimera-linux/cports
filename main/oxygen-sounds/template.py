@@ -1,5 +1,5 @@
 pkgname = "oxygen-sounds"
-pkgver = "6.8.3"
+pkgver = "6.8.4"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -11,8 +11,12 @@ hostmakedepends = [
 makedepends = [
     "qt6-qtdeclarative-devel",
 ]
-pkgdesc = "Ocean Sound Theme for KDE Plasma"
-license = "CC-BY-SA-4.0"
+pkgdesc = "Oxygen sound theme for Plasma"
+license = "BSD-2-Clause"
 url = "https://invent.kde.org/plasma/oxygen-sounds"
 source = f"$(KDE_SITE)/plasma/{pkgver}/oxygen-sounds-{pkgver}.tar.xz"
-sha256 = "faab8fda3e37cd609f51703c9279d7e238f032e9c0df83de227c65bcf19b60d5"
+sha256 = "158afc279cc4980901bbf0eeb6c6b4ef52bb942a8b34f76701d82bccf7da7d07"
+
+
+def post_install(self):
+    self.install_license("LICENSES/BSD-2-Clause.txt")
