@@ -1,6 +1,6 @@
 pkgname = "ffmpeg"
-pkgver = "8.1.3"
-pkgrel = 5
+pkgver = "9.1"
+pkgrel = 0
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -13,7 +13,6 @@ configure_args = [
     # features
     "--disable-alsa",
     "--disable-indev=oss",
-    "--disable-libcelt",
     "--disable-libopencore_amrnb",
     "--disable-libopencore_amrwb",
     "--disable-libspeex",
@@ -47,7 +46,6 @@ configure_args = [
     "--enable-librsvg",
     "--enable-librtmp",
     "--enable-librubberband",
-    "--enable-libshaderc",
     "--enable-libsoxr",
     "--enable-libsvtav1",
     "--enable-libtheora",
@@ -125,8 +123,8 @@ makedepends = [
     "rtmpdump-devel",
     "rubberband-devel",
     "sdl2-compat-devel",
-    "shaderc-devel",
     "soxr-devel",
+    "spirv-headers",
     "svt-av1-devel",
     "v4l-utils-devel",
     "vapoursynth-devel",
@@ -144,7 +142,7 @@ pkgdesc = "Decoding, encoding and streaming software"
 license = "GPL-3.0-or-later"
 url = "https://ffmpeg.org"
 source = f"{url}/releases/ffmpeg-{pkgver}.tar.xz"
-sha256 = "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
+sha256 = "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
 # some conf checks like for some pthread functions don't detect interfaces
 # without it
 tool_flags = {
