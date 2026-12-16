@@ -1,5 +1,5 @@
 pkgname = "wireplumber"
-pkgver = "0.5.19"
+pkgver = "0.5.21"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -29,7 +29,7 @@ pkgdesc = "Session and policy manager implementation for PipeWire"
 license = "MIT"
 url = "https://pipewire.pages.freedesktop.org/wireplumber"
 source = f"https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/{pkgver}/wireplumber-{pkgver}.tar.gz"
-sha256 = "f9454eae3a5a6ca903c05ead2a7e47d7d3957fb0ffac3ebb11d92842603ae80f"
+sha256 = "163f8e49725a1d442c7223799fad4764b1e07b18fd8218d6a4f9b2ac3096f844"
 
 
 def post_install(self):
