@@ -1,6 +1,6 @@
 pkgname = "tinysparql"
 pkgver = "3.11.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     # TODO: user services with dinit?

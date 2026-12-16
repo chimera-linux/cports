@@ -1,6 +1,6 @@
 pkgname = "wl-kbptr"
 pkgver = "0.4.0"
-pkgrel = 2
+pkgrel = 3
 build_style = "meson"
 configure_args = ["-Dopencv=enabled"]
 hostmakedepends = ["meson", "pkgconf"]
@@ -22,5 +22,4 @@ hardening = ["vis", "!cfi"]
 
 
 def post_install(self):
-    self.install_license("LICENSE")
     self.install_bin("helpers/wl-kbptr-sway-active-win")

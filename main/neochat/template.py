@@ -1,6 +1,6 @@
 pkgname = "neochat"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # depends on qthttpserver, which is not packaged
 configure_args = ["-DBUILD_TESTING=OFF"]
@@ -12,6 +12,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "cmark-devel",
+    "icu-devel",
     "kcolorscheme-devel",
     "kconfig-devel",
     "kcoreaddons-devel",

@@ -1,6 +1,6 @@
 pkgname = "libzim"
 pkgver = "9.8.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddoc=false",
@@ -27,10 +27,6 @@ source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
 sha256 = "38f8e2139a089f00196f288f52f2d0677a6becc218f380b54ca70b6f162398bd"
 # tests require external ZIM test data
 options = ["!check"]
-
-
-def post_install(self):
-    self.install_license("COPYING")
 
 
 @split("devel")

@@ -1,0 +1,36 @@
+diff --git a/include/zim/error.h b/include/zim/error.h
+index 1c6bd3b..d957e15 100644
+--- a/include/zim/error.h
++++ b/include/zim/error.h
+@@ -23,6 +23,7 @@
+ #include "zim.h"
+ #include "tools.h"
+ 
++#include <exception>
+ #include <stdexcept>
+ #include <typeinfo>
+ 
+diff --git a/src/writer/binaryfile.cpp b/src/writer/binaryfile.cpp
+index 0dbdcb9..10a69b9 100644
+--- a/src/writer/binaryfile.cpp
++++ b/src/writer/binaryfile.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <fcntl.h>
+ #include <cstring>
++#include <cerrno>
+ 
+ #include <stdexcept>
+ 
+diff --git a/src/writer/creatordata.h b/src/writer/creatordata.h
+index a58baa8..c956181 100644
+--- a/src/writer/creatordata.h
++++ b/src/writer/creatordata.h
+@@ -27,6 +27,7 @@
+ #include "queue.h"
+ #include "_dirent.h"
+ #include "handler.h"
++#include <exception>
+ #include <set>
+ #include <vector>
+ #include <map>

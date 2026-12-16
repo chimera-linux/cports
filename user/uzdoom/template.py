@@ -1,6 +1,6 @@
 pkgname = "uzdoom"
 pkgver = "5.0.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DFORCE_INTERNAL_WEBP=OFF",

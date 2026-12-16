@@ -1,5 +1,5 @@
 pkgname = "firefox"
-pkgver = "162.0"
+pkgver = "162.0.1"
 pkgrel = 0
 hostmakedepends = [
     "automake",
@@ -63,7 +63,7 @@ pkgdesc = "Mozilla Firefox web browser"
 license = "GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0"
 url = "https://www.mozilla.org/firefox"
 source = f"$(MOZILLA_SITE)/firefox/releases/{pkgver}/source/firefox-{pkgver}.source.tar.xz"
-sha256 = "a153aa09209517df35a7adf2c74a2b91d10f0a7f39603387e6cd926c3074d635"
+sha256 = "7fd0dd43adb05edd1bb2b323d5779739fda959b65031ce55d5ddb388a108c76f"
 debug_level = 1  # defatten, especially with LTO
 tool_flags = {
     "LDFLAGS": ["-Wl,-rpath=/usr/lib/firefox", "-Wl,-z,stack-size=2097152"]

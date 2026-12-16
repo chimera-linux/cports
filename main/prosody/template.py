@@ -1,6 +1,6 @@
 pkgname = "prosody"
 pkgver = "13.0.2"
-pkgrel = 2
+pkgrel = 3
 build_style = "makefile"
 make_check_target = "test"
 make_use_env = True

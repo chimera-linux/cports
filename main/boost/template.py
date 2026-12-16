@@ -1,6 +1,6 @@
 pkgname = "boost"
 pkgver = "1.93.0"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = ["pkgconf", "python"]
 makedepends = [
     "bzip2-devel",

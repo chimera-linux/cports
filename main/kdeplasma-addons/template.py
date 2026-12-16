@@ -1,6 +1,6 @@
 pkgname = "kdeplasma-addons"
 pkgver = "6.8.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # FIXME: failed tz comparison / scientific notation number e uppercase
 make_check_args = ["-E", "(converterrunnertest|datetimerunnertest)"]
@@ -15,6 +15,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
+    "icu-devel",
     "kauth-devel",
     "kcmutils-devel",
     "kconfig-devel",
@@ -60,6 +61,10 @@ def post_patch(self):
     from cbuild.util import cargo
 
     cargo.Cargo(self, wrksrc="kdeds/kameleon/qmk/kameleon-qmk-helper").vendor()
+
+
+def post_install(self):
+    self.install_license("LICENSES/CC0-1.0.txt")
 
 
 @split("devel")

@@ -1,6 +1,6 @@
 pkgname = "mosh"
 pkgver = "1.4.0"
-pkgrel = 29
+pkgrel = 30
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",

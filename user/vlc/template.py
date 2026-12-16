@@ -1,6 +1,6 @@
 pkgname = "vlc"
 pkgver = "3.0.24"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 configure_args = [
     "--disable-a52",

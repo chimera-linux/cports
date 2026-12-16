@@ -1,6 +1,6 @@
 pkgname = "dino"
 pkgver = "0.5.1"
-pkgrel = 2
+pkgrel = 3
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -20,6 +20,7 @@ makedepends = [
     "gspell-devel",
     "gst-plugins-base-devel",
     "gtk4-devel",
+    "icu-devel",
     "libadwaita-devel",
     "libcanberra-devel",
     "libgcrypt-devel",

@@ -2,7 +2,7 @@
 # always incorporate changes from firefox commits to keep in sync
 pkgname = "librewolf"
 pkgver = "162.0"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = [
     "automake",
     "cage",

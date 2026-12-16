@@ -1,6 +1,6 @@
 pkgname = "thunderbird"
 pkgver = "162.0"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = [
     "automake",
     "cargo",

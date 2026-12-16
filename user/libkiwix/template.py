@@ -1,6 +1,6 @@
 pkgname = "libkiwix"
 pkgver = "14.2.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddoc=false",
@@ -28,10 +28,6 @@ license = "GPL-3.0-or-later"
 url = "https://github.com/kiwix/libkiwix"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
 sha256 = "cff1eb06d62ab42e1720a49f473b7d9364f02ee77a8a455c9adb26db419e0fff"
-
-
-def post_install(self):
-    self.install_license("COPYING")
 
 
 @split("devel")

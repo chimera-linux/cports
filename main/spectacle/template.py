@@ -1,6 +1,6 @@
 pkgname = "spectacle"
 pkgver = "6.8.3"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 hostmakedepends = [
     "cmake",

@@ -1,7 +1,7 @@
 pkgname = "php8.3"
 pkgver = "8.3.37"
 _majver = pkgver[0 : pkgver.rfind(".")]
-pkgrel = 2
+pkgrel = 3
 _apiver = "20230831"
 build_style = "gnu_configure"
 configure_args = [

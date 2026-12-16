@@ -1,6 +1,6 @@
 pkgname = "nautilus"
 pkgver = "51.0.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = ["-Dselinux=disabled", "-Dtests=headless"]
 hostmakedepends = [
@@ -21,6 +21,7 @@ makedepends = [
     "gnome-desktop-devel",
     "gst-plugins-base-devel",
     "gtk4-devel",
+    "icu-devel",
     "libadwaita-devel",
     "libcloudproviders-devel",
     "libportal-devel",

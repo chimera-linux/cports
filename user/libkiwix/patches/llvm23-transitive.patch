@@ -1,0 +1,36 @@
+diff --git a/src/tools/concurrent_cache.h b/src/tools/concurrent_cache.h
+index 5195430..066a78e 100644
+--- a/src/tools/concurrent_cache.h
++++ b/src/tools/concurrent_cache.h
+@@ -24,6 +24,7 @@
+ 
+ #include "lrucache.h"
+ 
++#include <memory>
+ #include <future>
+ #include <mutex>
+ 
+diff --git a/src/tools/otherTools.cpp b/src/tools/otherTools.cpp
+index e125c2d..5e5ddd0 100644
+--- a/src/tools/otherTools.cpp
++++ b/src/tools/otherTools.cpp
+@@ -35,6 +35,7 @@
+ #include "server/i18n_utils.h"
+ #include "libkiwix-resources.h"
+ 
++#include <ctime>
+ #include <map>
+ #include <sstream>
+ #include <pugixml.hpp>
+diff --git a/test/httplib.h b/test/httplib.h
+index ca43408..95f743c 100644
+--- a/test/httplib.h
++++ b/test/httplib.h
+@@ -149,6 +149,7 @@ using socket_t = int;
+ #include <string>
+ #include <sys/stat.h>
+ #include <thread>
++#include <algorithm>
+ 
+ #ifdef CPPHTTPLIB_OPENSSL_SUPPORT
+ #include <openssl/err.h>

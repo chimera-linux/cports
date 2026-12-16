@@ -1,6 +1,6 @@
 pkgname = "gnome-clocks"
 pkgver = "51.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "desktop-file-utils",
@@ -21,6 +21,7 @@ makedepends = [
     "gnome-desktop-devel",
     "gsound-devel",
     "gtk4-devel",
+    "icu-devel",
     "libadwaita-devel",
     "libgweather-devel",
     "libnotify-devel",

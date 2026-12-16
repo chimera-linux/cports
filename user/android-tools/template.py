@@ -1,7 +1,7 @@
 pkgname = "android-tools"
 pkgver = "37.0.1"
 _realver = pkgver.replace("_", "")
-pkgrel = 0
+pkgrel = 1
 # only supports specific little-endian archs, particularly in boringssl
 archs = ["x86_64", "aarch64", "loongarch64", "ppc64le", "riscv64"]
 build_style = "cmake"

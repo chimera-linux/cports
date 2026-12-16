@@ -1,6 +1,6 @@
 pkgname = "konsole"
 pkgver = "26.12.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 make_check_args = ["-E", "(TerminalInterfaceTest|PtyTest)"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -12,6 +12,7 @@ hostmakedepends = [
     "pkgconf",
 ]
 makedepends = [
+    "icu-devel",
     "kbookmarks-devel",
     "kconfig-devel",
     "kconfigwidgets-devel",

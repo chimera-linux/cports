@@ -1,6 +1,6 @@
 pkgname = "python-protobuf"
-pkgver = "7.34.1"
-pkgrel = 2
+pkgver = "7.37.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "protobuf-protoc",
@@ -17,7 +17,7 @@ pkgdesc = "Python bindings for protobuf"
 license = "BSD-3-Clause"
 url = "https://protobuf.dev"
 source = f"$(PYPI_SITE)/p/protobuf/protobuf-{pkgver}.tar.gz"
-sha256 = "9ce42245e704cc5027be797c1db1eb93184d44d1cdd71811fb2d9b25ad541280"
+sha256 = "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
 # meeeeh
 options = ["!check"]
 

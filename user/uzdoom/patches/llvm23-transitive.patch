@@ -1,0 +1,48 @@
+diff --git a/libraries/ZWidget/include/zwidget/window/window.h b/libraries/ZWidget/include/zwidget/window/window.h
+index 2a66bfa..2cfff87 100644
+--- a/libraries/ZWidget/include/zwidget/window/window.h
++++ b/libraries/ZWidget/include/zwidget/window/window.h
+@@ -5,6 +5,7 @@
+ #include <functional>
+ #include <cstdint>
+ #include <cstdlib>
++#include <vector>
+ #include "../core/rect.h"
+ 
+ #ifndef VULKAN_H_
+diff --git a/libraries/ZWidget/src/window/sdl2/sdl2_display_window.cpp b/libraries/ZWidget/src/window/sdl2/sdl2_display_window.cpp
+index b517562..9b2d7e4 100644
+--- a/libraries/ZWidget/src/window/sdl2/sdl2_display_window.cpp
++++ b/libraries/ZWidget/src/window/sdl2/sdl2_display_window.cpp
+@@ -4,6 +4,7 @@
+ #include <stdexcept>
+ #include <atomic>
+ #include <mutex>
++#include <cmath>
+ #include <SDL2/SDL_vulkan.h>
+ #include <SDL2/SDL_hints.h>
+ 
+diff --git a/src/common/filesystem/source/file_directory.cpp b/src/common/filesystem/source/file_directory.cpp
+index ff14f72..c499c20 100644
+--- a/src/common/filesystem/source/file_directory.cpp
++++ b/src/common/filesystem/source/file_directory.cpp
+@@ -24,6 +24,7 @@
+ 
+ 
+ #include <sys/stat.h>
++#include <errno.h>
+ 
+ #include "resourcefile.h"
+ #include "fs_findfile.h"
+diff --git a/src/common/filesystem/source/filesystem.cpp b/src/common/filesystem/source/filesystem.cpp
+index 22adfd4..c0c4d8b 100644
+--- a/src/common/filesystem/source/filesystem.cpp
++++ b/src/common/filesystem/source/filesystem.cpp
+@@ -30,6 +30,7 @@
+ #include <ctype.h>
+ #include <string.h>
+ #include <inttypes.h>
++#include <errno.h>
+ 
+ #include "resourcefile.h"
+ #include "fs_filesystem.h"

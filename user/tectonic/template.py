@@ -1,6 +1,6 @@
 pkgname = "tectonic"
 pkgver = "0.17.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "cargo"
 make_build_args = [
     "--no-default-features",

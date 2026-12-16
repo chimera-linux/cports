@@ -1,6 +1,6 @@
 pkgname = "plasma-workspace"
 pkgver = "6.8.3"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DGLIBC_LOCALE_GEN=OFF",
@@ -46,6 +46,7 @@ makedepends = [
     "baloo-devel",
     "breeze-devel",
     "fontconfig-devel",
+    "icu-devel",
     "karchive-devel",
     "kauth-devel",
     "kcmutils-devel",

@@ -1,6 +1,6 @@
 pkgname = "evolution-data-server"
 pkgver = "3.62.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DLIBEXEC_INSTALL_DIR=/usr/lib",
@@ -28,6 +28,7 @@ makedepends = [
     "glib-devel",
     "gnome-online-accounts-devel",
     "heimdal-devel",
+    "icu-devel",
     "json-glib-devel",
     "libcanberra-devel",
     "libgweather-devel",

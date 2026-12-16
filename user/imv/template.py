@@ -1,6 +1,6 @@
 pkgname = "imv"
 pkgver = "5.0.1"
-pkgrel = 2
+pkgrel = 3
 build_style = "meson"
 configure_args = [
     "-Dlibjpeg=enabled",

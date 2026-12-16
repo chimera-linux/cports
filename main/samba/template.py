@@ -1,7 +1,7 @@
 # TODO: service files, cleanup
 pkgname = "samba"
 pkgver = "4.23.3"
-pkgrel = 3
+pkgrel = 4
 build_style = "waf"
 configure_script = "buildtools/bin/waf"
 # idmap_ad should go here if active directory is enabled
@@ -19,6 +19,7 @@ configure_args = [
     "--sbindir=/usr/bin",
     "--localstatedir=/var",
     "--sysconfdir=/etc",
+    "--libexecdir=/usr/lib",
     "--with-piddir=/run/samba",
     "--with-sockets-dir=/run/samba",
     "--with-privatelibdir=/usr/lib",
