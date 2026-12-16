@@ -1,6 +1,6 @@
 pkgname = "gnome-shell"
 pkgver = "51.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -57,5 +57,7 @@ license = "GPL-2.0-or-later"
 url = "https://wiki.gnome.org/Projects/GnomeShell"
 source = f"$(GNOME_SITE)/gnome-shell/{pkgver.split('.')[0]}/gnome-shell-{pkgver}.tar.xz"
 sha256 = "c1eb08d9651a567ed5d9b2791371f1898e657cf45e75e1d88adefbab807977d6"
+# hard to trigger suboverflow at st-widget.c:get_distance
+hardening = ["!int"]
 # tests need libmutter-test
 options = ["!check", "!cross"]
