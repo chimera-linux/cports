@@ -1,6 +1,6 @@
 pkgname = "opencv"
-pkgver = "4.13.0"
-pkgrel = 3
+pkgver = "4.14.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     # rm NDEBUG
@@ -87,8 +87,8 @@ source_paths = [
     "extra-modules",
 ]
 sha256 = [
-    "1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d",
-    "1e0077a4fd2960a7d2f4c9e49d6ba7bb891cac2d1be36d7e8e47aa97a9d1039b",
+    "ee8fb9b30eb60850431b4656447080e3737b56e45719c92b67f245950609f86e",
+    "4f17abd1bc7f88e19c3380c8de7cbf2d863aced5b5ee8d8934cc7902b67d42c9",
 ]
 # insane spam on ppc64le
 tool_flags = {"CXXFLAGS": ["-Wno-deprecate-lax-vec-conv-all"]}
@@ -191,6 +191,10 @@ def init_configure(self):
     self.configure_args += [
         f"-DOPENCV_EXTRA_MODULES_PATH={self.chroot_cwd}/extra-modules/modules",
     ]
+
+
+def post_install(self):
+    self.uninstall("usr/share/licenses")
 
 
 @split("devel")
