@@ -1,6 +1,6 @@
 pkgname = "kdbusaddons"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["dbus-run-session"]
 hostmakedepends = [
@@ -19,7 +19,7 @@ pkgdesc = "KDE Widgets for configuration dialogs"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kdbusaddons-{pkgver}.tar.xz"
-sha256 = "84dd9e0775ccff18eb751f6a86ea909bf9eb4a95596baef097684b6646e33764"
+sha256 = "6676bfec56e74b0136dd13a1c9f2fc14bfdf22292c3cf02ab59678e4e71a1660"
 hardening = ["vis"]
 
 

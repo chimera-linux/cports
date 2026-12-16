@@ -1,5 +1,5 @@
 pkgname = "kwidgetsaddons"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # unpackaged pyside6
@@ -23,10 +23,10 @@ makedepends = [
     "qt6-qttools-devel",
 ]
 pkgdesc = "KDE addons to QtWidgets"
-license = "GPL-2.0-only AND LGPL-2.1-only AND Unicode-DFS-2016"
+license = "GPL-2.0-only AND LGPL-2.1-only"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kwidgetsaddons-{pkgver}.tar.xz"
-sha256 = "53b2f5a65df51be4c15ed14c936aad480ab3e3425a4ea6ed95897ee48e173de9"
+sha256 = "3d4dcdf574b6437683754e4b19ab82d40e73e0c910473a1822c592b16e1bab31"
 hardening = ["vis"]
 # fails
 options = ["!cross"]

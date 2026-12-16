@@ -1,5 +1,5 @@
 pkgname = "kdav"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # hangs forever
@@ -26,7 +26,7 @@ url = "https://community.kde.org/Frameworks"
 source = (
     f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kdav-{pkgver}.tar.xz"
 )
-sha256 = "58c91b163ccc680bf04e2b72112eafef623d51b8b74eec14ab4faad109691612"
+sha256 = "b8319715b2e29b7c1b17fff03429a39c43ca13c49bc6463b0e54c2b9a4c8e6ed"
 
 
 @split("devel")

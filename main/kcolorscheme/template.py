@@ -1,6 +1,6 @@
 pkgname = "kcolorscheme"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 make_check_wrapper = ["dbus-run-session", "--"]
@@ -18,7 +18,7 @@ pkgdesc = "KDE library to interact with KColorScheme"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/frameworks/kcolorscheme"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kcolorscheme-{pkgver}.tar.xz"
-sha256 = "235c73afa46669c41cbe2e3a14c5a6ae1f8ad8cbb386b3f65261f65449d2b915"
+sha256 = "211f14bba1a160ace047dbef59561fc230507b843daaa8403d2023c9e3c89f27"
 hardening = ["vis"]
 
 

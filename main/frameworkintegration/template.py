@@ -1,5 +1,5 @@
 pkgname = "frameworkintegration"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -21,7 +21,7 @@ pkgdesc = "Integration of Qt application with KDE workspaces"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/frameworkintegration-{pkgver}.tar.xz"
-sha256 = "874e13434e808cb0b2081af0f993e09236d0c3e44a6ae37d4fe724ee7547a912"
+sha256 = "68aeb790205bad804c5bf73e5edd76f6b8dbeca3688950dd6dce5535d43db367"
 hardening = ["vis"]
 
 

@@ -1,5 +1,5 @@
 pkgname = "kparts"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -19,7 +19,7 @@ license = (
 )
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kparts-{pkgver}.tar.xz"
-sha256 = "f2e437b038a0b0b3c40f0dfc81eb5689542c2d4e1f6025436a29e17f11caa79d"
+sha256 = "f274113cda71d16c598b53e8d0a0ab5cb0d88c6497719bb32b4182c4ceca9864"
 hardening = ["vis"]
 
 

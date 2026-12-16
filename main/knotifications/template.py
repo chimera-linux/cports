@@ -1,5 +1,5 @@
 pkgname = "knotifications"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # unpackaged pyside6
@@ -15,7 +15,7 @@ pkgdesc = "KDE Desktop notifications"
 license = "BSD-3-Clause AND LGPL-2.0-or-later AND LGPL-2.0-only AND (LGPL-2.1-only OR LGPL-3.0-only)"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/knotifications-{pkgver}.tar.xz"
-sha256 = "5da86674bfbe532427f2ea52c86e6d5220cdfb8d0fadb8cbec2ba53d48ec5be9"
+sha256 = "829ad19135c82bda43bb5ae7a936e47d9e271091403bba43461cc3e970b9bb9f"
 hardening = ["vis"]
 
 

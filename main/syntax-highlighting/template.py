@@ -1,5 +1,5 @@
 pkgname = "syntax-highlighting"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -18,7 +18,7 @@ pkgdesc = "KDE Syntax highlighting engine for structured text and code"
 license = "MIT"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/syntax-highlighting-{pkgver}.tar.xz"
-sha256 = "561d01001509299ad0578a02365e6bc714f2799724ac5980bc021c1ec2a44a67"
+sha256 = "1bfcf28c6a6b9db5258dca807f0ba927cfc87701ca5df40c307196822ba6e4de"
 hardening = ["vis"]
 
 

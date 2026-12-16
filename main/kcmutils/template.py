@@ -1,5 +1,5 @@
 pkgname = "kcmutils"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -19,7 +19,7 @@ pkgdesc = "Utilities for KDE System Settings modules"
 license = "LGPL-2.1-only AND LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kcmutils-{pkgver}.tar.xz"
-sha256 = "473395787e6921d37298e191cc1718f8818f630b98bdf312583ad25606f6a09e"
+sha256 = "49772d52e36318d9de8a65eab3f55da13d49f2371cd527ef7278bbd8a493ba38"
 hardening = ["vis"]
 
 

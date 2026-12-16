@@ -1,5 +1,5 @@
 pkgname = "ktexteditor"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = [
@@ -33,7 +33,7 @@ pkgdesc = "KDE Full text editor component"
 license = "LGPL-2.0-or-later AND (LGPL-2.0-only OR LGPL-3.0-only)"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/ktexteditor-{pkgver}.tar.xz"
-sha256 = "13d906ecac31158eb68a6d6315a64948a3e79282d6c9316e82fc38c86640d084"
+sha256 = "9614ac436394e15703ca84278a062a74d4e167b7c9b044fe592ebc986c1dcba7"
 hardening = ["vis"]
 
 

@@ -1,6 +1,6 @@
 pkgname = "kguiaddons"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 # unpackaged pyside6
 configure_args = ["-DBUILD_PYTHON_BINDINGS=OFF"]
@@ -17,7 +17,7 @@ pkgdesc = "KDE addons to QtGui"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kguiaddons-{pkgver}.tar.xz"
-sha256 = "ea1bf879d181e498d1786451234a0e58827f35cfb4c667661412cd551741e81a"
+sha256 = "741ba03a63b8ae9f48aec5e32a1bd5cf4f7a29b040f75d7c863db1aca57124d9"
 hardening = ["vis"]
 
 

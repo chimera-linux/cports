@@ -1,5 +1,5 @@
 pkgname = "kitemmodels"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -9,7 +9,7 @@ pkgdesc = "KDE's item models extending the Qt model-view framework"
 license = "LGPL-2.0-only AND LGPL-2.0-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kitemmodels-{pkgver}.tar.xz"
-sha256 = "3a280dbdfc0733ffc9607897109b70b57af89c81dfca534ab92efb948eab3179"
+sha256 = "76f2778d648536bbe64fc791113095138a2a5a55d06906111bc9d65d0f8b6061"
 hardening = ["vis"]
 
 

@@ -1,5 +1,5 @@
 pkgname = "kimageformats"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DKIMAGEFORMATS_HEIF=ON"]
@@ -28,4 +28,4 @@ pkgdesc = "Image format plugins for Qt6"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kimageformats-{pkgver}.tar.xz"
-sha256 = "298069eab84d34b909fc271d818b0762c6c63cc8490f2d8b0fe48dc0d8804b5c"
+sha256 = "e6d25e98bf638b709671d1668daf117b6217ea653147f863954edef1f93a1f03"

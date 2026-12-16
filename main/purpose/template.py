@@ -1,5 +1,5 @@
 pkgname = "purpose"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # menutest: ??
@@ -34,7 +34,7 @@ pkgdesc = "KDE purpose-specific integrations"
 license = "LGPL-2.1-only"
 url = "https://community.kde.org/Frameworks/index.html"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/purpose-{pkgver}.tar.xz"
-sha256 = "607b7cb63730a97d447454b17713b73ba7d237aa033b5580e247cc753dbf35e1"
+sha256 = "f43b68c81cc788fc660d0722f0027ab6ae5b1f67068477730dcfc3ebb108aa51"
 hardening = ["vis"]
 
 

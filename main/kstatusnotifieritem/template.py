@@ -1,6 +1,6 @@
 pkgname = "kstatusnotifieritem"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 # unpackaged pyside6
 configure_args = ["-DBUILD_PYTHON_BINDINGS=OFF"]
@@ -14,7 +14,7 @@ pkgdesc = "KDE Implementation of Status Notifier Items"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/frameworks/kstatusnotifieritem"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kstatusnotifieritem-{pkgver}.tar.xz"
-sha256 = "46c9ebf7d5319a2bde9123427edb277b871740f4f79f65e79a382dde7e1891d9"
+sha256 = "7ba77f0e887f954014569b584d829766fa0692a2b7c6b1bc663f19760fb81c44"
 hardening = ["vis"]
 
 

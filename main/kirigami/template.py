@@ -1,6 +1,6 @@
 pkgname = "kirigami"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "KDE's QtQuick based UI component set"
 license = "LGPL-2.0-only"
 url = "https://develop.kde.org/frameworks/kirigami"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kirigami-{pkgver}.tar.xz"
-sha256 = "1cb13ef3ad1885726c383bcd1a35c494db3e9c2cf87b49398ea34d63129cf6d7"
+sha256 = "2c92fcac6ba5361257920aa85b1395dac34b89932fffa3e471a546968d432e01"
 hardening = ["vis"]
 
 _have_omp = self.profile.arch in [

@@ -1,5 +1,5 @@
 pkgname = "kdnssd"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "KDE zeroconf integration"
 license = "GPL-2.0-or-later"
 url = "https://community.kde.org/Frameworks/index.html"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kdnssd-{pkgver}.tar.xz"
-sha256 = "60f8de14e4a6026c5e843355a180dadd038d6efe41eb9c9a2444971915466b41"
+sha256 = "2dc9a5e06b0cc8064be80540576f64460ece86b9e72a9deed226387da245b322"
 hardening = ["vis"]
 
 

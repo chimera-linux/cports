@@ -1,5 +1,5 @@
 pkgname = "kfilemetadata"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # since 6.9 testMetadataSize() depends on fs specifics and fails on bldroot under f2fs/tmpfs
@@ -33,7 +33,7 @@ pkgdesc = "KDE framework for file metadata"
 license = "LGPL-2.1-only AND LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kfilemetadata-{pkgver}.tar.xz"
-sha256 = "f74fcb857e52613095d9b264ac6e8ddf0eca326c884e8c83fd536e70b111241a"
+sha256 = "39c4087d3f81be2864aa592a8a43309e1d0cc5c5795d0d4492ab89b9a35526b3"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

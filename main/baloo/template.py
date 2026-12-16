@@ -1,5 +1,5 @@
 pkgname = "baloo"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # flaky tests when parallel
@@ -31,7 +31,7 @@ pkgdesc = "KDE Framework for searching and metadata"
 license = "LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only)"
 url = "https://community.kde.org/Baloo"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/baloo-{pkgver}.tar.xz"
-sha256 = "305c0e41dab070cac27d2e9530a81aab95157dd76c1c00ffe87d1ad08734dad7"
+sha256 = "4d78d6336d73605688af0ec89325587d14d556bef7fc897f2aff48d1869a204e"
 hardening = ["vis"]
 options = ["etcfiles"]
 

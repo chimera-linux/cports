@@ -1,9 +1,10 @@
 pkgname = "kconfigwidgets"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 # relies on clipboard presence in kwidgetsaddons
-make_check_args = ["-E", "kconfigdialog_unittest"]
+# kstandardactiontest seems incompatible with our sandbox
+make_check_args = ["-E", "(kconfigdialog_unittest|kstandardactiontest)"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
 make_check_wrapper = ["dbus-run-session"]
 hostmakedepends = [
@@ -31,7 +32,7 @@ pkgdesc = "KDE Widgets for configuration dialogs"
 license = "LGPL-2.1-only AND LGPL-2.1-or-later"
 url = "https://develop.kde.org/docs/features/kconfigwidgets"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kconfigwidgets-{pkgver}.tar.xz"
-sha256 = "9d7f60aec2c8153e944d0916852942abb7a28459146b1383f3c540e49dd3da8d"
+sha256 = "d246dcbace007223a10714db6f21a41c08ea6c5cb1254cc4b434c20495893bea"
 hardening = ["vis"]
 
 

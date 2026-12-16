@@ -1,5 +1,5 @@
 pkgname = "syndication"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "ninja"]
@@ -8,7 +8,7 @@ pkgdesc = "KDE's RSS/Atom parser library"
 license = "LGPL-2.0-or-later AND BSD-2-Clause"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/syndication-{pkgver}.tar.xz"
-sha256 = "a1fc7e412e56ed9e457edd8c7295865007f89ea082c829245667f5321babfdf0"
+sha256 = "be3336238146f680d7d972735faff6b979ad9860a42e227dc7bd16591d4263f0"
 hardening = ["vis"]
 
 

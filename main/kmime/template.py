@@ -1,5 +1,5 @@
 pkgname = "kmime"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # fails on ppc64le with wrong encoding
@@ -21,7 +21,7 @@ pkgdesc = "KDE library for mail messages"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kmime-{pkgver}.tar.xz"
-sha256 = "390870842f4b6afeab01a0f76b63e22f0b97f788f8815d847a43d7a4f23e7941"
+sha256 = "27096e269fcc61bef4140ff214c94d737b3ebab858aae6aabd6b37b8f7436de1"
 
 
 @split("devel")

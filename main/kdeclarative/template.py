@@ -1,5 +1,5 @@
 pkgname = "kdeclarative"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "extra-cmake-modules", "gettext", "ninja"]
@@ -16,7 +16,7 @@ pkgdesc = "KDE Integration of QML and KDE work spaces"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kdeclarative-{pkgver}.tar.xz"
-sha256 = "9e187056b3e1d49ecde29b30e4a4f5f2633639b622dd596369eac86c45c7f167"
+sha256 = "c563595255ad2625d60f686c72b73c8b9c91eff6ff66c0b78f7fca4dfdb103b8"
 hardening = ["vis"]
 
 

@@ -1,5 +1,5 @@
 pkgname = "kwallet"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -32,7 +32,7 @@ pkgdesc = "KDE Safe desktop-wide storage for passwords"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kwallet-{pkgver}.tar.xz"
-sha256 = "d68f74617519d1ebc88f152c29d51333f600b9f0aa8757c0a4fe49a40a5107fa"
+sha256 = "be54f39d49e885dfae3edca9bd9beb1f38e728c1d635a40492692cc59a11b56c"
 hardening = ["vis"]
 
 

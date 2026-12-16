@@ -1,6 +1,6 @@
 pkgname = "kwindowsystem"
-pkgver = "6.32.0"
-pkgrel = 1
+pkgver = "6.33.0"
+pkgrel = 0
 build_style = "cmake"
 make_check_args = [
     "-E",
@@ -41,7 +41,7 @@ pkgdesc = "KDE windowing system access"
 license = "MIT AND (LGPL-2.1-only OR LGPL-3.0-only)"
 url = "https://invent.kde.org/frameworks/kwindowsystem"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kwindowsystem-{pkgver}.tar.xz"
-sha256 = "43a32eb940c740f5acc917ce24c4939ba08b9e08c26091dbb5577ad0ef74f3a0"
+sha256 = "1ca3494a26ef7dd0a77e71739bd08393b526c750749373ef2bfaaea24e0a4946"
 hardening = ["vis"]
 
 

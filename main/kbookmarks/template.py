@@ -1,5 +1,5 @@
 pkgname = "kbookmarks"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -20,7 +20,7 @@ pkgdesc = "KDE Bookmarks management library"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kbookmarks-{pkgver}.tar.xz"
-sha256 = "a796db0d6f91bd8795ef3319f85f75074d76be315119335c339cf37c1552a472"
+sha256 = "a1171e9701ca76d3dbaec9423a602b479527f9801391b45fdb2845a8794ffa32"
 hardening = ["vis"]
 
 

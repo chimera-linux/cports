@@ -1,5 +1,5 @@
 pkgname = "ktextwidgets"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -23,7 +23,7 @@ pkgdesc = "KDE Text editing widgets"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/ktextwidgets-{pkgver}.tar.xz"
-sha256 = "7d8bf911d600bd695d2c9a9bdd0ff26e40092195aa18926adf89aef46a330e84"
+sha256 = "994db7c8c9bce673610fd30ffdf629d2c021f06bf3ee8d4d504c37c5801e18f8"
 hardening = ["vis"]
 
 

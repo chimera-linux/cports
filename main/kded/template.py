@@ -1,5 +1,5 @@
 pkgname = "kded"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -22,7 +22,7 @@ url = "https://community.kde.org/Frameworks"
 source = (
     f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kded-{pkgver}.tar.xz"
 )
-sha256 = "eade144d1e197b883529f7e262035134d7ff46b859d0beff34ab778cb5ef683b"
+sha256 = "76a458e8b554707e0b327c65757dabf4183602847ab895df20e530922a29fc1c"
 hardening = ["vis"]
 
 

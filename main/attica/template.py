@@ -1,5 +1,5 @@
 pkgname = "attica"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # requires network access and passes in cbuild chroot
@@ -10,7 +10,7 @@ pkgdesc = "Freedesktop Open Collaboration Services (OCS) binding for Qt"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/attica-{pkgver}.tar.xz"
-sha256 = "4f2b525649c6a23924bdf2647e9cd6c591285d33d8d4f01db45b37622e3b839b"
+sha256 = "39f251ff86e4986ed939e1a94fed8dd5ed026250703bb42812203e260a120e57"
 hardening = ["vis"]
 
 

@@ -1,5 +1,5 @@
 pkgname = "kdoctools"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -24,7 +24,7 @@ pkgdesc = "KDE Documentation generation from docbook"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kdoctools-{pkgver}.tar.xz"
-sha256 = "431b6cb8c419576ed86d38a2488db35c26b720abf7b6f9bc2cfd28056229a10d"
+sha256 = "ef36b2a0ab0f158f8311d45f89dccc0b68db69295857044711cc6c3c9ebf2d73"
 hardening = ["vis"]
 # the "docs" are really common stylesheets that are needed
 # by things using kdoctools so make sure they get installed

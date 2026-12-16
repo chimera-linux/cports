@@ -1,5 +1,5 @@
 pkgname = "bluez-qt"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 # needs a "real" environment?
@@ -17,7 +17,7 @@ pkgdesc = "Qt wrapper for Bluez 5 D-Bus API"
 license = "LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/bluez-qt-{pkgver}.tar.xz"
-sha256 = "53f9705366f1e142e921f3ec314d673d51341bd20d358c33ebe8fe4218d2cd6b"
+sha256 = "bfe1497abd4f347924ba0804c3560d84b3397c1fbce025d7f11e12f3f2c2ca55"
 hardening = ["vis"]
 
 

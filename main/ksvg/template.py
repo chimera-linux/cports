@@ -1,5 +1,5 @@
 pkgname = "ksvg"
-pkgver = "6.32.0"
+pkgver = "6.33.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -21,7 +21,7 @@ url = "https://invent.kde.org/frameworks/ksvg"
 source = (
     f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/ksvg-{pkgver}.tar.xz"
 )
-sha256 = "8299498d46373a84811d29415f9e5a115f491bd7b5fa11c1648fc36ca9374ad6"
+sha256 = "464193c28bcb92a575441eff1d6c7a942b3514d44b381161456bb0dd217398e3"
 hardening = ["vis"]
 # expects installed imagesets
 options = ["!check"]
