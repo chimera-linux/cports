@@ -1,5 +1,5 @@
 pkgname = "protobuf"
-pkgver = "35.1"
+pkgver = "37.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -13,7 +13,7 @@ pkgdesc = "Protocol buffers library"
 license = "BSD-3-Clause"
 url = "https://protobuf.dev"
 source = f"https://github.com/protocolbuffers/protobuf/archive/v{pkgver}.tar.gz"
-sha256 = "22775f9376938295efa2d59a59bde4cd075a42df5a9b4d27aa9b99fa6a413bd2"
+sha256 = "4183b5142e70e8be782db7dcb63b97b6ae2e7583800d850c50d11d40ddf0f58f"
 # FIXME vis breaks linking lite-test, cfi makes protoc not compile any tests
 hardening = ["!vis", "!cfi"]
 
