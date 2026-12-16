@@ -1,5 +1,5 @@
 pkgname = "fwupd"
-pkgver = "2.1.8"
+pkgver = "2.1.10"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -49,7 +49,7 @@ pkgdesc = "Firmware updater"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/fwupd/fwupd"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "29ce4c6d7c5211f487474219474b422132b58f03adedf826816b9c8cce129274"
+sha256 = "0b0b6196dd8a292ffe752254a5d19f438cd1d026f223a73efbd10aa3e117f7d5"
 options = ["etcfiles", "!cross"]
 
 if self.profile.arch == "x86_64":
