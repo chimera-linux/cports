@@ -391,11 +391,12 @@ class UpdateCheck:
         req, succ = self._fetch(url)
 
         if not req:
-            if self.verbose:
-                if req is False:
+            if req is False:
+                if self.verbose:
                     print(f"Already fetched '{url}', skipping...")
-                    return []
-                elif isinstance(succ, str):
+                return []
+            if self.verbose:
+                if isinstance(succ, str):
                     print(f"Fetching '{url}' failed ({succ})")
                 else:
                     print(f"Fetching '{url}' failed with status {succ}")
