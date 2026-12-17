@@ -1,7 +1,7 @@
 pkgname = "php8.3"
 pkgver = "8.3.38"
 _majver = pkgver[0 : pkgver.rfind(".")]
-pkgrel = 0
+pkgrel = 1
 _apiver = "20230831"
 build_style = "gnu_configure"
 configure_args = [
@@ -327,6 +327,7 @@ for _extn, _iif in [
     ("pdo", True),
     ("pdo_pgsql", True),
     ("pdo_sqlite", True),
+    ("pgsql", True),
     ("phar", True),
     ("posix", True),
     ("readline", False),
