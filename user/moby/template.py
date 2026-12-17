@@ -1,8 +1,8 @@
 pkgname = "moby"
-pkgver = "29.10.0"
+pkgver = "29.10.2"
 pkgrel = 0
 # match to release
-_commit = "06db1734267bf7770914b417bff6556d835bf8cc"
+_commit = "d47b4722349508a1cdad9fe684a649feedec33de"
 hostmakedepends = ["bash", "cmake", "go", "ninja", "pkgconf"]
 makedepends = [
     "containerd-dinit",
@@ -30,7 +30,7 @@ url = "https://docker.io"
 source = (
     f"https://github.com/moby/moby/archive/refs/tags/docker-v{pkgver}.tar.gz"
 )
-sha256 = "52ee9d504b0ff278fb591956d761f6f5a8f0008b6bc6d19bc2916856b3f725b9"
+sha256 = "caf374d29b3436b06a77c6878d305df061aab2c5fbac493f28ca4a5b257f5e5b"
 env = {
     "DOCKER_GITCOMMIT": _commit,
     "VERSION": pkgver,
