@@ -1674,10 +1674,9 @@ def do_update_check(tgt, dump_json=False):
     from cbuild.core import update_check, template, chroot
 
     namelen = 0
-    verlen = 0
 
     def _do_readpkg(pkgn):
-        nonlocal namelen, verlen
+        nonlocal namelen
 
         tmpl = template.Template(
             pkgn,
@@ -1691,7 +1690,6 @@ def do_update_check(tgt, dump_json=False):
             target="lint",
         )
 
-        verlen = max(len(tmpl.pkgver), verlen)
         namelen = max(len(tmpl.full_pkgname), namelen)
 
         return tmpl
