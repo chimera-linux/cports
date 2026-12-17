@@ -1,7 +1,7 @@
 pkgname = "php8.3"
-pkgver = "8.3.37"
+pkgver = "8.3.38"
 _majver = pkgver[0 : pkgver.rfind(".")]
-pkgrel = 3
+pkgrel = 0
 _apiver = "20230831"
 build_style = "gnu_configure"
 configure_args = [
@@ -137,7 +137,7 @@ pkgdesc = "HTML-embedded scripting language"
 license = "PHP-3.01"
 url = "https://www.php.net"
 source = f"{url}/distributions/php-{pkgver}.tar.gz"
-sha256 = "cdd2ed867cb104ececff7c0292142c807c68a6b6da1b114ead4d586fba628a4f"
+sha256 = "ca6f298ed88d636d0e5ae32e48d4676f9046ef1d1b7acdea8384a92a1e789c2e"
 options = ["etcfiles"]
 
 if self.profile.arch in ["loongarch64"]:
@@ -180,6 +180,9 @@ def post_patch(self):
         "ext/gd/tests/bug53504.phpt",
         "ext/gd/tests/bug65148.phpt",
         "ext/gd/tests/bug73272.phpt",
+        # these rely on chinese locale support we don't have
+        "ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-output.phpt",
+        "ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32.phpt",
         # Under investigation
         "ext/gettext/tests/bug53251.phpt",
         "ext/posix/tests/posix_errno_variation1.phpt",
