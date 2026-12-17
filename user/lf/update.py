@@ -1,1 +1,1 @@
-pattern = r"r(\d+)\""
+pattern = r"refs/tags/r(\d+)"
