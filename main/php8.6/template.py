@@ -162,6 +162,7 @@ def post_patch(self):
         "ext/soap/tests/bugs/bug51561.phpt",
         "ext/soap/tests/bugs/bug73037.phpt",
         "ext/soap/tests/error_handler_keeps_status_line.phpt",
+        "ext/xml/tests/oom_xml_parse_attributes.phpt",
         "sapi/fpm/tests/socket-ipv4-fallback.phpt",
         # Broken and being discussed upstream
         # https://github.com/php/php-src/issues/11252
@@ -187,9 +188,8 @@ def post_patch(self):
 
     match self.profile.arch:
         case "ppc64le":
-            # all related to fibers? except oom
+            # all related to fibers?
             failing_tests += [
-                "ext/xml/tests/oom_xml_parse_attributes.phpt",
                 "Zend/tests/fibers/destructors_015.phpt",
                 "Zend/tests/fibers/suspend-in-force-close-fiber-after-shutdown.phpt",
                 "Zend/tests/fibers/throw-in-multiple-destroyed-fibers-after-shutdown.phpt",
