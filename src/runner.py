@@ -1736,6 +1736,7 @@ def do_update_check(tgt, dump_json=False):
                 [tmpl.full_pkgname, tmpl.pkgver, cv or [], err or []]
             )
         print(json.dumps(tmplret))
+        return
 
     for tmpl in stmpls:
         cv = update_check.update_check(tmpl, opt_verbose)
