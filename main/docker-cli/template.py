@@ -1,8 +1,8 @@
 pkgname = "docker-cli"
-pkgver = "29.10.0"
+pkgver = "29.10.2"
 pkgrel = 0
 build_style = "makefile"
-_commit = "fdd4b8e5da335e1d0d83d29af5045f57280cd694"
+_commit = "57d3ebd50e85d419aea23dcbab0d012e0863e930"
 make_build_target = "dynbinary"
 hostmakedepends = [
     "bash",
@@ -15,7 +15,7 @@ pkgdesc = "Container and image management tool"
 license = "Apache-2.0"
 url = "https://docker.com"
 source = f"https://github.com/docker/cli/archive/v{pkgver}.tar.gz"
-sha256 = "7b955259e070e839586faff4957ce71484380f3aff5caf519470c1448f9e9192"
+sha256 = "484b866122bdd9a6487cba611b1dc8cd0fa1f5103555ea6fcfd313f3350b486b"
 env = {
     "AUTO_GOPATH": "1",
     "GITCOMMIT": _commit,
