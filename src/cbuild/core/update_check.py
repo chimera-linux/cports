@@ -494,12 +494,15 @@ def update_check(pkg, verbose=False, error=False):
             uc.agent_name = modh.agent_name
 
     if uc.ignore is True or pkg.build_style == "meta":
+        if error:
+            return checkvers, None
         return checkvers
 
     if uc.ignore and type(uc.ignore) is not list:
+        errmsg = f"malformed ignore list for {pkg.pkgname}"
         if error:
-            return None
-        print(f"CAUTION: malformed ignore list for {pkg.pkgname}")
+            return None, errmsg
+        print(f"CAUTION: {errmsg}")
         return checkvers
 
     # use hooks if defined
@@ -542,7 +545,10 @@ def update_check(pkg, verbose=False, error=False):
                 # skip trying this url again
                 continue
             for u, st in uc.status.items():
-                if not isinstance(st[1], int) or st[1] >= 300:
+                # don't retry 4xx status codes, it will just fail again
+                if not isinstance(st[1], int) or (
+                    st[1] >= 300 and (st[1] < 400 or st[1] >= 500)
+                ):
                     break
             else:
                 # all success, so skip
@@ -570,19 +576,23 @@ def update_check(pkg, verbose=False, error=False):
     vers.sort(key=_ver_conv)
 
     if len(vers) == 0:
-        if error:
-            return None
-
-        print(f"CAUTION: no versions found for '{pkg.full_pkgname}':")
+        stlist = []
         for u, st in status.items():
             if st[0] and st[1] == 200:
-                print(f"  * {u} fetched successfully")
+                stlist.append((u, "fetched successfully"))
             elif st[0]:
-                print(f"  * {u} returned {st[1]}")
+                stlist.append((u, f"returned {st[1]}"))
             elif isinstance(st[1], str):
-                print(f"  * {u} failed ({st[1]})")
+                stlist.append((u, f"failed ({st[1]})"))
             else:
-                print(f"  * {u} failed with status {st[1]}")
+                stlist.append((u, f"failed with status {st[1]}"))
+
+        if error:
+            return None, stlist
+
+        print(f"CAUTION: no versions found for '{pkg.full_pkgname}':")
+        for u, st in stlist:
+            print(f"  * {u} {st}")
 
     for v in vers:
         if verbose:
@@ -606,11 +616,14 @@ def update_check(pkg, verbose=False, error=False):
         if ret == -1:
             checkvers.append((pkg.pkgver, v))
 
+    if error:
+        return checkvers, None
+
     return checkvers
 
 
 def check_pkg(pkg):
-    cv = update_check(pkg, False, True)
+    cv, _ = update_check(pkg, False, True)
     if cv is None:
         pkg.error("no versions found, broken update-check?")
 
