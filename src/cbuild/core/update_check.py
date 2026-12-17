@@ -614,7 +614,7 @@ def update_check(pkg, verbose=False, error=False):
             uc.pkgver.replace("-", "."), v.replace("-", "."), False
         )
         if ret == -1:
-            checkvers.append((pkg.pkgver, v))
+            checkvers.append(v)
 
     if error:
         return checkvers, None
@@ -627,8 +627,8 @@ def check_pkg(pkg):
     if cv is None:
         pkg.error("no versions found, broken update-check?")
 
-    for pv, nv in cv:
-        pkg.log_warn(f"update available: {pv} -> {nv}")
+    for nv in cv:
+        pkg.log_warn(f"update available: {pkg.pkgver} -> {nv}")
 
     if cv:
         pkg.error("updates found, aborting")

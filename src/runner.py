@@ -1668,7 +1668,9 @@ def do_print_build_deps(tgt):
     print(" ".join(sorted(set(mdeps))))
 
 
-def do_update_check(tgt):
+def do_update_check(tgt, dump_json=False):
+    import json
+
     from cbuild.core import update_check, template, chroot
 
     namelen = 0
@@ -1718,12 +1720,6 @@ def do_update_check(tgt):
     for pkg in pkgs:
         tmpls.append(_do_readpkg(pkg))
 
-    if len(tmpls) == 1:
-        cv = update_check.update_check(tmpls[0], opt_verbose)
-        for pv, nv in cv:
-            _print_upd(tmpls[0].full_pkgname, pv, nv)
-        return
-
     stmpls = sorted(
         tmpls,
         key=lambda tmpl: (
@@ -1731,11 +1727,21 @@ def do_update_check(tgt):
             tmpl.pkgname,
         ),
     )
+
+    if dump_json:
+        tmplret = []
+        for tmpl in stmpls:
+            cv, err = update_check.update_check(tmpl, opt_verbose, True)
+            tmplret.append(
+                [tmpl.full_pkgname, tmpl.pkgver, cv or [], err or []]
+            )
+        print(json.dumps(tmplret))
+
     for tmpl in stmpls:
         cv = update_check.update_check(tmpl, opt_verbose)
         # now we can actually print the versions
-        for pv, nv in cv:
-            _print_upd(tmpl.full_pkgname, pv, nv)
+        for nv in cv:
+            _print_upd(tmpl.full_pkgname, tmpl.pkgver, nv)
 
 
 def do_dump(tgt):
@@ -3368,7 +3374,11 @@ command_handlers = {
         check_unstage,
         "Try unstaging local packages against remote repositories",
     ),
-    "update-check": (do_update_check, "Check a template for upstream updates"),
+    "update-check": (do_update_check, "Check templates for upstream updates"),
+    "update-check-json": (
+        lambda cmd: do_update_check(cmd, True),
+        "Check templates for upstream updates in JSON format",
+    ),
     "zap": (do_zap, "Remove the bldroot"),
     "interactive": (do_interactive, "Enter interactive prompt"),
 }

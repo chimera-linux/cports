@@ -634,6 +634,9 @@ The following commands are recognized:
   `--verbose` makes the output more detailed (not only printing newer versions
   but also all versions that were found). See the relevant section inside the
   packaging manual.
+* `update-check-json` Same as `update-check` but in JSON format, as an array
+  where each element is an array containing template name, current version,
+  a list of versions, and a list of errors (latter two may be empty).
 * `zap` Remove the build root.
 
 <a id="config_file"></a>
