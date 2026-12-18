@@ -1,6 +1,6 @@
 pkgname = "python-cffi"
-pkgver = "2.0.0"
-pkgrel = 1
+pkgver = "2.1.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "libffi8-devel",
@@ -15,7 +15,7 @@ pkgdesc = "C FFI for Python"
 license = "MIT"
 url = "https://cffi.readthedocs.io"
 source = f"$(PYPI_SITE)/c/cffi/cffi-{pkgver}.tar.gz"
-sha256 = "44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529"
+sha256 = "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be"
 # tests crash on loongarch64
 hardening = ["!int"]
 
