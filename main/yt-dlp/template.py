@@ -37,7 +37,7 @@ def _(self):
         "ffmpeg",
         "mutagen",
         "python-brotli",
-        "python-pycryptodomex",
+        "python-pycryptodome",
         "python-secretstorage",
         "python-websockets",
     ]

@@ -20,7 +20,7 @@ depends = [
     "python-msgpack",
     "python-packaging",
     "python-psutil",
-    "python-pycryptodomex",
+    "python-pycryptodome",
     "python-pyyaml",
     "python-pyzmq",
     "python-requests",

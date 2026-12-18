@@ -1,7 +1,6 @@
-# update with python-pycryptodomex
 pkgname = "python-pycryptodome"
-pkgver = "3.23.0"
-pkgrel = 1
+pkgver = "4.8.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,13 +13,15 @@ depends = [
     "gmp",
     "python",
 ]
+checkdepends = ["python-pytest"]
+renames = ["python-pycryptodomex"]
 pkgdesc = "Self-contained cryptographic library for Python"
 subdesc = "PyCrypto compatibility layer"
 license = "BSD-2-Clause AND Unlicense"
 url = "https://www.pycryptodome.org"
 # tests not on pypi
 source = f"https://github.com/Legrandin/pycryptodome/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "5a905f0f4237b79aefee47f3e04568db2ecb70c55dd7cb118974c5260aa9e285"
+sha256 = "40bf26ceb4009dd98ffa64b49d78799010b108714b7187adde2bac5c0fce4d51"
 
 
 # this is identical to the default check, we just have to call a different entrypoint
