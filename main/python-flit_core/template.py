@@ -1,6 +1,6 @@
 pkgname = "python-flit_core"
-pkgver = "3.12.0"
-pkgrel = 1
+pkgver = "4.2.0"
+pkgrel = 0
 hostmakedepends = ["python"]
 checkdepends = ["python-pytest", "python-testpath"]
 depends = ["python"]
@@ -8,7 +8,7 @@ pkgdesc = "Simplified PEP 517 packaging backend"
 license = "BSD-3-Clause"
 url = "https://flit.pypa.io"
 source = f"$(PYPI_SITE)/f/flit_core/flit_core-{pkgver}.tar.gz"
-sha256 = "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
+sha256 = "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
 # missing checkdepends
 options = ["!check"]
 
