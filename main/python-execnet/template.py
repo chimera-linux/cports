@@ -1,6 +1,6 @@
 pkgname = "python-execnet"
-pkgver = "2.1.1"
-pkgrel = 3
+pkgver = "2.1.2"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -16,7 +16,7 @@ pkgdesc = "Distributed python deployment and communication"
 license = "MIT"
 url = "https://github.com/pytest-dev/execnet"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "ee16254cae42fe128acf8870002d49fe27a289c05b5b3b3c14ca4921ae74587a"
+sha256 = "47771d96dc506b62aac01569c4494385ce41f08d2e43928230f27bee7bbb91c5"
 
 
 def init_build(self):
