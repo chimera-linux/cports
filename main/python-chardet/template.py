@@ -1,5 +1,5 @@
 pkgname = "python-chardet"
-pkgver = "6.0.0"
+pkgver = "7.7.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -15,6 +15,6 @@ pkgdesc = "Universal encoding detector for Python"
 license = "LGPL-2.1-only"
 url = "https://github.com/chardet/chardet"
 source = f"$(PYPI_SITE)/c/chardet/chardet-{pkgver}.tar.gz"
-sha256 = "aaa00ede13dd39a582de2b1254221a1f3e1c77e7738036431b6cb7e6a05b4f19"
+sha256 = "0ba38a05201b0abf7570c12d8af45c30b2af835bd5cc52bfc7105082eda82c1e"
 # dependency of pytest
 options = ["!check"]
