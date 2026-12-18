@@ -1,6 +1,6 @@
 pkgname = "solaar"
-pkgver = "1.1.19"
-pkgrel = 1
+pkgver = "1.1.20"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -23,6 +23,6 @@ url = "https://pwr-solaar.github.io/Solaar"
 source = (
     f"https://github.com/pwr-Solaar/Solaar/archive/refs/tags/{pkgver}.tar.gz"
 )
-sha256 = "9392a75bfe9faf14f1e9e5c1a29bfef9d5d8552529c870bdd026915f965230f2"
+sha256 = "faf3e1bf86a97766c1c0ad443cd4272bf23a77f5a2555c796e6d80e535cc7aeb"
 # no tests
 options = ["!check"]
