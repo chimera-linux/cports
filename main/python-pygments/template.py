@@ -1,6 +1,6 @@
 pkgname = "python-pygments"
-pkgver = "2.20.0"
-pkgrel = 1
+pkgver = "2.21.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -12,7 +12,7 @@ pkgdesc = "Generic syntax highlighter"
 license = "BSD-2-Clause"
 url = "https://pygments.org"
 source = f"$(PYPI_SITE)/p/pygments/pygments-{pkgver}.tar.gz"
-sha256 = "6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f"
+sha256 = "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
 # dependency of pytest
 options = ["!check"]
 
