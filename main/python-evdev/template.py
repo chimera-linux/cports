@@ -1,6 +1,6 @@
 pkgname = "python-evdev"
-pkgver = "1.9.2"
-pkgrel = 1
+pkgver = "2.0.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Python bindings for evdev"
 license = "BSD-3-Clause"
 url = "https://github.com/gvalkov/python-evdev"
 source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "1cfb65765b8c63e587110d9b42fa26806bd6dd76565c55c3618afd4c4c48c5a5"
+sha256 = "44ba9e56229cf7c3d7d5276229afefd54cc8fc7bca512947dcadda6155f25854"
 # tests want /dev/uinput
 options = ["!check"]
 
