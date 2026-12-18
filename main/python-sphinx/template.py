@@ -1,6 +1,6 @@
 pkgname = "python-sphinx"
-pkgver = "9.1.0"
-pkgrel = 1
+pkgver = "9.2.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -31,7 +31,7 @@ pkgdesc = "Python documentation generator"
 license = "BSD-2-Clause"
 url = "https://www.sphinx-doc.org/en/master"
 source = f"$(PYPI_SITE)/s/sphinx/sphinx-{pkgver}.tar.gz"
-sha256 = "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
+sha256 = "90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4"
 # dependency of pytest, missing other checkdepends
 options = ["!check"]
 
