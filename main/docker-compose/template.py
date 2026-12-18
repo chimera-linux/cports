@@ -1,5 +1,5 @@
 pkgname = "docker-compose"
-pkgver = "5.8.0"
+pkgver = "5.8.1"
 pkgrel = 0
 build_style = "go"
 make_build_args = [
@@ -13,7 +13,7 @@ pkgdesc = "Docker CLI plugin for compose files"
 license = "Apache-2.0"
 url = "https://docs.docker.com/compose"
 source = f"https://github.com/docker/compose/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "1836019594ad054f8459cea7efc1d52eae7d05c64217c4efffe02d0d2930c44b"
+sha256 = "5ed75d95a0aface6495a2aefc0a46c1fb56d0889abdf0840dc02c372a2ae7430"
 # need a running docker daemon
 options = ["!check"]
 
