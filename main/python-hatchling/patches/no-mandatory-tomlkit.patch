@@ -1,0 +1,43 @@
+commit 7f9f79d2ad2302ae9b637b98f57c6cab0791d8e5
+Author: q66 <q66@chimera-linux.org>
+Date:   Fri Dec 18 21:56:28 2026 +0100
+
+    don't hard depend on tomlkit
+    
+    this is heavily cyclic (tomlkit uses poetry, poetry pulls in ...)
+    so make it optional
+    
+    ref https://github.com/pypa/hatch/pull/1960
+
+diff --git a/pyproject.toml b/pyproject.toml
+index f53f9d7..a76652a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -39,7 +39,6 @@ dependencies = [
+   "packaging>=24.2",
+   "pathspec>=0.10.1",
+   "pluggy>=1.0.0",
+-  "tomlkit>=0.11.1",
+   "tomli>=1.2.2; python_version < '3.11'",
+   "trove-classifiers",
+ ]
+diff --git a/src/hatchling/cli/version/__init__.py b/src/hatchling/cli/version/__init__.py
+index 65d4ed8..43aeaae 100644
+--- a/src/hatchling/cli/version/__init__.py
++++ b/src/hatchling/cli/version/__init__.py
+@@ -23,7 +23,14 @@ def version_impl(
+     metadata = ProjectMetadata(root, plugin_manager)
+ 
+     if "version" in metadata.config.get("project", {}):
+-        import tomlkit
++        try:
++            import tomlkit
++        except ImportError:
++            if desired_version:
++                app.abort("Cannot set version when it is statically defined by the `project.version` field")
++            else:
++                app.display(metadata.core.version)
++            return
+ 
+         project_file_path = os.path.join(root, "pyproject.toml")
+ 

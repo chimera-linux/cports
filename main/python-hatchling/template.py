@@ -1,5 +1,5 @@
 pkgname = "python-hatchling"
-pkgver = "1.29.0"
+pkgver = "1.33.0"
 pkgrel = 0
 build_style = "python_pep517"
 _deps = [
@@ -21,7 +21,7 @@ pkgdesc = "Python build backend used by Hatch"
 license = "MIT"
 url = "https://hatch.pypa.io/latest"
 source = f"$(PYPI_SITE)/h/hatchling/hatchling-{pkgver}.tar.gz"
-sha256 = "793c31816d952cee405b83488ce001c719f325d9cda69f1fc4cd750527640ea6"
+sha256 = "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
 # no tests?
 options = ["!check"]
 
