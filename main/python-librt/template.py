@@ -1,5 +1,5 @@
 pkgname = "python-librt"
-pkgver = "0.11.0"
+pkgver = "0.17.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Runtime library for mypyc"
 license = "MIT"
 url = "https://github.com/mypyc/librt"
 source = f"$(PYPI_SITE)/l/librt/librt-{pkgver}.tar.gz"
-sha256 = "075dc3ef4458a278e0195cbf6ac9d38808d9b906c5a6c7f7f79c3888276a3fb1"
+sha256 = "fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b"
 # dependency of pytest
 options = ["!check"]
 
