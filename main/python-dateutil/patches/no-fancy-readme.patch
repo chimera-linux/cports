@@ -1,0 +1,25 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 23a78b9..76177cb 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["hatchling>=1.27", "hatch-vcs>=0.4", "hatch-fancy-pypi-readme>=24.1"]
++requires = ["hatchling>=1.27", "hatch-vcs>=0.4"]
+ build-backend = "hatchling.build"
+ 
+ [project]
+@@ -143,13 +143,3 @@ exclude = [
+     "/.pre-commit-config.yaml",
+     "/codecov.yml",
+ ]
+-
+-[tool.hatch.metadata.hooks.fancy-pypi-readme]
+-content-type = "text/x-rst"
+-
+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+-path = "README.rst"
+-
+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+-pattern = "(?m)^\\.\\. doctest[^\\n]*"
+-replacement = ".. code-block:: python3"
