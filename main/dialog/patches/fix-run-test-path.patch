@@ -1,8 +1,10 @@
+diff --git a/makefile.in b/makefile.in
+index 130c94d..39e060b 100644
 --- a/makefile.in
 +++ b/makefile.in
-@@ -235,7 +235,7 @@
+@@ -236,7 +236,7 @@ distclean :: clean
  
- check :
+ check : $(PROG)
  	@echo "Verify that create-rc works"
 -	$(SHELL) -c "DIALOG=./$(PROG) ./run_test.sh $(srcdir)/samples"
 +	$(SHELL) -c "DIALOG=./$(PROG) $(srcdir)/run_test.sh $(srcdir)/samples"
