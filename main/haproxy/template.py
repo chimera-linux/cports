@@ -1,6 +1,6 @@
 pkgname = "haproxy"
-pkgver = "3.4.9"
-pkgrel = 1
+pkgver = "3.4.10"
+pkgrel = 0
 build_style = "makefile"
 make_build_args = [
     "EXTRA=admin/halog/halog",
@@ -38,7 +38,7 @@ url = "https://www.haproxy.org"
 source = (
     f"{url}/download/{pkgver[: pkgver.rfind('.')]}/src/haproxy-{pkgver}.tar.gz"
 )
-sha256 = "896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320"
+sha256 = "ee156db85b0fb409453ba8aa0bcca2330dfede50e855e64a562dae4d35f17d06"
 # builds successfully but fails to run if enabled
 hardening = ["!vis", "!cfi", "!int"]
 # hard depends on vtest which doesn't have releases
