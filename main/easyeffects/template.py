@@ -1,5 +1,5 @@
 pkgname = "easyeffects"
-pkgver = "8.3.2"
+pkgver = "8.3.3"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -56,7 +56,7 @@ pkgdesc = "PipeWire audio plugins"
 license = "GPL-3.0-or-later"
 url = "https://github.com/wwmm/easyeffects"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "d2add92beea6a0e242b2227da5c081c5160b3fe73e681186618dac57207c6037"
+sha256 = "51df28f150d568e6e58886ae3e222dce5f33e8f26bbba95231011747a153407c"
 tool_flags = {"CXXFLAGS": ["-fexperimental-library"]}
 
 
