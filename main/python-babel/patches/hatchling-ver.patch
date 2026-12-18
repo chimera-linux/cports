@@ -1,0 +1,11 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index d873f86..b1101f3 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["hatchling~=1.27.0"]  # Bump when no longer Python 3.9
++requires = ["hatchling"]
+ build-backend = "hatchling.build"
+ 
+ [project]
