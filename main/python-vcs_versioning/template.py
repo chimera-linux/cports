@@ -1,5 +1,5 @@
 pkgname = "python-vcs_versioning"
-pkgver = "1.1.1"
+pkgver = "2.6.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -16,7 +16,7 @@ pkgdesc = "Manage versions by VCS metadata"
 license = "MIT"
 url = "https://github.com/pypa/setuptools_scm"
 source = f"$(PYPI_SITE)/v/vcs_versioning/vcs_versioning-{pkgver}.tar.gz"
-sha256 = "fabd75a3cab7dd8ac02fe24a3a9ba936bf258667b5a62ed468c9a1da0f5775bc"
+sha256 = "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
 # tests fail when the package is not installed
 options = ["!check"]
 
