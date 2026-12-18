@@ -1,6 +1,6 @@
 pkgname = "python-mypy_extensions"
-pkgver = "1.1.0"
-pkgrel = 1
+pkgver = "1.2.0"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_target = "tests/testextensions.py"
 make_check_args = [
@@ -18,7 +18,7 @@ pkgdesc = "Extensions for Python typing module"
 license = "MIT"
 url = "https://github.com/python/mypy_extensions"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "178030dd39335042c2c5becccc596c2f307f796868f9c627da3fe14d76de9d97"
+sha256 = "3b1f9f34ae82595acc0488dda4f755cf9738d79ec701f00b3addea0af75b534a"
 
 
 def post_install(self):
