@@ -1,5 +1,5 @@
 pkgname = "python-pytz"
-pkgver = "2026.2"
+pkgver = "2026.6"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Python timezone library"
 license = "MIT"
 url = "https://pythonhosted.org/pytz"
 source = f"$(PYPI_SITE)/p/pytz/pytz-{pkgver}.tar.gz"
-sha256 = "0e60b47b29f21574376f218fe21abc009894a2321ea16c6754f3cad6eb7cdd6a"
+sha256 = "3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284"
 broken_symlinks = ["usr/lib/python*/site-packages/pytz/zoneinfo"]
 # TODO
 options = ["!check"]
