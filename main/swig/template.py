@@ -1,5 +1,5 @@
 pkgname = "swig"
-pkgver = "4.3.1"
+pkgver = "4.5.1"
 pkgrel = 0
 build_style = "gnu_configure"
 # broken
@@ -10,7 +10,7 @@ pkgdesc = "Simplified Wrapper and Interface Generator"
 license = "GPL-3.0-or-later"
 url = "https://www.swig.org"
 source = f"$(SOURCEFORGE_SITE)/swig/swig-{pkgver}.tar.gz"
-sha256 = "44fc829f70f1e17d635a2b4d69acab38896699ecc24aa023e516e0eabbec61b8"
+sha256 = "7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653"
 hardening = ["!vis", "!cfi"]
 # broken check target?
 options = ["!check"]
