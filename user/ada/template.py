@@ -1,5 +1,5 @@
 pkgname = "ada"
-pkgver = "3.3.0"
+pkgver = "4.1.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -18,7 +18,7 @@ pkgdesc = "URL parser library"
 license = "MIT OR Apache-2.0"
 url = "https://www.ada-url.com"
 source = f"https://github.com/ada-url/ada/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "75565e2d4cc8e3ce2dd7927f5c75cc5ebbd3b620468cb0226501dae68d8fe1cd"
+sha256 = "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c"
 
 
 def post_install(self):
