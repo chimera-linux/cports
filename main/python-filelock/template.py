@@ -1,5 +1,5 @@
 pkgname = "python-filelock"
-pkgver = "3.29.0"
+pkgver = "4.7.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -14,6 +14,10 @@ pkgdesc = "Platform-independent file lock for Python"
 license = "Unlicense"
 url = "https://github.com/tox-dev/filelock"
 source = f"$(PYPI_SITE)/f/filelock/filelock-{pkgver}.tar.gz"
-sha256 = "69974355e960702e789734cb4871f884ea6fe50bd8404051a3530bc07809cf90"
+sha256 = "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
 # missing check dependencies
 options = ["!check"]
+
+
+def post_install(self):
+    self.install_license("LICENSE")

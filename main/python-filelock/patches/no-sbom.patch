@@ -1,0 +1,47 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 2e3ec7f..4664593 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,10 +1,8 @@
+ [build-system]
+-build-backend = "python_sbom_backend:hatchling"
++build-backend = "hatchling.build"
+ requires = [
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.29",
+-  "python-sbom-backend>=0.1",
+ ]
+ 
+ [project]
+@@ -85,11 +83,8 @@ docs = [
+ ]
+ build = [
+   "cython>=3",
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.29",
+-  "python-sbom>=0.6",
+-  "python-sbom-backend>=0.1",
+   "setuptools>=80",
+ ]
+ coverage = [
+@@ -125,8 +120,6 @@ release-prepare = [
+ 
+ [tool.hatch]
+ version.source = "vcs"
+-metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" } ]
+ build.hooks.vcs.version-file = "src/filelock/version.py"
+ build.targets.sdist.include = [
+   "/docs",
+@@ -330,9 +323,6 @@ standalone.lazy-exclude-modules = [
+   "filelock._soft._read_write._lock",
+ ]
+ 
+-[tool.python-sbom]
+-supplier = { name = "tox-dev", url = [ "https://github.com/tox-dev" ] }
+-
+ [tool.nab]
+ mode = "universal"
+ base-group = "project-runtime"
