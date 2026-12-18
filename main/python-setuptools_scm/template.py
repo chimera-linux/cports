@@ -1,5 +1,5 @@
 pkgname = "python-setuptools_scm"
-pkgver = "10.0.5"
+pkgver = "10.3.4"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -21,7 +21,7 @@ pkgdesc = "Manage Python package versions with SCM tags"
 license = "MIT"
 url = "https://github.com/pypa/setuptools_scm"
 source = f"$(PYPI_SITE)/s/setuptools-scm/setuptools_scm-{pkgver}.tar.gz"
-sha256 = "bbba8fe754516cdefd017f4456721775e6ef9662bd7887fb52ae26813d4838c3"
+sha256 = "a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2"
 # tests fail when the package is not installed
 options = ["!check"]
 
