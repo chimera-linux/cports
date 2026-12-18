@@ -1,15 +1,3 @@
-diff -Nurp a/CMakeLists.txt b/CMakeLists.txt
---- a/CMakeLists.txt	2026-10-01 11:07:39
-+++ b/CMakeLists.txt	2026-10-04 09:41:25
-@@ -341,7 +341,7 @@ add_custom_target(run-test DEPENDS check
- add_custom_target(run-test DEPENDS check
-         COMMAND test/rspamd-test-cxx
-         COMMAND sh -c 'LUA_PATH="${CMAKE_SOURCE_DIR}/lualib/?.lua\;${CMAKE_SOURCE_DIR}/lualib/?/?.lua\;${CMAKE_SOURCE_DIR}/lualib/?/init.lua\;${CMAKE_SOURCE_DIR}/contrib/lua-?/?.lua"
--        test/rspamd-test -p /rspamd/lua')
-+        LUALIBDIR="${CMAKE_SOURCE_DIR}/lualib" test/rspamd-test -p /rspamd/lua')
- 
- # Setup PVS Studio if available
- include(SetupPVSStudio)
 diff -Nurp a/test/CMakeLists.txt b/test/CMakeLists.txt
 --- a/test/CMakeLists.txt	2026-10-01 11:07:39
 +++ b/test/CMakeLists.txt	2026-10-04 09:00:26
