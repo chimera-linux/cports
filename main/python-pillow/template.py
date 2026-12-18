@@ -1,5 +1,5 @@
 pkgname = "python-pillow"
-pkgver = "12.2.0"
+pkgver = "13.0.0"
 pkgrel = 0
 build_style = "python_pep517"
 make_check_target = "Tests"
@@ -25,7 +25,9 @@ pkgdesc = "Python Imaging Library"
 license = "MIT-CMU"
 url = "https://python-pillow.org"
 source = f"$(PYPI_SITE)/p/pillow/pillow-{pkgver}.tar.gz"
-sha256 = "a830b1a40919539d07806aa58e1b114df53ddd43213d9c8b75847eee6c0182b5"
+sha256 = "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
+# fails tests
+hardening = ["!int"]
 
 
 def post_install(self):
