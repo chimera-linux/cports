@@ -1,0 +1,56 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 4ab7c6e..9396f2c 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,10 +1,8 @@
+ [build-system]
+-build-backend = "python_sbom_backend:hatchling"
++build-backend = "hatchling.build"
+ requires = [
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.29",
+-  "python-sbom-backend>=0.1",
+ ]
+ 
+ [project]
+@@ -90,11 +88,8 @@ docs = [
+ ]
+ build = [
+   "cython>=3",
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.29",
+-  "python-sbom>=0.6",
+-  "python-sbom-backend>=0.1",
+   "setuptools>=80",
+ ]
+ coverage = [
+@@ -134,8 +129,6 @@ release-prepare = [
+ 
+ [tool.hatch]
+ version.source = "vcs"
+-metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" } ]
+ build.hooks.vcs.version-file = "src/platformdirs/version.py"
+ build.targets.sdist.include = [
+   "/src",
+@@ -258,18 +251,11 @@ type = [
+   { directory = "packaging", name = "Packaging", showcontent = true },
+ ]
+ 
+-[tool.python-sbom]
+-supplier = { name = "tox-dev", url = [ "https://github.com/tox-dev" ] }
+-
+ [tool.nab]
+ mode = "universal"
+ base-group = "project-runtime"
+ uploaded-prior-to = "P7D"
+ # expires 2026-12-29
+-packages.python-sbom.uploaded-prior-to = 2026-12-14T23:04:06Z
+-# expires 2026-12-29
+-packages.python-sbom-backend.uploaded-prior-to = 2026-12-14T23:46:04Z
+-# expires 2026-12-29
+ packages.release-creator.uploaded-prior-to = 2026-12-14T03:33:00Z
+ decision-order = "stable"
+ matrix.python = ">=3.15,<3.16"
