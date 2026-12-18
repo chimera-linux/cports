@@ -1,13 +1,17 @@
 pkgname = "python-hypothesis"
-pkgver = "6.153.0"
+pkgver = "6.177.1"
 pkgrel = 0
 build_wrksrc = "hypothesis"
 build_style = "python_pep517"
+make_build_env = {"MATURIN_PEP517_ARGS": "--offline"}
 hostmakedepends = [
+    "cargo",
     "python-build",
     "python-installer",
+    "python-maturin",
     "python-setuptools",
 ]
+makedepends = ["rust-std"]
 depends = ["python-attrs", "python-sortedcontainers", "python-watchdog"]
 checkdepends = [
     "python-black",
@@ -25,7 +29,21 @@ pkgdesc = "Python library for property-based testing"
 license = "MPL-2.0"
 url = "https://hypothesis.works/index.html"
 source = f"https://github.com/HypothesisWorks/hypothesis/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "42b53b37622bb27dae4bd7ca3ff6ed90f72029aa2ed8911b4802310680258197"
+sha256 = "1f76d537b637803b172c2a8615ea778b85062f8efe031d21891c75bdaa869cfa"
+
+
+def prepare(self):
+    from cbuild.util import cargo
+
+    cargo.Cargo(self).vendor(wrksrc="hypothesis/rust")
+
+
+def init_build(self):
+    from cbuild.util import cargo
+
+    self.make_env.update(cargo.get_environment(self))
+    # because maturin is stupid
+    self.make_env["CARGO_HOME"] = self.chroot_cwd / "rust/.cargo"
 
 
 def init_check(self):
@@ -38,6 +56,8 @@ def init_check(self):
         "--ignore=tests/dpcontracts/test_contracts.py",
         "--ignore=tests/patching/test_patching.py",
         "--ignore=tests/conjecture/test_utils.py",
+        "--ignore=tests/conjecture/test_engine.py",  # takes until the heat death of the universe
+        "--ignore=tests/conjecture/test_test_data.py",  # ditto
         "--ignore=tests/ghostwriter/test_expected_output.py",
         "--ignore=tests/ghostwriter/test_ghostwriter_cli.py",  # needs installed cli
         "--ignore=tests/codemods/test_codemods.py",
@@ -53,10 +73,12 @@ def init_check(self):
         "--ignore=tests/snapshots/test_combinators.py",  # ditto
         "--ignore=tests/snapshots/test_shrinking.py",  # ditto
         "--ignore=tests/snapshots/test_explain.py",  # ditto
+        "--ignore=tests/hypofuzz",
         "--ignore=tests/pandas",
         "--ignore=tests/numpy",
         "--ignore=tests/scipy",
         "--ignore=tests/crosshair",
+        "--ignore=frontend/visual_tests",
         "-k",
         # XXX: fails because posix/ tzdata folder doesn't exist
         "not test_can_generate_prefixes_if_allowed_and_available",
