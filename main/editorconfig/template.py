@@ -1,6 +1,6 @@
 pkgname = "editorconfig"
-pkgver = "0.12.10"
-_test_commit = "5ca0b296dc31124d0303895c163013450bd97958"
+pkgver = "0.12.11"
+_test_commit = "895b3a65d0d823dbd0acf2bc402376381995d1b1"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
@@ -14,11 +14,9 @@ source = [
 ]
 source_paths = [".", "tests"]
 sha256 = [
-    "ab9f897a90fb36cfc34e5b67221e55ab0e3119b3512de8e31029d376c6bab870",
-    "a1ca71c8f099c6ffc4fc1c0214732d4e27168fb2a5fbf2da47b5bc50fb7b5e79",
+    "9d8b420b56a969ea3cf784861c72d26fa0e158fa1494d732df2c8a1480d36a5c",
+    "997f7fe64b0d8b41d1875151c3b27d299cbdb6879458dc736fd15e1f7eabe02c",
 ]
-# a bunch of tests fail due to... cmake?
-options = ["!check"]
 
 
 def post_install(self):
