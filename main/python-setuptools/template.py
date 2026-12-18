@@ -1,5 +1,5 @@
 pkgname = "python-setuptools"
-pkgver = "80.10.2"
+pkgver = "84.2.1"
 pkgrel = 0
 hostmakedepends = ["python-devel"]
 depends = ["python", "python-wheel"]
@@ -7,7 +7,7 @@ pkgdesc = "Easily build and distribute Python packages"
 license = "MIT"
 url = "https://github.com/pypa/setuptools"
 source = f"$(PYPI_SITE)/s/setuptools/setuptools-{pkgver}.tar.gz"
-sha256 = "8b0e9d10c784bf7d262c4e5ec5d4ec94127ce206e8738f29a437945fbc219b70"
+sha256 = "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
 env = {
     "SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES": "0",
     "SETUPTOOLS_DISABLE_VERSIONED_EASY_INSTALL_SCRIPT": "1",
@@ -39,10 +39,6 @@ def install(self):
 
 def post_install(self):
     self.install_license("LICENSE")
-    self.uninstall(
-        "usr/lib/python*/site-packages/setuptools/*/tests", glob=True
-    )
-    self.uninstall("usr/lib/python*/site-packages/setuptools/tests", glob=True)
     self.uninstall(
         "usr/lib/python*/site-packages/setuptools/_vendor/wheel*", glob=True
     )
