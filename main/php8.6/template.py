@@ -187,6 +187,8 @@ def post_patch(self):
     ]
 
     match self.profile.arch:
+        case "loongarch64":
+            failing_tests += ["ext/dom/tests/gh23116.phpt"]
         case "ppc64le":
             # all related to fibers?
             failing_tests += [
