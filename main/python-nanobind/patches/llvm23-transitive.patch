@@ -1,12 +1,12 @@
 diff --git a/include/nanobind/nanobind.h b/include/nanobind/nanobind.h
-index 6320747..5cc3097 100644
+index 5c12835..0df03d6 100644
 --- a/include/nanobind/nanobind.h
 +++ b/include/nanobind/nanobind.h
-@@ -29,6 +29,7 @@
+@@ -34,6 +34,7 @@
  // Core C++ headers that nanobind depends on
  #include <cstddef>
  #include <cstdint>
-+#include <cstdlib>
++#include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
  #include <exception>
- #include <stdexcept>
- #include <type_traits>

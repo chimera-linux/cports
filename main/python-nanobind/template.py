@@ -1,6 +1,6 @@
 pkgname = "python-nanobind"
-pkgver = "2.7.0"
-pkgrel = 2
+pkgver = "3.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "ninja",
@@ -19,7 +19,7 @@ source = [
 ]
 source_paths = [".", "ext/robin_map"]
 sha256 = [
-    "6c8c6bf0435b9d8da9312801686affcf34b6dbba142db60feec8d8e220830499",
+    "39659890a112e84e7263e4a263c71dd2621f866f7a4386ce95ef410e6c0e5c2f",
     "7930dbf9634acfc02686d87f615c0f4f33135948130b8922331c16d90a03250c",
 ]
 
