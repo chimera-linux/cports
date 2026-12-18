@@ -1,5 +1,5 @@
 pkgname = "python-installer"
-pkgver = "1.0.1"
+pkgver = "1.1.0"
 pkgrel = 0
 hostmakedepends = ["python-flit_core"]
 checkdepends = ["python-pytest"]
@@ -8,7 +8,7 @@ pkgdesc = "Low-level library for installing from a Python wheel"
 license = "MIT"
 url = "https://installer.pypa.io/en/stable"
 source = f"$(PYPI_SITE)/i/installer/installer-{pkgver}.tar.gz"
-sha256 = "052c7fc3721d54c696e2dea019be67539d7b144e924f559f54beb3121831c364"
+sha256 = "5adc0c01ce62d809989e246987cd68944fe5df8af562d0358f65b2ab15cb5de7"
 # cycle
 options = ["!check"]
 
