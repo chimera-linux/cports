@@ -1,5 +1,5 @@
 pkgname = "python-imagesize"
-pkgver = "2.0.0"
+pkgver = "2.0.1"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -14,7 +14,7 @@ pkgdesc = "Python3 library to get image size from png/jpeg/jpeg2000/gif file"
 license = "MIT"
 url = "https://github.com/shibukawa/imagesize_py"
 source = f"$(PYPI_SITE)/i/imagesize/imagesize-{pkgver}.tar.gz"
-sha256 = "8e8358c4a05c304f1fccf7ff96f036e7243a189e9e42e90851993c558cfe9ee3"
+sha256 = "b2ba6a4dea487a7ebcd53248d3476aca449d30db12a2dde5e0c5ca9624fd77e5"
 # dependency of pytest
 options = ["!check"]
 
