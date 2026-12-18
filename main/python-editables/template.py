@@ -1,6 +1,6 @@
 pkgname = "python-editables"
-pkgver = "0.5"
-pkgrel = 3
+pkgver = "0.6"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Editable installations for Python"
 license = "MIT"
 url = "https://github.com/pfmoore/editables"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "1ff2663aa1669eb89115a38e2d4067c21bb847e7006f72bf979a1a91b8bc2304"
+sha256 = "766d9b40616dbcf5cc920e9db26dd915de999cfab75768ff05b3ebf9c389acb2"
 # cycle
 options = ["!check"]
 
