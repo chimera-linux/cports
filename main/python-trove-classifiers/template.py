@@ -1,6 +1,6 @@
 pkgname = "python-trove-classifiers"
-pkgver = "2025.9.11.17"
-pkgrel = 1
+pkgver = "2026.9.21.13"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,6 +14,6 @@ pkgdesc = "Canonical source for classifiers on PyPI"
 license = "Apache-2.0"
 url = "https://github.com/pypa/trove-classifiers"
 source = f"$(PYPI_SITE)/t/trove-classifiers/trove_classifiers-{pkgver}.tar.gz"
-sha256 = "931ca9841a5e9c9408bc2ae67b50d28acf85bef56219b56860876dd1f2d024dd"
+sha256 = "0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71"
 # cycle
 options = ["!check"]
