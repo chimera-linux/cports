@@ -1,18 +1,18 @@
 pkgname = "python-pip"
-pkgver = "25.2"
-pkgrel = 2
+pkgver = "26.3.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
+    "python-flit_core",
     "python-installer",
-    "python-setuptools",
 ]
-depends = ["python", "python-setuptools"]
+depends = ["python"]
 pkgdesc = "Python package manager"
 license = "MIT"
 url = "https://pip.pypa.io"
 source = f"$(PYPI_SITE)/p/pip/pip-{pkgver}.tar.gz"
-sha256 = "578283f006390f85bb6282dffb876454593d637f5d1be494b5202ce4877e71f2"
+sha256 = "ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79"
 # unpackaged dependencies
 options = ["!check"]
 
