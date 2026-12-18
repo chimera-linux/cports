@@ -1,11 +1,11 @@
 pkgname = "python-txaio"
-pkgver = "25.6.1"
-pkgrel = 1
+pkgver = "26.11.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
+    "python-hatchling",
     "python-installer",
-    "python-setuptools",
 ]
 depends = ["python"]
 checkdepends = ["python-pytest"]
@@ -13,7 +13,7 @@ pkgdesc = "Python compatibility API between asyncio/Twisted"
 license = "MIT"
 url = "https://txaio.readthedocs.io"
 source = f"$(PYPI_SITE)/t/txaio/txaio-{pkgver}.tar.gz"
-sha256 = "d8c03dca823515c9bca920df33504923ae54f2dabf476cc5a9ed5cc1691ed687"
+sha256 = "036e11153f7cf73351ad4d001dbda3b139941cac0708a39b8fb663482383d3d9"
 # Wants deprecated trollius
 options = ["!check"]
 
