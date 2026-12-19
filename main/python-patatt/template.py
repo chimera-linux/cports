@@ -1,6 +1,6 @@
 pkgname = "python-patatt"
-pkgver = "0.6.3"
-pkgrel = 3
+pkgver = "0.8.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Library that adds cryptographic attestation to e-mail patches"
 license = "MIT-0"
 url = "https://git.kernel.org/pub/scm/utils/patatt/patatt.git"
 source = f"$(PYPI_SITE)/p/patatt/patatt-{pkgver}.tar.gz"
-sha256 = "980826f6529d2576c267ca1f564d5bef046cb47e54215bb598ed6c4b9b2d0a28"
+sha256 = "c226b5e7e449a4981b827c48e2586a928fa45b690af19a3892b9279b334f2551"
 # no tests
 options = ["!check"]
 
