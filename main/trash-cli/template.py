@@ -1,6 +1,6 @@
 pkgname = "trash-cli"
-pkgver = "0.24.5.26"
-pkgrel = 2
+pkgver = "0.26.9.29"
+pkgrel = 0
 build_style = "python_pep517"
 # FIXME: fails with {'command output': "trash-put: 'link-to-dir/' trashed in ~/tmpsjbhqli4_trash_cli_test/trash-dir"} != {'command output': "trash-put: 'link-to-dir/' trashed in /trash-dir"}
 make_check_args = [
@@ -26,9 +26,8 @@ pkgdesc = "Command line interface to the freedesktop.org trashcan"
 license = "GPL-2.0-or-later"
 url = "https://github.com/andreafrancia/trash-cli"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "1d7dec1ad8f0264ceb1b0211d25fffee99c9409cd2e1d36dcc82ac5540f39ce5"
+sha256 = "33ec648238d291f1fd247bea9a260ab158528e184b3f83c9da10ea792bd4cdd2"
 
 
 def post_install(self):
-    self.install_license("COPYING")
     self.install_man("man/man1/trash*.1", glob=True)
