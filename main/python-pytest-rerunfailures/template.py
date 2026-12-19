@@ -1,6 +1,6 @@
 pkgname = "python-pytest-rerunfailures"
-pkgver = "15.1"
-pkgrel = 1
+pkgver = "16.7"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -15,6 +15,4 @@ url = "https://github.com/pytest-dev/pytest-rerunfailures"
 source = (
     f"$(PYPI_SITE)/p/pytest-rerunfailures/pytest_rerunfailures-{pkgver}.tar.gz"
 )
-sha256 = "c6040368abd7b8138c5b67288be17d6e5611b7368755ce0465dda0362c8ece80"
-# fail with pytest 8.2
-options = ["!check"]
+sha256 = "6956ddfb65ca1d07e7e3d99e2c5359d82300f4cb062e6049563bd2c106f72d5c"
