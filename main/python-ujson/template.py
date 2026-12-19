@@ -1,6 +1,6 @@
 pkgname = "python-ujson"
-pkgver = "5.10.0"
-pkgrel = 3
+pkgver = "6.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Native json encoder for Python"
 license = "BSD-3-Clause AND TCL"
 url = "https://github.com/ultrajson/ultrajson"
 source = f"$(PYPI_SITE)/u/ujson/ujson-{pkgver}.tar.gz"
-sha256 = "b3cd8f3c5d8c7738257f1018880444f7b7d9b66232c64649f562d7ba86ad4bc1"
+sha256 = "aef7ea4cd9e2e9f8a35c4538a9780d58c80d76c5da66a8dad269b4cc6d930c29"
 
 
 def post_install(self):
