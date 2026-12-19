@@ -1,5 +1,5 @@
 pkgname = "python-tomlkit"
-pkgver = "0.15.1"
+pkgver = "0.15.3"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Style-preserving TOML python library"
 license = "MIT"
 url = "https://github.com/python-poetry/tomlkit"
 source = f"$(PYPI_SITE)/t/tomlkit/tomlkit-{pkgver}.tar.gz"
-sha256 = "e25bbf38843005246210a12982776f27f99cb9be67160e14434d0c0d21ee1e97"
+sha256 = "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
 
 
 def post_install(self):
