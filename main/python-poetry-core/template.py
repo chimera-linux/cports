@@ -1,5 +1,5 @@
 pkgname = "python-poetry-core"
-pkgver = "2.4.1"
+pkgver = "2.5.0"
 pkgrel = 0
 build_style = "python_pep517"
 make_check_args = ["--ignore", "tests/vcs/test_vcs.py"]
@@ -23,7 +23,7 @@ pkgdesc = "PEP517 build backend for Poetry"
 license = "MIT"
 url = "https://github.com/python-poetry/poetry-core"
 source = f"$(PYPI_SITE)/p/poetry_core/poetry_core-{pkgver}.tar.gz"
-sha256 = "89dceb6c10e9c6d8650a16183400e3c9ff9ddee13b0a81023b5575334a2b3744"
+sha256 = "81d04c9253b19d0604718268d781867c8f7b2128e5b25bbf1e84141eec6b89c4"
 
 
 def post_install(self):
