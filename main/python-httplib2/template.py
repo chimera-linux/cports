@@ -1,8 +1,16 @@
 pkgname = "python-httplib2"
-pkgver = "0.22.0"
-pkgrel = 2
+pkgver = "0.32.1"
+pkgrel = 0
 build_style = "python_pep517"
-make_check_args = ["--forked"]
+make_check_args = [
+    "--forked",
+    # hostname mismatch with openssl 4
+    "--ignore",
+    "tests/test_https.py",
+    # no proxy support
+    "--ignore",
+    "tests/test_proxy.py",
+]
 hostmakedepends = [
     "python-build",
     "python-installer",
@@ -22,7 +30,7 @@ pkgdesc = "HTTP client library for Python"
 license = "MIT"
 url = "https://httplib2.readthedocs.io"
 source = f"$(PYPI_SITE)/h/httplib2/httplib2-{pkgver}.tar.gz"
-sha256 = "d7a10bc5ef5ab08322488bde8c726eeee5c8618723fdb399597ec58f3d82df81"
+sha256 = "37900eb8a74576bd99fc39ae1dc8409f95f965d45b56cbcb2194bb55f58a90e1"
 
 
 # Makes tests a lot faster but causes them to fail sometimes :/
