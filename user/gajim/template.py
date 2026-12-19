@@ -1,6 +1,6 @@
 pkgname = "gajim"
-pkgver = "2.3.6"
-pkgrel = 2
+pkgver = "2.8.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "gettext-devel",
@@ -13,6 +13,7 @@ depends = [
     "cairo",
     "geoclue",
     "glib",
+    "glycin-gtk4",
     "gsound",
     "gspell",
     "gst-libav",
@@ -26,9 +27,12 @@ depends = [
     "libsoup",
     "pango",
     "python-cairo",
+    "python-cryptography",
     "python-css-parser",
     "python-emoji",
     "python-gobject",
+    "python-h2",
+    "python-httpx2",
     "python-keyring",
     "python-nbxmpp",
     "python-omemo-dr",
@@ -36,12 +40,14 @@ depends = [
     "python-packaging",
     "python-pillow",
     "python-precis-i18n",
+    "python-pysequoia",
     "python-qrcode",
+    "python-socksio",
     "python-sqlalchemy",
+    "python-truststore",
     "sqlite",
 ]
 checkdepends = [
-    "python-cryptography",
     "python-pytest",
     "xserver-xorg-xvfb",
     *depends,
@@ -50,7 +56,7 @@ pkgdesc = "XMPP client"
 license = "GPL-3.0-or-later"
 url = "https://gajim.org"
 source = f"{url}/downloads/{pkgver[: pkgver.rfind('.')]}/gajim-{pkgver}.tar.gz"
-sha256 = "5f34ac3d420bc0519c5c98dda4136b34f5333775a04d253f93eb9bcbeb898d48"
+sha256 = "b23c5d6a4c423d3e7e77dab53205438bef393721ac445b4843cd1f95a9b161e1"
 
 
 def post_build(self):
@@ -65,7 +71,3 @@ def post_install(self):
         "--dist=unix",
         f"--prefix={self.chroot_destdir}/usr",
     )
-
-
-def check(self):
-    self.do("python", "-m", "unittest", "discover", "-s", "test")
