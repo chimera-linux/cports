@@ -30,6 +30,10 @@ else:
     configure_args += ["-DBUILD_TESTS=OFF"]
 
 
+def post_install(self):
+    self.install_license("docs/cc-by-sa-3.0.txt")
+
+
 @split("devel")
 def _(self):
     return self.default_devel()
