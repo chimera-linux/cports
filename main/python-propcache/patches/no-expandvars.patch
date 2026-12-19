@@ -1,0 +1,46 @@
+diff --git a/packaging/pep517_backend/_cython_configuration.py b/packaging/pep517_backend/_cython_configuration.py
+index 30f431c..78c1442 100644
+--- a/packaging/pep517_backend/_cython_configuration.py
++++ b/packaging/pep517_backend/_cython_configuration.py
+@@ -10,8 +10,6 @@ from pathlib import Path
+ from sys import version_info as _python_version_tuple
+ from typing import TypedDict
+ 
+-from expandvars import expandvars
+-
+ from ._compat import load_toml_from_string
+ from ._transformers import get_cli_kwargs_from_config, get_enabled_cli_flags_from_config
+ 
+@@ -118,10 +116,6 @@ def patched_env(
+ 
+     :yields: None
+     """
+-    orig_env = os.environ.copy()
+-    expanded_env = {name: expandvars(var_val) for name, var_val in env.items()}  # type: ignore[no-untyped-call]
+-    os.environ.update(expanded_env)
+-
+     extra_compiler_flags: list[str] = []
+     if cython_line_tracing_requested:
+         extra_compiler_flags.append('-DCYTHON_TRACE_NOGIL=1')  # Implies CYTHON_TRACE=1
+@@ -143,8 +137,4 @@ def patched_env(
+         os.environ['CPPFLAGS'] = ' '.join(
+             (os.getenv('CPPFLAGS', ''), *extra_compiler_flags),
+         ).strip()
+-    try:
+-        yield
+-    finally:
+-        os.environ.clear()
+-        os.environ.update(orig_env)
++    yield
+diff --git a/pyproject.toml b/pyproject.toml
+index d967c21..8e0db8c 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -3,7 +3,6 @@ requires = [
+   # NOTE: The following build dependencies are necessary for initial
+   # NOTE: provisioning of the in-tree build backend located under
+   # NOTE: `packaging/pep517_backend/`.
+-  "expandvars",
+   "setuptools >= 47",  # Minimum required for `version = attr:`
+   "tomli; python_version < '3.11'",
+ ]
