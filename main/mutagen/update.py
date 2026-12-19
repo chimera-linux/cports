@@ -1,1 +1,1 @@
-pattern = r">release-([\d.]+)<"
+pattern = r"refs/tags/release-([\d.]+)"
