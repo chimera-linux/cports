@@ -1,6 +1,6 @@
 pkgname = "python-pyflakes"
-pkgver = "3.4.0"
-pkgrel = 1
+pkgver = "4.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Python code linter"
 license = "MIT"
 url = "https://github.com/PyCQA/pyflakes"
 source = f"$(PYPI_SITE)/p/pyflakes/pyflakes-{pkgver}.tar.gz"
-sha256 = "b24f96fafb7d2ab0ec5075b7350b3d2d2218eab42003821c06344973d3ea2f58"
+sha256 = "592beb57058eb82eb190fb7514f2081c555c51000b029ff71286a681e6cf2f83"
 
 
 def post_install(self):
