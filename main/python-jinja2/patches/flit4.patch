@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index a7cfa7f..8a29a8a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -33,7 +33,7 @@ i18n = ["Babel>=2.7"]
+ jinja2 = "jinja2.ext:babel_extract[i18n]"
+ 
+ [build-system]
+-requires = ["flit_core<4"]
++requires = ["flit_core<5"]
+ build-backend = "flit_core.buildapi"
+ 
+ [tool.flit.module]
