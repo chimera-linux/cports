@@ -1,13 +1,11 @@
 pkgname = "sbcl"
-pkgver = "2.5.7"
+pkgver = "2.6.11"
 pkgrel = 0
-# riscv64 FIXME, ppc FIXME (dumps core during build)
+# riscv64 FIXME
 archs = ["aarch64", "ppc64le", "x86_64"]
 configure_args = [
     "--prefix=/usr",
     "--with-sb-core-compression",
-    "--with-sb-dynamic-core",
-    "--with-sb-test",
     "--with-sb-unicode",
 ]
 hostmakedepends = [
@@ -26,7 +24,7 @@ pkgdesc = "Steel Bank Common Lisp"
 license = "custom:sbcl AND LOOP"
 url = "https://www.sbcl.org"
 source = f"$(SOURCEFORGE_SITE)/sbcl/sbcl-{pkgver}-source.tar.bz2"
-sha256 = "c4fafeb795699d5bcff9085091acc762dcf5e55f85235625f3d7aef12c89d1d3"
+sha256 = "198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f"
 # notably not pie on ppc64le due to asm stuff
 nopie_files = ["usr/bin/sbcl"]
 # tests are unreliable

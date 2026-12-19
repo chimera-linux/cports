@@ -74,5 +74,5 @@ index 00b35dd..ab9cd73 100644
  #include <sys/prctl.h>
 +#include <asm/ptrace.h>
  
- #include "validate.h"
-
+ 
+ int arch_os_thread_init(struct thread *thread) {
