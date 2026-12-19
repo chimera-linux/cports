@@ -1,0 +1,83 @@
+From 96d1b627826d956c4cb197a300d55020ac57c10a Mon Sep 17 00:00:00 2001
+From: Adam Johnson <me@adamj.eu>
+Date: Fri, 18 Dec 2026 23:53:44 +0000
+Subject: [PATCH] Upgrade to Ubuntu 26.04 (#723)
+
+---
+ .github/workflows/main.yml | 10 +++++-----
+ .readthedocs.yaml          |  2 +-
+ tests/test_fuzz.py         | 16 +++++++++++++---
+ tests/test_time_machine.py |  9 +++++++--
+ 4 files changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/tests/test_fuzz.py b/tests/test_fuzz.py
+index ca1e5aa5..5d6701f5 100644
+--- a/tests/test_fuzz.py
++++ b/tests/test_fuzz.py
+@@ -9,7 +9,7 @@
+ from collections.abc import Callable, Generator, Iterator
+ from contextlib import contextmanager
+ from unittest import mock
+-from zoneinfo import ZoneInfo
++from zoneinfo import TZPATH, ZoneInfo
+ 
+ import pytest
+ from hypothesis import assume, given, settings
+@@ -38,6 +38,16 @@
+ # some systems.
+ zoneinfos = st.timezones().filter(lambda tz: not tz.key.startswith("right/"))
+ 
++
++def in_system_tz_database(key: str) -> bool:
++    return any(os.path.isfile(os.path.join(path, key)) for path in TZPATH)
++
++
++# Zones that libc can apply via TZ. zoneinfo also finds zones in the tzdata
++# package, which can have names the system lacks, such as the legacy links
++# that Ubuntu 26.04 moved to the optional tzdata-legacy package.
++system_zoneinfos = zoneinfos.filter(lambda tz: in_system_tz_database(tz.key))
++
+ naive_datetimes = st.datetimes(min_value=MIN_DATETIME, max_value=MAX_DATETIME)
+ # Imaginary datetimes (those in a DST gap, which never occurred in their zone)
+ # do not compare equal to the instant they convert to in another zone, per
+@@ -172,7 +182,7 @@ def test_move_to(first, second):
+     # Past 2038, some platforms' time functions stop applying zones' POSIX DST
+     # rules, diverging from zoneinfo.
+     destination=st.datetimes(min_value=MIN_DATETIME, max_value=dt.datetime(2038, 1, 1)),
+-    tz=zoneinfos,
++    tz=system_zoneinfos,
+ )
+ def test_localtime_and_gmtime_match_datetime(destination, tz):
+     aware = destination.replace(tzinfo=tz)
+@@ -607,7 +617,7 @@ def test_unambiguous_local():
+ @settings(deadline=None)
+ @given(
+     destination=st.datetimes(min_value=MIN_DATETIME, max_value=dt.datetime(2038, 1, 1)),
+-    tz=zoneinfos,
++    tz=system_zoneinfos,
+     mode=st.sampled_from(list(time_machine.NaiveMode)),
+ )
+ def test_naive_datetime_modes(destination, tz, mode):
+diff --git a/tests/test_time_machine.py b/tests/test_time_machine.py
+index 53f4e3bb..997c87c4 100644
+--- a/tests/test_time_machine.py
++++ b/tests/test_time_machine.py
+@@ -1417,11 +1417,16 @@ def test_uuid_after_travel(generate, time_from):
+     Travelling to the future should not leave the uuid module stuck there
+     after time travel has stopped.
+     """
++    # Compare against a value from before travel, rather than the current
++    # time, because the system UUID generator can lag behind it, such as by
++    # two hours on Ubuntu 26.04, where uuidd runs with --cont-clock.
++    before = time_from(generate())
++
+     with time_machine.travel(dt.datetime(2056, 2, 6, 14, 3, 21), tick=False):
+         generate()
+ 
+-    now = dt.datetime.now(dt.UTC).replace(tzinfo=None)
+-    assert abs(time_from(generate()) - now) < dt.timedelta(seconds=10)
++    after = time_from(generate())
++    assert before <= after < before + dt.timedelta(seconds=10)
+ 
+ 
+ @pytest.mark.parametrize(("generate", "time_from"), uuid_generators)
