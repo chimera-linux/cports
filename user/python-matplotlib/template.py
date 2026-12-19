@@ -1,5 +1,5 @@
 pkgname = "python-matplotlib"
-pkgver = "3.11.1"
+pkgver = "3.11.2"
 pkgrel = 0
 build_style = "python_pep517"
 make_build_args = [
@@ -37,9 +37,13 @@ pkgdesc = "Python plotting library"
 license = "PSF-2.0"
 url = "https://matplotlib.org"
 source = f"https://github.com/matplotlib/matplotlib/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "b8a1eae79e86021624b43484bd07cb318ee83aa5f4ed4c3044dcfdcea63b07fe"
+sha256 = "14b555ae7477ff593d842fba9714b5cbc6ea1db9461d2ea9d6da3ec0dc420f1a"
 # check: ImportError: cannot import name '_c_internal_utils' from 'matplotlib'
 options = ["!check"]
 
 if self.profile.arch == "ppc":
     broken = "error: relocation R_PPC_REL32 cannot be used against symbol '_GLOBAL_OFFSET_TABLE_'; recompile with -fPIC"
+
+
+def post_install(self):
+    self.install_license("LICENSE/LICENSE")
