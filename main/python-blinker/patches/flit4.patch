@@ -1,0 +1,21 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index c98fb02..4ba0c79 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -20,7 +20,7 @@ Source = "https://github.com/pallets-eco/blinker/"
+ Chat = "https://discord.gg/pallets"
+ 
+ [build-system]
+-requires = ["flit_core<4"]
++requires = ["flit_core<5"]
+ build-backend = "flit_core.buildapi"
+ 
+ [tool.flit.sdist]
+@@ -41,6 +41,7 @@ filterwarnings = [
+     "error"
+ ]
+ asyncio_mode = "auto"
++asyncio_default_fixture_loop_scope = "fixture-scope"
+ 
+ [tool.coverage.run]
+ branch = true
