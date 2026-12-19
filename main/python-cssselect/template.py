@@ -1,12 +1,11 @@
 pkgname = "python-cssselect"
-pkgver = "1.3.0"
-pkgrel = 1
+pkgver = "1.6.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
+    "python-hatchling",
     "python-installer",
-    "python-setuptools",
-    "python-wheel",
 ]
 depends = ["python"]
 checkdepends = [
@@ -17,7 +16,7 @@ pkgdesc = "Python module for CSS selectors"
 license = "BSD-3-Clause"
 url = "https://cssselect.readthedocs.io/en/latest"
 source = f"$(PYPI_SITE)/c/cssselect/cssselect-{pkgver}.tar.gz"
-sha256 = "57f8a99424cfab289a1b6a816a43075a4b00948c86b4dcf3ef4ee7e15f7ab0c7"
+sha256 = "8c83a7139e97b93aa5ebdc0f46e785f7056a08a8bf201e597a6a2629d7eb11db"
 
 
 def post_install(self):
