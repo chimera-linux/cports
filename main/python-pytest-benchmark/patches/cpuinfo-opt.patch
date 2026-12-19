@@ -6,7 +6,7 @@ this is not available on all platforms
  
  
  def get_cpu_info():
--    import cpuinfo
+-    import cpuinfo  # noqa: PLC0415
 -
 -    return cpuinfo.get_cpu_info() or {}
 +    try:
