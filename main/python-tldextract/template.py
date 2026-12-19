@@ -1,6 +1,6 @@
 pkgname = "python-tldextract"
-pkgver = "5.3.0"
-pkgrel = 1
+pkgver = "5.4.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -27,7 +27,7 @@ pkgdesc = "Separates url's subdomain, domain, and public suffix"
 license = "BSD-3-Clause"
 url = "https://github.com/john-kurkowski/tldextract"
 source = f"$(PYPI_SITE)/t/tldextract/tldextract-{pkgver}.tar.gz"
-sha256 = "b3d2b70a1594a0ecfa6967d57251527d58e00bb5a91a74387baa0d87a0678609"
+sha256 = "6c9223212c15c25c0da2bf7313893c14f175cb36b64a0c42da67a468e0c61ee3"
 
 
 def post_install(self):
