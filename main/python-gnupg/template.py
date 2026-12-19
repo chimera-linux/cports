@@ -1,6 +1,6 @@
 pkgname = "python-gnupg"
-pkgver = "0.5.5"
-pkgrel = 1
+pkgver = "0.5.7"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_env = {"NO_EXTERNAL_TESTS": "1"}
 hostmakedepends = ["python-build", "python-installer", "python-setuptools"]
@@ -12,7 +12,7 @@ url = "https://docs.red-dove.com/python-gnupg"
 source = (
     f"https://github.com/vsajip/python-gnupg/archive/refs/tags/{pkgver}.tar.gz"
 )
-sha256 = "c87d223fad6dca55a6006a38bc43142fea274c832730c00eac71421c5b4c06ec"
+sha256 = "1faf72ed11ba34b1eb1e7d04e22dd4e2a12a87024bd08dc887b8bfe75accb14f"
 
 
 def post_install(self):
