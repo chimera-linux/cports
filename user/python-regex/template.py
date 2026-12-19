@@ -1,5 +1,5 @@
 pkgname = "python-regex"
-pkgver = "2026.7.19"
+pkgver = "2026.12.19"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -12,7 +12,9 @@ checkdepends = ["python-pytest"]
 pkgdesc = "Extended regex module for Python"
 license = "Apache-2.0"
 url = "https://github.com/mrabarnett/mrab-regex"
-source = f"$(PYPI_SITE)/r/regex/regex-{pkgver}.tar.gz"
-sha256 = "7e77b324909c1617cbb4c668677e2c6ae13f44d7c1de0d4f15f2e3c10f3315b5"
+# not uploaded to pypi
+# source = f"$(PYPI_SITE)/r/regex/regex-{pkgver}.tar.gz"
+source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
+sha256 = "14ad73d67d42a8394cf5b4b008c0f75c4d3156886d020b151330af920f6f7f42"
 # can't import the native lib? works when installed
 options = ["!check"]
