@@ -1,5 +1,5 @@
 pkgname = "python-sip"
-pkgver = "6.17.3"
+pkgver = "6.17.4"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -15,7 +15,7 @@ pkgdesc = "Tool for making python bindings for C/C++ libraries"
 license = "custom:sip"
 url = "https://github.com/Python-SIP/sip"
 source = f"$(PYPI_SITE)/s/sip/sip-{pkgver}.tar.gz"
-sha256 = "e3b5c2d1429a96f2e1fc25b69d4ceb232bc8b7f2395e864c904cec28905642b5"
+sha256 = "a184c7d01adc6de0bccb50278b604e1ad45c22a6c0493f2b516d8e847e6732a9"
 # pypi tarball does not contain tests
 options = ["!check"]
 
