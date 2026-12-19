@@ -1,11 +1,12 @@
 pkgname = "python-pyrfc3339"
-pkgver = "2.0.1"
-pkgrel = 2
+pkgver = "2.1.2"
+pkgrel = 0
 build_style = "python_pep517"
+make_build_env = {"SETUPTOOLS_SCM_PRETEND_VERSION": pkgver}
 hostmakedepends = [
     "python-build",
     "python-installer",
-    "python-setuptools",
+    "python-setuptools_scm",
 ]
 depends = ["python"]
 checkdepends = ["python-pytest"]
@@ -14,7 +15,7 @@ license = "MIT"
 url = "https://github.com/kurtraschke/pyRFC3339"
 # pypi has no tests
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "b608e002080bf3cad923d1c1c74078954b383ba509adbf05bee1d2915fd5b43a"
+sha256 = "4c8ccd0b76daa7a594dfd2cd830f6a35c3eae5e53f1b0e4766298e41046e262b"
 # tests require nose
 # options = ["!check"]
 
