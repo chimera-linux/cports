@@ -1,6 +1,6 @@
 pkgname = "python-ssh2"
-pkgver = "1.1.2"
-pkgrel = 2
+pkgver = "1.2.0"
+pkgrel = 0
 build_style = "python_pep517"
 make_build_env = {
     "SYSTEM_LIBSSH2": "1",
@@ -25,7 +25,7 @@ pkgdesc = "Python bindings for libssh2"
 license = "LGPL-2.1-only"
 url = "https://github.com/ParallelSSH/ssh2-python"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "d911297f22322d39e85144900cccdb5b376492a92e17d1680611344451df4fbb"
+sha256 = "bcb55b40bae9cc421d3b7514b7c66089c5f0913cfb163624d0248f4d9290558d"
 
 
 # this is identical to the default check, we just have to change the pytest invocation
