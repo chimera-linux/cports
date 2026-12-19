@@ -1,6 +1,6 @@
 pkgname = "python-decorator"
-pkgver = "5.2.1"
-pkgrel = 1
+pkgver = "5.3.2"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Python library for decorators"
 license = "BSD-2-Clause"
 url = "https://github.com/micheles/decorator"
 source = f"$(PYPI_SITE)/d/decorator/decorator-{pkgver}.tar.gz"
-sha256 = "65f266143752f734b0a7cc83c46f4618af75b8c5911b00ccb61d0ac9b6da0360"
+sha256 = "d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b"
 
 
 def check(self):
