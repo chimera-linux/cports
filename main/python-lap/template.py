@@ -1,6 +1,6 @@
 pkgname = "python-lap"
-pkgver = "0.5.12"
-pkgrel = 2
+pkgver = "0.5.14"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -17,7 +17,7 @@ pkgdesc = "Linear Assignment Problem solver for LAPJV/LAPMOD"
 license = "BSD-2-Clause"
 url = "https://github.com/gatagat/lap"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "462186b414ab6bd9239744ae92242e03df9f31f8f2e346ab2c52ff797748ebec"
+sha256 = "4e4995c3445128f9ff9fb78a3397ae247f4f741fc7c429b2d9be1fee7ab37b46"
 # Checks don't work out of the box, haven't looked into it
 options = ["!check"]
 
