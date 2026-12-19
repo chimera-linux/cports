@@ -16,7 +16,3 @@ source = f"{url}/files/nftables-{pkgver}.tar.xz"
 sha256 = "a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f"
 # no tests
 options = ["!check"]
-
-
-def post_install(self):
-    self.install_license("../COPYING")
