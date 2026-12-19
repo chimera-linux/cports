@@ -1,5 +1,5 @@
 pkgname = "python-bcrypt"
-pkgver = "5.0.0"
+pkgver = "5.1.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -15,7 +15,7 @@ pkgdesc = "Bcrypt password hashing for python"
 license = "Apache-2.0"
 url = "https://github.com/pyca/bcrypt"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "00426239c15a99c6b3f61a43d5c825fb53ee64921ceb0bdf95d22d581bdba67e"
+sha256 = "14608746fa45c496b10e2ceddfb3310ae460669c7392a64cf99efd47878a1e5f"
 
 
 def prepare(self):
