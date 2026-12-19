@@ -1,0 +1,129 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 3933ec5..0a1bd15 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,10 +1,8 @@
+ [build-system]
+-build-backend = "python_sbom_backend:hatchling"
++build-backend = "hatchling.build"
+ requires = [
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.28",
+-  "python-sbom-backend>=0.1",
+ ]
+ 
+ [project]
+@@ -149,11 +147,8 @@ docs = [
+ ]
+ build = [
+   "cython>=3",
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.28",
+-  "python-sbom>=0.6; python_version>='3.11'",
+-  "python-sbom-backend>=0.1",
+   "setuptools>=80",
+ ]
+ coverage = [
+@@ -173,7 +168,6 @@ pkg-meta = [
+   "check-wheel-contents>=0.6.3",
+   "twine>=6.2",
+   "uv>=0.13.5",
+-  { include-group = "sbom" },
+ ]
+ property = [
+   "hypothesis>=6.141.1",
+@@ -183,19 +177,16 @@ property = [
+ release = [
+   "docstrfmt>=2.2.1",
+   "gitpython>=3.2",
+-  "hatch-fancy-pypi-readme>=25.1",
+   "hatch-vcs>=0.5",
+   "hatchling>=1.28",
+   "packaging>=26.3",
+   "prek>=0.5",
+   "pypi-attestations>=0.0.28",
+-  "python-sbom>=0.1.2",
+   "release-creator>=4.4.1",
+   "towncrier>=26.9",
+   "tox>=4.45",
+   "tox-uv>=1.28.1",
+   "uv>=0.13.5",
+-  { include-group = "sbom" },
+ ]
+ release-build = [
+   "release-creator>=4.4.1",
+@@ -214,23 +205,13 @@ release-prepare = [
+   "release-creator>=4.4.1",
+   "towncrier>=26.9",
+ ]
+-release-spdx = [ { include-group = "sbom" } ]
+ release-verify = [
+   "pypi-attestations>=0.0.28",
+ ]
+ release-zipapp = [
+   "hatchling>=1.28",
+   "packaging>=26.3",
+-  "python-sbom>=0.1.2",
+   "release-creator>=4.4.1",
+-  { include-group = "sbom" },
+-]
+-sbom = [
+-  # spdx-tools, which python-sbom[validate] and the SPDX check need, imports beartype, whose releases before 0.23 import
+-  # a removed typing API: https://github.com/beartype/beartype/issues/618
+-  "beartype>=0.23.0rc2; python_version>='3.15'",
+-  "python-sbom[validate]>=0.1.2",
+-  "spdx-tools>=0.8.5",
+ ]
+ tasks = [
+   "docstrfmt>=2.2.1",
+@@ -238,8 +219,6 @@ tasks = [
+   "hatchling>=1.28",
+   "pre-commit-uv>=4.2",
+   "prek>=0.5",
+-  "python-sbom[validate]>=0.6",
+-  "python-sbom-backend>=0.1",
+   "ruff>=0.16.10",
+   "towncrier>=26.9",
+   { include-group = "test" },
+@@ -247,8 +226,6 @@ tasks = [
+ 
+ [tool.hatch]
+ version.source = "vcs"
+-metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" } ]
+ build.hooks.vcs.version-file = "src/virtualenv/version.py"
+ build.targets.sdist.include = [
+   "/.pre-commit-config.yaml",
+@@ -272,7 +249,6 @@ dependency-groups.release-notes = { requires-python = ">=3.15" }
+ dependency-groups.release-prepare = { requires-python = ">=3.15" }
+ dependency-groups.release-verify = { requires-python = ">=3.15" }
+ dependency-groups.release-zipapp = { requires-python = ">=3.15" }
+-dependency-groups.sbom = { requires-python = ">=3.10" }
+ dependency-groups.tasks = { requires-python = ">=3.10" }
+ 
+ [tool.ruff]
+@@ -417,11 +393,6 @@ type = [
+   { directory = "packaging", name = "Packaging", showcontent = true },
+ ]
+ 
+-[tool.python-sbom]
+-supplier = { name = "Python Packaging Authority", url = [ "https://www.pypa.io" ] }
+-bundled-wheels = [ "src/virtualenv/seed/wheels/embed/*.whl" ]
+-content-provider = "tasks.sbom_content:VirtualenvContent"
+-
+ [tool.nab]
+ mode = "universal"
+ base-group = "project-runtime"
+@@ -429,10 +400,6 @@ default-groups = []
+ uploaded-prior-to = "P7D"
+ # expires 2026-12-29
+ packages.release-creator.uploaded-prior-to = 2026-12-14T03:33:00Z
+-# expires 2026-12-29
+-packages.python-sbom.uploaded-prior-to = 2026-12-14T23:04:06Z
+-# expires 2026-12-29
+-packages.python-sbom-backend.uploaded-prior-to = 2026-12-14T23:46:04Z
+ decision-order = "stable"
+ matrix.python = ">=3.15,<3.16"
+ matrix.platforms = [ "linux_x86_64", "windows_amd64" ]

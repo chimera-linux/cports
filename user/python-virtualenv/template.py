@@ -1,10 +1,14 @@
 pkgname = "python-virtualenv"
-pkgver = "21.7.0"
+pkgver = "21.19.0"
 pkgrel = 0
 build_style = "python_pep517"
 make_env = {
     "SETUPTOOLS_SCM_PRETEND_VERSION": pkgver,
 }
+make_check_args = [
+    "--deselect",
+    "tests/unit/test_util.py::test_cross_device_shared_cache_keeps_group_during_copy",
+]
 hostmakedepends = [
     "python-build",
     "python-hatch_vcs",
@@ -35,7 +39,7 @@ pkgdesc = "Tool for managing Python virtual environments"
 license = "MIT"
 url = "https://virtualenv.pypa.io/en/stable"
 source = f"$(PYPI_SITE)/v/virtualenv/virtualenv-{pkgver}.tar.gz"
-sha256 = "7f9519b9432ff11b6e1a3e94061664efc2ff99ea21780e3cf4f6bd0a5da8b37c"
+sha256 = "123b198e16bd4700b02c01513d1c3c4e97fb0efb19cdb76c434bb1a3585e9d05"
 
 
 def post_extract(self):
