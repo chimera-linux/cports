@@ -1,6 +1,6 @@
 pkgname = "python-more-itertools"
-pkgver = "10.8.0"
-pkgrel = 1
+pkgver = "11.2.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -12,7 +12,7 @@ pkgdesc = "More routines for operating on iterables, beyond itertools"
 license = "MIT"
 url = "https://github.com/more-itertools/more-itertools"
 source = f"$(PYPI_SITE)/m/more-itertools/more_itertools-{pkgver}.tar.gz"
-sha256 = "f638ddf8a1a0d134181275fb5d58b086ead7c6a72429ad725c67503f13ba30bd"
+sha256 = "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63"
 
 
 def post_install(self):
