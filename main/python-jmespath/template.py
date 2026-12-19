@@ -1,6 +1,6 @@
 pkgname = "python-jmespath"
-pkgver = "1.0.1"
-pkgrel = 3
+pkgver = "1.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -19,7 +19,7 @@ url = "https://jmespath.org"
 source = (
     f"https://github.com/jmespath/jmespath.py/archive/refs/tags/{pkgver}.tar.gz"
 )
-sha256 = "6a02470b1716ec7a32abe89a873a4795c41c938468225f8a53d860980ec9e3c6"
+sha256 = "0d602400096d7e6cf89cd52359246696b38ced8fcf992bfbdce9f04981f46864"
 
 
 def init_check(self):
@@ -27,4 +27,4 @@ def init_check(self):
 
 
 def post_install(self):
-    self.install_license("LICENSE.txt")
+    self.install_license("LICENSE")
