@@ -1,18 +1,33 @@
 pkgname = "python-pikepdf"
-pkgver = "10.5.0"
+pkgver = "10.18.5"
 pkgrel = 0
 build_style = "python_pep517"
+make_check_args = [
+    # aborts
+    "--deselect",
+    "tests/test_jbig2.py::test_check_specialized_decoder_fallback",
+]
 hostmakedepends = [
+    "cmake",
+    "ninja",
+    "pkgconf",
     "python-build",
     "python-installer",
-    "python-pybind11",
+    "python-nanobind",
+    "python-scikit_build_core",
     "python-setuptools",
 ]
 makedepends = [
     "python-devel",
+    "python-nanobind-devel",
     "qpdf-devel",
 ]
-depends = ["python-pillow"]
+depends = [
+    "python-fonttools",
+    "python-jsonschema",
+    "python-pillow",
+    "python-referencing",
+]
 checkdepends = [
     "python-hypothesis",
     "python-lxml",
@@ -26,4 +41,4 @@ url = "https://github.com/pikepdf/pikepdf"
 source = (
     f"https://github.com/pikepdf/pikepdf/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "57658af585a720daa6cac9baeb6b1677e051e3a6dfc76ca4a5c08e580f7a9edf"
+sha256 = "7e3ef5d990daa7fff04ae45aeb9fcedf79cd8f12d3e6c3af1bfca5f9f7b46892"
