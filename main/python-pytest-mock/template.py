@@ -1,6 +1,6 @@
 pkgname = "python-pytest-mock"
-pkgver = "3.14.1"
-pkgrel = 1
+pkgver = "3.17.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Thin-wrapper around the mock package for easier use with pytest"
 license = "MIT"
 url = "https://pytest-mock.readthedocs.io/en/latest/index.html"
 source = f"$(PYPI_SITE)/p/pytest-mock/pytest_mock-{pkgver}.tar.gz"
-sha256 = "159e9edac4c451ce77a5cdb9fc5d1100708d2dd4ba3c3df572f14097351af80e"
+sha256 = "e36576e0985e01027e999891e7a966c67822d40c89ef1b4c8b6e22737e3590b4"
 
 
 def post_install(self):
