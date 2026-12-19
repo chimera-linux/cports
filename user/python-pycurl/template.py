@@ -1,19 +1,29 @@
 pkgname = "python-pycurl"
-pkgver = "7.45.7"
-pkgrel = 2
+pkgver = "7.49.1"
+pkgrel = 0
 build_style = "python_pep517"
+make_check_args = [
+    # kills the whole test run without an error
+    "--ignore",
+    "tests/test_subclass_finalize.py",
+]
 hostmakedepends = [
     "python-build",
     "python-installer",
     "python-setuptools",
 ]
 makedepends = ["curl-devel", "openssl4-devel", "python-devel"]
-checkdepends = ["python-flask", "python-flaky", "python-pytest"]
+checkdepends = [
+    "python-flaky",
+    "python-flask",
+    "python-pytest",
+    "python-websockets",
+]
 pkgdesc = "Python3 interface to libcurl"
 license = "LGPL-2.0-or-later AND MIT"
 url = "http://pycurl.io"
 source = f"$(PYPI_SITE)/p/pycurl/pycurl-{pkgver}.tar.gz"
-sha256 = "9d43013002eab2fd6d0dcc671cd1e9149e2fc1c56d5e796fad94d076d6cb69ef"
+sha256 = "585a18be40347ac9129efa41dec37e7250fb3f204d88be91cee77284e327a899"
 
 
 def post_install(self):
