@@ -38,7 +38,4 @@ ignore = [
     'DTZ006',
     # for loop .write()
     'FURB122',
-    # they dislike 'return None'
-    'RET501',
-    'PLR1711',
 ]

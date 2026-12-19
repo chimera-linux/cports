@@ -1230,7 +1230,7 @@ def do_prune_sources(tgt):
             )
             exist.add(f"{tp.pkgname}-{tp.pkgver}")
         except errors.PackageException:
-            return None
+            return
 
     logger.get().out("Reading templates...")
     for tmpln in tmpls:
@@ -3413,7 +3413,6 @@ def fire_cmd():
         else:
             logger.get().out(f"\f[red]cbuild: invalid target {cmd}")
             sys.exit(1)
-        return None
 
     ret, failed = pkg_run_exc(bodyf)
 
