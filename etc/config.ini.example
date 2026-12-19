@@ -4,6 +4,8 @@
 [alias]
 # you can define custom aliases for command names here
 #pu = prepare-upgrade
+# you can alias multiple commands in a sequence
+#upg = prepare-upgrade pkg
 
 # options related to your host apk
 [apk]

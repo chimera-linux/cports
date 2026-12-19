@@ -3408,11 +3408,14 @@ def fire_cmd():
         # if aliased, get the rel name
         if alias_map:
             cmd = alias_map.get(cmd, fallback=cmd)
-        if cmd in command_handlers:
-            retcode = command_handlers[cmd][0](cmd)
-        else:
-            logger.get().out(f"\f[red]cbuild: invalid target {cmd}")
-            sys.exit(1)
+        for sc in cmd.split():
+            if sc in command_handlers:
+                retcode = command_handlers[sc][0](sc)
+                if retcode:
+                    break
+            else:
+                logger.get().out(f"\f[red]cbuild: invalid target {sc}")
+                sys.exit(1)
 
     ret, failed = pkg_run_exc(bodyf)
 
