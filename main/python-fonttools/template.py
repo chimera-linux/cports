@@ -1,5 +1,5 @@
 pkgname = "python-fonttools"
-pkgver = "4.68.0"
+pkgver = "4.69.1"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -17,7 +17,7 @@ pkgdesc = "Library to manipulate font files from Python"
 license = "MIT AND OFL-1.1 AND BSD-3-Clause AND Apache-2.0"
 url = "https://github.com/fonttools/fonttools"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "1e3ba10c27088506768751740e3ae45769824b4d78eb37760b21c6e89ba57801"
+sha256 = "4197911d57815db7204826d275fbc3af8d6dd676930ace00fd8e7b988e2eb2f7"
 
 
 def init_check(self):
