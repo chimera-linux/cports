@@ -1,6 +1,6 @@
 pkgname = "python-hpack"
-pkgver = "4.1.0"
-pkgrel = 2
+pkgver = "4.2.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -9,13 +9,12 @@ hostmakedepends = [
     "python-wheel",
 ]
 depends = ["python"]
+checkdepends = ["python-hypothesis", "python-pytest"]
 pkgdesc = "Python implementation of HTTP/2 header encoding"
 license = "MIT"
 url = "https://github.com/python-hyper/hpack"
 source = f"$(PYPI_SITE)/h/hpack/hpack-{pkgver}.tar.gz"
-sha256 = "ec5eca154f7056aa06f196a557655c5b009b382873ac8d1e66e79e87535f1dca"
-# python-hypothesis needed
-options = ["!check"]
+sha256 = "0895cfa3b5531fc65fe439c05eb65144f123bf7a394fcaa56aa423548d8e45c0"
 
 
 def post_install(self):
