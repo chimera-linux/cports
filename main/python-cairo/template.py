@@ -1,5 +1,5 @@
 pkgname = "python-cairo"
-pkgver = "1.29.0"
+pkgver = "1.29.2"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Python bindings for the Cairo graphics library"
 license = "LGPL-2.1-or-later OR MPL-1.1"
 url = "https://pycairo.readthedocs.io"
 source = f"https://github.com/pygobject/pycairo/releases/download/v{pkgver}/pycairo-{pkgver}.tar.gz"
-sha256 = "f3f7fde97325cae80224c09f12564ef58d0d0f655da0e3b040f5807bd5bd3142"
+sha256 = "3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489"
 
 
 @split("devel")
