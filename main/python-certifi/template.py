@@ -1,5 +1,5 @@
 pkgname = "python-certifi"
-pkgver = "2026.10.23"
+pkgver = "2026.11.20"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -12,6 +12,6 @@ pkgdesc = "Python package for providing Mozilla's CA bundle"
 license = "MPL-2.0"
 url = "https://github.com/certifi/python-certifi"
 source = f"$(PYPI_SITE)/c/certifi/certifi-{pkgver}.tar.gz"
-sha256 = "a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd"
+sha256 = "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
 # no tests
 options = ["!check"]
