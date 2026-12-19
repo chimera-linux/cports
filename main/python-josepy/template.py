@@ -1,7 +1,12 @@
 pkgname = "python-josepy"
-pkgver = "2.2.0"
+pkgver = "2.4.0"
 pkgrel = 0
 build_style = "python_pep517"
+make_check_args = [
+    # cryptography dsa deprecation
+    "--deselect=tests/jwk_test.py::JWKTest::test_load",
+    "--deselect=tests/jwk_test.py::JWKTest::test_load_subclass_wrong_type",
+]
 hostmakedepends = [
     "python-build",
     "python-installer",
@@ -13,4 +18,4 @@ pkgdesc = "JOSE protocol implementation in Python"
 license = "Apache-2.0"
 url = "https://josepy.readthedocs.io/en/latest"
 source = f"$(PYPI_SITE)/j/josepy/josepy-{pkgver}.tar.gz"
-sha256 = "74c033151337c854f83efe5305a291686cef723b4b970c43cfe7270cf4a677a9"
+sha256 = "8fdd9b9303102adfdf08335f2ef0eab830de6adaa3a9a8ef2e06461bf56ae93b"
