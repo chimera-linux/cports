@@ -1,6 +1,6 @@
 pkgname = "python-nbxmpp"
-pkgver = "6.3.1"
-pkgrel = 1
+pkgver = "7.6.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -21,4 +21,4 @@ pkgdesc = "XMPP Library"
 license = "GPL-3.0-or-later"
 url = "https://dev.gajim.org/gajim/python-nbxmpp"
 source = f"$(PYPI_SITE)/n/nbxmpp/nbxmpp-{pkgver}.tar.gz"
-sha256 = "c418d52ad4f8f4095796997d0a92eb0098fe77431e406713042e158324a2564d"
+sha256 = "49257464870bee93d47f31207a0107abcae4793c95e9a68a5ccb4db521568ebf"
