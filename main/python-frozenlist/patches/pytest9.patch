@@ -1,0 +1,10 @@
+diff --git a/pytest.ini b/pytest.ini
+index b3db9b7..bfac06d 100644
+--- a/pytest.ini
++++ b/pytest.ini
+@@ -74,3 +74,5 @@ norecursedirs =
+ testpaths = tests/
+ 
+ xfail_strict = true
++
++asyncio_default_fixture_loop_scope = fixture-scope
