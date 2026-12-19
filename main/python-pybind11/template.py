@@ -1,6 +1,6 @@
 pkgname = "python-pybind11"
-pkgver = "3.0.4"
-pkgrel = 2
+pkgver = "3.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
     # finds wrong cflags in sample project
@@ -43,7 +43,7 @@ url = "https://pybind11.readthedocs.io/en/stable/index.html"
 source = (
     f"https://github.com/pybind/pybind11/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "74b6a2c2b4573a400cafb6ecbf60c98df300cd3d0041296b913d02b2cbbb2676"
+sha256 = "ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665"
 tool_flags = {"CXXFLAGS": []}
 # tests disabled conditionally
 options = []
