@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 4503369..f875446 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -183,7 +183,7 @@ addopts = [
+ ]
+ testpaths = ["tests"]
+ anyio_mode = "auto"
+-timeout = "20"
++timeout = 20
+ xfail_strict = true
+ filterwarnings = [
+     "error",
