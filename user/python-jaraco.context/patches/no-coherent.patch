@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index a3c063b..a1417cb 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -2,8 +2,6 @@
+ requires = [
+ 	"setuptools>=77",
+ 	"setuptools_scm[toml]>=3.4.1",
+-	# jaraco/skeleton#174
+-	"coherent.licensed",
+ ]
+ build-backend = "setuptools.build_meta"
+ 
