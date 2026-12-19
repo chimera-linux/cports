@@ -27,3 +27,7 @@ license = "GPL-2.0-only WITH GCC-exception-2.0"
 url = "https://www.pygit2.org"
 source = f"$(PYPI_SITE)/p/pygit2/pygit2-{pkgver}.tar.gz"
 sha256 = "1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f"
+
+
+def post_install(self):
+    self.install_license("COPYING")
