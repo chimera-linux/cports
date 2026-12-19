@@ -1,0 +1,10 @@
+diff --git a/setup.cfg b/setup.cfg
+index 8bfd5a1..241f542 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -2,3 +2,5 @@
+ tag_build = 
+ tag_date = 0
+ 
++[build_ext]
++use-system-libuv = 1
