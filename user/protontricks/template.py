@@ -3,6 +3,10 @@ pkgver = "1.15.2"
 pkgrel = 0
 build_style = "python_pep517"
 make_build_env = {"SETUPTOOLS_SCM_PRETEND_VERSION": pkgver}
+make_check_args = [
+    # x86-specific
+    "--ignore=tests/test_steam.py",
+]
 hostmakedepends = [
     "python-build",
     "python-installer",
