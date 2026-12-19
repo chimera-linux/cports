@@ -21,3 +21,5 @@ license = "LGPL-2.1-or-later"
 url = "https://github.com/python-xlib/python-xlib"
 source = f"{url}/releases/download/{pkgver}/python-xlib-{pkgver}.tar.bz2"
 sha256 = "b7a45aaf919915f4908e4b2d79fc2ff3abbbec3b801a45162b3d0f67ed581b37"
+# needs pkg_resources, removed in newer setuptools
+options = ["!check"]
