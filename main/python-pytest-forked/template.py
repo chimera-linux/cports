@@ -1,6 +1,6 @@
 pkgname = "python-pytest-forked"
-pkgver = "1.6.0"
-pkgrel = 3
+pkgver = "1.7.5"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -18,7 +18,7 @@ pkgdesc = "Pytest plugin for testing parallelisation"
 license = "MIT"
 url = "https://github.com/pytest-dev/pytest-forked"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "97128a8194df2c6d164b1377274a5dcfa9730f66264a48ad709e3539b25fab75"
+sha256 = "7b85ddf4ac3540fe5c721bc2f885f635732a3f3900dfa62f249ec86979af9469"
 
 
 def post_extract(self):
