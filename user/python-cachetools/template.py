@@ -1,5 +1,5 @@
 pkgname = "python-cachetools"
-pkgver = "7.1.4"
+pkgver = "8.0.5"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Extensible memoizing collections and decorators"
 license = "MIT"
 url = "https://github.com/tkem/cachetools"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "9e7593c977cc71dc0a9bfcabce97c03ef8fdef970244f0367331920b3af931f2"
+sha256 = "127ec3101a83a6b21c4efb0c5cc448af6ccb300dbae92d4a19c73c50c16e2aec"
 
 
 def post_install(self):
