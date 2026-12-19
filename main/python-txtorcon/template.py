@@ -1,6 +1,6 @@
 pkgname = "python-txtorcon"
-pkgver = "24.8.0"
-pkgrel = 2
+pkgver = "26.6.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -19,7 +19,7 @@ pkgdesc = "Twisted-based Tor controller client"
 license = "MIT"
 url = "https://txtorcon.readthedocs.io"
 source = f"$(PYPI_SITE)/t/txtorcon/txtorcon-{pkgver}.tar.gz"
-sha256 = "befe19138d9c8c5307b6ee6d4fe446d0c201ffd1cc404aeb265ed90309978ad0"
+sha256 = "0408f063a9fcb8df529daca57bb7373ea0f5b4ebaffcd5103754b7c561773f68"
 
 
 def post_install(self):
