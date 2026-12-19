@@ -1,6 +1,6 @@
 pkgname = "python-responses"
-pkgver = "0.25.7"
-pkgrel = 1
+pkgver = "0.26.3"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,10 +13,14 @@ depends = [
     "python-requests",
     "python-urllib3",
 ]
+checkdepends = [
+    "python-pytest-asyncio",
+    "python-pytest-httpserver",
+    "python-tomli-w",
+    *depends,
+]
 pkgdesc = "Utility library for mocking out the requests python library"
 license = "Apache-2.0"
 url = "https://github.com/getsentry/responses"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "c77e5800fb747f952a8222f3040b6f1c9023d3b8758cf4ef0372359847c66652"
-# deprecated check dependencies
-options = ["!check"]
+sha256 = "5f18bd27f20e2b6f5f6a67787101adbaa23961c2ada735eba407ca4946798f8f"
