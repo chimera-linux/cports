@@ -1,6 +1,6 @@
 pkgname = "python-keyring"
-pkgver = "25.6.0"
-pkgrel = 2
+pkgver = "25.7.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -10,6 +10,7 @@ hostmakedepends = [
 ]
 depends = [
     # TODO: add a global keyring provider dependency
+    "python-jaraco.classes",
     "python-jaraco.context",
     "python-jaraco.functools",
 ]
@@ -18,7 +19,7 @@ pkgdesc = "Store and access your passwords safely"
 license = "MIT"
 url = "https://github.com/jaraco/keyring"
 source = f"$(PYPI_SITE)/k/keyring/keyring-{pkgver}.tar.gz"
-sha256 = "0b39998aa941431eb3d9b0d4b2460bc773b9df6fed7621c2dfb291a7e0187a66"
+sha256 = "fe01bd85eb3f8fb3dd0405defdeac9a5b4f6f0439edbb3149577f244a2e8245b"
 
 
 def post_install(self):
