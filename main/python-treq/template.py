@@ -1,6 +1,6 @@
 pkgname = "python-treq"
-pkgver = "25.5.0"
-pkgrel = 1
+pkgver = "26.7.0"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
     # needs python-httpbin
@@ -17,6 +17,7 @@ depends = [
     "python-attrs",
     "python-hyperlink",
     "python-incremental",
+    "python-multipart",
     "python-requests",
     "python-twisted",
 ]
@@ -25,7 +26,7 @@ pkgdesc = "Python requests-like API build on top of Twisted"
 license = "MIT"
 url = "https://github.com/twisted/treq"
 source = f"$(PYPI_SITE)/t/treq/treq-{pkgver}.tar.gz"
-sha256 = "25dde3a55ae85ec2f2c56332c99aef255ab14f997d0d00552ebff13538a9804a"
+sha256 = "43e728e12aca2d897c626cf07dc7b4392749b73de050a7d66e086cb3a6e15da9"
 
 
 def post_install(self):
