@@ -1,5 +1,5 @@
 pkgname = "python-parso"
-pkgver = "0.8.7"
+pkgver = "0.8.8"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Python module for parsing the Python language"
 license = "MIT AND PSF-2.0"
 url = "https://parso.readthedocs.io/en/latest"
 source = f"$(PYPI_SITE)/p/parso/parso-{pkgver}.tar.gz"
-sha256 = "eaaac4c9fdd5e9e8852dc778d2d7405897ec510f2a298071453e5e3a07914bb1"
+sha256 = "8cc31cc3fce25a75343bfa1bbb4037700fb9f695a6c4c3032b3cc4a53d1b996c"
 
 
 def init_check(self):
