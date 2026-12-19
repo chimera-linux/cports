@@ -1,0 +1,13 @@
+diff --git a/test/test-ev-backends.c b/test/test-ev-backends.c
+index ed9a7b1..4d4cb31 100644
+--- a/test/test-ev-backends.c
++++ b/test/test-ev-backends.c
+@@ -19,7 +19,7 @@
+ 
+ #include "ev-test-utils.h"
+ 
+-#if defined (__GLIBC__) && __GLIBC_PREREQ (2, 33)
++#if defined (__GLIBC__)
+ #include <malloc.h>
+ #define HAVE_MALLINFO2 1
+ #endif
