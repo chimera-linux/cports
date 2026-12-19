@@ -1,5 +1,5 @@
 pkgname = "python-gobject"
-pkgver = "3.58.0"
+pkgver = "3.58.2"
 pkgrel = 0
 build_style = "meson"
 make_check_env = {"PYGI_TEST_VERBOSE": "1"}
@@ -27,7 +27,7 @@ pkgdesc = "Python bindings for GObject"
 license = "LGPL-2.1-or-later"
 url = "https://pygobject.readthedocs.io"
 source = f"$(GNOME_SITE)/pygobject/{pkgver[:-2]}/pygobject-{pkgver}.tar.gz"
-sha256 = "45068697de3ffe46840ca369705f23118b34db4f7deb63f6eff079a6734ddcca"
+sha256 = "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
 # cyclic + gtk3 does not handle seatless displays
 options = ["!check"]
 
