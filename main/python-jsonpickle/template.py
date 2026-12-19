@@ -1,10 +1,12 @@
 pkgname = "python-jsonpickle"
-pkgver = "4.1.1"
-pkgrel = 1
+pkgver = "4.1.4"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
     # needs atheris
     "--ignore=fuzzing/fuzz-targets/fuzz_unpickle.py",
+    # deprecation warnings
+    "--ignore=tests/numpy_test.py",
     # needs pandas
     "--ignore=fuzzing/fuzz-targets/utils.py",
     "--ignore=jsonpickle/ext/pandas.py",
@@ -27,7 +29,7 @@ pkgdesc = "Serializing any arbitrary object graph into JSON"
 license = "BSD-3-Clause"
 url = "https://github.com/jsonpickle/jsonpickle"
 source = f"$(PYPI_SITE)/j/jsonpickle/jsonpickle-{pkgver}.tar.gz"
-sha256 = "f86e18f13e2b96c1c1eede0b7b90095bbb61d99fedc14813c44dc2f361dbbae1"
+sha256 = "8adf24cca611809b55ff5ed2ace850e1a3e4370dad5d363df71569b8f46c9645"
 
 
 def post_install(self):

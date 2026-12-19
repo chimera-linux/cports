@@ -20,3 +20,16 @@ index e2241a0..51a2fcc 100644
  )
  print(
      f"jsonpickle successfully encoded the instance of the Example class! It looks like: {encoded_instance}"
+diff --git a/tests/jsonpickle_test.py b/tests/jsonpickle_test.py
+index 62acd7e..8ff473e 100644
+--- a/tests/jsonpickle_test.py
++++ b/tests/jsonpickle_test.py
+@@ -719,7 +719,7 @@ def test_warnings():
+     data = os.fdopen(os.pipe()[0])
+     with warnings.catch_warnings(record=True) as w:
+         jsonpickle.encode(data, warn=True)
+-        assert len(w) == 1
++        assert len(w) == 2  # deprecation warning
+         assert issubclass(w[-1].category, UserWarning)
+         assert "replaced with None" in str(w[-1].message)
+ 
