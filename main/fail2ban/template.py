@@ -1,6 +1,6 @@
 pkgname = "fail2ban"
-pkgver = "1.1.0"
-pkgrel = 2
+pkgver = "1.1.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Daemon to ban hosts that cause multiple auth errors"
 license = "GPL-2.0-only"
 url = "https://fail2ban.org"
 source = f"https://github.com/fail2ban/fail2ban/archive/{pkgver}.tar.gz"
-sha256 = "474fcc25afdaf929c74329d1e4d24420caabeea1ef2e041a267ce19269570bae"
+sha256 = "4be0ea0488e32de260058462a44a040f0542cd26a9fb6fa6d2514f9dd8ec1609"
 # doesn't work with pytest
 options = ["etcfiles", "!check"]
 
