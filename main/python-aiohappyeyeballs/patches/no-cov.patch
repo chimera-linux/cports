@@ -1,0 +1,37 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 342f40a..0a174cf 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -39,7 +39,6 @@ python = ">=3.10"
+ 
+ [tool.poetry.group.dev.dependencies]
+ pytest = ">=9.1.1,<10"
+-pytest-cov = ">=7.1.0,<8"
+ pytest-asyncio = ">=1.4.0,<3"
+ 
+ [tool.poetry.group.docs]
+@@ -88,23 +87,11 @@ match = "(?!main$)"
+ prerelease = true
+ 
+ [tool.pytest.ini_options]
+-addopts = "-v -Wdefault --cov=aiohappyeyeballs --cov-report=term-missing:skip-covered"
++addopts = "-v -Wdefault"
+ pythonpath = ["src"]
+ asyncio_mode = "auto"
+ asyncio_default_fixture_loop_scope = "function"
+ 
+-[tool.coverage.run]
+-branch = true
+-
+-[tool.coverage.report]
+-exclude_lines = [
+-    "pragma: no cover",
+-    "@overload",
+-    "if TYPE_CHECKING",
+-    "raise NotImplementedError",
+-    'if __name__ == "__main__":',
+-]
+-
+ [tool.ruff]
+ target-version = "py310"
+ line-length = 88
