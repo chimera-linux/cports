@@ -1,0 +1,11 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 511e713..187a814 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["flit_core >=3.9,<4"]
++requires = ["flit_core >=3.9,<5"]
+ build-backend = "flit_core.buildapi"
+ 
+ [project]
