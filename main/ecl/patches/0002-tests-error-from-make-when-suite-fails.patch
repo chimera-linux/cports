@@ -10,7 +10,7 @@ Subject: [PATCH 2/4] tests: error from make when suite fails
  3 files changed, 25 insertions(+), 29 deletions(-)
 
 diff --git a/src/tests/2am.lisp b/src/tests/2am.lisp
-index 865828f..32bb0d2 100644
+index 2ac0dbc..7b5b7a0 100644
 --- a/src/tests/2am.lisp
 +++ b/src/tests/2am.lisp
 @@ -102,7 +102,8 @@
@@ -24,7 +24,7 @@ index 865828f..32bb0d2 100644
  (defun %run (fn)
    (let ((*stats* (make-test-stats)))
 diff --git a/src/tests/Makefile.in b/src/tests/Makefile.in
-index f672a88..b450ef0 100755
+index b29a06c..846563c 100755
 --- a/src/tests/Makefile.in
 +++ b/src/tests/Makefile.in
 @@ -12,8 +12,7 @@ check: config.lsp
@@ -35,13 +35,13 @@ index f672a88..b450ef0 100755
 -               2>&1 | tee test.log
 +               --eval "(ext:quit)"
  
- clean:
- 	rm -rf regressions.log cache
+ cross-check: config.lsp
+ 	$(ECL) --norc \
 diff --git a/src/tests/config.lsp.in b/src/tests/config.lsp.in
-index 3510271..4ad0644 100755
+index f80086f..ce2fe79 100755
 --- a/src/tests/config.lsp.in
 +++ b/src/tests/config.lsp.in
-@@ -67,32 +67,28 @@
+@@ -83,37 +83,33 @@
    ;; Cleanup stray files
    (delete-everything *sandbox*)
    (ensure-directories-exist *sandbox*)
@@ -61,6 +61,11 @@ index 3510271..4ad0644 100755
 -                      (merge-pathnames
 -                       "tests/doit.lsp" *ecl-sources*))
 -            "-eval" "(in-package cl-test)"
+-            ,@(when cross-compile
+-                `("-eval"
+-                  ,(format nil "(cl-test-cross-compile:setup ~s '(progn (load ~s) (in-package #:cl-test)))"
+-                           (namestring (truename "SYS:target-info.lsp"))
+-                           (namestring (truename (merge-pathnames "tests/doit.lsp" *ecl-sources*))))))
 -            "-eval" ,(format nil "(2am-ecl:run '~a)" suites)
 -            "-eval" "(ext:exit)")
 -          :input nil
@@ -88,6 +93,11 @@ index 3510271..4ad0644 100755
 +                 (merge-pathnames
 +                  "tests/doit.lsp" *ecl-sources*))
 +       "-eval" "(in-package cl-test)"
++       ,@(when cross-compile
++           `("-eval"
++             ,(format nil "(cl-test-cross-compile:setup ~s '(progn (load ~s) (in-package #:cl-test)))"
++                      (namestring (truename "SYS:target-info.lsp"))
++                      (namestring (truename (merge-pathnames "tests/doit.lsp" *ecl-sources*))))))
 +       "-eval" ,(format nil "(handler-case (2am-ecl:run '~a) (error () (ext:exit 1)))" suites)
 +       "-eval" "(ext:exit)")
 +     :input nil
