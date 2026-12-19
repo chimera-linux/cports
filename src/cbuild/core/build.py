@@ -517,24 +517,6 @@ def invoke_install(pkg, step):
     install_done.touch()
 
 
-def _invoke_prepkg(pkg):
-    p = pkg.rparent.profile
-    crossb = p.arch if p.cross else ""
-    prepkg_done = pkg.statedir / f"{pkg.pkgname}_{crossb}_prepkg_done"
-
-    if prepkg_done.is_file() and not pkg.rparent.force_mode:
-        return
-
-    call_pkg_hooks(pkg, "pkg")
-
-    prepkg_done.touch()
-
-
-def invoke_prepkg(pkg):
-    for sp in pkg.subpkg_all:
-        _invoke_prepkg(sp)
-
-
 def build(
     step,
     pkg,
@@ -806,7 +788,8 @@ def _build_locked(
         return
 
     pkg.current_phase = "pkg"
-    invoke_prepkg(pkg)
+    for sp in pkg.subpkg_all:
+        call_pkg_hooks(sp, "pkg")
 
     pkg._stage = {}
 
