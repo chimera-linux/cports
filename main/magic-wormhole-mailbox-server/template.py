@@ -1,6 +1,6 @@
 pkgname = "magic-wormhole-mailbox-server"
-pkgver = "0.5.1"
-pkgrel = 2
+pkgver = "0.8.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -21,8 +21,8 @@ checkdepends = [
 pkgdesc = "Rendezvous/mailbox server for Magic Wormhole clients"
 license = "MIT"
 url = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server"
-source = f"$(PYPI_SITE)/m/magic-wormhole-mailbox-server/magic-wormhole-mailbox-server-{pkgver}.tar.gz"
-sha256 = "a007a03672293204657681dbf502045d6d5817c57f9aae2f2226e6ea1a008ca1"
+source = f"$(PYPI_SITE)/m/magic-wormhole-mailbox-server/magic_wormhole_mailbox_server-{pkgver}.tar.gz"
+sha256 = "c6426c4658cc66722bec0f4231bd52e8088e43379a8508776208dd0252a58273"
 
 
 def post_install(self):
