@@ -1,5 +1,5 @@
 pkgname = "python-identify"
-pkgver = "2.6.19"
+pkgver = "2.6.20"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -17,7 +17,7 @@ license = "MIT"
 url = "https://github.com/pre-commit/identify"
 # pypi does not have tests
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "b939a2e57f1085886aab677c7b78d07ca02bf1186c8aeaa12021b596229e5195"
+sha256 = "ca8d147e36205ba2eb10c9d91e4447669d279b5437ee02b21569c1cc1f11191c"
 
 
 def post_install(self):
