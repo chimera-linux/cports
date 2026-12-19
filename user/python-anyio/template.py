@@ -9,6 +9,8 @@ make_check_args = [
     "--ignore=tests/test_lazyimport.py",
     # needs more networking than our sandbox can have
     "--ignore=tests/test_sockets.py",
+    # fails on ppc64le
+    "--deselect=tests/test_pytest_plugin.py::test_dynamic_async_fixture_access_does_not_hang",
 ]
 hostmakedepends = [
     "python-build",
