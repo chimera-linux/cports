@@ -30,7 +30,7 @@ index 2f0b9f4..f663ec0 100644
  #ifndef _PATH_SSH_PIDDIR
  #define _PATH_SSH_PIDDIR		"/var/run"
  #endif
-@@ -34,12 +36,13 @@
+@@ -34,13 +36,14 @@
   * Of these, ssh_host_key must be readable only by root, whereas ssh_config
   * should be world-readable.
   */
@@ -42,6 +42,7 @@ index 2f0b9f4..f663ec0 100644
  #define _PATH_HOST_RSA_KEY_FILE		SSHDIR "/ssh_host_rsa_key"
  #define _PATH_HOST_ED25519_KEY_FILE	SSHDIR "/ssh_host_ed25519_key"
  #define _PATH_HOST_MLDSA44_ED25519_KEY_FILE SSHDIR "/ssh_host_mldsa44_ed25519_key"
+ #define _PATH_HOST_MLDSA87_P384_KEY_FILE SSHDIR "/ssh_host_mldsa87_p384_key"
 +#define _PATH_DH_SYS_MODULI		SSHSYSDIR "/moduli"
  #define _PATH_DH_MODULI			SSHDIR "/moduli"
  
