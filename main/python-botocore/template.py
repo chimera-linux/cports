@@ -1,5 +1,5 @@
 pkgname = "python-botocore"
-pkgver = "1.43.15"
+pkgver = "1.45.5"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -18,6 +18,6 @@ pkgdesc = "Core module supporting boto3 and aws cli"
 license = "Apache-2.0"
 url = "https://github.com/boto/botocore"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "77f32c63577aa571f2e3367021a90c3a14fbaaa99b77d91a57efcd85c0609c5d"
+sha256 = "395139c9245d015e1fe3221f1eb203cbbb761a4a3d97991c1ebd5091349f4dc0"
 # takes forever
 options = ["!check"]
