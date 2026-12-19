@@ -1,6 +1,6 @@
 pkgname = "python-pygls"
-pkgver = "2.0.0"
-pkgrel = 1
+pkgver = "3.0.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -21,7 +21,7 @@ license = "Apache-2.0"
 url = "https://pygls.readthedocs.io/en/latest"
 # no tests in pypi
 source = f"https://github.com/openlawlibrary/pygls/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "33f28ac94aef0b40097f21205531ba35e95caf86fca4d553854d35ec964915f6"
+sha256 = "ed49b91d65158e8c66137fabf6ee288fa1ce7dadb01f4abe2ff540717d1600f6"
 
 
 def init_check(self):
