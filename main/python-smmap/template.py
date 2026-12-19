@@ -1,6 +1,6 @@
 pkgname = "python-smmap"
-pkgver = "5.0.2"
-pkgrel = 2
+pkgver = "5.0.3"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Python sliding window memory map manager"
 license = "BSD-3-Clause"
 url = "https://smmap.readthedocs.org"
 source = f"$(PYPI_SITE)/s/smmap/smmap-{pkgver}.tar.gz"
-sha256 = "26ea65a03958fa0c8a1c7e8c7a58fdc77221b8910f6be2131affade476898ad5"
+sha256 = "4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c"
 
 
 def post_install(self):
