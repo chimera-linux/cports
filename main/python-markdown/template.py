@@ -1,6 +1,6 @@
 pkgname = "python-markdown"
-pkgver = "3.10.2"
-pkgrel = 1
+pkgver = "3.11.4"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Python implementation of Markdown"
 license = "BSD-3-Clause"
 url = "https://github.com/Python-Markdown/markdown"
 source = f"$(PYPI_SITE)/M/Markdown/markdown-{pkgver}.tar.gz"
-sha256 = "994d51325d25ad8aa7ce4ebaec003febcce822c3f8c911e3b17c52f7f589f950"
+sha256 = "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
 
 
 def check(self):
