@@ -1,5 +1,5 @@
 pkgname = "python-charset-normalizer"
-pkgver = "3.4.7"
+pkgver = "3.5.3"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Encoding and language detection"
 license = "MIT"
 url = "https://charset-normalizer.readthedocs.io"
 source = f"https://github.com/Ousret/charset_normalizer/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "7cf0421a9ac9f5b0894764a6756053e01f1f68641ed6377dfb21c776ca7031ca"
+sha256 = "fdb5df031382113bc88fbadc22a9f9b12542f2a6f8fd91a2954bcea765473f43"
 # dependency of pytest
 options = ["!check"]
 
