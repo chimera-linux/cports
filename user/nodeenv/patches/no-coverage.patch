@@ -1,11 +1,27 @@
 diff --git a/tests/nodeenv_test.py b/tests/nodeenv_test.py
-index c0dd36b..1512188 100644
+index 3501317..bf3b9f6 100644
 --- a/tests/nodeenv_test.py
 +++ b/tests/nodeenv_test.py
-@@ -24,36 +24,6 @@ from nodeenv import IncompleteRead
- HERE = os.path.abspath(os.path.dirname(__file__))
+@@ -114,259 +114,6 @@ def _python_virtualenv(tmpdir):
+     return venv
  
  
+-def _nodeenv_in_virtualenv(venv, *args):
+-    """
+-    Run `nodeenv -p` as a shell with `venv` activated would.
+-
+-    -p without a directory takes the virtualenv from VIRTUAL_ENV, which
+-    is always replaced here: run from an activated env-dev, nodeenv would
+-    install node into env-dev otherwise.
+-    """
+-    env = dict(os.environ, VIRTUAL_ENV=venv)
+-    env['PATH'] = os.path.join(venv, 'bin') + os.pathsep + env['PATH']
+-    subprocess.check_call((
+-        'coverage', 'run', '-p',
+-        '-m', 'nodeenv', '-p',
+-    ) + args, env=env)
+-
+-
 -@pytest.mark.integration
 -def test_smoke(tmpdir):
 -    nenv_path = tmpdir.join('nenv').strpath
@@ -15,10 +31,122 @@ index c0dd36b..1512188 100644
 -        '-m', 'nodeenv', '--prebuilt', nenv_path,
 -    ])
 -    assert os.path.exists(nenv_path)
--    activate = _quote(os.path.join(nenv_path, 'bin', 'activate'))
+-    if sys.platform == 'win32':
+-        # on Windows nodeenv installs into Scripts/, the posix activate
+-        # written there is covered by test_smoke_git_bash
+-        subprocess.check_call([
+-            os.path.join(nenv_path, 'Scripts', 'node.exe'), '--version',
+-        ])
+-    else:
+-        # `node --version` alone would pass even if activation did
+-        # nothing, because a system node would answer it.  Check where
+-        # each command resolves, not just that it runs.
+-        activate = os.path.join(nenv_path, 'bin', 'activate')
+-        for command in ENV_COMMANDS:
+-            resolved, version = _resolve_and_run(activate, command)
+-            assert _inside(resolved, nenv_path), \
+-                '%s resolved to %s, outside %s' % (
+-                    command, resolved, nenv_path)
+-            assert version, '%s --version printed nothing' % command
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(
+-    sys.platform != 'win32', reason='git-bash only exists on Windows')
+-def test_smoke_git_bash(tmpdir):
+-    """
+-    The posix activate written on Windows has to work from git-bash.
+-    https://github.com/ekalinin/nodeenv/issues/226
+-    """
+-    bash = _git_bash()
+-    assert bash, 'git-bash not found, this test would prove nothing'
+-
+-    nenv_path = tmpdir.join('nenv').strpath
 -    subprocess.check_call([
--        'sh', '-c', '. {} && node --version'.format(activate),
+-        'coverage', 'run', '-p',
+-        '-m', 'nodeenv', '--prebuilt', nenv_path,
 -    ])
+-
+-    # bash reads the script from a file: passing it inline would put the
+-    # quoting rules of two command line parsers between the test and what
+-    # the shell ends up running.  `set -x` sends a trace to stderr, which
+-    # is only reported when the probe fails.
+-    # node.exe and npm answer with native paths, so both can be compared
+-    # with the environment directory as python knows it.
+-    probe = tmpdir.join('probe.sh')
+-    probe.write(
+-        'set -ex\n'
+-        '. "%s/Scripts/activate"\n'
+-        'node -p "process.execPath"\n'
+-        'npm root -g\n' % nenv_path.replace(os.sep, '/')
+-    )
+-    proc = subprocess.run(
+-        [bash, probe.strpath.replace(os.sep, '/')],
+-        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+-    report = 'exit %s\n--- stdout ---\n%s\n--- stderr ---\n%s' % (
+-        proc.returncode,
+-        proc.stdout.decode('utf-8', 'replace'),
+-        proc.stderr.decode('utf-8', 'replace'))
+-
+-    assert proc.returncode == 0, report
+-    node_exe, npm_root = proc.stdout.decode('utf-8').splitlines()[-2:]
+-    assert _inside(node_exe, nenv_path), \
+-        'node resolved to %s, outside %s' % (node_exe, nenv_path)
+-    # npm would answer with a path outside the environment if activate
+-    # had left it a posix prefix it cannot read
+-    assert _inside(npm_root, nenv_path), \
+-        'npm root -g is %s, outside %s' % (npm_root, nenv_path)
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(
+-    sys.platform != 'win32', reason='install_npm_win only runs on Windows')
+-@pytest.mark.parametrize('versions', (
+-    # the command from the issue
+-    ['--node=17.4.0', '--npm=8.3.1'],
+-    # --npm defaults to latest
+-    [],
+-), ids=('issue', 'default'))
+-def test_smoke_with_npm_win(tmpdir, versions):
+-    """
+-    The npm --with-npm installs on Windows has to install packages, not
+-    only answer `npm --version`.
+-    https://github.com/ekalinin/nodeenv/issues/310
+-    """
+-    nenv_path = tmpdir.join('nenv').strpath
+-    subprocess.check_call([
+-        'coverage', 'run', '-p',
+-        '-m', 'nodeenv', '--prebuilt', '--with-npm',
+-    ] + versions + [nenv_path])
+-
+-    # the steps of the issue: activate.bat, then npm in a project
+-    project = tmpdir.mkdir('project')
+-    project.join('package.json').write('{"name": "p", "version": "1.0.0"}')
+-    probe = tmpdir.join('probe.bat')
+-    probe.write(
+-        '@echo off\n'
+-        'call "%s\\Scripts\\activate.bat"\n'
+-        'call npm --version > npm-version.txt\n'
+-        'if errorlevel 1 exit /b 1\n'
+-        'call npm install is-number --no-audit --no-fund\n' % nenv_path)
+-    proc = subprocess.run(
+-        ['cmd', '/c', probe.strpath], cwd=project.strpath,
+-        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+-    report = 'exit %s\n--- stdout ---\n%s\n--- stderr ---\n%s' % (
+-        proc.returncode,
+-        proc.stdout.decode('utf-8', 'replace'),
+-        proc.stderr.decode('utf-8', 'replace'))
+-
+-    assert proc.returncode == 0, report
+-    # the npm that ran is the one in the environment, not one the runner
+-    # has on PATH
+-    npm_package = os.path.join(
+-        nenv_path, 'Scripts', 'node_modules', 'npm', 'package.json')
+-    with open(npm_package) as f:
+-        installed = json.load(f)['version']
+-    assert project.join('npm-version.txt').read().strip() == installed, \
+-        report
+-    assert project.join('node_modules', 'is-number').check(dir=1), report
 -
 -
 -@pytest.mark.integration
@@ -30,10 +158,105 @@ index c0dd36b..1512188 100644
 -        '-m', 'nodeenv', '-n', 'system', nenv_path,
 -    ))
 -    assert os.path.exists(nenv_path)
--    activate = _quote(os.path.join(nenv_path, 'bin', 'activate'))
--    subprocess.check_call([
--        'sh', '-c', '. {} && node --version'.format(activate),
--    ])
+-    # node only: with `-n system` nodeenv writes a node shim and nothing
+-    # else, so npm and npx legitimately resolve outside the environment.
+-    # Whether `-n system` should provide them too is an open question
+-    # about nodeenv, so this test pins neither answer.
+-    activate = os.path.join(nenv_path, 'bin', 'activate')
+-    resolved, version = _resolve_and_run(activate, 'node')
+-    assert _inside(resolved, nenv_path), \
+-        'node resolved to %s, outside %s' % (resolved, nenv_path)
+-    assert version, 'node --version printed nothing'
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(sys.platform == 'win32', reason='activate is posix only')
+-@pytest.mark.parametrize('dir_name', ('öäü', 'test dir'),
+-                         ids=('unicode', 'space'))
+-def test_smoke_special_dir_names(tmpdir, dir_name):
+-    """
+-    https://github.com/ekalinin/nodeenv/issues/49
+-    https://github.com/ekalinin/nodeenv/issues/187
+-    """
+-    nenv_path = tmpdir.mkdir(dir_name).join('env').strpath
+-    subprocess.check_call((
+-        'coverage', 'run', '-p',
+-        '-m', 'nodeenv', '--prebuilt', nenv_path,
+-    ))
+-    _assert_resolve_inside(nenv_path)
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(sys.platform == 'win32', reason='activate is posix only')
+-def test_smoke_python_virtualenv(tmpdir):
+-    """
+-    `nodeenv -p` installs node into the activated python virtualenv, and
+-    its activate puts node, npm and npx on PATH.
+-    """
+-    venv = _python_virtualenv(tmpdir)
+-    _nodeenv_in_virtualenv(venv, '--prebuilt')
+-    _assert_resolve_inside(venv)
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(sys.platform == 'win32', reason='-n system is posix only')
+-def test_smoke_python_virtualenv_n_system(tmpdir):
+-    """
+-    `nodeenv -p --node=system` writes a node shim into the activated
+-    python virtualenv.  The Makefile target it replaces pointed at
+-    https://github.com/ekalinin/nodeenv/issues/43
+-    """
+-    venv = _python_virtualenv(tmpdir)
+-    _nodeenv_in_virtualenv(venv, '--node=system')
+-    # node only, see test_smoke_n_system_special_chars
+-    _assert_resolve_inside(venv, ('node',))
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(sys.platform == 'win32', reason='activate is posix only')
+-def test_smoke_python_virtualenv_freeze(tmpdir):
+-    """
+-    `freeze` lists a package installed with `npm install -g` in the
+-    python virtualenv, and only that package: neither npm, which comes
+-    with node, nor the dependencies of sitemap.
+-    """
+-    venv = _python_virtualenv(tmpdir)
+-    _nodeenv_in_virtualenv(venv, '--prebuilt')
+-
+-    # npm reports on stdout too, so its output goes to stderr to leave
+-    # stdout to `freeze`
+-    script = (
+-        '. {0} && '
+-        'npm install -g sitemap --no-audit --no-fund >&2 && '
+-        'freeze'.format(_quote(os.path.join(venv, 'bin', 'activate'))))
+-    proc = subprocess.run(
+-        ['sh', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+-    report = 'exit %s\n--- stdout ---\n%s\n--- stderr ---\n%s' % (
+-        proc.returncode,
+-        proc.stdout.decode('utf-8', 'replace'),
+-        proc.stderr.decode('utf-8', 'replace'))
+-
+-    assert proc.returncode == 0, report
+-    frozen = proc.stdout.decode('utf-8').splitlines()
+-    assert len(frozen) == 1 and frozen[0].startswith('sitemap@'), report
+-    assert os.path.isdir(
+-        os.path.join(venv, 'lib', 'node_modules', 'sitemap')), report
+-
+-
+-@pytest.mark.integration
+-@pytest.mark.skipif(sys.platform == 'win32', reason='activate is posix only')
+-def test_smoke_python_virtualenv_twice(tmpdir):
+-    """
+-    Installing node again over the links the first install left in the
+-    python virtualenv doesn't fail on them.
+-    https://github.com/ekalinin/nodeenv/issues/189
+-    """
+-    venv = _python_virtualenv(tmpdir)
+-    _nodeenv_in_virtualenv(venv, '--prebuilt')
+-    # without --force the second run finds the same node installed and
+-    # skips the install, so it would never copy over the links
+-    _nodeenv_in_virtualenv(venv, '--prebuilt', '--force')
+-    _assert_resolve_inside(venv)
 -
 -
  @pytest.fixture
