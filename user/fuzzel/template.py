@@ -1,6 +1,6 @@
 pkgname = "fuzzel"
-pkgver = "1.15.0"
-pkgrel = 2
+pkgver = "1.15.1"
+pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dsvg-backend=resvg", "-Denable-cairo=disabled"]
 hostmakedepends = [
@@ -24,7 +24,7 @@ pkgdesc = "Application launcher for wlroots-based Wayland compositors"
 license = "MIT"
 url = "https://codeberg.org/dnkl/fuzzel"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "95b6c022fc1f1c7ab586d47c1594417cc311bf41ea8f5f8b5641478da7b5cf3b"
+sha256 = "c3ac956fc8dc1056d3db3a670efa2bbd9cb6be229f43fa3ca64d52f7445072af"
 hardening = ["vis", "cfi"]
 options = ["etcfiles"]
 
