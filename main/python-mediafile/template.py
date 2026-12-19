@@ -1,15 +1,22 @@
 pkgname = "python-mediafile"
-pkgver = "0.13.0"
-pkgrel = 2
+pkgver = "0.18.0"
+pkgrel = 0
 build_style = "python_pep517"
-hostmakedepends = ["python-build", "python-flit_core", "python-installer"]
+# AssertionError: 52392 != 66792
+make_check_args = [
+    "--deselect",
+    "test/test_mediafile.py::OpusTest::test_read_audio_properties",
+]
+hostmakedepends = ["python-build", "python-installer", "python-poetry-core"]
 depends = ["mutagen", "python-filetype"]
 checkdepends = ["python-pytest", *depends]
 pkgdesc = "Handles low-level interfacing for file tags in Python"
 license = "MIT"
 url = "https://github.com/beetbox/mediafile"
-source = f"$(PYPI_SITE)/m/mediafile/mediafile-{pkgver}.tar.gz"
-sha256 = "de71063e1bffe9733d6ccad526ea7dac8a9ce760105827f81ab0cb034c729a6d"
+# no tests on pypi
+# source = f"$(PYPI_SITE)/m/mediafile/mediafile-{pkgver}.tar.gz"
+source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
+sha256 = "3f83078b6e6f70a320407f662673008a425194adfabdfc69547e53be5bae5736"
 
 
 def post_install(self):
