@@ -1,9 +1,14 @@
 pkgname = "python-jsonschema"
-pkgver = "4.24.0"
-pkgrel = 1
+pkgver = "4.26.0"
+pkgrel = 0
 build_style = "python_pep517"
-# needs pip
-make_check_args = ["-k", "not test_license"]
+# needs pip, jsonpath_ng
+make_check_args = [
+    "-k",
+    "not test_license",
+    "--ignore",
+    "jsonschema/tests/test_exceptions.py",
+]
 hostmakedepends = [
     "python-build",
     "python-hatch_vcs",
@@ -24,7 +29,7 @@ pkgdesc = "Implementation of the JSON Schema specification for Python"
 license = "MIT"
 url = "https://github.com/python-jsonschema/jsonschema"
 source = f"$(PYPI_SITE)/j/jsonschema/jsonschema-{pkgver}.tar.gz"
-sha256 = "0b4e8069eb12aedfa881333004bccaec24ecef5a8a6a4b6df142b2cc9599d196"
+sha256 = "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326"
 
 
 def init_check(self):
