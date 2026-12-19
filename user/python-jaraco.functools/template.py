@@ -1,6 +1,6 @@
 pkgname = "python-jaraco.functools"
-pkgver = "4.1.0"
-pkgrel = 2
+pkgver = "4.6.0"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_args = ["--deselect=test_functools.py"]  # unpackaged deps
 hostmakedepends = [
@@ -19,7 +19,7 @@ pkgdesc = "Functools like those found in stdlib"
 license = "MIT"
 url = "https://github.com/jaraco/jaraco.functools"
 source = f"$(PYPI_SITE)/j/jaraco_functools/jaraco_functools-{pkgver}.tar.gz"
-sha256 = "70f7e0e2ae076498e212562325e805204fc092d7b4c17e0e86c959e249701a9d"
+sha256 = "880c577ec9720b3a052d5bc611fb9f2269b3d87902ef42440df443b88e443280"
 
 
 def post_install(self):
