@@ -1,6 +1,6 @@
 pkgname = "python-gbinder"
-pkgver = "1.1.2"
-pkgrel = 2
+pkgver = "1.3.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "pkgconf",
@@ -17,7 +17,7 @@ pkgdesc = "Python bindings for libgbinder"
 license = "GPL-3.0-or-later"
 url = "https://github.com/erfanoabdi/gbinder-python"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "2dc424d5c2594146612e4bd752964f8928a62eec7c5ce6046f4c582079d0b537"
+sha256 = "27837fad61b741968a552d0b884e3d534b3b3cd1c92423018933972bc3aa9353"
 # check: needs manually running script in .py with manual setup
 options = ["!check"]
 
