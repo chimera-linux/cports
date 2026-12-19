@@ -1,5 +1,5 @@
 pkgname = "python-boto3"
-pkgver = "1.43.15"
+pkgver = "1.45.5"
 pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
@@ -25,7 +25,7 @@ pkgdesc = "Python AWS SDK"
 license = "Apache-2.0"
 url = "https://github.com/boto/boto3"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "a225af607d429f05441a2ee1d9336b5ad60834150768ff05b2edce122d9d154b"
+sha256 = "ea133abd06790b711c3e12d177c5bb8b990a3dd8ce96dcc2fce5e545e50d5d07"
 
 
 def init_check(self):
