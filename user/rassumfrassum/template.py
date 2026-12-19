@@ -16,7 +16,3 @@ source = f"{url}/archive/v{pkgver}.tar.gz"
 sha256 = "5cd3215d59a1d13bf2a7ae65ad94387b70160365bae206cc0d03c3abeb060a5f"
 # Per the Nixpkgs package, the tests are timing-sensitive
 options = ["!check"]
-
-
-def post_install(self):
-    self.install_license("LICENSE")
