@@ -1,6 +1,6 @@
 pkgname = "python-pytest-httpserver"
-pkgver = "1.1.3"
-pkgrel = 1
+pkgver = "1.2.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Pytest http server extension"
 license = "MIT"
 url = "https://github.com/csernazs/pytest-httpserver"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "5ca7247206fc6d5620986cdc4fd0706046ff468165907e73d60c64fd3313674c"
+sha256 = "fe1665a7580df0e65c407f170cad61958faed37473991bb0e20e24e6375c6c55"
 
 
 def post_install(self):
