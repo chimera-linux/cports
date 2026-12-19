@@ -1,12 +1,13 @@
 pkgname = "python-pyfuse3"
-pkgver = "3.4.0"
-pkgrel = 3
+pkgver = "3.5.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "pkgconf",
     "python-build",
+    "python-cython",
     "python-installer",
-    "python-setuptools",
+    "python-setuptools_scm",
     "python-wheel",
 ]
 makedepends = ["fuse-devel", "python-devel", "linux-headers"]
@@ -15,5 +16,5 @@ checkdepends = ["python-pytest", *depends]
 pkgdesc = "Python bindings for libfuse"
 license = "LGPL-2.0-or-later"
 url = "https://github.com/libfuse/pyfuse3"
-source = f"{url}/releases/download/{pkgver}/pyfuse3-{pkgver}.tar.gz"
-sha256 = "793493f4d5e2b3bc10e13b3421d426a6e2e3365264c24376a50b8cbc69762d39"
+source = f"{url}/releases/download/v{pkgver}/pyfuse3-{pkgver}.tar.gz"
+sha256 = "88399a9494b88603230bba300f4ba9ad63fece5ed514ca3633d555a0c6a42b24"
