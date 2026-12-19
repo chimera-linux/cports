@@ -1,6 +1,6 @@
 pkgname = "python-lsp-server"
-pkgver = "1.13.0"
-pkgrel = 1
+pkgver = "1.15.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -24,13 +24,15 @@ pkgdesc = "Python LSP server"
 license = "MIT"
 url = "https://github.com/python-lsp/python-lsp-server"
 source = f"$(PYPI_SITE)/p/python-lsp-server/python_lsp_server-{pkgver}.tar.gz"
-sha256 = "378f26b63ecf4c10864de31de5e6da7ad639de9bd60a75d4110fea36fb8d0d69"
+sha256 = "85fa090262c3d1aef09b759d98811d6cb9ad5bbc58af15d588608ae8c1925801"
 
 
 def init_check(self):
     self.make_check_args += [
         f"--numprocesses={self.make_jobs}",
         "--dist=worksteal",
+        # https://github.com/python-lsp/python-lsp-server/issues/679
+        "--deselect=test/test_language_server.py::test_missing_message",
         # skipping all these deps
         "--ignore=test/plugins",
         "-k",
