@@ -1,6 +1,6 @@
 pkgname = "python-mako"
-pkgver = "1.3.10"
-pkgrel = 1
+pkgver = "1.4.3"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -13,7 +13,7 @@ pkgdesc = "Fast and lightweight templating engine for Python"
 license = "MIT"
 url = "https://www.makotemplates.org"
 source = f"$(PYPI_SITE)/M/Mako/mako-{pkgver}.tar.gz"
-sha256 = "99579a6f39583fa7e5630a28c3c1f440e4e97a414b80372649c0ce338da2ea28"
+sha256 = "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a"
 
 
 def post_install(self):
