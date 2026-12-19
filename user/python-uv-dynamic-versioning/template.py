@@ -1,5 +1,5 @@
 pkgname = "python-uv-dynamic-versioning"
-pkgver = "0.14.0"
+pkgver = "0.14.1"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "Version info provider for uv/hatch projects"
 license = "MIT"
 url = "https://github.com/ninoseki/uv-dynamic-versioning"
 source = f"$(PYPI_SITE)/u/uv-dynamic-versioning/uv_dynamic_versioning-{pkgver}.tar.gz"
-sha256 = "574fbc07e87ace45c01d55967ad3b864871257b98ff5b8ac87c261227ac8db5b"
+sha256 = "8642db686ce5c50417035e7a257ac73b7e5c3a7a32c33e45bd7e36ba22eeb648"
 # needs a git checkout of uv-dynamic-versioning
 options = ["!check"]
 
