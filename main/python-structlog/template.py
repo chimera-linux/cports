@@ -1,6 +1,6 @@
 pkgname = "python-structlog"
-pkgver = "25.4.0"
-pkgrel = 1
+pkgver = "26.1.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,12 +14,13 @@ checkdepends = [
     "python-pretend",
     "python-pytest-asyncio",
     "python-simplejson",
+    "python-time-machine",
 ]
 pkgdesc = "Python logging library"
 license = "Apache-2.0 OR MIT"
 url = "https://structlog.org"
 source = f"$(PYPI_SITE)/s/structlog/structlog-{pkgver}.tar.gz"
-sha256 = "186cd1b0a8ae762e29417095664adf1d6a31702160a46dacb7796ea82f7409e4"
+sha256 = "f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7"
 
 
 def post_install(self):

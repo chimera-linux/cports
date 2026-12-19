@@ -1,5 +1,5 @@
 diff --git a/pyproject.toml b/pyproject.toml
-index 56a65ca..1d83dbf 100644
+index 4296685..4386f8b 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -1,7 +1,7 @@
@@ -11,11 +11,10 @@ index 56a65ca..1d83dbf 100644
  build-backend = "hatchling.build"
  
  
-@@ -188,61 +188,6 @@ ignore_errors = true
- module = "tests.typing.*"
- ignore_errors = false
+@@ -193,60 +193,6 @@ rules.all = "ignore"
+ project-includes = ["tests/typing"]
  
--
+ 
 -[tool.hatch.metadata.hooks.fancy-pypi-readme]
 -content-type = "text/markdown"
 -
