@@ -1,7 +1,8 @@
 pkgname = "rrdtool"
-pkgver = "1.9.0"
-pkgrel = 3
+pkgver = "1.11.0"
+pkgrel = 0
 build_style = "gnu_configure"
+configure_args = ["--enable-python"]
 make_dir = "."
 hostmakedepends = [
     "automake",
@@ -9,6 +10,7 @@ hostmakedepends = [
     "gettext-devel",
     "libtool",
     "pkgconf",
+    "python-pip",
     "python-setuptools",
 ]
 makedepends = [
@@ -22,7 +24,7 @@ pkgdesc = "Round Robin Database Tool"
 license = "GPL-2.0-or-later AND custom:FLOSS-License-Exception"
 url = "https://oss.oetiker.ch/rrdtool"
 source = f"https://github.com/oetiker/rrdtool-1.x/releases/download/v{pkgver}/rrdtool-{pkgver}.tar.gz"
-sha256 = "5e65385e51f4a7c4b42aa09566396c20e7e1a0a30c272d569ed029a81656e56b"
+sha256 = "24c345b5c077c1b2b2fcbc1a364f1da051650fb6743ad5213096adc04c862ed4"
 
 
 def post_install(self):
