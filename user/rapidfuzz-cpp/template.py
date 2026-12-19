@@ -1,5 +1,5 @@
 pkgname = "rapidfuzz-cpp"
-pkgver = "3.3.4"
+pkgver = "4.1.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DRAPIDFUZZ_BUILD_TESTING=ON"]
@@ -11,7 +11,7 @@ pkgdesc = "Rapid fuzzy string matching in C++ using the Levenshtein distance"
 license = "MIT"
 url = "https://github.com/rapidfuzz/rapidfuzz-cpp"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "a0dd2ef361cac165e12076696e7c7e8d069a2908abd9599ad4bd190de33f9881"
+sha256 = "7bee32eb3bc342c5ecedd877eb853cc46aa0d3dff1e1bb62571da61f70f3eaeb"
 
 if self.profile.cross:
     # FetchContent(Catch2) fails: no network, no checkdepends in cross
