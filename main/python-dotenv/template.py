@@ -1,6 +1,6 @@
 pkgname = "python-dotenv"
-pkgver = "1.1.1"
-pkgrel = 1
+pkgver = "1.2.4"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -17,7 +17,7 @@ pkgdesc = "Python module that reads env vars from a .env file"
 license = "BSD-3-Clause"
 url = "https://saurabh-kumar.com/python-dotenv"
 source = f"$(PYPI_SITE)/p/python-dotenv/python_dotenv-{pkgver}.tar.gz"
-sha256 = "a8a6399716257f45be6a007360200409fce5cda2661e3dec71d23dc15f6189ab"
+sha256 = "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
 
 
 def post_install(self):
