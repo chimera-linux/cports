@@ -1,6 +1,6 @@
 pkgname = "python-h2"
-pkgver = "4.2.0"
-pkgrel = 2
+pkgver = "4.4.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Python implementation of HTTP/2 state machine"
 license = "MIT"
 url = "https://github.com/python-hyper/h2"
 source = f"$(PYPI_SITE)/h/h2/h2-{pkgver}.tar.gz"
-sha256 = "c8a52129695e88b1a0578d8d2cc6842bbd79128ac685463b887ee278126ad01f"
+sha256 = "4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516"
 # unpackaged checkdepends
 options = ["!check"]
 
