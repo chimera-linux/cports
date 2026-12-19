@@ -1,6 +1,6 @@
 pkgname = "python-pyasyncore"
-pkgver = "1.0.4"
-pkgrel = 2
+pkgver = "1.0.5"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -16,6 +16,10 @@ pkgdesc = "Python asyncore for 3.12"
 license = "Python-2.0"
 url = "https://github.com/simonrob/pyasyncore"
 source = f"$(PYPI_SITE)/p/pyasyncore/pyasyncore-{pkgver}.tar.gz"
-sha256 = "2c7a8b9b750ba6260f1e5a061456d61320a80579c6a43d42183417da89c7d5d6"
+sha256 = "dd483d5103a6d59b66b86e0ca2334ad43dca732ff23a0ac5d63c88c52510542e"
 # relies on <3.12 unittest imports
 options = ["!check"]
+
+
+def post_install(self):
+    self.install_license("LICENSE")
