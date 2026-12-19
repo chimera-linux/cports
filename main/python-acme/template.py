@@ -1,5 +1,5 @@
 pkgname = "python-acme"
-pkgver = "5.8.0"
+pkgver = "5.12.1"
 pkgrel = 0
 build_wrksrc = "acme"
 build_style = "python_pep517"
@@ -23,7 +23,7 @@ url = "https://github.com/certbot/certbot/tree/master/acme"
 source = (
     f"https://github.com/certbot/certbot/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "84eed9f149b6dd9f43174b4c2cfaf93105a74b58b0eadc82946b65edfde8045b"
+sha256 = "bbbe4c339e462a5212e8da5a7146a714c0fc76cb2973af2e8f5b6b7383a4d549"
 
 
 def init_check(self):
@@ -31,7 +31,3 @@ def init_check(self):
         f"--numprocesses={self.make_jobs}",
         "--dist=worksteal",
     ]
-
-
-def post_install(self):
-    self.install_license("LICENSE.txt")
