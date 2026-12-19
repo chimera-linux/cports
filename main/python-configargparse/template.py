@@ -1,11 +1,11 @@
 pkgname = "python-configargparse"
-pkgver = "1.7.1"
-pkgrel = 1
+pkgver = "1.10.2"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
     "python-installer",
-    "python-setuptools",
+    "python-setuptools_scm",
     "python-wheel",
 ]
 depends = ["python"]
@@ -14,9 +14,7 @@ pkgdesc = "Drop-in replacement for argparse"
 license = "MIT"
 url = "https://github.com/bw2/ConfigArgParse"
 source = f"$(PYPI_SITE)/C/ConfigArgParse/configargparse-{pkgver}.tar.gz"
-sha256 = "79c2ddae836a1e5914b71d58e4b9adbd9f7779d4e6351a637b7d2d9b6c46d3d9"
-# needs updating for 3.13
-options = ["!check"]
+sha256 = "2deb0b3d6d46ff6e3218fcd350127507c5e3c11e21c8072a9fb24531dfc9bd4a"
 
 
 def post_install(self):
