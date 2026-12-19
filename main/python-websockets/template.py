@@ -1,6 +1,6 @@
 pkgname = "python-websockets"
-pkgver = "15.0.1"
-pkgrel = 1
+pkgver = "17.4"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -15,7 +15,7 @@ license = "BSD-3-Clause"
 url = "https://github.com/python-websockets/websockets"
 # pypi tarball doesn't ship tests
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "8451495265af3e368f794c4dc15c99ce90c771d95560f542bff8c64b5455af3b"
+sha256 = "80563c93e613e1ef6b579de346b405019be300b73c22f8dae7cfc79067492ddf"
 # tests require a network connection :^)
 options = ["!check"]
 
