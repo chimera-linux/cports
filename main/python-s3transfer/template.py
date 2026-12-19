@@ -1,5 +1,5 @@
 pkgname = "python-s3transfer"
-pkgver = "0.17.1"
+pkgver = "0.19.4"
 pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
@@ -18,7 +18,7 @@ pkgdesc = "Amazon S3 transfer manager for python"
 license = "Apache-2.0"
 url = "https://github.com/boto/s3transfer"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "e570b74d01dc1ba0ef49ee008208bb320cccb574719829128aaabb0efaefff07"
+sha256 = "b81bf3087e5e06e289fdee21a9977a37aab55f5b40ff31d5739e1b00bed22460"
 
 
 def init_check(self):
