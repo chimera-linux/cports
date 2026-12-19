@@ -1,6 +1,6 @@
 pkgname = "python-desktop-notifier"
 pkgver = "6.3.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_wrapper = ["dbus-run-session"]
 hostmakedepends = [
@@ -8,7 +8,12 @@ hostmakedepends = [
     "python-installer",
     "python-setuptools",
 ]
-depends = ["python-bidict", "python-dbus-fast", "python-packaging"]
+depends = [
+    "python-bidict",
+    "python-dbus-fast",
+    "python-immutabledict",
+    "python-packaging",
+]
 checkdepends = ["dbus", "python-pytest-asyncio", *depends]
 pkgdesc = "Cross-platform desktop notification library"
 license = "MIT"
