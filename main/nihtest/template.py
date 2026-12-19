@@ -1,6 +1,6 @@
 pkgname = "nihtest"
-pkgver = "1.9.1"
-pkgrel = 2
+pkgver = "1.12.0"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "Testing tool for command line utilities"
 license = "BSD-3-Clause"
 url = "https://github.com/nih-at/nihtest"
 source = f"{url}/releases/download/v{pkgver}/nihtest-{pkgver}.tar.gz"
-sha256 = "e8f309fb5007089fe13a0b563fb2ed78105207a04e7dc9e14486119ce3053978"
+sha256 = "d48f67ca64939a673a7911450047f216f0f1b9fe221238b3d484d6cdf105fbf7"
 
 
 def check(self):
