@@ -1,6 +1,6 @@
 pkgname = "python-versioneer"
-pkgver = "0.29"
-pkgrel = 3
+pkgver = "0.30"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,9 +14,13 @@ pkgdesc = "Version-string manager for python-setuptools projects"
 license = "Unlicense"
 url = "https://github.com/python-versioneer/python-versioneer"
 source = f"$(PYPI_SITE)/v/versioneer/versioneer-{pkgver}.tar.gz"
-sha256 = "5ab283b9857211d61b53318b7c792cf68e798e765ee17c27ade9f6c924235731"
+sha256 = "697506f246140c80859e5ea4b1433fd80eff649a806e7cfc853f64fb3fc056a8"
 
 
 def check(self):
     self.do("python", "setup.py", "make_versioneer")
     self.do("python", "-m", "unittest", "discover", "test")
+
+
+def post_install(self):
+    self.install_license("LICENSE")
