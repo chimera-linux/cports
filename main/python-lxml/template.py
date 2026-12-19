@@ -1,5 +1,5 @@
 pkgname = "python-lxml"
-pkgver = "6.1.3"
+pkgver = "6.2.1"
 pkgrel = 0
 build_style = "python_pep517"
 make_build_env = {"WITH_CYTHON": "true"}
@@ -17,7 +17,7 @@ pkgdesc = "Python bindings for the libxml2 and libxslt libraries"
 license = "BSD-3-Clause AND custom:ElementTree"
 url = "https://lxml.de"
 source = f"https://github.com/lxml/lxml/archive/lxml-{pkgver}.tar.gz"
-sha256 = "33daa1ae6ec2410fb506befe36fd128ea53ade4dde145e1efdeebff69a76c1d5"
+sha256 = "7c0d87906486a40014ebedb2600eac7fb079ad67e1236b41000f74a58e63598a"
 
 
 def post_extract(self):
