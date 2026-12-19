@@ -1,6 +1,6 @@
 pkgname = "python-msgpack"
-pkgver = "1.1.2"
-pkgrel = 1
+pkgver = "1.2.4"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -16,7 +16,7 @@ pkgdesc = "MessagePack serializer for Python"
 license = "Apache-2.0"
 url = "https://msgpack.org"
 source = f"https://github.com/msgpack/msgpack-python/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "b8c0dc52c93604d4f2d04c6bc19bfac0a10229ee06277e1140bacc75005fe85a"
+sha256 = "4624fc187bac8ecca2cb6234bcda64dde7183c190087c3b9d0ab108718dfb043"
 
 
 def pre_build(self):
