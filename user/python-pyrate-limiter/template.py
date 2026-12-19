@@ -1,5 +1,5 @@
 pkgname = "python-pyrate-limiter"
-pkgver = "4.4.0"
+pkgver = "4.6.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -20,7 +20,7 @@ pkgdesc = "Rate-limiter using leaky-bucket algorithm"
 license = "MIT"
 url = "https://github.com/vutran1710/PyrateLimiter"
 source = f"$(PYPI_SITE)/p/pyrate-limiter/pyrate_limiter-{pkgver}.tar.gz"
-sha256 = "2c0c720c4fa16c5d8199e4821bf34507fb49c007a25b786cec6fb94ffd0844aa"
+sha256 = "9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40"
 # tests need a bunch of stuff
 options = ["!check"]
 
