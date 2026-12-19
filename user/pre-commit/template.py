@@ -1,5 +1,5 @@
 pkgname = "pre-commit"
-pkgver = "4.6.1"
+pkgver = "4.7.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -26,7 +26,7 @@ pkgdesc = "Git pre-commit hook framework"
 license = "MIT"
 url = "https://pre-commit.com"
 source = f"https://github.com/pre-commit/pre-commit/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "0e3034907581cfe794572dbad2183bf55da885aabd75a5fcbb2f62295b548eaa"
+sha256 = "83a91233c160157d07a18463c4f70159e25075ff2f5a0dbeea88e5498765f07c"
 
 
 def post_extract(self):
