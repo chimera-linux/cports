@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 15d3910..fd5147d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -23,7 +23,7 @@ Source = "https://github.com/pallets/itsdangerous/"
+ Chat = "https://discord.gg/pallets"
+ 
+ [build-system]
+-requires = ["flit_core<4"]
++requires = ["flit_core<5"]
+ build-backend = "flit_core.buildapi"
+ 
+ [tool.flit.module]
