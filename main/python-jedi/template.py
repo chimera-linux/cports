@@ -1,5 +1,5 @@
 pkgname = "python-jedi"
-pkgver = "0.20.0"
+pkgver = "0.20.2"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -17,7 +17,7 @@ pkgdesc = "Autocompletion and analysis library for Python"
 license = "MIT"
 url = "https://jedi.readthedocs.io/en/latest"
 source = f"$(PYPI_SITE)/j/jedi/jedi-{pkgver}.tar.gz"
-sha256 = "c3f4ccbd276696f4b19c54618d4fb18f9fc24b0aef02acf704b23f487daa1011"
+sha256 = "51e9459f2384f89b4e5cf3da17f542bfaf83ff33291ff06ef675afdcbf2a8301"
 
 
 def init_check(self):
