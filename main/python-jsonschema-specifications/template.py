@@ -1,6 +1,6 @@
 pkgname = "python-jsonschema-specifications"
-pkgver = "2025.4.1"
-pkgrel = 1
+pkgver = "2025.9.1"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -17,7 +17,7 @@ pkgdesc = "Json Schema meta-schemas and vocabularies, exposed as a Registry"
 license = "MIT"
 url = "https://github.com/python-jsonschema/jsonschema-specifications"
 source = f"$(PYPI_SITE)/j/jsonschema_specifications/jsonschema_specifications-{pkgver}.tar.gz"
-sha256 = "630159c9f4dbea161a6a2205c3011cc4f18ff381b189fff48bb39b9bf26ae608"
+sha256 = "b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d"
 
 
 def post_install(self):
