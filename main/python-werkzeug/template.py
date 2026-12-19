@@ -1,6 +1,6 @@
 pkgname = "python-werkzeug"
-pkgver = "3.1.3"
-pkgrel = 2
+pkgver = "3.1.9"
+pkgrel = 0
 build_style = "python_pep517"
 make_check_args = [
     "--noconftest",
@@ -25,7 +25,7 @@ pkgdesc = "WSGI swiss-army knife"
 license = "MIT"
 url = "https://werkzeug.palletsprojects.com"
 source = f"$(PYPI_SITE)/w/werkzeug/werkzeug-{pkgver}.tar.gz"
-sha256 = "60723ce945c19328679790e3282cc758aa4a6040e4bb330f53d30fa546d44746"
+sha256 = "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
 
 
 def post_install(self):
