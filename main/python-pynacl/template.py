@@ -1,6 +1,6 @@
 pkgname = "python-pynacl"
-pkgver = "1.5.0"
-pkgrel = 3
+pkgver = "1.6.2"
+pkgrel = 0
 build_style = "python_pep517"
 make_build_env = {"SODIUM_INSTALL": "system"}
 hostmakedepends = [
@@ -16,9 +16,5 @@ depends = ["python-cffi"]
 pkgdesc = "Python bindings for libsodium"
 license = "Apache-2.0"
 url = "https://github.com/pyca/pynacl"
-source = f"$(PYPI_SITE)/P/PyNaCl/PyNaCl-{pkgver}.tar.gz"
-sha256 = "8ac7448f09ab85811607bdd21ec2464495ac8b7c66d146bf545b0f08fb9220ba"
-
-
-def post_install(self):
-    self.install_license("LICENSE")
+source = f"$(PYPI_SITE)/P/PyNaCl/pynacl-{pkgver}.tar.gz"
+sha256 = "018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c"
