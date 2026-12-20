@@ -1,0 +1,25 @@
+diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
+index 100fc09..28195eb 100644
+--- a/native/CMakeLists.txt
++++ b/native/CMakeLists.txt
+@@ -184,19 +184,13 @@ elseif(ANDROID) # make sure this is handled before the generic LINUX/UNIX branch
+     endif()
+ elseif(LINUX OR UNIX) # make sure APPLE and ANDROID are handled before this.
+     target_link_libraries(_jpype PRIVATE dl)
+-    target_link_options(_jpype PRIVATE "-Wl,-l:libstdc++.so.6")
++    target_link_options(_jpype PRIVATE "-Wl,-l:libc++.so.1")
+ 
+     # Keep frame pointers for better stack unwinding.
+     add_compile_options(-fno-omit-frame-pointer)
+ 
+     # even on OSX Python uses .so suffix instead of .dylib
+     set_target_properties(_jpype PROPERTIES SUFFIX ".so")
+-
+-    # safe-guard to prevent static linkage of libstdc++
+-    add_custom_command(TARGET _jpype POST_BUILD
+-            COMMAND sh -c "readelf -d $<TARGET_FILE:_jpype> | grep -q libstdc++.so.6 || (echo 'FATAL: _jpype.so not dynamically linked against libstdc++!' >&2 && exit 1)"
+-            VERBATIM
+-    )
+ else()
+     message(WARNING "unhandled OS found!")
+ endif()
