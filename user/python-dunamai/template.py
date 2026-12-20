@@ -1,5 +1,5 @@
 pkgname = "python-dunamai"
-pkgver = "1.26.1"
+pkgver = "1.26.5"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -13,7 +13,7 @@ pkgdesc = "Dynamic versioning library and CLI"
 license = "MIT"
 url = "https://github.com/mtkennerly/dunamai"
 source = f"$(PYPI_SITE)/d/dunamai/dunamai-{pkgver}.tar.gz"
-sha256 = "3b46007bd65b00b4824ead0a1aee365fd22d0ec2b9c219497d4fd48f52860c8b"
+sha256 = "b1435d8d2b0aceef240cde8e8f6ba910e85b1aa0e22fa9e21454d2d22fb0a89c"
 # needs VCS to perform test
 options = ["!check"]
 
