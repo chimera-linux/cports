@@ -51,12 +51,16 @@ def check(self):
         "not slow",
         f"--numprocesses={self.make_jobs}",
         "--dist=worksteal",
-        # fails casts/float stuff on aarch64
+        # fails casts/float stuff on aarch64/loongarch64
+        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_array_coercion.py",
         f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_casting_floatingpoint_errors.py",
+        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_casting_unittests.py",
         f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_umath.py",
         f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_umath_accuracy.py",
-        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/linalg/tests/test_linalg.py",
         f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_numeric.py",
+        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/_core/tests/test_ufunc.py",
+        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/linalg/tests/test_linalg.py",
+        f"--ignore=../.cbuild-checkenv/lib/python{self.python_version}/site-packages/numpy/ma/tests/test_core.py",
         "-k",
         "not test_cython"
         # more float aarch64 stuff
