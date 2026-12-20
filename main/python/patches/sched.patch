@@ -43,8 +43,8 @@ index 69e28a1..07ab639 100644
          return posix_error();
      Py_RETURN_NONE;
  }
---- a/Lib/test/test_posix.py
-+++ b/Lib/test/test_posix.py
+--- a/Lib/test/test_os/test_posix.py
++++ b/Lib/test/test_os/test_posix.py
 @@ -39,6 +39,8 @@ requires_32b = unittest.skipUnless(
  )
  
