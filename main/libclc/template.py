@@ -1,5 +1,5 @@
 pkgname = "libclc"
-pkgver = "23.1.7"
+pkgver = "23.1.8"
 pkgrel = 0
 build_style = "cmake"
 _clc_triples = [
@@ -30,7 +30,7 @@ pkgdesc = "Open implementation of the OpenCL C programming language"
 license = "Apache-2.0 WITH LLVM-exception AND NCSA"
 url = "https://libclc.llvm.org"
 source = f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{pkgver}/llvm-project-{pkgver}.src.tar.xz"
-sha256 = "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+sha256 = "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 hardening = ["!int"]
 # whatever
 options = ["!check", "!lto", "!strip", "!debug", "llvmflags"]

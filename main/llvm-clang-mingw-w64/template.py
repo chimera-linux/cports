@@ -1,5 +1,5 @@
 pkgname = "llvm-clang-mingw-w64"
-pkgver = "23.1.7"
+pkgver = "23.1.8"
 _llvmver = pkgver[0:2]
 pkgrel = 0
 build_style = "meta"
