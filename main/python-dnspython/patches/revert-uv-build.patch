@@ -1,0 +1,43 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 405575d..a677833 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,6 +1,6 @@
+ [build-system]
+-requires = ["uv_build>=0.9.21,<0.14.0"]
+-build-backend = "uv_build"
++requires = ["hatchling>=1.21.0"]
++build-backend = "hatchling.build"
+ 
+ [project]
+ name = "dnspython"
+@@ -64,10 +64,8 @@ repository = "https://github.com/rthalley/dnspython.git"
+ documentation = "https://dnspython.readthedocs.io/en/stable/"
+ issues = "https://github.com/rthalley/dnspython/issues"
+ 
+-[tool.uv.build-backend]
+-module-name = "dns"
+-module-root = ""
+-source-include = [
++[tool.hatch.build.targets.sdist]
++include = [
+     "dns/*.py",
+     "dns/**/*.py",
+     "dns/py.typed",
+@@ -87,10 +85,12 @@ source-include = [
+     "tests/tsigkeys/*.key",
+     "util/**",
+ ]
+-source-exclude = [
+-    ".pytest_cache",
+-    ".DS_Store",
+-]
++
++[tool.hatch.build.targets.wheel]
++include = ["dns/*.py", "dns/**/*.py", "dns/py.typed"]
++
++[tool.hatch.envs.default]
++features = ["trio", "dnssec", "idna", "doh", "doq", "dev"]
+ 
+ [tool.ruff.lint]
+ select = [
