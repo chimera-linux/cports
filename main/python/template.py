@@ -30,6 +30,7 @@ make_check_args = [
     + "-i test_threading "
     + "-i test_unicodedata "
     + "-i test_tools "
+    + "-i test_c_stack_unwind "  # aarch64, loongarch64: https://github.com/python/cpython/issues/152240 etc, test-only
     + "-i test_timeout "  # ??? env changed
     + "-i test_functools "  # ppc64le stack overflow
     + "-i test_isinstance "  # ppc64le stack overflow
