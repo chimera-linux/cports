@@ -1,5 +1,5 @@
 pkgname = "python-jellyfish"
-pkgver = "1.2.1"
+pkgver = "1.3.0"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -15,7 +15,7 @@ pkgdesc = "Python library for approximate and phonetic string matching"
 license = "BSD-2-Clause"
 url = "https://jamesturk.github.io/jellyfish"
 source = f"$(PYPI_SITE)/j/jellyfish/jellyfish-{pkgver}.tar.gz"
-sha256 = "72d2fda61b23babe862018729be73c8b0dc12e3e6601f36f6e65d905e249f4db"
+sha256 = "fd77ba8e1c9835d2c56b11bde6765380cbcac333037974c4ba4b60092c383212"
 
 
 def init_build(self):
