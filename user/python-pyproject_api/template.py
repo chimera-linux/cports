@@ -1,6 +1,6 @@
 pkgname = "python-pyproject_api"
-pkgver = "1.10.0"
-pkgrel = 1
+pkgver = "1.14.2"
+pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",
@@ -14,7 +14,7 @@ pkgdesc = "API to interact with the python pyproject.toml based projects"
 license = "MIT"
 url = "https://pypi.org/project/pyproject-api"
 source = f"$(PYPI_SITE)/p/pyproject_api/pyproject_api-{pkgver}.tar.gz"
-sha256 = "40c6f2d82eebdc4afee61c773ed208c04c19db4c4a60d97f8d7be3ebc0bbb330"
+sha256 = "ca518ea59b8640691cda7dbb5ece3f3006c784a468640fc1bfa8cb18c8d9f9b3"
 
 
 def post_install(self):
