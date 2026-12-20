@@ -1,6 +1,6 @@
 pkgname = "python-argcomplete"
-pkgver = "3.6.3"
-pkgrel = 1
+pkgver = "3.9.3"
+pkgrel = 0
 build_style = "python_pep517"
 make_build_env = {"SETUPTOOLS_SCM_PRETEND_VERSION": pkgver}
 hostmakedepends = [
@@ -13,14 +13,13 @@ depends = ["python"]
 checkdepends = [
     "bash",
     "python-pexpect",
-    "python-pip",
     "zsh",
 ]
 pkgdesc = "Python tab completion plugin"
 license = "Apache-2.0"
 url = "https://github.com/kislyuk/argcomplete"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "c733a0bae9e0382db134d3379095b6d1d7a76c48a9ee79e89ee784885f14b6d7"
+sha256 = "20d0117eb3b04a12ef1aedd9825eed01e841e14ff8b6967cea4b2088953a718e"
 
 
 # this is identical to the default check, but without pytest
