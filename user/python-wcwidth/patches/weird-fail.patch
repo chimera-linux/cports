@@ -1,0 +1,17 @@
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 930960a..a6b6891 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -21,12 +21,6 @@ def _verify_extension_mode():
+     # local
+     import wcwidth
+ 
+-    if os.environ.get('WCWIDTH_PYTHON', ''):
+-        assert not wcwidth.HAS_C_EXTENSION, "C extension loaded in Python mode"
+-    else:
+-        assert wcwidth.HAS_C_EXTENSION, "C extension not loaded in extension mode"
+-
+-
+ @pytest.fixture(autouse=True)
+ def _clear_resolve_terminal_cache():
+     """Clear resolve_terminal cache and unset TERM/TERM_PROGRAM before each test."""

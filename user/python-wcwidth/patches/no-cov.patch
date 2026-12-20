@@ -1,13 +1,50 @@
-diff -ruN a/tox.ini b/tox.ini
---- a/tox.ini	2020-02-02 01:00:00.000000000 +0100
-+++ b/tox.ini	2026-07-25 07:28:51.327107497 +0200
-@@ -38,8 +38,7 @@
- [pytest]
- norecursedirs = .git .tox build
+diff --git a/pyproject.toml b/pyproject.toml
+index d8819bb..790e089 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -75,7 +75,7 @@ skip = "cp314t-musllinux_* cp315t-musllinux_*"
+ # --import-mode=importlib stops pytest importing the source tree instead of the wheel.  {project} is
+ # the repo, since tests/ is not in the wheel.  --no-cov cancels 'addopts' from tox.ini section
+ # '[pytest]', which has no support on win_arm64 and fails due to 'filterwarnings=error'.
+-test-requires = "pytest pytest-cov"
++test-requires = "pytest"
+ test-command = "python -m pytest {project}/tests --verbose --durations=10 --import-mode=importlib --no-cov"
+ 
+ [tool.cibuildwheel.linux]
+diff --git a/tox.ini b/tox.ini
+index da9c371..b27efab 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -42,8 +42,7 @@ norecursedirs = .git .tox build
+ # testpaths prevents walking bin/, docs/ and setup.py for --doctest-modules
+ testpaths = tests wcwidth
  addopts = --disable-pytest-warnings
 -          --cov-append --cov-report=html --color=yes --ignore=.tox
 -          --cov=wcwidth
 +          --color=yes --ignore=.tox
+           --doctest-modules
+           --ignore=wcwidth/wcwidth.py
  filterwarnings =
-     error
- junit_family = xunit1
+@@ -60,22 +59,6 @@ extend-exclude = *.c
+ max-line-length = 100
+ ignore = E402,E501,F401,W503,W504
+ 
+-[coverage:run]
+-branch = True
+-source = wcwidth
+-parallel = True
+-relative_files = True
+-
+-[coverage:report]
+-omit = tests/*
+-       wcwidth/table_grapheme_overrides/_known_*
+-       wcwidth/table_grapheme_overrides/_registry.py
+-exclude_lines = pragma: no cover
+-precision = 1
+-
+-[coverage:paths]
+-source = wcwidth/
+-
+ [testenv:compile]
+ basepython = python3.14
+ commands = python -m compileall {toxinidir}/wcwidth {toxinidir}/bin {toxinidir}/tests {toxinidir}/docs
