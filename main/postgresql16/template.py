@@ -1,6 +1,6 @@
 pkgname = "postgresql16"
 pkgver = "16.16"
-pkgrel = 4
+pkgrel = 5
 # NOTE: version 16 doesn't work with meson + tarball
 # switch to meson for version 17
 build_style = "gnu_configure"

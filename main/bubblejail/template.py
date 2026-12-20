@@ -1,6 +1,6 @@
 pkgname = "bubblejail"
 pkgver = "0.10.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "meson",

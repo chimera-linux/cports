@@ -1,6 +1,6 @@
 pkgname = "libpeas2"
 pkgver = "2.2.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = ["-Dvapi=true"]
 make_check_args = ["--timeout-multiplier=5"]

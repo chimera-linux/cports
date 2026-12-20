@@ -1,6 +1,6 @@
 pkgname = "python-blockbuster"
 pkgver = "1.5.29"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_args = [
     # needs internet

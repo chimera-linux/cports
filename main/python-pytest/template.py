@@ -1,6 +1,6 @@
 pkgname = "python-pytest"
 pkgver = "9.2.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 _deps = [
     "python-iniconfig",

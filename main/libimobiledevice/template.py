@@ -1,6 +1,6 @@
 pkgname = "libimobiledevice"
 pkgver = "1.4.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = ["--disable-static"]  # prevent building python binding .a
 hostmakedepends = [

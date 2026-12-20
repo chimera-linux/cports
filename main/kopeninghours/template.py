@@ -1,6 +1,6 @@
 pkgname = "kopeninghours"
 pkgver = "26.12.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 # make_check_wrapper = ["wlheadless-run", "--"]
 configure_args = ["-DQT_MAJOR_VERSION=6"]

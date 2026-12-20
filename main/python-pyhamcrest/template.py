@@ -1,6 +1,6 @@
 pkgname = "python-pyhamcrest"
 pkgver = "2.1.0"
-pkgrel = 3
+pkgrel = 4
 build_style = "python_pep517"
 make_build_env = {"SETUPTOOLS_SCM_PRETEND_VERSION": pkgver}
 # asyncio changes in 3.14

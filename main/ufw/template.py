@@ -1,6 +1,6 @@
 pkgname = "ufw"
 pkgver = "0.36.2"
-pkgrel = 5
+pkgrel = 6
 build_style = "python_pep517"
 hostmakedepends = [
     "iptables",

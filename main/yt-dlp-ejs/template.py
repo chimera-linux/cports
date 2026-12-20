@@ -2,7 +2,7 @@ pkgname = "yt-dlp-ejs"
 # the version must match the version specified in yt-dlp's pyproject.toml
 # https://github.com/yt-dlp/yt-dlp/wiki/EJS#option-1-install-the-yt-dlp-ejs-python-package
 pkgver = "0.8.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 prepare_after_patch = True
 hostmakedepends = [
@@ -62,6 +62,10 @@ def check(self):
     )
 
     self.do("node", "--test")
+
+
+def post_install(self):
+    self.install_license("LICENSE")
 
 
 @split("nodejs")

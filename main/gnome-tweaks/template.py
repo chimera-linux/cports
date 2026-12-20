@@ -1,6 +1,6 @@
 pkgname = "gnome-tweaks"
 pkgver = "49.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 hostmakedepends = [
     "desktop-file-utils",
@@ -32,3 +32,7 @@ source = (
     f"$(GNOME_SITE)/gnome-tweaks/{pkgver[:-2]}/gnome-tweaks-{pkgver}.tar.xz"
 )
 sha256 = "b3909bdcb4905b68427d6ab581e01f436dff8e5c0a389b1e0b14500f18806ebb"
+
+
+def post_install(self):
+    self.install_license("LICENSES/CC0-1.0")

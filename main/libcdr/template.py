@@ -1,6 +1,6 @@
 pkgname = "libcdr"
-pkgver = "0.1.9"
-pkgrel = 2
+pkgver = "0.1.11"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--disable-debug"]
 make_dir = "."
@@ -10,7 +10,7 @@ pkgdesc = "Corel Draw format importer library"
 license = "MPL-2.0"
 url = "https://wiki.documentfoundation.org/DLP/Libraries/libcdr"
 source = f"http://dev-www.libreoffice.org/src/libcdr/libcdr-{pkgver}.tar.xz"
-sha256 = "f7bb6abdd7f226820f288a93dd8d07759833c0250d9e202af90f9b312c4665a3"
+sha256 = "63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d"
 
 
 @split("progs")

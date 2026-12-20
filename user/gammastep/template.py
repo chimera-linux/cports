@@ -1,6 +1,6 @@
 pkgname = "gammastep"
 pkgver = "2.0.11"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",

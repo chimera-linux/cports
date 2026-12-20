@@ -1,6 +1,6 @@
 pkgname = "b4"
 pkgver = "0.16.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_args = [
     # tries to run tests from the build dir

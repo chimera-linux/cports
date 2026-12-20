@@ -1,6 +1,6 @@
 pkgname = "python-cryptography"
 pkgver = "51.0.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_build_env = {"MATURIN_PEP517_ARGS": "--offline"}
 hostmakedepends = [

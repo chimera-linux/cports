@@ -1,6 +1,6 @@
 pkgname = "python-parsedatetime"
 pkgver = "2.6"
-pkgrel = 3
+pkgrel = 4
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",

@@ -1,6 +1,6 @@
 pkgname = "xapp"
 pkgver = "3.0.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Ddocs=true",

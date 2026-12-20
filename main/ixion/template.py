@@ -1,6 +1,6 @@
 pkgname = "ixion"
 pkgver = "0.20.0"
-pkgrel = 8
+pkgrel = 9
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",

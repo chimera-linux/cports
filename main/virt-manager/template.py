@@ -1,6 +1,6 @@
 pkgname = "virt-manager"
 pkgver = "5.1.0"
-pkgrel = 3
+pkgrel = 4
 build_style = "meson"
 _deps = [
     "libarchive-progs",

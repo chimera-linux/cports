@@ -1,5 +1,5 @@
 pkgname = "glib-bootstrap"
-pkgver = "2.90.1"
+pkgver = "2.90.2"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -37,12 +37,8 @@ subdesc = "bootstrap"
 license = "LGPL-2.1-or-later"
 url = "https://wiki.gnome.org/Projects/GLib"
 source = f"$(GNOME_SITE)/glib/{pkgver[:-2]}/glib-{pkgver}.tar.xz"
-sha256 = "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396"
+sha256 = "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
 # FIXME int - strfuncs failure
 hardening = ["!int"]
 # bootstrap only
 options = ["!check", "!lto", "!scanshlibs", "!autosplit"]
-
-
-def post_install(self):
-    self.install_license("COPYING")

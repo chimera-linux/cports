@@ -1,1 +1,1 @@
-pkgname = "dbus-python"
+pkgname = "dbus_python"

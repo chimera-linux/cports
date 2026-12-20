@@ -1,6 +1,6 @@
 pkgname = "python-flit_core"
 pkgver = "4.2.0"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = ["python"]
 checkdepends = ["python-pytest", "python-testpath"]
 depends = ["python"]

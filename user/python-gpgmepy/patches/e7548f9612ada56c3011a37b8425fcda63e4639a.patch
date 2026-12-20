@@ -1,0 +1,106 @@
+From e7548f9612ada56c3011a37b8425fcda63e4639a Mon Sep 17 00:00:00 2001
+From: Bernhard Reiter <bernhard@intevation.de>
+Date: Mon, 30 Nov 2026 17:16:44 +0100
+Subject: [PATCH] build: fix build for swig 4.5 by removing python2
+
+  * remove #if PY_MAJOR_VERSION < 3 sections
+  * replace swig compatibility functions with what they were mapped to
+    (see swig 4.5.1 documentation 33.8.4 Useful Python Functions)
+
+Thanks to Funda Wang, Andreas Metzler and Yaakov Selkowitz for reporting
+the issue and submitting patches.
+---
+ gpgme.i        | 16 ++--------------
+ helpers.c      | 10 ----------
+ pyproject.toml |  2 ++
+ 3 files changed, 4 insertions(+), 24 deletions(-)
+
+diff --git a/gpgme.i b/gpgme.i
+index 2b4a0c0..fb2f04f 100644
+--- a/gpgme.i
++++ b/gpgme.i
+@@ -94,8 +94,8 @@
+             }
+           $1[i] = PyBytes_AsString(pyVector[i]);
+         }
+-      else if (PyString_Check(o))
+-	$1[i] = PyString_AsString(o);
++      else if (PyBytes_Check(o))
++	$1[i] = PyBytes_AsString(o);
+       else {
+ 	PyErr_Format(PyExc_TypeError,
+                      "arg %d: list must contain only str or bytes, got %s "
+@@ -315,10 +315,6 @@
+ %typemap(in) ssize_t, gpgme_error_t, gpgme_err_code_t, gpgme_err_source_t, gpg_error_t {
+   if (PyLong_Check($input))
+     $1 = PyLong_AsLong($input);
+-#if PY_MAJOR_VERSION < 3
+-  else if (PyInt_Check($input))
+-    $1 = PyInt_AsLong($input);
+-#endif
+   else {
+     PyErr_SetString(PyExc_TypeError, "Numeric argument expected");
+     return NULL;
+@@ -339,10 +335,6 @@
+     $1 = PyLong_AsLongLong($input);
+ #else
+     $1 = PyLong_AsLong($input);
+-#endif
+-#if PY_MAJOR_VERSION < 3
+-  else if (PyInt_Check($input))
+-    $1 = PyInt_AsLong($input);
+ #endif
+   else {
+     PyErr_SetString(PyExc_TypeError, "Numeric argument expected");
+@@ -356,10 +348,6 @@
+     long tmp$argnum;
+     if (PyLong_Check($input))
+       tmp$argnum = PyLong_AsLong($input);
+-#if PY_MAJOR_VERSION < 3
+-    else if (PyInt_Check($input))
+-      tmp$argnum = PyInt_AsLong($input);
+-#endif
+     else
+       {
+         PyErr_SetString(PyExc_TypeError, "Numeric argument expected");
+diff --git a/helpers.c b/helpers.c
+index 0872232..8c829ef 100644
+--- a/helpers.c
++++ b/helpers.c
+@@ -897,11 +897,6 @@ static ssize_t pyDataWriteCb(void *hook, const void *buffer, size_t size)
+     goto leave;
+   }
+ 
+-#if PY_MAJOR_VERSION < 3
+-  if (PyInt_Check(retval))
+-    result = PyInt_AsSsize_t(retval);
+-  else
+-#endif
+   if (PyLong_Check(retval))
+     result = PyLong_AsSsize_t(retval);
+   else {
+@@ -964,11 +959,6 @@ static off_t pyDataSeekCb(void *hook, off_t offset, int whence)
+     goto leave;
+   }
+ 
+-#if PY_MAJOR_VERSION < 3
+-  if (PyInt_Check(retval))
+-    result = PyInt_AsLong(retval);
+-  else
+-#endif
+   if (PyLong_Check(retval))
+ #if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64
+     result = PyLong_AsLongLong(retval);
+diff --git a/pyproject.toml b/pyproject.toml
+index 5f87e29..800937c 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -27,6 +27,8 @@ classifiers = [
+     "Programming Language :: Python :: 3.11",
+     "Programming Language :: Python :: 3.12",
+     "Programming Language :: Python :: 3.13",
++    "Programming Language :: Python :: 3.14",
++    "Programming Language :: Python :: 3.15",
+     "Operating System :: POSIX",
+     "Operating System :: Microsoft :: Windows",
+     "Topic :: Communications :: Email",

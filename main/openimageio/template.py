@@ -1,6 +1,6 @@
 pkgname = "openimageio"
 pkgver = "3.2.3.0"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 configure_args = [
     # disabled below

@@ -1,6 +1,6 @@
 pkgname = "orca"
 pkgver = "51.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 # needs rust
 configure_args = ["-Dmathcat=false"]

@@ -1,6 +1,6 @@
 pkgname = "python-sphinx-removed-in"
 pkgver = "0.2.3"
-pkgrel = 2
+pkgrel = 3
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",

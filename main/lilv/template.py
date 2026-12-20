@@ -1,6 +1,6 @@
 pkgname = "lilv"
 pkgver = "0.28.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
 makedepends = [

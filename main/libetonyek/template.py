@@ -1,6 +1,6 @@
 pkgname = "libetonyek"
-pkgver = "0.1.13"
-pkgrel = 4
+pkgver = "0.1.15"
+pkgrel = 0
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = [
@@ -23,7 +23,7 @@ url = "https://wiki.documentfoundation.org/DLP/Libraries/libetonyek"
 source = (
     f"https://dev-www.libreoffice.org/src/libetonyek/libetonyek-{pkgver}.tar.xz"
 )
-sha256 = "032b71cb597edd92a0b270b916188281bc35be55296b263f6817b29adbcb1709"
+sha256 = "ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f"
 
 
 def init_configure(self):

@@ -1,6 +1,6 @@
 pkgname = "python-time-machine"
 pkgver = "3.6.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # pytester plugin needed for the 'testdir' fixture (pytest 8.4 doesn't
 # enable it)

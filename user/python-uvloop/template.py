@@ -1,6 +1,6 @@
 pkgname = "python-uvloop"
 pkgver = "0.24.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # needs to be run out of tree else the imports fail
 make_check_target = "../tests"

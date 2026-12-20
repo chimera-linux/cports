@@ -1,6 +1,6 @@
 pkgname = "python-colorama"
 pkgver = "0.4.6"
-pkgrel = 4
+pkgrel = 5
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",

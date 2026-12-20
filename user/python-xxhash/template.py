@@ -1,6 +1,6 @@
 pkgname = "python-xxhash"
 pkgver = "4.1.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_build_env = {"XXHASH_LINK_SO": "1"}
 # requires the pyright binary, which is not packaged

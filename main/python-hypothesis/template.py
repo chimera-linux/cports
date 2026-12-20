@@ -1,6 +1,6 @@
 pkgname = "python-hypothesis"
 pkgver = "6.177.1"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "hypothesis"
 build_style = "python_pep517"
 make_build_env = {"MATURIN_PEP517_ARGS": "--offline"}

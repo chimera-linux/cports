@@ -1,6 +1,6 @@
 pkgname = "rofi-rbw"
 pkgver = "1.6.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 hostmakedepends = ["python-build", "python-hatchling", "python-installer"]
 makedepends = ["python-configargparse"]

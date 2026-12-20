@@ -1,8 +1,12 @@
 pkgname = "python-acme"
 pkgver = "5.12.1"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "acme"
 build_style = "python_pep517"
+make_check_args = [
+    # has base64 with + which issues FutureWarning in python 3.15
+    "--ignore=src/acme/_internal/tests/challenges_test.py",
+]
 hostmakedepends = [
     "python-build",
     "python-installer",

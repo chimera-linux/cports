@@ -1,6 +1,6 @@
 pkgname = "python-brotli"
 pkgver = "1.2.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_build_env = {"USE_SYSTEM_BROTLI": "1"}
 hostmakedepends = [

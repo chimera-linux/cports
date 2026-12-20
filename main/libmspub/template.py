@@ -1,6 +1,6 @@
 pkgname = "libmspub"
-pkgver = "0.1.5"
-pkgrel = 2
+pkgver = "0.1.6"
+pkgrel = 0
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = [
@@ -20,7 +20,7 @@ url = "https://wiki.documentfoundation.org/DLP/Libraries/libmspub"
 source = (
     f"https://dev-www.libreoffice.org/src/libmspub/libmspub-{pkgver}.tar.xz"
 )
-sha256 = "3671095f5a10bee8a755052a30576952c5b16d8b0f2ba9f2fb998338c18cb119"
+sha256 = "408eb742b172a0ccbd128a0ff6402eee495839cd905198ce2b3f2607bba617f4"
 tool_flags = {"CXXFLAGS": ["-D_HAS_AUTO_PTR_ETC=0"]}
 
 

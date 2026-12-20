@@ -1,6 +1,6 @@
 pkgname = "liborcus"
 pkgver = "0.21.0"
-pkgrel = 5
+pkgrel = 6
 build_style = "gnu_configure"
 hostmakedepends = ["pkgconf", "automake", "libtool", "python"]
 makedepends = [

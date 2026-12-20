@@ -1,6 +1,6 @@
 pkgname = "python-mediafile"
 pkgver = "0.18.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # AssertionError: 52392 != 66792
 make_check_args = [

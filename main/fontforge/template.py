@@ -1,6 +1,6 @@
 pkgname = "fontforge"
 pkgver = "20251009"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 configure_args = ["-DENABLE_GUI=ON"]
 hostmakedepends = ["cmake", "gettext", "ninja", "pkgconf"]

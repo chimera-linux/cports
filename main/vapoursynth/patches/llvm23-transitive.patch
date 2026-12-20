@@ -1,0 +1,24 @@
+diff --git a/src/core/exprfilter.cpp b/src/core/exprfilter.cpp
+index e21e868..8e166bf 100644
+--- a/src/core/exprfilter.cpp
++++ b/src/core/exprfilter.cpp
+@@ -27,6 +27,7 @@
+ #include <string>
+ #include <tuple>
+ #include <vector>
++#include <exception>
+ #include "VapourSynth4.h"
+ #include "VSHelper4.h"
+ #include "cpufeatures.h"
+diff --git a/src/core/vscore.h b/src/core/vscore.h
+index df1a4d0..71a4c1e 100644
+--- a/src/core/vscore.h
++++ b/src/core/vscore.h
+@@ -46,6 +46,7 @@
+ #include <tuple>
+ #include <filesystem>
+ #include <chrono>
++#include <type_traits>
+ 
+ #ifdef VS_TARGET_OS_WINDOWS
+ #    define WIN32_LEAN_AND_MEAN

@@ -1,6 +1,6 @@
 pkgname = "libvisio"
-pkgver = "0.1.11"
-pkgrel = 2
+pkgver = "0.1.12"
+pkgrel = 0
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = [
@@ -20,7 +20,7 @@ pkgdesc = "Library for reading and converting MS Visio diagrams"
 license = "MPL-2.0"
 url = "https://wiki.documentfoundation.org/DLP/Libraries/libvisio"
 source = f"http://dev-www.libreoffice.org/src/libvisio-{pkgver}.tar.xz"
-sha256 = "2a6efd40b6d9dbcb70fba3be53112366882ba97b57151df3698dfa478c8d8dd3"
+sha256 = "f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01"
 
 
 @split("progs")

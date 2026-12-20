@@ -1,6 +1,6 @@
 pkgname = "python-jsonschema"
 pkgver = "4.26.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # needs pip, jsonpath_ng
 make_check_args = [

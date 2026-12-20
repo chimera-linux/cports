@@ -1,6 +1,6 @@
 pkgname = "python-pycurl"
 pkgver = "7.49.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_args = [
     # kills the whole test run without an error

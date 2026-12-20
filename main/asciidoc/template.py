@@ -1,6 +1,6 @@
 pkgname = "asciidoc"
 pkgver = "10.2.1"
-pkgrel = 3
+pkgrel = 4
 build_style = "python_pep517"
 hostmakedepends = [
     "docbook-xsl-nons",

@@ -1,6 +1,6 @@
 pkgname = "ibus-hangul"
 pkgver = "1.5.5"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = [
     "automake",

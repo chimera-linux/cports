@@ -1,6 +1,6 @@
 pkgname = "python-pyserial"
 pkgver = "3.5"
-pkgrel = 3
+pkgrel = 4
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",

@@ -1,6 +1,6 @@
 pkgname = "python-jpype1"
 pkgver = "1.8.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_env = {"JAVA_HOME": "/usr/lib/jvm/java-21-openjdk"}
 hostmakedepends = [

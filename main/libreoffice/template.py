@@ -1,6 +1,6 @@
 pkgname = "libreoffice"
-pkgver = "26.8.3.1"
-pkgrel = 3
+pkgver = "26.8.4.1"
+pkgrel = 0
 # riscv64: no handling of libcxxabi + likely too slow
 archs = ["x86_64", "ppc64le", "ppc64", "aarch64"]
 build_style = "gnu_configure"
@@ -43,7 +43,6 @@ configure_args = [
     "--without-system-box2d",
     "--without-system-fast-float",
     "--without-system-libcmis",
-    "--without-system-libeot",
     "--without-system-libzmf",
     "--without-system-libstaroffice",
     "--without-system-dragonbox",
@@ -113,6 +112,7 @@ makedepends = [
     "libatomic_ops-devel",
     "libcdr-devel",
     "libe-book-devel",
+    "libeot-devel",
     "libepoxy-devel",
     "libepubgen-devel",
     "libetonyek-devel",
@@ -178,15 +178,14 @@ source = [
     f"{_aurl}/rhino-1.7.15.1.zip",
     f"{_aurl}/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip",
     f"{_aurl}/ace6ab49184e329db254e454a010f56d-libxml-1.1.7.zip",
-    f"{_aurl}/language-subtag-registry-2026-9-17.tar.bz2",
+    f"{_aurl}/language-subtag-registry-2026-11-30.tar.bz2",
     f"{_aurl}/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip",
     f"{_aurl}/d8bd5eed178db6e2b18eeed243f85aa8-flute-1.1.6.zip",
     f"{_aurl}/ba2930200c9f019c2d93a8c88c651a0f-flow-engine-0.9.4.zip",
     f"{_aurl}/box2d-3.1.1.tar.gz",
     f"{_aurl}/libcmis-0.6.3.tar.xz",
-    f"{_aurl}/libeot-0.01.tar.bz2",
     f"{_aurl}/libstaroffice-0.0.8.tar.xz",
-    f"{_aurl}/libzmf-0.0.2.tar.xz",
+    f"{_aurl}/libzmf-0.0.3.tar.xz",
     f"{_aurl}/pdfium-8073.tar.bz2",
     f"{_eurl}/officeotron-0.8.8.jar",
     f"{_eurl}/odfvalidator-0.13.0-jar-with-dependencies.jar",
@@ -211,22 +210,21 @@ source = [
     f"{_aurl}/quickjs-0.18.0-amalgam.zip",
 ]
 sha256 = [
-    "83006a81376988d04a73eaa4dcf44f6f12774a81fd763726406a831905a9de28",
-    "62652a9ff21dc04f76042c72034d6920db9b054d56b4fa72151d031daaa92164",
-    "efb82de9a87daa6bfdc4b3a9bb1c255476f21c6fe5cb8fb7bd6217e6082c72b8",
-    "22c191a11907d1c449f27aa2ca976e02abdd98eaf59f823ecf8b35609bf838f0",
+    "3414c0f38fe853f91bf69a4cbf6266bf3f70af7067b6de2ab4eebb0f2f723cac",
+    "9c440a85871a97467c42694a40e9fa52b53262169220ee4b55181ca6f21cdbee",
+    "4c0d2a9c0b50e82dc0bb5ae3ba719d614df5048417fb20f561d193365ff05964",
+    "8cecfc5476ef87f26becec853ee6825715b56daf7f85d5743c922e11a53acbc6",
     "65599965d82c0e60332601d511dacb0241e796cabfa5550c72bb80c4bf89e8ad",
     "75823776fb51a9c526af904f1503a7afaaab900fba83eda64f8a41073724c870",
     "7d2797fe9f79a77009721e3f14fa4a1dec17a6d706bdc93f85f1f01d124fab66",
-    "10223cc8c219427c86a4c66ce98282a00c7f4d9b0609355146282344783007f2",
+    "4811ab0400770e6e845c974f73da496bb7bc7682b6dfa26935fa94008d93b2ac",
     "d30b13f4ba2e3b6a2d4f020c0dee0a9fb9fc6fbcc2d561f36b78da4bf3802370",
     "1b5b24f7bc543c0362b667692f78db8bab4ed6dafc6172f104d0bd3757d8a133",
     "233f66e8d25c5dd971716d4200203a612a407649686ef3b52075d04b4c9df0dd",
     "fb6ef914b50f4312d7d921a600eabc12318bb3c55a0b8c0b90608fa4488ef2e4",
     "5adb3781f374adf491103b2cb2dc290085150c9b7d097baf56d8ac35df84e792",
-    "cf5091fa8e7dcdbe667335eb90a2cfdd0a3fe8f8c7c8d1ece44d9d055736a06a",
     "bbca92882e96c55bd1527670866d6bc7529ccb12786da55a2398b60a063378da",
-    "27051a30cb057fdb5d5de65a1f165c7153dc76e27fe62251cbb86639eb2caf22",
+    "bc1c07fc8187676717e5921134e266c8871165f42b0bb2c6c6e9e605a2f56d09",
     "a3624f6f0ac46a7e190969d405aa7a07dbc342baf69f81192487575bf64055a5",
     "c72cdcb7fe7cfe917d1fb8766ddbc3f92b6124ecd5fb8c6dc0ddabb74a7e057c",
     "c4178c5ba63f9cfa5b975f5af2d276c79919400b3bc5d38cedb9372435908fb2",

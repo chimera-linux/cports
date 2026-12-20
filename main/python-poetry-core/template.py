@@ -1,6 +1,6 @@
 pkgname = "python-poetry-core"
 pkgver = "2.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_args = ["--ignore", "tests/vcs/test_vcs.py"]
 hostmakedepends = [

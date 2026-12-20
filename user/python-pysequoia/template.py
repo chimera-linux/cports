@@ -1,6 +1,6 @@
 pkgname = "python-pysequoia"
 pkgver = "0.1.37"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 hostmakedepends = [
     "cargo",

@@ -1,6 +1,6 @@
 pkgname = "python-trove-classifiers"
 pkgver = "2026.9.21.13"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 hostmakedepends = [
     "python-build",

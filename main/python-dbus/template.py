@@ -1,22 +1,20 @@
 pkgname = "python-dbus"
-pkgver = "1.4.0"
-pkgrel = 1
-build_style = "gnu_configure"
+pkgver = "1.5.1"
+pkgrel = 0
+build_style = "meson"
 hostmakedepends = [
-    "autoconf-archive",
-    "automake",
-    "libtool",
+    "meson",
     "pkgconf",
     "python-devel",
 ]
 makedepends = ["glib-devel", "dbus-devel", "python-devel"]
-checkdepends = ["dbus"]
+checkdepends = ["bash", "dbus"]
 depends = ["python"]
 pkgdesc = "Python bindings for D-Bus"
 license = "MIT"
 url = "https://www.freedesktop.org/wiki/Software/DBusBindings"
-source = f"https://dbus.freedesktop.org/releases/dbus-python/dbus-python-{pkgver}.tar.xz"
-sha256 = "c36b28f10ffcc8f1f798aca973bcc132f91f33eb9b6b8904381b4077766043d5"
+source = f"https://dbus.freedesktop.org/releases/dbus-python/dbus_python-{pkgver}.tar.gz"
+sha256 = "57423cf87d09b7d084f420b55b737fe654c33339b06df77945620d97795c6ac4"
 
 
 def post_install(self):

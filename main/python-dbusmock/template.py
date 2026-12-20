@@ -1,6 +1,6 @@
 pkgname = "python-dbusmock"
 pkgver = "0.39.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # needs upower
 make_check_args = [

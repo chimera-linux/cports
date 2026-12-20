@@ -1,6 +1,6 @@
 pkgname = "pam_wrapper"
 pkgver = "1.1.8"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = ["-DUNIT_TESTING=ON"]
 hostmakedepends = ["cmake", "ninja", "pkgconf", "python-setuptools"]

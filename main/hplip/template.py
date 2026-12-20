@@ -1,6 +1,6 @@
 pkgname = "hplip"
 pkgver = "3.25.6"
-pkgrel = 3
+pkgrel = 4
 build_style = "gnu_configure"
 configure_args = [
     "--disable-doc-build",

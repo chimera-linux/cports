@@ -1,6 +1,6 @@
 pkgname = "libpagemaker"
-pkgver = "0.0.4"
-pkgrel = 10
+pkgver = "0.0.5"
+pkgrel = 0
 build_style = "gnu_configure"
 make_dir = "."
 hostmakedepends = ["pkgconf", "automake", "slibtool"]
@@ -9,7 +9,7 @@ pkgdesc = "Library for Aldus/Adobe PageMaker format"
 license = "MPL-2.0"
 url = "https://wiki.documentfoundation.org/DLP/Libraries/libpagemaker"
 source = f"https://dev-www.libreoffice.org/src/libpagemaker/libpagemaker-{pkgver}.tar.xz"
-sha256 = "66adacd705a7d19895e08eac46d1e851332adf2e736c566bef1164e7a442519d"
+sha256 = "6411553abd9fc717a2ef3c62ac2e44b53eb3de59d2e86cd76fe1fea1185e7d84"
 
 
 @split("progs")

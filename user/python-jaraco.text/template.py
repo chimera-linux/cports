@@ -1,6 +1,6 @@
 pkgname = "python-jaraco.text"
 pkgver = "4.3.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # runnable cli depending on typer
 make_check_args = [

@@ -1,6 +1,6 @@
 pkgname = "python-resolvelib"
 pkgver = "1.2.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 # version mismatches
 make_check_args = [

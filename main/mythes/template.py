@@ -1,5 +1,5 @@
 pkgname = "mythes"
-pkgver = "1.2.6"
+pkgver = "1.2.7"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = ["pkgconf", "automake", "libtool"]
@@ -8,7 +8,7 @@ pkgdesc = "Simple thesaurus that uses structured text data"
 license = "BSD-3-Clause"
 url = "https://hunspell.github.io"
 source = f"https://github.com/hunspell/mythes/releases/download/v{pkgver}/mythes-{pkgver}.tar.xz"
-sha256 = "97bd2ba5738aebdba1bc31f30f1be42f1404386c94105ad5990d839a1311c8a5"
+sha256 = "861af73ad57ee240647a79a64e31f214de6d63ea53e406d2d4c1f730706dd921"
 
 
 def post_extract(self):

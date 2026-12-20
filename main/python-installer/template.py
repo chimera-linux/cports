@@ -1,6 +1,6 @@
 pkgname = "python-installer"
 pkgver = "1.1.0"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = ["python-flit_core"]
 checkdepends = ["python-pytest"]
 depends = ["python"]

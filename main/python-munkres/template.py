@@ -1,6 +1,6 @@
 pkgname = "python-munkres"
 pkgver = "3.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "python_pep517"
 make_check_args = [
     "--ignore=tests/integration/test_examples_and_benchmarks.py",  # scipy

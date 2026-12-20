@@ -1,6 +1,6 @@
 pkgname = "libnvme"
 pkgver = "1.16.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = ["-Ddocs=false"]
 hostmakedepends = ["meson", "pkgconf", "bash", "swig"]
