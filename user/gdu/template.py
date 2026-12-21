@@ -1,6 +1,6 @@
 pkgname = "gdu"
 pkgver = "5.36.1"
-pkgrel = 4
+pkgrel = 5
 build_style = "go"
 make_build_args = [
     f"-ldflags=-X github.com/dundee/gdu/v5/build.Version={pkgver}",

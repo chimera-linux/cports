@@ -1,6 +1,6 @@
 pkgname = "kitty"
 pkgver = "0.46.2"
-pkgrel = 9
+pkgrel = 10
 hostmakedepends = [
     "fonts-nerd-symbols-only",
     "go",

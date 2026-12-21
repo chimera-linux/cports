@@ -1,6 +1,6 @@
 pkgname = "cni-plugins"
 pkgver = "1.10.0"
-pkgrel = 0
+pkgrel = 1
 prepare_after_patch = True
 hostmakedepends = ["bash", "go"]
 makedepends = ["linux-headers"]

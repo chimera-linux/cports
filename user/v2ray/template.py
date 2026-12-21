@@ -1,6 +1,6 @@
 pkgname = "v2ray"
 pkgver = "5.41.0"
-pkgrel = 8
+pkgrel = 9
 build_style = "go"
 make_build_args = ["./main"]
 hostmakedepends = ["go"]

@@ -1,6 +1,6 @@
 pkgname = "scc"
 pkgver = "4.1.0"
-pkgrel = 2
+pkgrel = 3
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "Fast and accurate code counter"

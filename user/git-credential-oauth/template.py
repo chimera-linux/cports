@@ -1,6 +1,6 @@
 pkgname = "git-credential-oauth"
 pkgver = "0.18.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "Oauth credential manager for git"

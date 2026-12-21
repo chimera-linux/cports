@@ -1,6 +1,6 @@
 pkgname = "yggdrasil"
 pkgver = "0.5.15"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 make_build_args = [
     "-ldflags="
@@ -29,8 +29,6 @@ def pre_build(self):
 
 
 def post_install(self):
-    self.install_license("LICENSE")
-
     self.install_file(
         self.files_path / "yggdrasil.conf", "usr/lib/modules-load.d"
     )

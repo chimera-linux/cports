@@ -1,6 +1,6 @@
 pkgname = "containerd"
 pkgver = "2.4.2"
-pkgrel = 0
+pkgrel = 1
 _rootless_ver = "2.4.2"
 build_style = "makefile"
 make_build_args = [

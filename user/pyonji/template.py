@@ -1,6 +1,6 @@
 pkgname = "pyonji"
 pkgver = "0.1.0"
-pkgrel = 26
+pkgrel = 27
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "Easy-to-use tool to send e-mail patches"

@@ -1,6 +1,6 @@
 pkgname = "xmpp-dns"
 pkgver = "0.5.4"
-pkgrel = 8
+pkgrel = 9
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "CLI tool to check XMPP SRV records"

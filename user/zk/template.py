@@ -1,6 +1,6 @@
 pkgname = "zk"
 pkgver = "0.15.7"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 hostmakedepends = ["go"]
 depends = ["fzf"]

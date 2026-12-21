@@ -1,6 +1,6 @@
 pkgname = "massren"
 pkgver = "1.5.7"
-pkgrel = 17
+pkgrel = 18
 build_style = "go"
 prepare_after_patch = True
 hostmakedepends = ["go"]

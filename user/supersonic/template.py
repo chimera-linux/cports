@@ -1,13 +1,14 @@
 pkgname = "supersonic"
 pkgver = "0.22.1"
-pkgrel = 2
+pkgrel = 3
 build_style = "go"
 hostmakedepends = ["go", "pkgconf"]
 makedepends = [
+    "libglvnd-devel",
     "libxcursor-devel",
     "libxi-devel",
     "libxinerama-devel",
-    "mesa-devel",
+    "libxxf86vm-devel",
     "mpv-devel",
     "wayland-devel",
 ]

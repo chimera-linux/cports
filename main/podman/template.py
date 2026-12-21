@@ -1,6 +1,6 @@
 pkgname = "podman"
 pkgver = "6.2.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 # for install.bin compat
 make_dir = "bin"

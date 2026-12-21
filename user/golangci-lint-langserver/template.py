@@ -1,6 +1,6 @@
 pkgname = "golangci-lint-langserver"
 pkgver = "0.0.12"
-pkgrel = 6
+pkgrel = 7
 build_style = "go"
 hostmakedepends = ["go"]
 depends = ["golangci-lint"]

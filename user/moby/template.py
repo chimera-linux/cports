@@ -1,6 +1,6 @@
 pkgname = "moby"
 pkgver = "29.10.2"
-pkgrel = 0
+pkgrel = 1
 # match to release
 _commit = "d47b4722349508a1cdad9fe684a649feedec33de"
 hostmakedepends = ["bash", "cmake", "go", "ninja", "pkgconf"]

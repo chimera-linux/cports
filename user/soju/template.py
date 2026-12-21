@@ -1,6 +1,6 @@
 pkgname = "soju"
 pkgver = "0.11.1"
-pkgrel = 2
+pkgrel = 3
 build_style = "go"
 make_build_args = [
     "-ldflags="

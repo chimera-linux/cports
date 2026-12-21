@@ -1,6 +1,6 @@
 pkgname = "kustomize"
 pkgver = "5.8.3"
-pkgrel = 0
+pkgrel = 1
 build_wrksrc = "kustomize"
 build_style = "go"
 make_build_args = [

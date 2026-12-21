@@ -1,6 +1,6 @@
 pkgname = "gopass-jsonapi"
 pkgver = "1.17.8"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "JSON API for gopass"

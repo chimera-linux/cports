@@ -1,6 +1,6 @@
 pkgname = "lf"
 pkgver = "41"
-pkgrel = 6
+pkgrel = 7
 build_style = "go"
 make_build_args = [f"-ldflags=-X main.gVersion={pkgver}"]
 hostmakedepends = ["go"]

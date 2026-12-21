@@ -1,6 +1,6 @@
 pkgname = "golangci-lint"
 pkgver = "2.10.1"
-pkgrel = 6
+pkgrel = 7
 build_style = "go"
 make_dir = "build-cccc"
 make_build_args = ["./cmd/golangci-lint"]

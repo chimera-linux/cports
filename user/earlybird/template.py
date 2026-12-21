@@ -1,6 +1,6 @@
 pkgname = "earlybird"
 pkgver = "4.6.1"
-pkgrel = 3
+pkgrel = 4
 build_style = "go"
 hostmakedepends = ["go"]
 depends = ["git"]

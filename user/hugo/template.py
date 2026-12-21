@@ -1,6 +1,6 @@
 pkgname = "hugo"
 pkgver = "0.169.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "go"
 prepare_after_patch = True
 make_build_args = [

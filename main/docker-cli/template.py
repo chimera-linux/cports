@@ -1,6 +1,6 @@
 pkgname = "docker-cli"
 pkgver = "29.10.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 _commit = "57d3ebd50e85d419aea23dcbab0d012e0863e930"
 make_build_target = "dynbinary"

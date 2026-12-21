@@ -1,6 +1,6 @@
 pkgname = "tflint"
 pkgver = "0.59.1"
-pkgrel = 8
+pkgrel = 9
 build_style = "go"
 hostmakedepends = ["go"]
 pkgdesc = "Terraform Linter"
