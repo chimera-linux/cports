@@ -1,6 +1,6 @@
 pkgname = "cryptsetup"
-pkgver = "2.8.6"
-pkgrel = 1
+pkgver = "2.8.9"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--with-crypto_backend=openssl",
@@ -44,7 +44,7 @@ url = "https://gitlab.com/cryptsetup/cryptsetup"
 source = (
     f"$(KERNEL_SITE)/utils/cryptsetup/v{pkgver[:-2]}/cryptsetup-{pkgver}.tar.xz"
 )
-sha256 = "8004265fd993885d08f7b633dbe056851de1a210307613a4ebddc743fccefe5a"
+sha256 = "8667085a4f59174928948b501b4a2a68f7f1cce1cfe46170b8f40fa6534742b3"
 
 if not self.has_lto(force=True):
     # udev static library weirdness
