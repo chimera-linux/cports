@@ -1,5 +1,5 @@
 pkgname = "zsh"
-pkgver = "5.9.2"
+pkgver = "5.9.3"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -30,7 +30,7 @@ pkgdesc = "Z shell"
 license = "MIT AND GPL-3.0-or-later"
 url = "https://www.zsh.org"
 source = f"{url}/pub/zsh-{pkgver}.tar.xz"
-sha256 = "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
+sha256 = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
 
 
 def post_patch(self):
