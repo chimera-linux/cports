@@ -1,5 +1,5 @@
 pkgname = "tmux"
-pkgver = "3.7b"
+pkgver = "3.8a"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--enable-sixel"]
@@ -9,7 +9,7 @@ pkgdesc = "Terminal multiplexer"
 license = "ISC"
 url = "https://tmux.github.io"
 source = f"https://github.com/tmux/tmux/releases/download/{pkgver}/tmux-{pkgver}.tar.gz"
-sha256 = "87f2e99e3b685973f2ca002ffd6ed7e51a5744f7009daae5a15670b6d532db96"
+sha256 = "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
 hardening = ["vis", "cfi"]
 
 
