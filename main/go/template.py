@@ -1,5 +1,5 @@
 pkgname = "go"
-pkgver = "1.27.3"
+pkgver = "1.27.5"
 pkgrel = 0
 hostmakedepends = ["bash"]
 checkdepends = [
@@ -11,7 +11,7 @@ pkgdesc = "Go programming language"
 license = "BSD-3-Clause"
 url = "https://go.dev"
 source = f"{url}/dl/go{pkgver}.src.tar.gz"
-sha256 = "6e7749035cf360f06b2575d162ea79df9fda8ef671889e5c375f8e50777f26bb"
+sha256 = "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
 env = {}
 # see below
 options = [
