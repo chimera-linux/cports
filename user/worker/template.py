@@ -1,6 +1,6 @@
 pkgname = "worker"
 pkgver = "6.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf"]
 makedepends = [
@@ -18,7 +18,6 @@ source = (
     f"http://www.boomerangsworld.de/cms/worker/downloads/worker-{pkgver}.tar.gz"
 )
 sha256 = "5023f57a7a14c3cf69ba7775fbf1ee364b4d3d3832861dec8b252063e4625530"
-hardening = ["cfi", "vis"]
 # no tests
 # FIXME lintpixmaps
 options = ["!check", "!lintpixmaps"]
