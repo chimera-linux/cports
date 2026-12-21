@@ -1,0 +1,47 @@
+Patch-Source: https://gitlab.alpinelinux.org/alpine/aports/-/blob/0c92661cfd78c1eb8b67e3318b94867f653ceb5a/community/wasmtime/cargo-auditable.patch
+
+
+diff -ruN a/cranelift/Cargo.toml b/cranelift/Cargo.toml
+--- a/cranelift/Cargo.toml	2026-12-21 01:50:00.000000000 +0100
++++ b/cranelift/Cargo.toml	2026-12-21 21:33:21.053553546 +0100
+@@ -62,4 +62,4 @@
+ souper-harvest = ["cranelift-codegen/souper-harvest", "rayon"]
+ all-arch = ["cranelift-codegen/all-arch"]
+ all-native-arch = ["cranelift-codegen/all-native-arch"]
+-pulley = ['cranelift-codegen/pulley', 'dep:pulley-interpreter']
++pulley = ['cranelift-codegen/pulley', 'pulley-interpreter']
+diff -ruN a/cranelift/codegen/Cargo.toml b/cranelift/codegen/Cargo.toml
+--- a/cranelift/codegen/Cargo.toml	2026-12-21 01:50:00.000000000 +0100
++++ b/cranelift/codegen/Cargo.toml	2026-12-21 21:34:03.436321701 +0100
+@@ -100,7 +100,7 @@
+ # Cranelift backend. Note that pulley deps are still pulled in unconditionally,
+ # but they're unused should the target machine have a native backend.
+ pulley-fallback = [
+-    "dep:pulley-interpreter",
++    "pulley-interpreter",
+     "pulley-interpreter/encode",
+     "pulley-interpreter/disas",
+     "cranelift-codegen-meta/pulley",
+diff -ruN a/cranelift/codegen/meta/Cargo.toml b/cranelift/codegen/meta/Cargo.toml
+--- a/cranelift/codegen/meta/Cargo.toml	2026-12-21 01:50:00.000000000 +0100
++++ b/cranelift/codegen/meta/Cargo.toml	2026-12-21 21:33:21.053553546 +0100
+@@ -22,7 +22,7 @@
+ heck = "0.5.0"
+ 
+ [features]
+-pulley = ['dep:pulley-interpreter']
++pulley = ['pulley-interpreter']
+ # Include the ISLE verification specs in the ISLE compilation
+ # inputs. Only the ISLE verifier tooling needs these; normal codegen
+ # builds leave them out.
+diff -ruN a/crates/cranelift/Cargo.toml b/crates/cranelift/Cargo.toml
+--- a/crates/cranelift/Cargo.toml	2026-12-21 01:50:00.000000000 +0100
++++ b/crates/cranelift/Cargo.toml	2026-12-21 21:33:21.053553546 +0100
+@@ -47,6 +47,6 @@
+ [features]
+ all-arch = ["cranelift-codegen/all-arch"]
+ host-arch = ["cranelift-codegen/host-arch"]
+-pulley = ["cranelift-codegen/pulley", "dep:pulley-interpreter"]
++pulley = ["cranelift-codegen/pulley", "pulley-interpreter"]
+ pulley-fallback = ["cranelift-codegen/pulley-fallback"]
+ trace-log = ["cranelift-codegen/trace-log"]
