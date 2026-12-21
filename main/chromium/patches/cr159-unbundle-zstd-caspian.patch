@@ -1,0 +1,22 @@
+From 5a23a520ebbfbd9dcbf9a17fdb155786110b9918 Mon Sep 17 00:00:00 2001
+From: LN Liberda <lauren@selfisekai.rocks>
+Date: Fri, 13 Nov 2026 01:52:25 +0100
+Subject: [PATCH] Fix build with unbundled zstd
+
+Dependency on zstd:headers is implied by dependency on zstd
+---
+ tools/binary_size/libsupersize/viewer/caspian/BUILD.gn | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/tools/binary_size/libsupersize/viewer/caspian/BUILD.gn b/tools/binary_size/libsupersize/viewer/caspian/BUILD.gn
+index e09cddd3ebc78..f8d1b5f10c68f 100644
+--- a/tools/binary_size/libsupersize/viewer/caspian/BUILD.gn
++++ b/tools/binary_size/libsupersize/viewer/caspian/BUILD.gn
+@@ -33,7 +33,6 @@ source_set("caspian-lib") {
+     "//third_party/zlib",
+     "//third_party/zlib/google:compression_utils_portable",
+     "//third_party/zstd:decompress",
+-    "//third_party/zstd:headers",
+   ]
+   public_deps = [
+     "//third_party/abseil-cpp:absl",

@@ -2,7 +2,7 @@ undefined symbol in our build
 
 --- a/v8/src/sandbox/testing.cc
 +++ b/v8/src/sandbox/testing.cc
-@@ -1118,7 +1118,7 @@
+@@ -1125,7 +1125,7 @@
    // We should also uninstall the sanitizer death callback as our crash filter
    // may hand a crash over to sanitizers, which should then not print the
    // sandbox violation message a second time.
@@ -11,13 +11,13 @@ undefined symbol in our build
    __sanitizer_set_death_callback(nullptr);
  #endif  // V8_USE_ANY_SANITIZER
  }
-@@ -1498,7 +1498,7 @@
+@@ -1490,7 +1490,7 @@
    }
    CHECK(success);
  
 -#ifdef V8_USE_ANY_SANITIZER
 +#if 0
-   // We install a sanitizer death callback. For ASan, this will check the flag
-   // set by __asan_on_error to determine if the fault was harmless.
-   //
+   // We install a sanitizer death callback to report sandbox violations for
+   // sanitizers that don't go through __asan_on_error(), and to reset the signal
+   // handlers as sanitizers may use `abort()` via `abort_on_error=1` option to
 

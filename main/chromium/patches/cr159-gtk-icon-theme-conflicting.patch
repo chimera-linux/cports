@@ -1,0 +1,386 @@
+From ab6b449d024f671d9d116f24f4be67d912af81ca Mon Sep 17 00:00:00 2001
+From: LN Liberda <lauren@selfisekai.rocks>
+Date: Sun, 1 Nov 2026 14:29:23 +0100
+Subject: [PATCH] Revert "[gtk] Prefetch window-control icons for the native
+ browser frame"
+
+Causes build errors:
+../../ui/gtk/gtk.sigs:52:6: error: conflicting types for 'gtk_icon_theme_get_search_path'
+/usr/include/gtk-4.0/gtk/gtkicontheme.h:99:18: note: previous declaration is here
+../../ui/gtk/gtk.sigs:53:6: error: conflicting types for 'gtk_icon_theme_set_search_path'
+/usr/include/gtk-4.0/gtk/gtkicontheme.h:96:18: note: previous declaration is here
+
+This reverts commit d3a2b6664edb595851776bdf880d5b4763f8cfe0.
+---
+ ui/gtk/gtk.sigs                            |   8 --
+ ui/gtk/gtk_util.cc                         |  19 ---
+ ui/gtk/gtk_util.h                          |   6 -
+ ui/gtk/nav_button_provider_gtk.cc          | 129 ++-------------------
+ ui/gtk/nav_button_provider_gtk.h           |  12 +-
+ ui/gtk/nav_button_provider_gtk_unittest.cc |  57 ---------
+ 6 files changed, 13 insertions(+), 218 deletions(-)
+
+diff --git a/ui/gtk/gtk.sigs b/ui/gtk/gtk.sigs
+index 73a19ac42f777..28674eef69c3f 100644
+--- a/ui/gtk/gtk.sigs
++++ b/ui/gtk/gtk.sigs
+@@ -44,14 +44,6 @@ GListModel* gtk_file_chooser_get_filters(GtkFileChooser* chooser);
+ void gtk_window_set_hide_on_close(GtkWindow* window, gboolean setting);
+ GtkIconInfo* gtk_icon_theme_lookup_icon_for_scale(GtkIconTheme* icon_theme, const gchar* icon_name, gint size, gint scale, GtkIconLookupFlags flags);
+ GdkPixbuf* gtk_icon_info_load_symbolic_for_context(GtkIconInfo* icon_info, GtkStyleContext* context, gboolean* was_symbolic, GError** error);
+-const gchar* gtk_icon_info_get_filename(GtkIconInfo* icon_info);
+-gint gtk_icon_info_get_base_size(GtkIconInfo* icon_info);
+-gint gtk_icon_info_get_base_scale(GtkIconInfo* icon_info);
+-void gtk_icon_info_load_symbolic_for_context_async(GtkIconInfo* icon_info, GtkStyleContext* context, GCancellable* cancellable, GAsyncReadyCallback callback, gpointer user_data);
+-GdkPixbuf* gtk_icon_info_load_symbolic_for_context_finish(GtkIconInfo* icon_info, GAsyncResult* res, gboolean* was_symbolic, GError** error);
+-void gtk_icon_theme_get_search_path(GtkIconTheme* icon_theme, gchar*** path, gint* n_elements);
+-void gtk_icon_theme_set_search_path(GtkIconTheme* icon_theme, const gchar** path, gint n_elements);
+-void gtk_icon_theme_prepend_search_path(GtkIconTheme* icon_theme, const gchar* path);
+ void gtk_snapshot_render_background(GtkSnapshot* snapshot, GtkStyleContext* context, double x, double y, double width, double height);
+ GType gtk_menu_get_type(void);
+ GType gtk_menu_bar_get_type(void);
+diff --git a/ui/gtk/gtk_util.cc b/ui/gtk/gtk_util.cc
+index 9812ce7ca3d38..941ed86e12fee 100644
+--- a/ui/gtk/gtk_util.cc
++++ b/ui/gtk/gtk_util.cc
+@@ -755,25 +755,6 @@ GtkIconTheme* GetDefaultIconTheme() {
+              : gtk_icon_theme_get_default();
+ }
+ 
+-base::ScopedClosureRunner PrependIconThemeSearchPathForTesting(
+-    const base::FilePath& path) {
+-  if (GtkCheckVersion(4)) {
+-    return base::ScopedClosureRunner();
+-  }
+-  GtkIconTheme* theme = GetDefaultIconTheme();
+-  gchar** search_path = nullptr;
+-  gint n_elements = 0;
+-  gtk_icon_theme_get_search_path(theme, &search_path, &n_elements);
+-  gtk_icon_theme_prepend_search_path(theme, path.value().c_str());
+-  return base::ScopedClosureRunner(base::BindOnce(
+-      [](GtkIconTheme* theme, gchar** search_path, gint n_elements) {
+-        gtk_icon_theme_set_search_path(
+-            theme, const_cast<const gchar**>(search_path), n_elements);
+-        g_strfreev(search_path);
+-      },
+-      theme, search_path, n_elements));
+-}
+-
+ base::ScopedClosureRunner AddGlobalCssForTesting(const std::string& css) {
+   ScopedCssProvider provider = GetCssProvider(css);
+   if (GtkCheckVersion(4)) {
+diff --git a/ui/gtk/gtk_util.h b/ui/gtk/gtk_util.h
+index fe1ef9d8054f8..af533268684b8 100644
+--- a/ui/gtk/gtk_util.h
++++ b/ui/gtk/gtk_util.h
+@@ -10,7 +10,6 @@
+ #include <vector>
+ 
+ #include "base/component_export.h"
+-#include "base/files/file_path.h"
+ #include "base/functional/callback_forward.h"
+ #include "base/functional/callback_helpers.h"
+ #include "base/memory/raw_ptr.h"
+@@ -200,11 +199,6 @@ std::string GetGtkSettingsStringProperty(GtkSettings* settings,
+ 
+ GtkIconTheme* GetDefaultIconTheme();
+ 
+-// Prepends `path` to the default icon theme's search path on GTK3. Returns a
+-// closure runner that restores the previous search path on destruction.
+-[[nodiscard]] COMPONENT_EXPORT(GTK) base::ScopedClosureRunner
+-    PrependIconThemeSearchPathForTesting(const base::FilePath& path);
+-
+ // Installs `css` as a user-priority global style provider. Returns a closure
+ // runner that removes the provider on destruction.
+ [[nodiscard]] COMPONENT_EXPORT(GTK) base::ScopedClosureRunner
+diff --git a/ui/gtk/nav_button_provider_gtk.cc b/ui/gtk/nav_button_provider_gtk.cc
+index cfd97a30cc6bb..54faaaa3e9309 100644
+--- a/ui/gtk/nav_button_provider_gtk.cc
++++ b/ui/gtk/nav_button_provider_gtk.cc
+@@ -7,12 +7,8 @@
+ #include <algorithm>
+ #include <cmath>
+ #include <map>
+-#include <string_view>
+-#include <vector>
+ 
+-#include "base/feature_list.h"
+ #include "base/functional/callback.h"
+-#include "base/no_destructor.h"
+ #include "base/notreached.h"
+ #include "third_party/skia/include/core/SkSamplingOptions.h"
+ #include "ui/base/glib/glib_cast.h"
+@@ -27,8 +23,6 @@
+ 
+ namespace gtk {
+ 
+-BASE_FEATURE(kGtkPrefetchNavButtonIcons, base::FEATURE_DISABLED_BY_DEFAULT);
+-
+ namespace {
+ 
+ struct NavButtonIcon {
+@@ -103,21 +97,6 @@ gfx::Size LoadNavButtonIcon(ui::NavButtonProvider::FrameButtonDisplayType type,
+         GetDefaultIconTheme(), icon_name, kNavButtonIconSize, scale,
+         static_cast<GtkIconLookupFlags>(GTK_ICON_LOOKUP_USE_BUILTIN |
+                                         GTK_ICON_LOOKUP_GENERIC_FALLBACK)));
+-    if (!icon && icon_info && scale == 1 &&
+-        base::FeatureList::IsEnabled(kGtkPrefetchNavButtonIcons)) {
+-      // At scale 1, a square SVG icon whose directory `Size` and `Scale` match
+-      // the lookup request is rasterized at `kNavButtonIconSize` (whether
+-      // `Type` is `Scalable`, `Fixed`, or `Threshold`), so its size is known
+-      // without decoding it (non-square `window-*-symbolic.svg` icons are not
+-      // expected in practice). Decoding can be slow: gdk-pixbuf >= 2.43 decodes
+-      // through glycin, which uses a sandboxed loader process.
+-      const char* filename = gtk_icon_info_get_filename(icon_info);
+-      if (filename && std::string_view(filename).ends_with("-symbolic.svg") &&
+-          gtk_icon_info_get_base_size(icon_info) == kNavButtonIconSize &&
+-          gtk_icon_info_get_base_scale(icon_info) == 1) {
+-        return {kNavButtonIconSize, kNavButtonIconSize};
+-      }
+-    }
+     auto icon_pixbuf = TakeGObject(gtk_icon_info_load_symbolic_for_context(
+         icon_info, button_context, nullptr, nullptr));
+     gfx::Size size{gdk_pixbuf_get_width(icon_pixbuf),
+@@ -221,27 +200,6 @@ void CalculateUnscaledButtonSize(
+   *button_margin = GtkStyleContextGetMargin(button_context);
+ }
+ 
+-GtkCssContext CreateButtonContext(
+-    ui::FrameType frame_type,
+-    ui::NavButtonProvider::FrameButtonDisplayType type,
+-    ui::NavButtonProvider::ButtonState state,
+-    bool maximized,
+-    bool active,
+-    int pixbuf_scale) {
+-  auto button_context = AppendCssNodeToStyleContext(
+-      CreateWindowControlsContext(frame_type, maximized), "button.titlebutton");
+-  gtk_style_context_set_scale(button_context, pixbuf_scale);
+-  gtk_style_context_add_class(button_context,
+-                              ButtonStyleClassFromButtonType(type));
+-  GtkStateFlags button_state = GtkStateFlagsFromButtonState(state);
+-  if (!active) {
+-    button_state =
+-        static_cast<GtkStateFlags>(button_state | GTK_STATE_FLAG_BACKDROP);
+-  }
+-  gtk_style_context_set_state(button_context, button_state);
+-  return button_context;
+-}
+-
+ class NavButtonImageSource : public gfx::ImageSkiaSource {
+  public:
+   NavButtonImageSource(ui::FrameType frame_type,
+@@ -273,8 +231,18 @@ class NavButtonImageSource : public gfx::ImageSkiaSource {
+     // with a high-quality filter.
+     const int pixbuf_scale = std::ceil(scale);
+ 
+-    auto button_context = CreateButtonContext(
+-        frame_type_, type_, state_, maximized_, active_, pixbuf_scale);
++    auto button_context = AppendCssNodeToStyleContext(
++        CreateWindowControlsContext(frame_type_, maximized_),
++        "button.titlebutton");
++    gtk_style_context_set_scale(button_context, pixbuf_scale);
++    gtk_style_context_add_class(button_context,
++                                ButtonStyleClassFromButtonType(type_));
++    GtkStateFlags button_state = GtkStateFlagsFromButtonState(state_);
++    if (!active_) {
++      button_state =
++          static_cast<GtkStateFlags>(button_state | GTK_STATE_FLAG_BACKDROP);
++    }
++    gtk_style_context_set_state(button_context, button_state);
+ 
+     // Gtk header bars usually have the same height in both maximized and
+     // restored windows.  But chrome's tabstrip background has a smaller height
+@@ -399,65 +367,6 @@ class NavButtonImageSource : public gfx::ImageSkiaSource {
+   gfx::Size button_size_;
+ };
+ 
+-int g_pending_prefetches = 0;
+-
+-void OnNavButtonIconPrefetched(GObject* source,
+-                               GAsyncResult* result,
+-                               gpointer user_data) {
+-  // Finishing the load stores the pixbuf in the symbolic icon cache of the
+-  // `GtkIconInfo`, which the synchronous load at paint time then hits.
+-  GdkPixbuf* pixbuf = gtk_icon_info_load_symbolic_for_context_finish(
+-      reinterpret_cast<GtkIconInfo*>(source), result, nullptr, nullptr);
+-  if (pixbuf) {
+-    g_object_unref(pixbuf);
+-  }
+-  --g_pending_prefetches;
+-}
+-
+-// GTK3 only. Starts asynchronous loads of the icons that the first browser
+-// window paints (normal state, active, restored, 1x), so that painting does not
+-// decode them on the UI thread. Paints with other parameters fall back to a
+-// synchronous load. This cannot use the parameters of the first
+-// `RedrawImages()` call because `Widget::Init()` runs initial layout before the
+-// window is shown, activated, or maximized, so `maximized` and `active` are
+-// both false there.
+-void PrefetchNavButtonIcons() {
+-  static bool prefetched = false;
+-  if (prefetched) {
+-    return;
+-  }
+-  prefetched = true;
+-
+-  // The icon theme returns the same cached `GtkIconInfo`, and with it the
+-  // symbolic icon cache, only while the info is alive, so keep them alive.
+-  static base::NoDestructor<std::vector<ScopedGObject<GtkIconInfo>>> infos;
+-  for (auto type : {ui::NavButtonProvider::FrameButtonDisplayType::kMinimize,
+-                    ui::NavButtonProvider::FrameButtonDisplayType::kMaximize,
+-                    ui::NavButtonProvider::FrameButtonDisplayType::kClose}) {
+-    auto icon_info = TakeGObject(gtk_icon_theme_lookup_icon_for_scale(
+-        GetDefaultIconTheme(), IconNameFromButtonType(type), kNavButtonIconSize,
+-        /*scale=*/1,
+-        static_cast<GtkIconLookupFlags>(GTK_ICON_LOOKUP_USE_BUILTIN |
+-                                        GTK_ICON_LOOKUP_GENERIC_FALLBACK)));
+-    if (!icon_info) {
+-      continue;
+-    }
+-    // Must match the context that `NavButtonImageSource` loads the icon with,
+-    // since the symbolic icon cache is keyed on its colors.
+-    auto image_context = AppendCssNodeToStyleContext(
+-        CreateButtonContext(ui::FrameType::kBrowser, type,
+-                            ui::NavButtonProvider::ButtonState::kNormal,
+-                            /*maximized=*/false, /*active=*/true,
+-                            /*pixbuf_scale=*/1),
+-        "image");
+-    gtk_style_context_set_scale(image_context, 1);
+-    ++g_pending_prefetches;
+-    gtk_icon_info_load_symbolic_for_context_async(
+-        icon_info, image_context, nullptr, &OnNavButtonIconPrefetched, nullptr);
+-    infos->push_back(std::move(icon_info));
+-  }
+-}
+-
+ }  // namespace
+ 
+ NavButtonProviderGtk::NavButtonProviderGtk(ui::FrameType frame_type)
+@@ -470,24 +379,10 @@ NavButtonProviderGtk::NavButtonProviderGtk(ui::FrameType frame_type)
+   prefer_dark_signal_ =
+       ScopedGSignal(settings, "notify::gtk-application-prefer-dark-theme",
+                     callback, G_CONNECT_AFTER);
+-
+-  // This provider is only created for windows that use the native GTK frame,
+-  // so users of other themes don't pay for the prefetch.
+-  if (frame_type == ui::FrameType::kBrowser && !GtkCheckVersion(4) &&
+-      base::FeatureList::IsEnabled(kGtkPrefetchNavButtonIcons)) {
+-    PrefetchNavButtonIcons();
+-  }
+ }
+ 
+ NavButtonProviderGtk::~NavButtonProviderGtk() = default;
+ 
+-// static
+-void NavButtonProviderGtk::WaitForPrefetchForTesting() {
+-  while (g_pending_prefetches > 0) {
+-    g_main_context_iteration(nullptr, /*may_block=*/true);
+-  }
+-}
+-
+ void NavButtonProviderGtk::RedrawImages(int top_area_height,
+                                         bool maximized,
+                                         bool active) {
+diff --git a/ui/gtk/nav_button_provider_gtk.h b/ui/gtk/nav_button_provider_gtk.h
+index a3df48f5149ca..7e65440c00565 100644
+--- a/ui/gtk/nav_button_provider_gtk.h
++++ b/ui/gtk/nav_button_provider_gtk.h
+@@ -8,9 +8,7 @@
+ #include <map>
+ #include <optional>
+ 
+-#include "base/component_export.h"
+ #include "base/containers/flat_map.h"
+-#include "base/feature_list.h"
+ #include "ui/base/glib/scoped_gsignal.h"
+ #include "ui/base/ui_base_types.h"
+ #include "ui/gfx/geometry/insets.h"
+@@ -22,19 +20,11 @@ typedef struct _GtkSettings GtkSettings;
+ 
+ namespace gtk {
+ 
+-// On GTK3, sizes window-control buttons without decoding their scalable
+-// symbolic icons, and prefetches the icons that the first browser window paints
+-// off the UI thread.
+-COMPONENT_EXPORT(GTK) BASE_DECLARE_FEATURE(kGtkPrefetchNavButtonIcons);
+-
+-class COMPONENT_EXPORT(GTK) NavButtonProviderGtk
+-    : public ui::NavButtonProvider {
++class NavButtonProviderGtk : public ui::NavButtonProvider {
+  public:
+   explicit NavButtonProviderGtk(ui::FrameType frame_type);
+   ~NavButtonProviderGtk() override;
+ 
+-  static void WaitForPrefetchForTesting();
+-
+   // ui::NavButtonProvider:
+   void RedrawImages(int top_area_height, bool maximized, bool active) override;
+   gfx::ImageSkia GetImage(ui::NavButtonProvider::FrameButtonDisplayType type,
+diff --git a/ui/gtk/nav_button_provider_gtk_unittest.cc b/ui/gtk/nav_button_provider_gtk_unittest.cc
+index 4693155c65786..8a298bca75f19 100644
+--- a/ui/gtk/nav_button_provider_gtk_unittest.cc
++++ b/ui/gtk/nav_button_provider_gtk_unittest.cc
+@@ -143,63 +143,6 @@ void ExpectSameOutput(const ProviderOutput& expected,
+   }
+ }
+ 
+-// Skipping the size-probe decode and prefetching the icons must not change the
+-// button sizes, margins or pixels that the frame gets.
+-TEST(NavButtonProviderGtkTest, PrefetchDoesNotChangeOutput) {
+-  base::ScopedTempDir temp_dir;
+-  ASSERT_TRUE(temp_dir.CreateUniqueTempDir());
+-  ASSERT_NO_FATAL_FAILURE(WriteTestIconTheme(temp_dir.GetPath()));
+-  base::ScopedClosureRunner restore_search_path =
+-      PrependIconThemeSearchPathForTesting(temp_dir.GetPath());
+-
+-  struct Params {
+-    int top_area_height;
+-    bool maximized;
+-    bool active;
+-  };
+-  const std::vector<Params> params = {
+-      {/*top_area_height=*/100, /*maximized=*/false, /*active=*/true},
+-      {/*top_area_height=*/100, /*maximized=*/false, /*active=*/false},
+-      {/*top_area_height=*/100, /*maximized=*/true, /*active=*/true},
+-      // Too short for the buttons, so they are scaled down.
+-      {/*top_area_height=*/20, /*maximized=*/false, /*active=*/true},
+-  };
+-
+-  std::vector<ProviderOutput> expected;
+-  {
+-    base::test::ScopedFeatureList feature_list;
+-    feature_list.InitAndDisableFeature(kGtkPrefetchNavButtonIcons);
+-    for (const auto& p : params) {
+-      expected.push_back(
+-          RedrawAndCollect(p.top_area_height, p.maximized, p.active));
+-    }
+-  }
+-
+-  if (!GtkCheckVersion(4)) {
+-    // Verify the custom theme is active: `window-close-symbolic` comes from the
+-    // 32px Fixed directory, so its button is larger than
+-    // `window-minimize-symbolic` from the 16px Scalable directory.
+-    EXPECT_GE(expected[0]
+-                  .images.at({DisplayType::kClose, ButtonState::kNormal})
+-                  .width(),
+-              32);
+-    EXPECT_LT(expected[0]
+-                  .images.at({DisplayType::kMinimize, ButtonState::kNormal})
+-                  .width(),
+-              expected[0]
+-                  .images.at({DisplayType::kClose, ButtonState::kNormal})
+-                  .width());
+-  }
+-
+-  base::test::ScopedFeatureList feature_list(kGtkPrefetchNavButtonIcons);
+-  for (size_t i = 0; i < params.size(); ++i) {
+-    SCOPED_TRACE(i);
+-    ExpectSameOutput(expected[i],
+-                     RedrawAndCollect(params[i].top_area_height,
+-                                      params[i].maximized, params[i].active));
+-  }
+-}
+-
+ // Regression test for crbug.com/483769296: GTK themes that combine tall
+ // `.titlebutton` minimum heights with negative vertical margins must still
+ // scale and position buttons within `[0, top_area_height]`.

@@ -1,21 +1,21 @@
-From f4c2bd015e9ef67226924ba9e327f27afb857f83 Mon Sep 17 00:00:00 2001
+From 1805c5fa4730b1205d9901bb105146fb6dd0949b Mon Sep 17 00:00:00 2001
 From: LN Liberda <lauren@selfisekai.rocks>
 Date: Mon, 28 Sep 2026 19:11:45 +0200
 Subject: [PATCH] Revert AGTM parsing
 
 Introduced in ffmpeg 9.0
 ---
- media/filters/ffmpeg_demuxer.cc             | 160 +-------------------
+ media/filters/ffmpeg_demuxer.cc             | 158 +-------------------
  media/filters/ffmpeg_demuxer.h              |  18 ---
  media/filters/ffmpeg_demuxer_unittest.cc    |   6 +-
  media/filters/vpx_video_decoder_unittest.cc |   2 +-
- 4 files changed, 9 insertions(+), 177 deletions(-)
+ 4 files changed, 9 insertions(+), 175 deletions(-)
 
 diff --git a/media/filters/ffmpeg_demuxer.cc b/media/filters/ffmpeg_demuxer.cc
-index 3df3cceb27629..3efa6eeb3e449 100644
+index 5db07aa59b9fb..a375101f664ec 100644
 --- a/media/filters/ffmpeg_demuxer.cc
 +++ b/media/filters/ffmpeg_demuxer.cc
-@@ -345,28 +345,6 @@ base::span<const uint8_t> GetMatroskaBlockAdditionalSideData(
+@@ -352,28 +352,6 @@ base::span<const uint8_t> GetMatroskaBlockAdditionalSideData(
    return UNSAFE_BUFFERS(base::span<const uint8_t>(side_data, side_data_size));
  }
  
@@ -44,7 +44,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  void FFmpegDemuxerStream::EnqueuePacket(ScopedAVPacket packet) {
    DCHECK(task_runner_->RunsTasksInCurrentSequence());
    DCHECK(packet->size);
-@@ -436,7 +414,6 @@ void FFmpegDemuxerStream::EnqueuePacket(ScopedAVPacket packet) {
+@@ -443,7 +421,6 @@ void FFmpegDemuxerStream::EnqueuePacket(ScopedAVPacket packet) {
  
    base::span<const uint8_t> matroska_block_additional_side_data =
        GetMatroskaBlockAdditionalSideData(packet.get());
@@ -52,7 +52,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  
    std::unique_ptr<DecryptConfig> decrypt_config;
    size_t data_offset = 0;
-@@ -498,9 +475,6 @@ void FFmpegDemuxerStream::EnqueuePacket(ScopedAVPacket packet) {
+@@ -505,9 +482,6 @@ void FFmpegDemuxerStream::EnqueuePacket(ScopedAVPacket packet) {
                matroska_block_additional_side_data.subspan(8u));
      }
    }
@@ -62,7 +62,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  
    if (decrypt_config) {
      buffer->set_decrypt_config(std::move(decrypt_config));
-@@ -829,9 +803,11 @@ void FFmpegDemuxerStream::SatisfyPendingRead() {
+@@ -836,9 +810,11 @@ void FFmpegDemuxerStream::SatisfyPendingRead() {
    DCHECK(task_runner_->RunsTasksInCurrentSequence());
    if (read_cb_) {
      DemuxerStream::DecoderBufferVector output_buffers;
@@ -77,7 +77,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
      }
      if (!output_buffers.empty()) {
        DVLOG(3) << __func__ << " Status:kOk, return output_buffers.size = "
-@@ -848,30 +824,6 @@ void FFmpegDemuxerStream::SatisfyPendingRead() {
+@@ -855,30 +831,6 @@ void FFmpegDemuxerStream::SatisfyPendingRead() {
    }
  }
  
@@ -108,7 +108,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  bool FFmpegDemuxerStream::HasAvailableCapacity() {
    // Try to have two second's worth of encoded data per stream.
    const base::TimeDelta kCapacity = base::Seconds(2);
-@@ -1290,45 +1242,6 @@ void FFmpegDemuxer::OnOpenContextDone(bool result) {
+@@ -1308,46 +1260,6 @@ void FFmpegDemuxer::OnOpenContextDone(bool result) {
                       weak_factory_.GetWeakPtr()));
  }
  
@@ -140,6 +140,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
 -    MetadataTrackEntry& entry = result[metadata_stream->index];
 -    entry.track = std::make_unique<MetadataTrack>(
 -        MetadataTrack::IT35PrefixType::kSmpteSt2094App5);
+-    entry.time_base = metadata_stream->time_base;
 -    for (const AVStream* stream : streams) {
 -      if (stream == metadata_stream ||
 -          stream->codecpar->codec_type != AVMEDIA_TYPE_VIDEO) {
@@ -154,7 +155,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  void FFmpegDemuxer::OnFindStreamInfoDone(int result) {
    DCHECK(task_runner_->RunsTasksInCurrentSequence());
    if (stopped_ || !data_source_) {
-@@ -1386,9 +1299,6 @@ void FFmpegDemuxer::OnFindStreamInfoDone(int result) {
+@@ -1405,9 +1317,6 @@ void FFmpegDemuxer::OnFindStreamInfoDone(int result) {
          << ": no tracks are enabled, track enabled flag will be ignored";
    }
  
@@ -164,7 +165,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
    // Create an FFmpegDemuxerStreams for each enabled audio/video stream.
    base::TimeDelta max_duration;
    int supported_audio_track_count = 0;
-@@ -1443,11 +1353,6 @@ void FFmpegDemuxer::OnFindStreamInfoDone(int result) {
+@@ -1462,11 +1371,6 @@ void FFmpegDemuxer::OnFindStreamInfoDone(int result) {
      } else if (codec_type == AVMEDIA_TYPE_SUBTITLE) {
        stream->discard = AVDISCARD_ALL;
        continue;
@@ -176,7 +177,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
      } else {
        stream->discard = AVDISCARD_ALL;
        continue;
-@@ -1865,59 +1770,6 @@ void FFmpegDemuxer::ReadFrameIfNeeded() {
+@@ -1886,56 +1790,6 @@ void FFmpegDemuxer::ReadFrameIfNeeded() {
                       weak_factory_.GetWeakPtr(), std::move(packet)));
  }
  
@@ -203,13 +204,10 @@ index 3df3cceb27629..3efa6eeb3e449 100644
 -  }
 -
 -  // Create a DecoderBuffer for the packet.
--  const AVStream* packet_stream =
--      AVFormatContextToSpan(glue_->format_context())[packet.stream_index];
+-  const AVRational& time_base = metadata_tracks_it->second.time_base;
 -  auto buffer = DecoderBuffer::CopyFrom(AVPacketData(packet));
--  buffer->set_timestamp(
--      ConvertStreamTimestamp(packet_stream->time_base, packet.pts));
--  buffer->set_duration(
--      ConvertStreamTimestamp(packet_stream->time_base, packet.duration));
+-  buffer->set_timestamp(ConvertStreamTimestamp(time_base, packet.pts));
+-  buffer->set_duration(ConvertStreamTimestamp(time_base, packet.duration));
 -
 -  // Cache the metadata buffer.
 -  metadata_tracks_it->second.track->InsertMetadataBuffer(*buffer);
@@ -236,7 +234,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
  void FFmpegDemuxer::OnReadFrameDone(ScopedAVPacket packet, int result) {
    DCHECK(task_runner_->RunsTasksInCurrentSequence());
    DCHECK(pending_read_);
-@@ -1982,8 +1834,6 @@ void FFmpegDemuxer::OnReadFrameDone(ScopedAVPacket packet, int result) {
+@@ -2001,8 +1855,6 @@ void FFmpegDemuxer::OnReadFrameDone(ScopedAVPacket packet, int result) {
            host_->SetDuration(duration_);
          }
        }
@@ -246,7 +244,7 @@ index 3df3cceb27629..3efa6eeb3e449 100644
    }
  
 diff --git a/media/filters/ffmpeg_demuxer.h b/media/filters/ffmpeg_demuxer.h
-index 79954b86a61fa..853d5c0730cd3 100644
+index f4a2a28489bf0..6f6a31e4c5245 100644
 --- a/media/filters/ffmpeg_demuxer.h
 +++ b/media/filters/ffmpeg_demuxer.h
 @@ -153,11 +153,6 @@ class MEDIA_EXPORT FFmpegDemuxerStream : public DemuxerStream {
@@ -273,7 +271,7 @@ index 79954b86a61fa..853d5c0730cd3 100644
    // Allow FFmpegDemxuerStream to notify us about an error.
    void NotifyDemuxerError(PipelineStatus error);
  
-@@ -335,14 +325,6 @@ class MEDIA_EXPORT FFmpegDemuxer : public Demuxer {
+@@ -336,14 +326,6 @@ class MEDIA_EXPORT FFmpegDemuxer : public Demuxer {
    void SeekInternal(base::TimeDelta time,
                      base::OnceCallback<void(int)> seek_cb);
  
@@ -285,14 +283,14 @@ index 79954b86a61fa..853d5c0730cd3 100644
 -  // AVStream at `metadata_stream_index` that it has new metadata.
 -  void NotifyMetadataAvailable(int metadata_stream_index);
 -
-   void OnTrackChangeSeekComplete(base::OnceClosure seek_completed_cb,
-                                  FFmpegDemuxerStream* needs_flush,
-                                  int result);
+   void OnTrackChangeSeekComplete(int result);
+ 
+   // Executes |init_cb_| with |status| and closes out the async trace.
 diff --git a/media/filters/ffmpeg_demuxer_unittest.cc b/media/filters/ffmpeg_demuxer_unittest.cc
-index 231ce22e05bed..6eb354b9876e9 100644
+index a966ba6fc56d3..80b6775f011cb 100644
 --- a/media/filters/ffmpeg_demuxer_unittest.cc
 +++ b/media/filters/ffmpeg_demuxer_unittest.cc
-@@ -1954,7 +1954,7 @@ TEST_F(FFmpegDemuxerTest, MultitrackMemoryUsage) {
+@@ -2044,7 +2044,7 @@ TEST_F(FFmpegDemuxerTest, MultitrackMemoryUsage) {
    EXPECT_EQ(GetExpectedMemoryUsage(896, 156011), demuxer_->GetMemoryUsage());
  }
  
@@ -301,7 +299,7 @@ index 231ce22e05bed..6eb354b9876e9 100644
    CreateDemuxer("vp9-agtm.webm");
    InitializeDemuxer();
  
-@@ -1966,7 +1966,7 @@ TEST_F(FFmpegDemuxerTest, AgtmMetadataWebM) {
+@@ -2056,7 +2056,7 @@ TEST_F(FFmpegDemuxerTest, AgtmMetadataWebM) {
  #if BUILDFLAG(ENABLE_AV1_DECODER)
  // The metadata track is attached to the video track by a `cdsc` track
  // reference, which points from the metadata track to the video track.
@@ -310,7 +308,7 @@ index 231ce22e05bed..6eb354b9876e9 100644
    base::test::ScopedFeatureList scoped_feature_list(
        kFFmpegDemuxerIT35MetadataTrack);
    CreateDemuxer("agtm-metadata-cdsc-track.mp4");
-@@ -1979,7 +1979,7 @@ TEST_F(FFmpegDemuxerTest, AgtmMetadataMp4CdscTrack) {
+@@ -2069,7 +2069,7 @@ TEST_F(FFmpegDemuxerTest, AgtmMetadataMp4CdscTrack) {
  
  // The metadata track is attached to the video track by a `rndr` track
  // reference, which points from the video track to the metadata track.
@@ -320,10 +318,10 @@ index 231ce22e05bed..6eb354b9876e9 100644
        kFFmpegDemuxerIT35MetadataTrack);
    CreateDemuxer("agtm-metadata-rndr-track.mp4");
 diff --git a/media/filters/vpx_video_decoder_unittest.cc b/media/filters/vpx_video_decoder_unittest.cc
-index df200a31bedaf..30e9c1307b207 100644
+index ac4cc51d1c2b1..0e1dbc46fca52 100644
 --- a/media/filters/vpx_video_decoder_unittest.cc
 +++ b/media/filters/vpx_video_decoder_unittest.cc
-@@ -508,7 +508,7 @@ TEST_F(VpxVideoDecoderTest, MemoryPoolAllowsMultipleDisplay) {
+@@ -540,7 +540,7 @@ TEST_F(VpxVideoDecoderTest, MemoryPoolAllowsMultipleDisplay) {
          // !defined(ARCH_CPU_ARM_FAMILY)
  
  #if BUILDFLAG(ENABLE_FFMPEG)

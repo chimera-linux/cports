@@ -1,8 +1,8 @@
 pkgname = "chromium"
 # https://chromiumdash.appspot.com/releases?platform=Linux
-pkgver = "158.0.8127.107"
+pkgver = "159.0.8154.112"
 # tools/rust/update_rust.py -> CRUBIT_REVISION
-_crubit_ver = "40fbac34597084a0863256d633889eac2c23b91b"
+_crubit_ver = "976349ab38ef144ac8f9f6ab63a8ef62185e71b8"
 pkgrel = 0
 archs = ["aarch64", "ppc64le", "x86_64"]
 configure_args = [
@@ -39,6 +39,7 @@ configure_args = [
     "treat_warnings_as_errors=false",
     "safe_browsing_use_unrar=false",
     "v8_use_metagen=false",
+    "use_alloc_token=false",
     "use_clang_modules=false",
     "use_custom_libcxx=false",
     "use_dwarf5=true",
@@ -125,6 +126,7 @@ makedepends = [
     "minizip-devel",
     "musl-bsd-headers",
     "nss-devel",
+    "openssl4-devel",
     "opus-devel",
     "pciutils-devel",
     "pipewire-devel",
@@ -150,8 +152,8 @@ source = [
 ]
 source_paths = [".", "crubit", "typescript"]
 sha256 = [
-    "c629fc831c52371b12154af8ac927c62f361e611489c9a9545d116587c5589ce",
-    "07b57fedcffc8c1e8df4875fc314c2290c8cd50ab8d04340b12c945e9c331f5a",
+    "3a8baafad4d3c8d02d4be08255a64494e5f00487aaeb678a1a15f33b91d8b9ba",
+    "02e009be1b5baae3d13dd014d8bf662484466258542403fd95bd2921d12bbd13",
 ]
 debug_level = 1
 tool_flags = {
@@ -277,16 +279,31 @@ def post_patch(self):
         allow_network=True,
         env={"RUSTC_BOOTSTRAP": "1", "LD": "clang"},
     )
-    self.mkdir("third_party/rust-toolchain/lib/third_party", parents=True)
-    self.ln_s(
-        "../../../../crubit",
-        "third_party/rust-toolchain/lib/third_party/crubit",
-    )
     with (self.cwd / "third_party/rust-toolchain/VERSION").open("w") as outf:
         self.do("rustc", "-V", stdout=outf)
     self.cp(
         "third_party/rust-toolchain/VERSION",
         "third_party/rust-toolchain/INSTALLED_VERSION",
+    )
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl-sys",
+        "--precise",
+        "0.9.118",
+        wrksrc="tools/crates/gnrt",
+        allow_network=True,
+    )
+    self.do(
+        "cargo",
+        "update",
+        "--package",
+        "openssl",
+        "--precise",
+        "0.10.82",
+        wrksrc="tools/crates/gnrt",
+        allow_network=True,
     )
     self.do(
         "cargo",

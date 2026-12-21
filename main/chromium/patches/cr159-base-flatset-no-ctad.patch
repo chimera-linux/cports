@@ -1,0 +1,31 @@
+From 80b8e3ecc526779d183f7390173757edc6cf7af3 Mon Sep 17 00:00:00 2001
+From: LN Liberda <lauren@selfisekai.rocks>
+Date: Wed, 11 Nov 2026 20:27:17 +0100
+Subject: [PATCH] Disable compilation of the FlatSet.DeductionGuides test
+
+CTAD support was added in ebd97c6e15db21c1b078b6c24ebbff2f1e30504a,
+doesn't seem to work on our setup (clang 23?)
+---
+ base/containers/flat_set_unittest.cc | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/base/containers/flat_set_unittest.cc b/base/containers/flat_set_unittest.cc
+index 22d04ec08a0e7..01cd991cefe4b 100644
+--- a/base/containers/flat_set_unittest.cc
++++ b/base/containers/flat_set_unittest.cc
+@@ -277,6 +277,7 @@ TEST(FlatSet, UsingInitializerList) {
+   s.erase({13});
+ }
+ 
++#if 0
+ TEST(FlatSet, DeductionGuides) {
+   using IntSet = flat_set<int>;
+   std::vector<int> v = {3, 1, 2, 1};
+@@ -421,6 +422,7 @@ TEST(FlatSet, DeductionGuides) {
+     static_assert(std::same_as<decltype(s2), decltype(source)>);
+   }
+ }
++#endif
+ 
+ TEST(FlatSet, AbslHashValue) {
+   using Set = flat_set<std::string>;

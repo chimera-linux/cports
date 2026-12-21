@@ -511,15 +511,15 @@ index f6e77d1..5e3cbfe 100644
      case __NR_waitpid:
  #endif
      case __NR_set_tid_address:
-@@ -499,7 +503,7 @@
+@@ -499,7 +499,7 @@
  bool SyscallSets::IsDeniedGetOrModifySocket(int sysno) {
    switch (sysno) {
- #if defined(__x86_64__) || defined(__arm__) || defined(__mips__) || \
--    defined(__aarch64__)
-+    defined(__aarch64__) || defined(__powerpc64__)
+ #if defined(__i386__) || defined(__x86_64__) || defined(__arm__) || \
+-    defined(__mips__) || defined(__aarch64__)
++    defined(__mips__) || defined(__aarch64__) || defined(__powerpc64__)
+ #if defined(__NR_accept)
      case __NR_accept:
-     case __NR_accept4:
-     case __NR_bind:
+ #endif
 @@ -513,7 +517,7 @@
    }
  }
@@ -529,12 +529,12 @@ index f6e77d1..5e3cbfe 100644
      (defined(ARCH_CPU_MIPS_FAMILY) && defined(ARCH_CPU_32_BITS))
  // Big multiplexing system call for sockets.
  bool SyscallSets::IsSocketCall(int sysno) {
-@@ -528,7 +532,7 @@
- }
+@@ -531,7 +531,7 @@
  #endif
  
--#if defined(__x86_64__) || defined(__arm__) || defined(__mips__)
-+#if defined(__x86_64__) || defined(__arm__) || defined(__mips__) || defined(__powerpc64__)
+ #if defined(__i386__) || defined(__x86_64__) || defined(__arm__) || \
+-    defined(__mips__) || defined(__aarch64__)
++    defined(__mips__) || defined(__aarch64__) || defined(__powerpc64__)
  bool SyscallSets::IsNetworkSocketInformation(int sysno) {
    switch (sysno) {
      case __NR_getpeername:
@@ -565,7 +565,7 @@ index f6e77d1..5e3cbfe 100644
      (defined(ARCH_CPU_MIPS_FAMILY) && defined(ARCH_CPU_32_BITS))
      case __NR__llseek:
  #endif
-@@ -619,12 +623,12 @@
+@@ -622,12 +622,12 @@
      case __NR_read:
      case __NR_readv:
      case __NR_pread64:
@@ -574,9 +574,9 @@ index f6e77d1..5e3cbfe 100644
      (defined(ARCH_CPU_MIPS_FAMILY) && defined(ARCH_CPU_32_BITS))
      case __NR_recv:
  #endif
- #if defined(__x86_64__) || defined(__arm__) || defined(__mips__) || \
--    defined(__aarch64__)
-+    defined(__aarch64__) || defined(__powerpc64__)
+ #if defined(__i386__) || defined(__x86_64__) || defined(__arm__) || \
+-    defined(__mips__) || defined(__aarch64__)
++    defined(__mips__) || defined(__aarch64__) || defined(__powerpc64__)
      case __NR_recvfrom:  // Could specify source.
      case __NR_recvmsg:   // Could specify source.
  #endif
@@ -817,7 +817,7 @@ diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h b/sandbox/linux/se
 index 9be7b03..35f6f15 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h
 +++ b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h
-@@ -46,13 +46,14 @@ class SANDBOX_EXPORT SyscallSets {
+@@ -46,13 +46,14 @@
    static bool IsDeniedGetOrModifySocket(int sysno);
  
  #if defined(__i386__) || \
@@ -828,9 +828,9 @@ index 9be7b03..35f6f15 100644
    static bool IsSocketCall(int sysno);
  #endif
  
- #if defined(__x86_64__) || defined(__arm__) || defined(__mips__) || \
--    defined(__aarch64__)
-+    defined(__aarch64__) || defined(__powerpc64__)
+ #if defined(__i386__) || defined(__x86_64__) || defined(__arm__) || \
+-    defined(__mips__) || defined(__aarch64__)
++    defined(__mips__) || defined(__aarch64__) || defined(__powerpc64__)
    static bool IsNetworkSocketInformation(int sysno);
  #endif
  

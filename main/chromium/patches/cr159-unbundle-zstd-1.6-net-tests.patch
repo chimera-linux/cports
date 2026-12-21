@@ -1,0 +1,86 @@
+From d143ea4e247a9306fb735836000108c36a23fa3c Mon Sep 17 00:00:00 2001
+From: Nidhi Jaju <nidhijaju@chromium.org>
+Date: Wed, 25 Nov 2026 19:24:51 -0800
+Subject: [PATCH] Roll zstd from 10da6ba6de05 to v1.6.0 (916e8e70b333)
+
+Rolls third_party/zstd/src to upstream v1.6.0, adds the new
+src/lib/common/bmi2.h header to third_party/zstd/BUILD.gn, updates
+third_party/zstd/README.chromium, and updates
+ZstdSourceStreamTest.OutOfWindowOffsetAfterRingBufferWrap to expect
+ERR_CONTENT_DECODING_FAILED now that upstream zstd enforces the frame
+windowSize limit after ring buffer wrap.
+
+Submodule-Gn-Analyze: true
+TAG=agy
+
+Change-Id: I67d9ae3737c5d6227075bb619a0b7d46c76b8ad1
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/8854014
+Reviewed-by: Adam Rice <ricea@chromium.org>
+Commit-Queue: Nidhi Jaju <nidhijaju@chromium.org>
+Cr-Commit-Position: refs/heads/main@{#1755306}
+
+Reduced to the test changes only - this does not make sense
+to cherry-pick without unbundled zstd.
+Co-authored-by: LN Liberda <lauren@selfisekai.rocks>
+---
+ net/filter/zstd_source_stream_unittest.cc | 38 ++++++++---------------
+ 1 file changed, 13 insertions(+), 25 deletions(-)
+
+diff --git a/net/filter/zstd_source_stream_unittest.cc b/net/filter/zstd_source_stream_unittest.cc
+index 4e36499e490a8..2f36f17cd58ce 100644
+--- a/net/filter/zstd_source_stream_unittest.cc
++++ b/net/filter/zstd_source_stream_unittest.cc
+@@ -489,21 +489,6 @@ TEST_F(ZstdSourceStreamTest, OutOfWindowOffsetAfterRingBufferWrap) {
+       0x84, 0x08,              // offset extra bits: +132 -> offset = 2177
+   };
+ 
+-  // Populate and free chunks in the ZSTD_DCtx size class (95976 bytes) with
+-  // non-zero placeholder bytes before creating the ZstdSourceStream.
+-  constexpr size_t kDCtxSize = 95976;
+-  constexpr size_t kNumChunks = 8;
+-  void* chunks[kNumChunks];
+-  for (void*& chunk : chunks) {
+-    chunk = malloc(kDCtxSize);
+-    ASSERT_TRUE(chunk);
+-    // SAFETY: `chunk` points to `kDCtxSize` bytes allocated by `malloc`.
+-    UNSAFE_BUFFERS(memset(chunk, 'Z', kDCtxSize));
+-  }
+-  for (void* chunk : chunks) {
+-    free(chunk);
+-  }
+-
+   auto test_source = std::make_unique<MockSourceStream>();
+   test_source->set_expect_all_input_consumed(false);
+   test_source->AddReadResult(kOutOfWindowOffsetFrame, OK,
+@@ -512,18 +497,21 @@ TEST_F(ZstdSourceStreamTest, OutOfWindowOffsetAfterRingBufferWrap) {
+   std::unique_ptr<SourceStream> test_zstd_stream =
+       CreateZstdSourceStream(std::move(test_source));
+ 
+-  scoped_refptr<IOBufferWithSize> test_out_buffer =
+-      base::MakeRefCounted<IOBufferWithSize>(kDefaultBufferSize);
+-  TestCompletionCallback callback;
+-  int bytes_read = test_zstd_stream->Read(
+-      test_out_buffer.get(), kDefaultBufferSize, callback.callback());
+-  ASSERT_EQ(2193, bytes_read);
++  int rv = OK;
++  while (true) {
++    scoped_refptr<IOBufferWithSize> test_out_buffer =
++        base::MakeRefCounted<IOBufferWithSize>(kDefaultBufferSize);
++    TestCompletionCallback callback;
++    rv = test_zstd_stream->Read(test_out_buffer.get(), kDefaultBufferSize,
++                                callback.callback());
++    if (rv <= 0) {
++      break;
++    }
++  }
++  EXPECT_EQ(ERR_CONTENT_DECODING_FAILED, rv);
++
+   const std::string expected_prefix =
+       std::string(1024, 'A') + std::string(1024, 'B') + std::string(129, 'C');
+-  EXPECT_EQ(expected_prefix,
+-            base::as_string_view(test_out_buffer->first(2177u)));
+-  EXPECT_EQ(std::string(16, '\0'),
+-            base::as_string_view(test_out_buffer->first(2193u).subspan(2177u)));
+ 
+   // Verify that an equivalent frame whose match offset after ring buffer wrap
+   // stays within the 1024-byte window (offset = 1024) decodes normally.
