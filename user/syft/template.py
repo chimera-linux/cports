@@ -1,8 +1,7 @@
 pkgname = "syft"
-pkgver = "1.55.0"
-pkgrel = 1
+pkgver = "1.58.0"
+pkgrel = 0
 build_style = "go"
-prepare_after_patch = True
 make_build_args = [
     f"-ldflags= -X main.version={pkgver}",
     "./cmd/syft",
@@ -12,7 +11,7 @@ pkgdesc = "SBOM generator CLI for container images, filesystems and binaries"
 license = "Apache-2.0"
 url = "https://github.com/anchore/syft"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "d402b3988cdaea74bc01763830a6e45b4a3f1ada40f8fcad7edb5b230c18f1eb"
+sha256 = "6c1029eee0ec6cc1f038b0114ede1d849a379b2127e41fd459577e643f1986b0"
 # Test suite depends on docker
 # generates manpages/completions with host bins
 options = ["!check", "!cross"]

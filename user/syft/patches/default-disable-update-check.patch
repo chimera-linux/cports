@@ -1,0 +1,13 @@
+diff --git a/cmd/syft/internal/options/update_check.go b/cmd/syft/internal/options/update_check.go
+index 0f396a5..dd9d821 100644
+--- a/cmd/syft/internal/options/update_check.go
++++ b/cmd/syft/internal/options/update_check.go
+@@ -8,7 +8,7 @@ type UpdateCheck struct {
+ 
+ func DefaultUpdateCheck() UpdateCheck {
+ 	return UpdateCheck{
+-		CheckForAppUpdate: true,
++		CheckForAppUpdate: false,
+ 	}
+ }
+ 
