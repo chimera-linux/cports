@@ -1,5 +1,5 @@
 pkgname = "markdown-oxide"
-pkgver = "0.25.12"
+pkgver = "0.26.0"
 pkgrel = 0
 build_style = "cargo"
 make_install_args = ["--locked"]
@@ -11,4 +11,4 @@ url = "https://oxide.md"
 source = (
     f"https://github.com/Feel-ix-343/markdown-oxide/archive/v{pkgver}.tar.gz"
 )
-sha256 = "fc7c472c2bd93a9b8f58848d71f054ed02442310f5328081f3036a7ce79040cb"
+sha256 = "0d43a5f5e18e1426c1405ccff82d6a02d2e6fca4aaf25c2055a52eea662d95ac"
