@@ -1,5 +1,5 @@
 pkgname = "gst-plugins-base"
-pkgver = "1.28.8"
+pkgver = "1.28.10"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -63,7 +63,7 @@ pkgdesc = "GStreamer base plugins"
 license = "LGPL-2.1-or-later"
 url = "https://gstreamer.freedesktop.org"
 source = f"{url}/src/gst-plugins-base/gst-plugins-base-{pkgver}.tar.xz"
-sha256 = "ade70e3381fcbb024f1f20aa9ede9b5654aeed39d5bd70b1a98f53015e501117"
+sha256 = "b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab"
 # FIXME int
 hardening = ["!int"]
 # gobject-introspection
