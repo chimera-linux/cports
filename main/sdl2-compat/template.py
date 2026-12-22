@@ -1,6 +1,6 @@
 pkgname = "sdl2-compat"
-pkgver = "2.32.74"
-pkgrel = 1
+pkgver = "2.32.76"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = ["sdl3-devel"]
@@ -10,11 +10,7 @@ pkgdesc = "Compatibility layer for SDL 2"
 license = "Zlib"
 url = "https://github.com/libsdl-org/sdl2-compat"
 source = f"{url}/releases/download/release-{pkgver}/sdl2-compat-{pkgver}.tar.gz"
-sha256 = "ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588"
-
-
-def post_install(self):
-    self.install_license("LICENSE.txt")
+sha256 = "36494b2094f0db24abdc8881c00ac584dc2e2b610d32cb2ffcd6aeac61eea936"
 
 
 @split("devel-static")
