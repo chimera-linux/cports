@@ -1,5 +1,5 @@
 pkgname = "fish-shell"
-pkgver = "4.9.3"
+pkgver = "4.10.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_target = "fish_run_tests"
@@ -17,7 +17,7 @@ pkgdesc = "Friendly interactive command line shell"
 license = "GPL-2.0-only"
 url = "https://fishshell.com"
 source = f"https://github.com/fish-shell/fish-shell/releases/download/{pkgver}/fish-{pkgver}.tar.xz"
-sha256 = "20998a25f73217ddcc19f499055fd587e9912d1ad6e7109120fbcf2871f0b98c"
+sha256 = "bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98"
 # uses a compiled binary to build docs
 options = ["!cross"]
 
