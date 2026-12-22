@@ -1,5 +1,5 @@
 pkgname = "sdl3_mixer"
-pkgver = "3.2.4"
+pkgver = "3.2.6"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -44,7 +44,7 @@ url = "https://github.com/libsdl-org/SDL_mixer"
 source = (
     f"https://libsdl.org/projects/SDL_mixer/release/SDL3_mixer-{pkgver}.tar.gz"
 )
-sha256 = "182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901"
+sha256 = "21ae2d101350e0aae075383c01a51aa5a66f18bf87181fd83df1707926b50569"
 # no check target
 options = ["!check"]
 
