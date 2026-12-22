@@ -1,5 +1,5 @@
 pkgname = "crispy-doom"
-pkgver = "7.1"
+pkgver = "7.2"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "pkgconf"]
@@ -14,5 +14,5 @@ pkgdesc = "Limit-removing enhanced-resolution Doom source port"
 license = "GPL-2.0-or-later"
 url = "https://github.com/fabiangreffrath/crispy-doom"
 source = f"{url}/archive/crispy-doom-{pkgver}.tar.gz"
-sha256 = "f0eb02afb81780165ddc81583ed5648cbee8b3205bcc27e181b3f61eb26f8416"
+sha256 = "8fc243bd8c29a17f7e25b5dc367ef93e4d727955d7f731ee4d743eb32445b74c"
 hardening = ["vis", "!cfi", "!int"]
