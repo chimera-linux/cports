@@ -1,5 +1,5 @@
 pkgname = "libfontenc"
-pkgver = "1.1.8"
+pkgver = "1.1.10"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--with-encodingsdir=/usr/share/fonts/encodings"]
@@ -11,7 +11,7 @@ pkgdesc = "Fontenc Library from X.org"
 license = "MIT"
 url = "https://xorg.freedesktop.org"
 source = f"$(XORG_SITE)/lib/libfontenc-{pkgver}.tar.xz"
-sha256 = "7b02c3d405236e0d86806b1de9d6868fe60c313628b38350b032914aa4fd14c6"
+sha256 = "daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6"
 
 
 def post_install(self):
