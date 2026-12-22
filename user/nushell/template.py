@@ -1,6 +1,6 @@
 pkgname = "nushell"
-pkgver = "0.117.0"
-pkgrel = 1
+pkgver = "0.118.0"
+pkgrel = 0
 build_style = "cargo"
 prepare_after_patch = True
 make_build_args = [
@@ -34,7 +34,7 @@ pkgdesc = "Shell with a focus on structured data"
 license = "MIT"
 url = "https://www.nushell.sh"
 source = f"https://github.com/nushell/nushell/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "ccb5640f8f88b48787c946daf87a349972b939c2edbc5a3b4ca6fc0921bddd6b"
+sha256 = "0f9513a044e75503b6b34302f12812886d95d260febd4e0c2bbff0060bfb544b"
 # error: profile name `build` is reserved
 options = ["!check"]
 _plugins = [
