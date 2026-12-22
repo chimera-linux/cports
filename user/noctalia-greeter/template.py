@@ -1,5 +1,5 @@
 pkgname = "noctalia-greeter"
-pkgver = "1.7.1"
+pkgver = "1.7.3"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -30,7 +30,7 @@ pkgdesc = "Greetd greeter"
 license = "MIT"
 url = "https://github.com/noctalia-dev/noctalia-greeter"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "79344d9629393ab3f4d605068eec94d2bfe8e12402618e1521f46111e27ff6ed"
+sha256 = "c62bb5879e9db264d3bc1a9e4b9224e49f2c14da53be44204a0dd2b119c0082a"
 
 
 def post_install(self):
