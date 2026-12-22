@@ -1,5 +1,5 @@
 pkgname = "sdl3"
-pkgver = "3.4.18"
+pkgver = "3.4.22"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -49,7 +49,7 @@ pkgdesc = "Simple DirectMedia Layer version 3"
 license = "Zlib"
 url = "https://libsdl.org"
 source = f"https://github.com/libsdl-org/SDL/releases/download/release-{pkgver}/SDL3-{pkgver}.zip"
-sha256 = "9cd42377704398796071b8597cd7e21da254a43bad98c4199739647adc13fa6f"
+sha256 = "a1835e60125cce9a84ebc6f8cc45895b548d6d4303ff6a35567440b21d3d0fe8"
 
 
 def post_install(self):
