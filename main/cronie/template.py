@@ -1,6 +1,6 @@
 pkgname = "cronie"
-pkgver = "1.7.2"
-pkgrel = 2
+pkgver = "1.8.0"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--enable-anacron",
@@ -15,7 +15,7 @@ pkgdesc = "Cron daemon"
 license = "ISC AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later"
 url = "https://github.com/cronie-crond/cronie"
 source = f"{url}/releases/download/cronie-{pkgver}/cronie-{pkgver}.tar.gz"
-sha256 = "f1da374a15ba7605cf378347f96bc8b678d3d7c0765269c8242cfe5b0789c571"
+sha256 = "5092c8604390df268965495198a809e7c76577156d747355cfe3ee2c6535d70b"
 tool_flags = {"LDFLAGS": ["-lobstack"]}
 file_modes = {"usr/bin/crontab": ("root", "root", 0o4755)}
 hardening = ["vis", "cfi"]
