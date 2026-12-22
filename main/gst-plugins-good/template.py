@@ -1,6 +1,6 @@
 pkgname = "gst-plugins-good"
-pkgver = "1.28.8"
-pkgrel = 2
+pkgver = "1.28.10"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     "--auto-features=enabled",
@@ -75,7 +75,7 @@ pkgdesc = "GStreamer good plugins"
 license = "LGPL-2.1-or-later"
 url = "https://gstreamer.freedesktop.org"
 source = f"{url}/src/gst-plugins-good/gst-plugins-good-{pkgver}.tar.xz"
-sha256 = "a7670ed900d3d03be744d25c1873b239896e9a82ce6d17f8febc6fffbaee9521"
+sha256 = "1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80"
 # FIXME int (extra tests fail, look for SIGILL)
 # in 1.24.4, pipelines_effectv only
 hardening = ["!int"]
