@@ -1,5 +1,5 @@
 pkgname = "gstreamer"
-pkgver = "1.28.8"
+pkgver = "1.28.10"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -34,7 +34,7 @@ pkgdesc = "Core GStreamer libraries and elements"
 license = "LGPL-2.1-or-later"
 url = "https://gstreamer.freedesktop.org"
 source = f"{url}/src/gstreamer/gstreamer-{pkgver}.tar.xz"
-sha256 = "baa8e86985ad6417cc0ad6e7b79ff2884c6779c8b1c7a6240e7121822c86e524"
+sha256 = "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8"
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 file_modes = {
     "usr/lib/gstreamer-1.0/gst-ptp-helper": ("root", "root", 0o755),
