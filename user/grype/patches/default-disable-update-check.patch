@@ -1,0 +1,13 @@
+diff --git a/cmd/grype/cli/options/grype.go b/cmd/grype/cli/options/grype.go
+index eac9ba1..e4c1c03 100644
+--- a/cmd/grype/cli/options/grype.go
++++ b/cmd/grype/cli/options/grype.go
+@@ -71,7 +71,7 @@ func DefaultGrype(id clio.Identification) *Grype {
+ 		},
+ 		Match:                      defaultMatchConfig(),
+ 		ExternalSources:            defaultExternalSources(),
+-		CheckForAppUpdate:          true,
++		CheckForAppUpdate:          false,
+ 		VexAdd:                     []string{},
+ 		MatchUpstreamKernelHeaders: false,
+ 		IncludeMatcherSuppressions: false,
