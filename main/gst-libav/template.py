@@ -1,5 +1,5 @@
 pkgname = "gst-libav"
-pkgver = "1.28.8"
+pkgver = "1.28.10"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Ddefault_library=shared"]
@@ -15,6 +15,6 @@ pkgdesc = "GStreamer FFmpeg plugin"
 license = "LGPL-2.1-or-later"
 url = "https://gstreamer.freedesktop.org"
 source = f"{url}/src/gst-libav/gst-libav-{pkgver}.tar.xz"
-sha256 = "98ad3d7f8932c495e268708903f1c3388d5f26a0db34727a9f861ee23b724177"
+sha256 = "0a1988dff6fee52a238544187c58a843091d054b2c93bcb559cb505153930153"
 # FIXME int
 hardening = ["!int"]
