@@ -1,5 +1,5 @@
 pkgname = "libxfont2"
-pkgver = "2.0.9"
+pkgver = "2.0.10"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "X font 2 library"
 license = "MIT"
 url = "https://xorg.freedesktop.org"
 source = f"$(XORG_SITE)/lib/libXfont2-{pkgver}.tar.xz"
-sha256 = "f042a370666815e7b941e9b7019024755bd1c6c2954afbfa515af378251799e2"
+sha256 = "cef1f4ad9cd69f439bb1ac484bdc8f9d7f8e70215b92d8ca86b96e31513e5f9c"
 # FIXME int (e.g. xorg fails check)
 hardening = ["!int"]
 
