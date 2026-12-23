@@ -1,6 +1,6 @@
 pkgname = "forgejo"
-pkgver = "17.0.4"
-pkgrel = 1
+pkgver = "17.0.5"
+pkgrel = 0
 build_style = "makefile"
 make_build_target = "all"
 make_check_target = "test-backend"
@@ -13,7 +13,7 @@ pkgdesc = "Git forge"
 license = "MIT AND GPL-3.0-or-later"
 url = "https://forgejo.org"
 source = f"https://codeberg.org/forgejo/forgejo/archive/v{pkgver}.tar.gz"
-sha256 = "b84b87d2ec503a0145333c4ea22e0ed1878ed63001bf9273c2f6bd435bd7ba56"
+sha256 = "cb281238868f583179684056b832befd269782b4db1fe1c8ff47bf1d5bc30941"
 hardening = []
 # check takes quite a bit
 options = ["!check", "!cross"]
