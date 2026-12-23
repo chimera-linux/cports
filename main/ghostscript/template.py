@@ -1,6 +1,6 @@
 # AGPL: forbidden from being a dependency except in special unambiguous cases
 pkgname = "ghostscript"
-pkgver = "10.08.0"
+pkgver = "10.08.1"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -45,7 +45,7 @@ pkgdesc = "PostScript and PDF language interpreter"
 license = "AGPL-3.0-or-later"
 url = "https://www.ghostscript.com"
 source = f"https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{pkgver.replace('.', '')}/ghostscript-{pkgver}.tar.xz"
-sha256 = "c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf"
+sha256 = "d0fd005b1c4bdefdc7f4810c944854475579cd0d64dfdb4aca45203d8744eca8"
 # breaks ps2pdf
 hardening = ["!int"]
 # busted; undefined references
