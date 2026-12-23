@@ -1,0 +1,10 @@
+--- a/go.mod
++++ b/go.mod
+@@ -1,6 +1,6 @@
+ module github.com/gopasspw/gopass-jsonapi
+ 
+-go 1.26.0
++go 1.27.0
+ 
+ require (
+ 	github.com/blang/semver/v4 v4.0.0
