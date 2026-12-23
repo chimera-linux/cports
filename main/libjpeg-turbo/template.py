@@ -1,6 +1,6 @@
 pkgname = "libjpeg-turbo"
-pkgver = "3.2.0"
-pkgrel = 1
+pkgver = "3.2.2"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DWITH_JPEG8=1",
@@ -13,7 +13,7 @@ pkgdesc = "Derivative of libjpeg which uses SIMD instructions"
 license = "IJG AND BSD-3-Clause AND Zlib"
 url = "https://libjpeg-turbo.org"
 source = f"https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/{pkgver}/libjpeg-turbo-{pkgver}.tar.gz"
-sha256 = "6f30092cef9fb839779646608f4ee14ae3cbac989c47fa05e841b0841f09878e"
+sha256 = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
 
 # tests segfault with altivec simd
 # also some floattest12 tests fail
