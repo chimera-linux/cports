@@ -1,7 +1,7 @@
 pkgname = "lact"
-pkgver = "0.10.1"
+pkgver = "0.10.2"
 pkgrel = 0
-_release_tag = "30dc182"
+_release_tag = "afacfe0"
 build_style = "cargo"
 make_build_env = {"VERGEN_GIT_SHA": _release_tag}
 make_check_args = [
@@ -30,7 +30,7 @@ pkgdesc = "GPU configuration and monitoring tool"
 license = "MIT"
 url = "https://github.com/ilya-zlobintsev/LACT"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "cbbbd0336fb65ce539ea29d99fe2e38f7c82de08c07d26dfab355735a88d853c"
+sha256 = "42f25c62e78d68437757c7e4df62e146abbaa5587fdfb92c8207cd9f43461f76"
 
 
 def install(self):
@@ -43,6 +43,7 @@ def install(self):
     self.install_file(f"{pfx}.desktop", "usr/share/applications")
     self.install_file(f"{pfx}.metainfo.xml", "usr/share/metainfo")
     self.install_file(f"{pfx}.png", "usr/share/icons/hicolor/512x512/apps")
+    self.install_file(f"{pfx}.policy", "usr/share/polkit-1/actions")
     for f in ["-symbolic", ".Devel", ".Source", ""]:
         self.install_file(
             f"{pfx}{f}.svg", "usr/share/icons/hicolor/scalable/apps"
