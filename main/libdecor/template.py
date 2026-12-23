@@ -1,5 +1,5 @@
 pkgname = "libdecor"
-pkgver = "0.2.4"
+pkgver = "0.2.5"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -19,7 +19,7 @@ pkgdesc = "Decorations library for Wayland clients"
 license = "MIT"
 url = "https://gitlab.freedesktop.org/libdecor/libdecor"
 source = f"{url}/-/archive/{pkgver}/libdecor-{pkgver}.tar.gz"
-sha256 = "1fb3ee6c7c9e238d240772517753bedb2e09e29d21514fb86f19724fccb58cc1"
+sha256 = "39c109a9a7eae943ba34d18a282c447d5729f9c486c8bc05ea305e4acd341522"
 
 
 def post_install(self):
