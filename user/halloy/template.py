@@ -1,6 +1,6 @@
 pkgname = "halloy"
-pkgver = "2026.10"
-pkgrel = 1
+pkgver = "2026.10.1"
+pkgrel = 0
 build_style = "cargo"
 hostmakedepends = [
     "cargo-auditable",
@@ -18,7 +18,7 @@ pkgdesc = "IRC client"
 license = "GPL-3.0-or-later"
 url = "https://halloy.chat"
 source = f"https://github.com/squidowl/halloy/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "19b77a7e09cf66ef518bfa5b1e8b3c07713373d7468d30500b093e327729a00b"
+sha256 = "6ec34c7a4df290f7a07d43428fb188a795c6d099953d2adc9b8e540c119a8a97"
 # no tests in top-level project
 options = ["!check"]
 
