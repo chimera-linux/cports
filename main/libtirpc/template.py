@@ -1,5 +1,5 @@
 pkgname = "libtirpc"
-pkgver = "1.3.6"
+pkgver = "1.3.8"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = [
@@ -16,7 +16,7 @@ pkgdesc = "Transport Independent RPC library"
 license = "BSD-3-Clause"
 url = "https://sourceforge.net/projects/libtirpc"
 source = f"$(SOURCEFORGE_SITE)/libtirpc/libtirpc-{pkgver}.tar.bz2"
-sha256 = "bbd26a8f0df5690a62a47f6aa30f797f3ef8d02560d1bc449a83066b5a1d3508"
+sha256 = "8839959bfcc7a0f4c609d8e4f53f1c67ae33de23775ec35beb39ff15adf11920"
 options = ["etcfiles", "linkundefver"]
 
 
