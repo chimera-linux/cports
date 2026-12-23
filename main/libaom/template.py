@@ -1,5 +1,5 @@
 pkgname = "libaom"
-pkgver = "3.15.1"
+pkgver = "3.15.3"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -23,7 +23,7 @@ pkgdesc = "Reference implementation of the AV1 codec"
 license = "BSD-2-Clause"
 url = "https://aomedia.org"
 source = f"https://storage.googleapis.com/aom-releases/libaom-{pkgver}.tar.gz"
-sha256 = "8ca0c52746174603500f0adb6f2a215d69c9ca2aab2acb3caa06fb791d8d01bf"
+sha256 = "12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04"
 tool_flags = {
     "CFLAGS": ["-D_GNU_SOURCE", "-DNDEBUG"],
     "CXXFLAGS": ["-D_GNU_SOURCE", "-DNDEBUG"],
