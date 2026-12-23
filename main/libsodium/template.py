@@ -1,5 +1,5 @@
 pkgname = "libsodium"
-pkgver = "1.0.22"
+pkgver = "1.0.23"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["lt_cv_prog_compiler_static_works=yes"]
@@ -8,7 +8,7 @@ pkgdesc = "Modern and easy-to-use crypto library"
 license = "ISC"
 url = "https://libsodium.org"
 source = f"https://download.libsodium.org/libsodium/releases/libsodium-{pkgver}.tar.gz"
-sha256 = "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
+sha256 = "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4"
 hardening = ["vis", "!cfi"]
 
 
