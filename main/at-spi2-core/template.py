@@ -1,6 +1,6 @@
 pkgname = "at-spi2-core"
-pkgver = "2.62.1"
-pkgrel = 1
+pkgver = "2.62.2"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     # needs dbus-broker fix in the future
@@ -29,7 +29,7 @@ url = "https://gitlab.gnome.org/GNOME/at-spi2-core"
 source = (
     f"$(GNOME_SITE)/at-spi2-core/{pkgver[:-2]}/at-spi2-core-{pkgver}.tar.xz"
 )
-sha256 = "cca6b6a86e4389d89b370288761ce2385ddeceb10c4412da78689bc30c88af2d"
+sha256 = "7ce81820ddf873b8d930177e0790f730f60d22d8e0acee9ba8f75d8202598de3"
 # non-trivial dbus setup
 options = ["etcfiles", "!check", "!cross"]
 
