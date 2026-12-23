@@ -1,5 +1,5 @@
 pkgname = "libwacom"
-pkgver = "2.20.0"
+pkgver = "2.20.1"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Ddocumentation=disabled", "-Dtests=enabled"]
@@ -17,7 +17,7 @@ pkgdesc = "Library to handle Wacom tablets"
 license = "MIT"
 url = "https://github.com/linuxwacom/libwacom"
 source = f"{url}/releases/download/libwacom-{pkgver}/libwacom-{pkgver}.tar.xz"
-sha256 = "370b45b5e05a91960df0aeb9c9481ae05846aab92ab2d4ec66945a0da4216888"
+sha256 = "1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47"
 
 
 def post_install(self):
