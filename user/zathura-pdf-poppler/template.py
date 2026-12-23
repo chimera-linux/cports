@@ -1,5 +1,5 @@
 pkgname = "zathura-pdf-poppler"
-pkgver = "2026.07.18"
+pkgver = "2026.12.22"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
@@ -14,7 +14,7 @@ subdesc = "poppler backend"
 license = "Zlib"
 url = "https://pwmt.org/projects/zathura-pdf-poppler"
 source = f"{url}/download/zathura-pdf-poppler-{pkgver}.tar.xz"
-sha256 = "605d3f2c2e90efbc0434bb7206f013dc8ff99d8b679c6b519e13543777635bf1"
+sha256 = "1bf4063c32818980851ff1fc09c97e81049fe6db9a8dec7cfff6be0be910cf9f"
 
 
 def post_install(self):

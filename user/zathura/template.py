@@ -1,5 +1,5 @@
 pkgname = "zathura"
-pkgver = "2026.10.23"
+pkgver = "2026.12.22"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -29,7 +29,7 @@ pkgdesc = "Document viewer"
 license = "Zlib"
 url = "https://pwmt.org/projects/zathura"
 source = f"{url}/download/zathura-{pkgver}.tar.xz"
-sha256 = "29a0931527f63c832f50eeef169d885a5db52a3a9e13b12a3a7beca9aaf63d2d"
+sha256 = "9bf287fb0ebd79f6dd1cd370612f6ab12a429acae1c351044547aeec781ba705"
 
 
 def post_install(self):
