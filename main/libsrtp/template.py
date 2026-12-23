@@ -1,6 +1,6 @@
 pkgname = "libsrtp"
-pkgver = "2.8.1"
-pkgrel = 1
+pkgver = "2.8.3"
+pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dcrypto-library=openssl"]
 hostmakedepends = ["meson", "pkgconf"]
@@ -9,7 +9,7 @@ pkgdesc = "Library for Secure Real-Time Transport Protocol"
 license = "BSD-3-Clause"
 url = "https://github.com/cisco/libsrtp"
 source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "ef5569220749529d778013aae1178391d972570a2b4f7288dda22effa875b07c"
+sha256 = "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
 
 
 def post_install(self):
