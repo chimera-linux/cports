@@ -1,5 +1,5 @@
 pkgname = "libdeflate"
-pkgver = "1.25"
+pkgver = "1.27"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -19,7 +19,7 @@ pkgdesc = "Library for DEFLATE/zlib/gzip compression and decompression"
 license = "MIT"
 url = "https://github.com/ebiggers/libdeflate"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "d11473c1ad4c57d874695e8026865e38b47116bbcb872bfc622ec8f37a86017d"
+sha256 = "ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb"
 hardening = ["vis", "!cfi"]
 
 
