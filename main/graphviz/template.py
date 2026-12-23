@@ -1,5 +1,5 @@
 pkgname = "graphviz"
-pkgver = "16.1.1"
+pkgver = "16.1.3"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = ["--disable-lefty"]
@@ -37,7 +37,7 @@ pkgdesc = "Graph visualization software"
 license = "EPL-2.0"
 url = "https://graphviz.org"
 source = f"https://gitlab.com/graphviz/graphviz/-/archive/{pkgver}/graphviz-{pkgver}.tar.gz"
-sha256 = "4cd5fb0d78bfd9a328006a777f385e1f4b4d873eec291307279ea3b15832299c"
+sha256 = "4e80e21cd5e7a5169b83bfcd27fe1ee6c3967e13faa24735ccbf8131bdd4a07b"
 # expects already installed graphviz
 # testing is via pytest
 options = ["!check"]
