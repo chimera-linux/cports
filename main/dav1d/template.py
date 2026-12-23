@@ -1,5 +1,5 @@
 pkgname = "dav1d"
-pkgver = "1.5.4"
+pkgver = "1.5.5"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -13,7 +13,7 @@ pkgdesc = "Small and fast AV1 decoder"
 license = "BSD-2-Clause"
 url = "https://code.videolan.org/videolan/dav1d"
 source = f"{url}/-/archive/{pkgver}/dav1d-{pkgver}.tar.gz"
-sha256 = "a1d5b63d2d38ec9bd03acf643caa51fa22edd1e89c5a109c4807717216bbec07"
+sha256 = "76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9"
 # FIXME cfi, int
 hardening = ["vis", "!cfi", "!int"]
 
