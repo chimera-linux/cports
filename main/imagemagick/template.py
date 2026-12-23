@@ -1,5 +1,5 @@
 pkgname = "imagemagick"
-pkgver = "7.1.2.36"
+pkgver = "7.1.2.38"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -72,7 +72,7 @@ pkgdesc = "Create, edit, compose, or convert digital images"
 license = "ImageMagick"
 url = "https://www.imagemagick.org"
 source = f"https://github.com/ImageMagick/ImageMagick/archive/{'-'.join(pkgver.rsplit('.', 1))}.tar.gz"
-sha256 = "5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167"
+sha256 = "87b7fa4c3190143d77acf1ecf0006f2ac8b492bccbab018f7189ed0cc82e1605"
 # runs out of file descriptors
 options = ["etcfiles", "!cross", "!check"]
 
