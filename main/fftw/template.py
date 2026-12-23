@@ -1,5 +1,5 @@
 pkgname = "fftw"
-pkgver = "3.3.10"
+pkgver = "3.3.11"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_gen = []
@@ -9,7 +9,7 @@ pkgdesc = "Library for computing the discrete Fourier transform"
 license = "GPL-2.0-or-later"
 url = "http://www.fftw.org"
 source = f"{url}/fftw-{pkgver}.tar.gz"
-sha256 = "56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467"
+sha256 = "5630c24cdeb33b131612f7eb4b1a9934234754f9f388ff8617458d0be6f239a1"
 # flaky
 options = ["!check"]
 
