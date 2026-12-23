@@ -1,5 +1,5 @@
 pkgname = "libgme"
-pkgver = "0.6.5"
+pkgver = "0.6.6"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -11,7 +11,7 @@ pkgdesc = "Video game music file emulation/playback library"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/libgme/game-music-emu"
 source = f"{url}/releases/download/{pkgver}/libgme-{pkgver}-src.tar.gz"
-sha256 = "a133f19278222136ba0d8c27b64a07987ba05fec9d2e6d293ccd8cabdd97ddbb"
+sha256 = "e24407e28b0f9cff49fe725c9b5f71c0d6afd85176e907a3413188dc8dc142b7"
 hardening = ["!vis", "!cfi"]
 # no test target
 options = ["!check"]
