@@ -1,5 +1,5 @@
 pkgname = "pango"
-pkgver = "1.58.2"
+pkgver = "1.58.3"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -32,7 +32,7 @@ url = "https://www.pango.org"
 source = (
     f"$(GNOME_SITE)/pango/{pkgver[: pkgver.rfind('.')]}/pango-{pkgver}.tar.xz"
 )
-sha256 = "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
+sha256 = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
 # subtly breaks various things
 hardening = ["!int"]
 
