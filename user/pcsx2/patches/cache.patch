@@ -1,0 +1,57 @@
+diff --git a/cmake/BuildParameters.cmake b/cmake/BuildParameters.cmake
+index 80c44694b..ad917588b 100644
+--- a/cmake/BuildParameters.cmake
++++ b/cmake/BuildParameters.cmake
+@@ -124,12 +124,6 @@ elseif("${CMAKE_HOST_SYSTEM_PROCESSOR}" STREQUAL "arm64" OR "${CMAKE_HOST_SYSTEM
+ 
+ 	# If we're running on Linux, we need to detect the page/cache line size.
+ 	# It could be a virtual machine with 4K pages, or 16K with Asahi.
+-	if(LINUX)
+-		detect_page_size()
+-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=${HOST_PAGE_SIZE})
+-		detect_cache_line_size()
+-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=${HOST_CACHE_LINE_SIZE})
+-	endif()
+ 	
+ 	# Windows page/cache line size seems to match x68-64 
+ 	if(WIN32)
+diff --git a/common/Linux/LnxHostSys.cpp b/common/Linux/LnxHostSys.cpp
+index 523e6eaaa..d495f4fa1 100644
+--- a/common/Linux/LnxHostSys.cpp
++++ b/common/Linux/LnxHostSys.cpp
+@@ -114,9 +114,7 @@ size_t HostSys::GetRuntimeCacheLineSize()
+ 
+ 	return static_cast<size_t>(max_line_size);
+ #else
+-	int l1i = sysconf(_SC_LEVEL1_DCACHE_LINESIZE);
+-	int l1d = sysconf(_SC_LEVEL1_ICACHE_LINESIZE);
+-	int res = (l1i > l1d) ? l1i : l1d;
++	int res = 0;
+ 	for (int index = 0; index < 16; index++)
+ 	{
+ 		char buf[128];
+diff --git a/common/Pcsx2Defs.h b/common/Pcsx2Defs.h
+index b79ab546e..507d916c1 100644
+--- a/common/Pcsx2Defs.h
++++ b/common/Pcsx2Defs.h
+@@ -36,11 +36,6 @@ static constexpr bool IsDebugBuild = false;
+ 	static constexpr unsigned int __pagesize = OVERRIDE_HOST_PAGE_SIZE;
+ 	static constexpr unsigned int __pagemask = __pagesize - 1;
+ 	static constexpr unsigned int __pageshift = std::bit_width(__pagemask);
+-#elif defined(ARCH_ARM64)
+-	// Apple Silicon uses 16KB pages and 128 byte cache lines.
+-	static constexpr unsigned int __pagesize = 0x4000;
+-	static constexpr unsigned int __pageshift = 14;
+-	static constexpr unsigned int __pagemask = __pagesize - 1;
+ #else
+ 	// X86 uses a 4KB granularity and 64 byte cache lines.
+ 	static constexpr unsigned int __pagesize = 0x1000;
+@@ -49,8 +44,6 @@ static constexpr bool IsDebugBuild = false;
+ #endif
+ #if defined(OVERRIDE_HOST_CACHE_LINE_SIZE)
+ 	static constexpr unsigned int __cachelinesize = OVERRIDE_HOST_CACHE_LINE_SIZE;
+-#elif defined(ARCH_ARM64)
+-	static constexpr unsigned int __cachelinesize = 128;
+ #else
+ 	static constexpr unsigned int __cachelinesize = 64;
+ #endif
