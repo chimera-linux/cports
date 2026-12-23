@@ -1,5 +1,5 @@
 pkgname = "appstream"
-pkgver = "1.2.3"
+pkgver = "1.2.4"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -42,7 +42,7 @@ url = "https://www.freedesktop.org/wiki/Distributions/AppStream"
 source = (
     f"https://github.com/ximion/appstream/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "12f01e127081c485a3e3056b6d30f54d003101689ff815adac6f1ef2b19af6ab"
+sha256 = "c29d7f1985082ce1726b6b52e57197e49a4b194dff6afe54e191596d3ed66442"
 # gir
 options = ["!cross"]
 
