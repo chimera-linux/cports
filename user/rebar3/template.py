@@ -1,5 +1,5 @@
 pkgname = "rebar3"
-pkgver = "3.28.0"
+pkgver = "3.28.1"
 pkgrel = 0
 hostmakedepends = ["erlang"]
 depends = ["erlang"]
@@ -7,7 +7,7 @@ pkgdesc = "Erlang build tool"
 license = "Apache-2.0"
 url = "https://github.com/erlang/rebar3"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "4a8bdd1fc845742833988db73012b232a3e9fd048011189ae9e0cecf70bdb7a2"
+sha256 = "6f2200d770da84ddd9fee1509d5a0530179e69d286e2ac2b5fa21fbf88ec6ba7"
 # tests require network access
 options = ["!check"]
 
