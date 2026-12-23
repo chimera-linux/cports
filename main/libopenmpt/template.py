@@ -1,5 +1,5 @@
 pkgname = "libopenmpt"
-pkgver = "0.8.9"
+pkgver = "0.8.11"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -23,7 +23,7 @@ pkgdesc = "Library for rendering tracker music to PCM"
 license = "BSD-3-Clause"
 url = "https://lib.openmpt.org/libopenmpt"
 source = f"https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-{pkgver}+release.autotools.tar.gz"
-sha256 = "d7ce84fd05d686c4bcf66af40eae857afa371442db60eeda3f874bd6cf6fc318"
+sha256 = "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
 
 
 def post_install(self):
