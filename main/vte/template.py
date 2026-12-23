@@ -1,6 +1,6 @@
 pkgname = "vte"
-pkgver = "0.84.1"
-pkgrel = 1
+pkgver = "0.84.3"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     "-D_systemd=false",
@@ -38,7 +38,7 @@ subdesc = "common files"
 license = "LGPL-2.0-or-later"
 url = "https://wiki.gnome.org/Apps/Terminal/VTE"
 source = f"$(GNOME_SITE)/vte/{pkgver[: pkgver.rfind('.')]}/vte-{pkgver}.tar.xz"
-sha256 = "aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8"
+sha256 = "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
 tool_flags = {
     "CFLAGS": ["-Wno-cast-function-type-strict"],
     "CXXFLAGS": [
