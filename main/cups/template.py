@@ -1,6 +1,6 @@
 pkgname = "cups"
-pkgver = "2.4.20"
-pkgrel = 3
+pkgver = "2.4.21"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--enable-relro",
@@ -52,7 +52,7 @@ pkgdesc = "Common Unix Printing System"
 license = "Apache-2.0"
 url = "https://github.com/OpenPrinting/cups"
 source = f"{url}/releases/download/v{pkgver}/cups-{pkgver}-source.tar.gz"
-sha256 = "ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff"
+sha256 = "7ec48cf2a818266a31f8c38cb4c986c689f7776605de83b352a55e7281bea70f"
 # build system is bad
 tool_flags = {
     "CFLAGS": ["-Wno-unused-command-line-argument"],
