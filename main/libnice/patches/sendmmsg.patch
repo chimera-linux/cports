@@ -1,11 +1,13 @@
+diff --git a/tests/instrument-send.c b/tests/instrument-send.c
+index 3f79de87..cbc04214 100644
 --- a/tests/instrument-send.c
 +++ b/tests/instrument-send.c
-@@ -191,7 +191,7 @@ sendmsg (int sockfd, const struct msghdr *msg, int flags)
- }
+@@ -192,7 +192,7 @@ sendmsg (int sockfd, const struct msghdr *msg, int flags)
  
+ #ifndef __FreeBSD__
  int
 -sendmmsg (int sockfd, struct mmsghdr *msgvec, unsigned int vlen, int flags)
 +sendmmsg (int sockfd, struct mmsghdr *msgvec, unsigned int vlen, unsigned int flags)
- {
-   if (should_inject_ewouldblock ()) {
-     errno = EWOULDBLOCK;
+ #else
+ ssize_t
+ sendmmsg (int sockfd, struct mmsghdr *msgvec, size_t vlen, int flags)
