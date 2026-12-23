@@ -1,6 +1,6 @@
 pkgname = "aerc"
-pkgver = "0.22.0"
-pkgrel = 2
+pkgver = "0.22.1"
+pkgrel = 0
 build_style = "makefile"
 make_build_args = ["LIBEXECDIR=/usr/lib/aerc"]
 make_install_args = [*make_build_args]
@@ -20,7 +20,7 @@ pkgdesc = "Terminal email client"
 license = "MIT"
 url = "https://sr.ht/~rjarry/aerc"
 source = f"https://git.sr.ht/~rjarry/aerc/archive/{pkgver}.tar.gz"
-sha256 = "f1cd5e358fd836051d4d88c189ecaa025a108b729281985525b45b13bc49e70f"
+sha256 = "d6123b6c54ab07140abb10b9f2a607c1c5d63ac1254879d03a9d401847ea4cb9"
 tool_flags = {"GOFLAGS": ["-tags=notmuch", "-buildmode=pie"]}
 
 

@@ -1,8 +1,19 @@
-diff --git a/config/aerc.conf b/config/aerc.conf
-index fbc1f3ba..8761a7ee 100644
---- a/config/aerc.conf
-+++ b/config/aerc.conf
-@@ -739,9 +739,9 @@
+diff -ruN a/GNUmakefile b/GNUmakefile
+--- a/GNUmakefile	2026-12-02 07:32:55.000000000 +0000
++++ b/GNUmakefile	2026-12-22 21:13:26.448177497 +0000
+@@ -12,7 +12,7 @@
+ PREFIX ?= /usr/local
+ BINDIR ?= $(PREFIX)/bin
+ SHAREDIR ?= $(PREFIX)/share/aerc
+-LIBEXECDIR ?= $(PREFIX)/libexec/aerc
++LIBEXECDIR ?= $(PREFIX)/lib/aerc
+ MANDIR ?= $(PREFIX)/share/man
+ GO ?= go
+ INSTALL ?= install
+diff -ruN a/config/aerc.conf b/config/aerc.conf
+--- a/config/aerc.conf	2026-12-02 07:32:55.000000000 +0000
++++ b/config/aerc.conf	2026-12-22 21:12:23.585090300 +0000
+@@ -766,9 +766,9 @@
  #   ${XDG_CONFIG_HOME:-~/.config}/aerc/filters
  #   ~/.local/libexec/aerc/filters
  #   ${XDG_DATA_HOME:-~/.local/share}/aerc/filters
@@ -14,11 +25,10 @@ index fbc1f3ba..8761a7ee 100644
  #   /usr/share/aerc/filters
  #
  # If you want to run a program in your default $PATH which has the same name
-diff --git a/config/config.go b/config/config.go
-index 14c4b233..e3e22330 100644
---- a/config/config.go
-+++ b/config/config.go
-@@ -38,7 +38,7 @@ func buildDefaultDirs() []string {
+diff -ruN a/config/paths.go b/config/paths.go
+--- a/config/paths.go	2026-12-02 07:32:55.000000000 +0000
++++ b/config/paths.go	2026-12-22 21:32:33.456051731 +0000
+@@ -34,7 +34,7 @@
  	libexecDir := strings.TrimRight(libexecDir, "\x00")
  
  	// Add custom buildtime dirs
@@ -27,7 +37,7 @@ index 14c4b233..e3e22330 100644
  		defaultDirs = append(defaultDirs, xdg.ExpandHome(libexecDir))
  	}
  	if shareDir != "" && shareDir != "/usr/local/share/aerc" {
-@@ -46,9 +46,9 @@ func buildDefaultDirs() []string {
+@@ -42,9 +42,9 @@
  	}
  
  	// Add fixed fallback locations
@@ -39,11 +49,10 @@ index 14c4b233..e3e22330 100644
  	defaultDirs = append(defaultDirs, "/usr/share/aerc")
  
  	return defaultDirs
-diff --git a/doc/aerc-config.5.scd b/doc/aerc-config.5.scd
-index 1e3daaa9..6c7774cb 100644
---- a/doc/aerc-config.5.scd
-+++ b/doc/aerc-config.5.scd
-@@ -1019,7 +1019,7 @@ will be set to the terminal TTY. The filter is expected to implement its own
+diff -ruN a/doc/aerc-config.5.scd b/doc/aerc-config.5.scd
+--- a/doc/aerc-config.5.scd	2026-12-02 07:32:55.000000000 +0000
++++ b/doc/aerc-config.5.scd	2026-12-22 21:14:23.448163295 +0000
+@@ -1173,7 +1173,7 @@
  paging.
  
  aerc ships with some default filters installed in the libexec directory (usually
@@ -52,7 +61,7 @@ index 1e3daaa9..6c7774cb 100644
  that aerc does not have alone.
  
  The filter commands are invoked with _sh -c command_. The following folders are
-@@ -1029,9 +1029,9 @@ prepended to the system *$PATH* to allow referencing filters from their name onl
+@@ -1183,9 +1183,9 @@
  ${XDG_CONFIG_HOME:-~/.config}/aerc/filters
  ~/.local/libexec/aerc/filters
  ${XDG_DATA_HOME:-~/.local/share}/aerc/filters
@@ -64,11 +73,22 @@ index 1e3daaa9..6c7774cb 100644
  /usr/share/aerc/filters
  ```
  
-diff --git a/doc/aerc-templates.7.scd b/doc/aerc-templates.7.scd
-index a6deb584..6bb7ad4b 100644
---- a/doc/aerc-templates.7.scd
-+++ b/doc/aerc-templates.7.scd
-@@ -398,7 +398,7 @@ aerc provides the following additional functions:
+@@ -1407,9 +1407,9 @@
+ ${XDG_CONFIG_HOME:-~/.config}/aerc/hooks
+ ~/.local/libexec/aerc/hooks
+ ${XDG_DATA_HOME:-~/.local/share}/aerc/hooks
+-$PREFIX/libexec/aerc/hooks
++$PREFIX/lib/aerc/hooks
+ $PREFIX/share/aerc/hooks
+-/usr/libexec/aerc/hooks
++/usr/lib/aerc/hooks
+ /usr/share/aerc/hooks
+ ```
+ 
+diff -ruN a/doc/aerc-templates.7.scd b/doc/aerc-templates.7.scd
+--- a/doc/aerc-templates.7.scd	2026-12-02 07:32:55.000000000 +0000
++++ b/doc/aerc-templates.7.scd	2026-12-22 21:15:04.471872788 +0000
+@@ -440,7 +440,7 @@
  	Attaches a file to the message being composed.
  
  	```
@@ -77,7 +97,7 @@ index a6deb584..6bb7ad4b 100644
  	```
  
  *exec*
-@@ -581,7 +581,7 @@ aerc provides the following additional functions:
+@@ -623,7 +623,7 @@
  
  	```
  	{{if eq .OriginalMIMEType "text/html"}}
