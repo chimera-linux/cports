@@ -1,6 +1,6 @@
 pkgname = "tpm2-tss"
-pkgver = "4.2.0"
-pkgrel = 1
+pkgver = "4.2.3"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--enable-unit",
@@ -31,7 +31,7 @@ pkgdesc = "Implementation of TCG TPM2"
 license = "BSD-2-Clause"
 url = "https://github.com/tpm2-software/tpm2-tss"
 source = f"{url}/releases/download/{pkgver}/tpm2-tss-{pkgver}.tar.gz"
-sha256 = "b53f0c5c8c4ce17f05701a410ca9688f725ca380c9bc4640eacd0eadb1fea124"
+sha256 = "8c383fca3ccc1c37c4103ecc7b10e8bfad5663bd4968237d02e9fd8367c8dae5"
 options = ["etcfiles"]
 
 
