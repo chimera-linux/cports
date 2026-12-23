@@ -1,5 +1,5 @@
 pkgname = "just"
-pkgver = "1.59.0"
+pkgver = "1.60.0"
 pkgrel = 0
 build_style = "cargo"
 # skip tests that fail when run outside of git repo
@@ -12,7 +12,7 @@ pkgdesc = "Save and run commands from justfile"
 license = "CC0-1.0"
 url = "https://github.com/casey/just"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa"
+sha256 = "cafc7ad44e53829ff49b1c678a7c203490e209b54ba2285a76a76ae28531ef59"
 # generates completions and man page with host binary
 options = ["!cross"]
 
@@ -36,3 +36,4 @@ def install(self):
     for shell in ["bash", "fish", "zsh"]:
         self.install_completion(f"completions/just.{shell}", shell)
     self.install_completion("completions/just.nu", "nushell")
+    self.install_license("LICENSE")
