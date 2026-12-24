@@ -1,5 +1,5 @@
 pkgname = "svt-av1"
-pkgver = "3.1.2"
+pkgver = "4.3.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -17,9 +17,9 @@ hostmakedepends = [
 checkdepends = ["python"]
 pkgdesc = "AOMedia Scalable Video Technology AV1 Encoder/Decoder"
 license = "BSD-3-Clause-Clear"
-url = "https://gitlab.com/AOMediaCodec/SVT-AV1"
-source = f"{url}/-/archive/v{pkgver}/SVT-AV1-v{pkgver}.tar.gz"
-sha256 = "d0d73bfea42fdcc1222272bf2b0e2319e9df5574721298090c3d28315586ecb1"
+url = "https://github.com/AOMediaCodec/SVT-AV1"
+source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
+sha256 = "ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4"
 # FIXME int: muloverflow in svt_av1_find_best_sub_pixel_tree for certain encodes
 hardening = ["vis", "cfi", "!int"]
 # needs patching+clones of a bunch of stuff
