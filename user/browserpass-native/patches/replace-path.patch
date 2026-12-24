@@ -1,0 +1,38 @@
+From bd07863d634c8883255c1f40153325e494d4adca Mon Sep 17 00:00:00 2001
+From: hodlan <hodlan@kompot.si>
+Date: Mon, 21 Dec 2026 01:48:35 +0100
+Subject: [PATCH] chimera patch
+
+---
+ browser-files/chromium-host.json | 2 +-
+ browser-files/firefox-host.json  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/browser-files/chromium-host.json b/browser-files/chromium-host.json
+index 4428eff..e890fce 100644
+--- a/browser-files/chromium-host.json
++++ b/browser-files/chromium-host.json
+@@ -1,7 +1,7 @@
+ {
+     "name": "com.github.browserpass.native",
+     "description": "Browserpass native component for the Chromium extension",
+-    "path": "%%replace%%",
++    "path": "/usr/bin/browserpass-native",
+     "type": "stdio",
+     "allowed_origins": [
+         "chrome-extension://naepdomgkenhinolocfifgehidddafch/",
+diff --git a/browser-files/firefox-host.json b/browser-files/firefox-host.json
+index 571344a..dd0cd6c 100644
+--- a/browser-files/firefox-host.json
++++ b/browser-files/firefox-host.json
+@@ -1,7 +1,7 @@
+ {
+     "name": "com.github.browserpass.native",
+     "description": "Browserpass native component for the Firefox extension",
+-    "path": "%%replace%%",
++    "path": "/usr/bin/browserpass-native",
+     "type": "stdio",
+     "allowed_extensions": ["browserpass@maximbaz.com"]
+ }
+--
+2.56.1
