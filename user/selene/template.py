@@ -1,5 +1,5 @@
 pkgname = "selene"
-pkgver = "0.32.0"
+pkgver = "0.33.0"
 pkgrel = 0
 build_style = "cargo"
 prepare_after_patch = True
@@ -9,7 +9,7 @@ pkgdesc = "Lua linter"
 license = "MPL-2.0"
 url = "https://github.com/Kampfkarren/selene"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "cd208a4b3bae38decc9c7bb797c19615caaecf67606b3e593ca60b64d3416cd5"
+sha256 = "918ec607f0c11023139f67b4d96185233cfc23430841697db9f54c76ad8c9355"
 
 
 def pre_prepare(self):
