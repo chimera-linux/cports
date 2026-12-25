@@ -1,13 +1,14 @@
 pkgname = "game-devices-udev"
-pkgver = "0.25"
+pkgver = "1.1"
 pkgrel = 0
+build_style = "meson"
+hostmakedepends = ["meson"]
 pkgdesc = "Miscellaneous udev rules for game devices"
 license = "MIT"
 url = "https://codeberg.org/fabiscafe/game-devices-udev"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "5279e54d55fdaba63bf04bcef8ae0bd7f3232d8720739abdaf03bd83aa887c3a"
+sha256 = "56527bb4f6f33563c8879f0ba140a9baacf282bf6481b22737b04998dbe7f7af"
 
 
-def install(self):
+def post_install(self):
     self.install_license("LICENSE")
-    self.install_file("*.rules", "usr/lib/udev/rules.d", glob=True)
