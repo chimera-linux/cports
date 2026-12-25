@@ -1441,6 +1441,7 @@ class Template(Package):
 
         self.validate_extlint()
         self.validate_format()
+        self.validate_nostrip_files()
 
     def resolve_depends(self):
         if self._depends_setup:
@@ -1870,6 +1871,13 @@ class Template(Package):
                 "template is incorrectly formatted",
                 hint="read the above diff and adjust accordingly",
             )
+
+    def validate_nostrip_files(self):
+        for f in self.nostrip_files:
+            if f.startswith("/"):
+                raise errors.TracebackException(
+                    f"nostrip_files: path '{f}' must not be absolute"
+                )
 
     def is_built(self, quiet=False):
         archn = self.profile.arch
