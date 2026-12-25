@@ -1,0 +1,11 @@
+diff --git a/src/sbsign/meson.build b/src/sbsign/meson.build
+index a778fcfbe9..a46f119424 100644
+--- a/src/sbsign/meson.build
++++ b/src/sbsign/meson.build
+@@ -8,5 +8,6 @@ executables += [
+                 ],
+                 'sources' : files('sbsign.c'),
+                 'dependencies' : libopenssl_cflags,
++                'install' : get_option('link-boot-shared') ? 'yes' : 'static',
+         },
+ ]
