@@ -1,0 +1,6 @@
+type = process
+command = /usr/bin/zabbix_agentd -f
+run-as = _zabbix
+depends-ms: zabbix-agentd-rundir
+depends-on: local.target
+depends-on: network.target
