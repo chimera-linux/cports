@@ -1,6 +1,6 @@
 pkgname = "openssh"
 pkgver = "10.6_p2"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 configure_args = [
     "--datadir=/usr/share/ssh",
@@ -73,3 +73,4 @@ def post_install(self):
 
     self.install_service(self.files_path / "ssh-keygen")
     self.install_service(self.files_path / "sshd")
+    self.install_service(self.files_path / "ssh-agent.user")
