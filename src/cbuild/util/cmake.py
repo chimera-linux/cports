@@ -97,7 +97,7 @@ SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
         "-G",
         generator or "Ninja",
         *cargs,
-        "-Wno-dev",
+        "-Wno-author",
         f"-DCMAKE_AUTOGEN_PARALLEL={min(pkg.make_jobs, 2)}",
         "-DCMAKE_BUILD_TYPE=None",
         "-DCMAKE_INSTALL_PREFIX=/usr",
