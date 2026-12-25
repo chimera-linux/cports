@@ -1,6 +1,6 @@
 pkgname = "darktable"
-pkgver = "5.6.2"
-pkgrel = 1
+pkgver = "5.8.0"
+pkgrel = 0
 # only supported archs
 archs = ["aarch64", "ppc64le", "riscv64", "x86_64"]
 build_style = "cmake"
@@ -16,6 +16,7 @@ configure_args = [
     "-DUSE_GRAPHICSMAGICK=ON",
     "-DUSE_ICU=ON",
     "-DUSE_MAP=OFF",
+    "-DUSE_MCP=OFF",
     "-DUSE_OPENCL=ON",
     "-DUSE_OPENJPEG=OFF",
     "-DUSE_OPENMP=ON",
@@ -45,6 +46,7 @@ makedepends = [
     "json-glib-devel",
     "lcms2-devel",
     "lensfun-devel",
+    "libarchive-devel",
     "libavif-devel",
     "libedit-devel",
     "libgphoto2-devel",
@@ -67,7 +69,7 @@ pkgdesc = "Open source photography workflow application and raw developer"
 license = "GPL-3.0-or-later"
 url = "https://www.darktable.org"
 source = f"https://github.com/darktable-org/darktable/releases/download/release-{pkgver}/darktable-{pkgver}.tar.xz"
-sha256 = "d2da92c670401d350b576431f21e58bee40348e1f5078201a8a1b8c270585834"
+sha256 = "9d97cf3c3adf260efd71cc79cea9ac066c6d8395e967eba64ccf20a0e32731af"
 options = ["llvmflags"]
 
 # with lto: ld: error: Invalid record (Producer: 'LLVM16.0.6' Reader: 'LLVM 16.0.6')
