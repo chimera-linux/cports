@@ -1037,7 +1037,7 @@ Keep in mind that default values may be overridden by build styles.
 * `skip_dependencies` *(list)* A list of relative patterns (may be globbed)
   that are matched when scanning dependencies (does not matter which type).
   Any file in the package matching any of the patterns is skipped for the
-  purpose of dependendency scan (whether it's shared library dependencies,
+  purpose of dependency scan (whether it's shared library dependencies,
   service dependencies, or anything). For practicality this is inherited
   into automatic subpackages (e.g. `-dinit`).
 * `skip_providers` *(list)* A list of relative patterns (may be globbed) that
