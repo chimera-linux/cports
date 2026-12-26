@@ -15,8 +15,6 @@ license = "MIT"
 url = "https://github.com/python-hyper/h2"
 source = f"$(PYPI_SITE)/h/h2/h2-{pkgver}.tar.gz"
 sha256 = "4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516"
-# unpackaged checkdepends
-options = ["!check"]
 
 
 def post_install(self):
