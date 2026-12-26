@@ -1,6 +1,6 @@
 pkgname = "cargo-update"
-pkgver = "20.0.0"
-pkgrel = 1
+pkgver = "22.1.8"
+pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
@@ -14,7 +14,7 @@ pkgdesc = "Cargo subcommand for updating installed executables"
 license = "MIT"
 url = "https://github.com/nabijaczleweli/cargo-update"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "7e9898ae686fe64c4cf75be5c4e9e6d5f6141371182a12e4bdaa806cfe321806"
+sha256 = "56bbbc1f8591ded2f650b8c33216df1d4cd98122a3103ae41678278e9fa242d2"
 
 
 def install(self):
