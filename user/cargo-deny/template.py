@@ -1,5 +1,5 @@
 pkgname = "cargo-deny"
-pkgver = "0.19.4"
+pkgver = "0.22.3"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
@@ -9,7 +9,7 @@ pkgdesc = "Cargo plugin for linting dependencies"
 license = "MIT OR Apache-2.0"
 url = "https://github.com/EmbarkStudios/cargo-deny"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "f69e6472a02c6059c2813170d9767ff7305862c82d7b6a09dea8cb1e67648b73"
+sha256 = "74d762e76b79d1d09250ae21f85a0461c2904c0de9558e13400c55dc843c9276"
 # TODO
 options = ["!check"]
 
