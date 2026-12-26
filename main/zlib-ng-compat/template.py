@@ -29,6 +29,10 @@ if self.profile.cross:
     configure_env["CHOST"] = self.profile.triplet
 
 
+def post_install(self):
+    self.install_license("LICENSE.md")
+
+
 @split("devel")
 def _(self):
     self.renames = [f"zlib-devel={_cver}-r99"]
