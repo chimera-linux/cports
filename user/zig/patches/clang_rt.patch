@@ -1,0 +1,60 @@
+diff --git a/lib/std/zig/LibCInstallation.zig b/lib/std/zig/LibCInstallation.zig
+index a7eec10b4f..102b2321dd 100644
+--- a/lib/std/zig/LibCInstallation.zig
++++ b/lib/std/zig/LibCInstallation.zig
+@@ -471,7 +471,7 @@ fn findNativeCrtDirPosix(self: *LibCInstallation, gpa: Allocator, io: Io, args:
+ fn findNativeGccDirPosix(self: *LibCInstallation, gpa: Allocator, io: Io, args: FindNativeOptions) FindError!void {
+     self.cc_dir = try ccPrintFileName(gpa, io, .{
+         .environ_map = args.environ_map,
+-        .search_basename = "crtbeginS.o",
++        .search_basename = "clang_rt.crtbegin.o",
+         .want_dirname = .only_dir,
+         .verbose = args.verbose,
+     });
+@@ -766,36 +766,36 @@ pub const CrtBasenames = struct {
+             .linux => switch (mode) {
+                 .dynamic_lib => .{
+                     .crti = "crti.o",
+-                    .crtbegin = "crtbeginS.o",
+-                    .crtend = "crtendS.o",
++                    .crtbegin = "clang_rt.crtbegin.o",
++                    .crtend = "clang_rt.crtend.o",
+                     .crtn = "crtn.o",
+                 },
+                 .dynamic_exe => .{
+                     .crt0 = "crt1.o",
+                     .crti = "crti.o",
+-                    .crtbegin = "crtbegin.o",
+-                    .crtend = "crtend.o",
++                    .crtbegin = "clang_rt.crtbegin.o",
++                    .crtend = "clang_rt.crtend.o",
+                     .crtn = "crtn.o",
+                 },
+                 .dynamic_pie => .{
+                     .crt0 = "Scrt1.o",
+                     .crti = "crti.o",
+-                    .crtbegin = "crtbeginS.o",
+-                    .crtend = "crtendS.o",
++                    .crtbegin = "clang_rt.crtbegin.o",
++                    .crtend = "clang_rt.crtend.o",
+                     .crtn = "crtn.o",
+                 },
+                 .static_exe => .{
+                     .crt0 = "crt1.o",
+                     .crti = "crti.o",
+-                    .crtbegin = "crtbegin.o",
+-                    .crtend = "crtend.o",
++                    .crtbegin = "clang_rt.crtbegin.o",
++                    .crtend = "clang_rt.crtend.o",
+                     .crtn = "crtn.o",
+                 },
+                 .static_pie => .{
+                     .crt0 = "rcrt1.o",
+                     .crti = "crti.o",
+-                    .crtbegin = "crtbeginS.o",
+-                    .crtend = "crtendS.o",
++                    .crtbegin = "clang_rt.crtbegin.o",
++                    .crtend = "clang_rt.crtend.o",
+                     .crtn = "crtn.o",
+                 },
+             },
