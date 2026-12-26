@@ -1,7 +1,7 @@
 # real flamegraph name is for the original perl project;
 # this also has a cargo plugin
 pkgname = "cargo-flamegraph"
-pkgver = "0.6.12"
+pkgver = "0.6.15"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable"]
@@ -11,7 +11,7 @@ pkgdesc = "Perf-based flamegraph generator"
 license = "Apache-2.0 OR MIT"
 url = "https://github.com/flamegraph-rs/flamegraph"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "3b1158d30a5dd3496b271d5f55da47558cd84dd5ff7e11dbd67c2f6c51a3499e"
+sha256 = "794bf93418378a96358de2fcc6eeb82eed28b2fc7b8b019da0bd5b0427e452a5"
 # check: no tests
 # cross: generates completions with host binary
 options = ["!check", "!cross"]
