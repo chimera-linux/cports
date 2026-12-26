@@ -1,6 +1,6 @@
 pkgname = "chathistorysync"
 pkgver = "0.2.1"
-pkgrel = 23
+pkgrel = 24
 build_style = "go"
 hostmakedepends = [
     "go",
@@ -8,9 +8,9 @@ hostmakedepends = [
 ]
 pkgdesc = "Synchronization tool for IRC chat history"
 license = "AGPL-3.0-only"
-url = "https://git.sr.ht/~emersion/chathistorysync"
-source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "dc1fdbd1910b356d239afc2cffdd181faa47b8a82cf3251281c99cd3d612b4cf"
+url = "https://codeberg.org/emersion/chathistorysync"
+source = f"{url}/releases/download/v{pkgver}/chathistorysync-{pkgver}.tar.gz"
+sha256 = "e736a1bf55a9957bbc86018b15e938d0f7e28c3499f80cdee73922f34f14e54e"
 # no tests
 options = ["!check"]
 
