@@ -3,8 +3,6 @@ pkgver = "4.16.0"
 pkgrel = 1
 build_style = "python_pep517"
 make_check_args = [
-    # unpackaged dependency
-    "--ignore=tests/test_taskgroups.py",
     # needs internet
     "--ignore=tests/test_lazyimport.py",
     # needs more networking than our sandbox can have
@@ -27,6 +25,7 @@ checkdepends = [
     "python-pytest-timeout",
     "python-trio",
     "python-trustme",
+    "python-truststore",
     "python-uvloop",
     *depends,
 ]
