@@ -1,5 +1,5 @@
 pkgname = "wasmtime"
-pkgver = "31.0.0"
+pkgver = "52.0.0"
 pkgrel = 0
 # no implementation for other architectures
 archs = ["aarch64", "riscv64", "x86_64"]
@@ -24,7 +24,7 @@ pkgdesc = "Runtime for webassembly"
 license = "Apache-2.0"
 url = "https://wasmtime.dev"
 source = f"https://github.com/bytecodealliance/wasmtime/releases/download/v{pkgver}/wasmtime-v{pkgver}-src.tar.gz"
-sha256 = "7f58f9a5b398ed6d8ef3682e60729320e2cc671da387e8f97de8dc021e154a64"
+sha256 = "0cd59fb5891eb48edc6733bc558a0b96b474713abf449f8de8cc7a4c525db089"
 # wast tests take like an hour
 options = ["!check"]
 
