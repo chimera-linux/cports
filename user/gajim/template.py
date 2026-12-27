@@ -1,6 +1,6 @@
 pkgname = "gajim"
 pkgver = "2.8.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "python_pep517"
 hostmakedepends = [
     "gettext-devel",
@@ -29,7 +29,6 @@ depends = [
     "python-cairo",
     "python-cryptography",
     "python-css-parser",
-    "python-emoji",
     "python-gobject",
     "python-h2",
     "python-httpx2",
