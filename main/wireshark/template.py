@@ -1,6 +1,6 @@
 pkgname = "wireshark"
-pkgver = "4.7.2"
-pkgrel = 1
+pkgver = "5.0.1"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     "-DENABLE_GNUTLS=ON",
@@ -58,7 +58,7 @@ pkgdesc = "Network protocol analyzer"
 license = "GPL-2.0-or-later"
 url = "https://www.wireshark.org"
 source = f"https://www.wireshark.org/download/src/all-versions/wireshark-{pkgver}.tar.xz"
-sha256 = "f94df4731d9fcb86240950fde44b3db52ffdd04e918b558e613891d0b578dadc"
+sha256 = "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
 file_modes = {
     "usr/bin/dumpcap": 0o755,
 }
