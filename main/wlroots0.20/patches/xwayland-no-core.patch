@@ -1,0 +1,12 @@
+diff --git a/xwayland/server.c b/xwayland/server.c
+index 8401c9e..d42bebe 100644
+--- a/xwayland/server.c
++++ b/xwayland/server.c
+@@ -48,7 +48,6 @@ noreturn static void exec_xwayland(struct wlr_xwayland_server *server,
+ 	argv[i++] = "Xwayland";
+ 	argv[i++] = server->display_name;
+ 	argv[i++] = "-rootless";
+-	argv[i++] = "-core";
+ 
+ 	argv[i++] = "-terminate";
+ #if HAVE_XWAYLAND_TERMINATE_DELAY
