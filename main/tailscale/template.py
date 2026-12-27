@@ -1,6 +1,6 @@
 pkgname = "tailscale"
-pkgver = "1.104.4"
-pkgrel = 1
+pkgver = "1.106.7"
+pkgrel = 0
 build_style = "go"
 make_build_args = [
     "-ldflags="
@@ -16,7 +16,7 @@ pkgdesc = "Mesh VPN daemon based on WireGuard"
 license = "BSD-3-Clause"
 url = "https://github.com/tailscale/tailscale"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "862f12b3177d5e961f2a86cf82fb1ff3551786afcaf95f2dc9a8318889f98732"
+sha256 = "2d94275c1370e6cf1e759fb292ba2b9907cf96de53094b9af19b12ae52abc38e"
 hardening = []
 # check: needs network access
 # cross: completions with host bin
