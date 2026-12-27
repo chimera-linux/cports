@@ -1,6 +1,6 @@
 pkgname = "ausweisapp"
 pkgver = "2.6.3"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # Enum in qmltypes is not scoped
 make_check_args = ["-E", "(qmllint|qmltypes)"]
