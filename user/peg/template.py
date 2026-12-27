@@ -6,10 +6,11 @@ hostmakedepends = ["gmake"]
 pkgdesc = "Recursive-descent parser generators for C"
 license = "MIT"
 url = "https://www.piumarta.com/software/peg"
-source = f"https://www.piumarta.com/software/peg/peg-{pkgver}.tar.gz"
+source = f"{url}/peg-{pkgver}.tar.gz"
 sha256 = "0013dd83a6739778445a64bced3d74b9f50c07553f86ea43333ae5fab5c2bbb4"
 # Upstream failed to update snapshot test for 0.1.19
 options = ["!check"]
+broken = "does not fetch"
 
 
 def install(self):
