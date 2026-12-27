@@ -1,0 +1,14 @@
+diff --git a/assets/services/dinit b/assets/services/dinit
+index 5d6e7d0..8605caf 100644
+--- a/assets/services/dinit
++++ b/assets/services/dinit
+@@ -1,8 +1,8 @@
+ type            = process
+ command         = /sbin/agetty tty7 linux-c -n -l /bin/lidm -o 7
+ restart         = true
+ depends-on      = login.target
+-termsignal      = HUP
++term-signal     = HUP
+ smooth-recovery = true
+ inittab-id      = 7
+ inittab-line    = tty7
