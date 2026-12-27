@@ -64,10 +64,10 @@ tool_flags = {
     "LDFLAGS": ["-Wl,--no-as-needed"],
 }
 file_modes = {
-    "usr/bin/dtappgather": ("root", "root", 0o4755),
+    "usr/bin/dtappgather": 0o4755,
     # strip suid
-    "usr/bin/dtmail": ("root", "root", 0o755),
-    "usr/bin/dtterm": ("root", "root", 0o755),
+    "usr/bin/dtmail": 0o755,
+    "usr/bin/dtterm": 0o755,
 }
 hardening = ["!int"]
 # needs special linking arrangement

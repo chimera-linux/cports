@@ -90,7 +90,7 @@ sha256 = [
 ]
 file_modes = {
     # must be present in main package
-    "+usr/lib/nginx/modules": ("root", "root", 0o755, True),
+    "+usr/lib/nginx/modules": (0o755, True),
 }
 # needs a lot more work
 options = ["etcfiles", "!cross"]

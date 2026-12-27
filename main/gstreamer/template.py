@@ -37,7 +37,7 @@ source = f"{url}/src/gstreamer/gstreamer-{pkgver}.tar.xz"
 sha256 = "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8"
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 file_modes = {
-    "usr/lib/gstreamer-1.0/gst-ptp-helper": ("root", "root", 0o755),
+    "usr/lib/gstreamer-1.0/gst-ptp-helper": 0o755,
 }
 file_xattrs = {
     "usr/lib/gstreamer-1.0/gst-ptp-helper": {

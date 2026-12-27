@@ -29,18 +29,18 @@ url = "https://github.com/shadow-maint/shadow"
 source = f"{url}/releases/download/{pkgver}/shadow-{pkgver}.tar.xz"
 sha256 = "a21cf0d34bffc4314cede01cff258689174fab30ca494ae8f45784d3d56c9849"
 file_modes = {
-    "usr/bin/chage": ("root", "root", 0o4755),
-    "usr/bin/chfn": ("root", "root", 0o4755),
-    "usr/bin/chsh": ("root", "root", 0o4755),
-    "usr/bin/expiry": ("root", "root", 0o4755),
-    "usr/bin/gpasswd": ("root", "root", 0o4755),
-    "usr/bin/newgidmap": ("root", "root", 0o4755),
-    "usr/bin/newuidmap": ("root", "root", 0o4755),
-    "usr/bin/newgrp": ("root", "root", 0o4755),
-    "usr/bin/passwd": ("root", "root", 0o4755),
-    "usr/bin/sg": ("root", "root", 0o4755),
-    "usr/bin/su": ("root", "root", 0o4755),
-    "+usr/share/shadow": ("root", "root", 0o755, True),
+    "usr/bin/chage": 0o4755,
+    "usr/bin/chfn": 0o4755,
+    "usr/bin/chsh": 0o4755,
+    "usr/bin/expiry": 0o4755,
+    "usr/bin/gpasswd": 0o4755,
+    "usr/bin/newgidmap": 0o4755,
+    "usr/bin/newuidmap": 0o4755,
+    "usr/bin/newgrp": 0o4755,
+    "usr/bin/passwd": 0o4755,
+    "usr/bin/sg": 0o4755,
+    "usr/bin/su": 0o4755,
+    "+usr/share/shadow": (0o755, True),
 }
 hardening = ["!vis", "!cfi"]
 # messes with filesystem

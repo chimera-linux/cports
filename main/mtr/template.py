@@ -14,7 +14,7 @@ source = (
 )
 sha256 = "73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d"
 file_modes = {
-    "usr/bin/mtr-packet": ("root", "root", 0o755),
+    "usr/bin/mtr-packet": 0o755,
 }
 file_xattrs = {
     "usr/bin/mtr-packet": {

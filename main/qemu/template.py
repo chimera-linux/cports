@@ -117,7 +117,7 @@ tool_flags = {
     "CXXFLAGS": ["-I/usr/include/bpf/uapi"],
 }
 file_modes = {
-    "usr/lib/qemu-bridge-helper": ("root", "root", 0o4755),
+    "usr/lib/qemu-bridge-helper": 0o4755,
 }
 # there are integer overflows all over the emulator
 hardening = ["!int"]

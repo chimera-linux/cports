@@ -151,7 +151,7 @@ def _(self):
 @split("clients")
 def _(self):
     self.subdesc = "clients"
-    self.file_modes = {"usr/bin/ksu": ("root", "root", 0o4755)}
+    self.file_modes = {"usr/bin/ksu": 0o4755}
 
     def _install():
         self.take("usr/lib/kdigest")

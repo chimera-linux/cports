@@ -40,17 +40,9 @@ url = "https://enlightenment.org"
 source = f"http://download.enlightenment.org/rel/apps/enlightenment/enlightenment-{pkgver}.tar.xz"
 sha256 = "8ab2d8a76c4009d142561f5136048b969796f4a79df8af6018713d1d163a5c6b"
 file_modes = {
-    "usr/lib/enlightenment/utils/enlightenment_ckpasswd": (
-        "root",
-        "root",
-        0o4755,
-    ),
-    "usr/lib/enlightenment/utils/enlightenment_system": (
-        "root",
-        "root",
-        0o4755,
-    ),
-    "usr/lib/enlightenment/utils/enlightenment_sys": ("root", "root", 0o4755),
+    "usr/lib/enlightenment/utils/enlightenment_ckpasswd": 0o4755,
+    "usr/lib/enlightenment/utils/enlightenment_system": 0o4755,
+    "usr/lib/enlightenment/utils/enlightenment_sys": 0o4755,
 }
 # FIXME int: janky codebase
 hardening = ["!int"]

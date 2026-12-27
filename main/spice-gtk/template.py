@@ -61,7 +61,7 @@ url = "https://gitlab.freedesktop.org/spice/spice-gtk"
 source = f"https://www.spice-space.org/download/gtk/spice-gtk-{pkgver}.tar.xz"
 sha256 = "9380117f1811ad1faa1812cb6602479b6290d4a0d8cc442d44427f7f6c0e7a58"
 file_modes = {
-    "usr/lib/spice-client-glib-usb-acl-helper": ("root", "root", 0o755),
+    "usr/lib/spice-client-glib-usb-acl-helper": 0o755,
 }
 file_xattrs = {
     "usr/lib/spice-client-glib-usb-acl-helper": {

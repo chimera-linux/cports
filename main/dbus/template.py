@@ -29,7 +29,7 @@ license = "GPL-2.0-or-later"
 url = "https://dbus.freedesktop.org"
 source = f"https://dbus.freedesktop.org/releases/dbus/dbus-{pkgver}.tar.xz"
 sha256 = "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
-file_modes = {"usr/lib/dbus-daemon-launch-helper": ("root", "root", 0o4755)}
+file_modes = {"usr/lib/dbus-daemon-launch-helper": 0o4755}
 hardening = ["vis", "!cfi"]
 options = ["etcfiles", "linkundefver"]
 

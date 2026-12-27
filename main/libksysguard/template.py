@@ -38,7 +38,7 @@ url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{pkgver}/libksysguard-{pkgver}.tar.xz"
 sha256 = "3e74b305d1b6a649ccd1184d6c9222cc7f4365c1d01b0369114573b9b761fbea"
 file_modes = {
-    "usr/lib/ksysguard/ksgrd_network_helper": ("root", "root", 0o755),
+    "usr/lib/ksysguard/ksgrd_network_helper": 0o755,
 }
 file_xattrs = {
     "usr/lib/ksysguard/ksgrd_network_helper": {

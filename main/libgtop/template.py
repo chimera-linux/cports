@@ -22,7 +22,7 @@ url = "https://gitlab.gnome.org/GNOME/libgtop"
 source = f"$(GNOME_SITE)/libgtop/{pkgver[:-2]}/libgtop-{pkgver}.tar.xz"
 sha256 = "775676df958e2ea2452f7568f28b2ea581063d312773dd5c0b7624c1b9b2da8c"
 file_modes = {
-    "usr/lib/libgtop_server2": ("root", "root", 0o4755),
+    "usr/lib/libgtop_server2": 0o4755,
 }
 
 

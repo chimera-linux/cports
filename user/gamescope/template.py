@@ -80,7 +80,7 @@ sha256 = [
 ]
 tool_flags = {"CXXFLAGS": ["-DRTLD_DEEPBIND=0"]}
 file_modes = {
-    "usr/bin/gamescope": ("root", "root", 0o755),
+    "usr/bin/gamescope": 0o755,
 }
 file_xattrs = {
     "usr/bin/gamescope": {

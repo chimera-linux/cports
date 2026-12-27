@@ -21,8 +21,8 @@ url = "https://github.com/iputils/iputils"
 source = f"{url}/archive/{pkgver}.tar.gz"
 sha256 = "19e680c9eef8c079da4da37040b5f5453763205b4edfb1e2c114de77908927e4"
 file_modes = {
-    "usr/bin/clockdiff": ("root", "root", 0o755),
-    "usr/bin/ping": ("root", "root", 0o755),
+    "usr/bin/clockdiff": 0o755,
+    "usr/bin/ping": 0o755,
 }
 file_xattrs = {
     "usr/bin/clockdiff": {

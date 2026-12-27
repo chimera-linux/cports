@@ -460,10 +460,10 @@ def _split_auto(pkg, done):
         if not k.startswith("+"):
             continue
         rec = False
-        if len(pkg.file_modes[k]) == 4:
-            _, _, fmode, rec = pkg.file_modes[k]
+        if isinstance(pkg.file_modes[k], tuple):
+            fmode, rec = pkg.file_modes[k]
         else:
-            _, _, fmode = pkg.file_modes[k]
+            fmode = pkg.file_modes[k]
         (pkg.destdir / k[1:]).mkdir(parents=rec, exist_ok=True, mode=fmode)
 
 

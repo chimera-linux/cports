@@ -60,7 +60,7 @@ url = "https://www.wireshark.org"
 source = f"https://www.wireshark.org/download/src/all-versions/wireshark-{pkgver}.tar.xz"
 sha256 = "f94df4731d9fcb86240950fde44b3db52ffdd04e918b558e613891d0b578dadc"
 file_modes = {
-    "usr/bin/dumpcap": ("root", "root", 0o755),
+    "usr/bin/dumpcap": 0o755,
 }
 file_xattrs = {
     "usr/bin/dumpcap": {

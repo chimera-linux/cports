@@ -329,31 +329,6 @@ def gen_mkpkg(pkg, repo, arch, binpkg, mkf, adesc=None):
     # rule done
     mkf.write("\n")
 
-    mkf.write(f"{pkg.pkgname}_modes: {pkg.pkgname}_xattrs\n")
-    tgts.append(f"{pkg.pkgname}_modes")
-    # at this point permissions are already applied, we just need owners
-    for f in pkg.file_modes:
-        if pkg.rparent.stage == 0:
-            break
-        fpath = pkg.chroot_destdir / f
-        recursive = False
-        if len(pkg.file_modes[f]) == 4:
-            uname, gname, _, recursive = pkg.file_modes[f]
-        else:
-            uname, gname, _ = pkg.file_modes[f]
-        # avoid noops (except when xattring, then we need to re-chown)
-        if (uname == "root" or uname == 0) and (gname == "root" or gname == 0):
-            if f not in pkg.file_xattrs:
-                continue
-        # handle recursive owner
-        if recursive:
-            chcmd = "chown -R"
-        else:
-            chcmd = "chown"
-        mkf.write(f"""\t@{chcmd} {uname}:{gname} {shlex.quote(str(fpath))}\n""")
-    # rule done
-    mkf.write("\n")
-
     pkg.rparent._stage[repo] = True
 
     repon = repo.parent.relative_to(paths.stage_repository())
@@ -371,7 +346,7 @@ def gen_mkpkg(pkg, repo, arch, binpkg, mkf, adesc=None):
     # remove any potential outdated package
     binpath.unlink(missing_ok=True)
 
-    mkf.write(f"{pkg.pkgname}: {pkg.pkgname}_modes\n\t")
+    mkf.write(f"{pkg.pkgname}: {pkg.pkgname}_xattrs\n\t")
     tgts.append(pkg.pkgname)
     mkf.write(f'@echo "  apk: {binpath.name} in {repon}"\n\t')
     mkf.write(

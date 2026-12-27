@@ -41,7 +41,7 @@ sha256 = "393a014fc24f6d9093e4ff1170f9d4de3667fd1ee367f9ac17ff2d55b9fdb1f0"
 # silence some ~600 lines of spam...
 tool_flags = {"CXXFLAGS": ["-Wno-deprecated-declarations"]}
 file_modes = {
-    "usr/lib/ksystemstats_intel_helper": ("root", "root", 0o755),
+    "usr/lib/ksystemstats_intel_helper": 0o755,
 }
 file_xattrs = {
     "usr/lib/ksystemstats_intel_helper": {

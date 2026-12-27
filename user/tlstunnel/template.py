@@ -16,7 +16,7 @@ url = "https://codeberg.org/emersion/tlstunnel"
 source = f"{url}/archive/v{pkgver}.tar.gz"
 sha256 = "787d39adf16f1f57dde002286c7d32fe75da50db3e833a92f005c4effff5cd3f"
 file_modes = {
-    "usr/bin/tlstunnel": ("root", "root", 0o755),
+    "usr/bin/tlstunnel": 0o755,
 }
 file_xattrs = {
     "usr/bin/tlstunnel": {"security.capability": "cap_net_bind_service+ep"},

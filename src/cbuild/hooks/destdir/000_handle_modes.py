@@ -28,23 +28,20 @@ def invoke(pkg):
         if not isdir and not p.exists():
             pkg.error(f"non-existent file in file_modes: {k}")
 
-        fml = len(pkg.file_modes[k])
-        if fml != 3 and fml != 4:
+        recursive = False
+
+        if isinstance(pkg.file_modes[k], int):
+            fmode = pkg.file_modes[k]
+        elif (
+            isinstance(pkg.file_modes[k], tuple) and len(pkg.file_modes[k]) == 2
+        ):
+            fmode, recursive = pkg.file_modes[k]
+        else:
             pkg.error(
                 f"invalid file_modes value for {k}",
-                hint="it must be a 3-tuple or a 4-tuple",
+                hint="it must be an integer or a 2-tuple",
             )
 
-        recursive = False
-        if len(pkg.file_modes[k]) == 4:
-            uname, gname, fmode, recursive = pkg.file_modes[k]
-        else:
-            uname, gname, fmode = pkg.file_modes[k]
-
-        if not isinstance(uname, str):
-            pkg.error("file_modes owner value must be a user name")
-        if not isinstance(gname, str):
-            pkg.error("file_modes group value must be a group name")
         if not isinstance(fmode, int):
             pkg.error("file_modes mode must be an integer")
         if not isinstance(recursive, bool):

@@ -165,8 +165,8 @@ def _(self):
     self.pkgdesc = "The mount(8) program and related utilities"
     self.depends = [self.with_pkgver("util-linux-common")]
     self.file_modes = {
-        "usr/bin/mount": ("root", "root", 0o4755),
-        "usr/bin/umount": ("root", "root", 0o4755),
+        "usr/bin/mount": 0o4755,
+        "usr/bin/umount": 0o4755,
     }
     self.renames = ["mount"]
 

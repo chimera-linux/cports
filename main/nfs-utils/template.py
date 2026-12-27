@@ -47,7 +47,7 @@ tool_flags = {
     "CFLAGS": ["-Wno-format-nonliteral", "-Wno-strict-prototypes"],
     "LDFLAGS": ["-lcom_err"],
 }
-file_modes = {"usr/bin/mount.nfs": ("root", "root", 0o4755)}
+file_modes = {"usr/bin/mount.nfs": 0o4755}
 # tests require a running nfsd
 options = ["etcfiles", "!check"]
 

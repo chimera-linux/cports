@@ -173,7 +173,7 @@ tool_flags = {
     ],
 }
 file_modes = {
-    "usr/lib/chromium/chrome-sandbox": ("root", "root", 0o4755),
+    "usr/lib/chromium/chrome-sandbox": 0o4755,
 }
 hardening = ["!scp"]
 # lol

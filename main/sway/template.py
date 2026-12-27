@@ -25,7 +25,7 @@ url = "https://swaywm.org"
 source = f"https://github.com/swaywm/sway/releases/download/{pkgver}/sway-{pkgver}.tar.gz"
 sha256 = "a7b1becc217433c11c6284d36bcea0687b87b77b0ed26a384565292ec321f2b1"
 file_modes = {
-    "usr/bin/sway": ("root", "root", 0o755),
+    "usr/bin/sway": 0o755,
 }
 file_xattrs = {
     "usr/bin/sway": {

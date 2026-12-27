@@ -22,9 +22,9 @@ tool_flags = {
     ]
 }
 file_modes = {
-    "usr/bin/wodim": ("root", "root", 0o755),
-    "usr/bin/icedax": ("root", "root", 0o755),
-    "usr/bin/readom": ("root", "root", 0o755),
+    "usr/bin/wodim": 0o755,
+    "usr/bin/icedax": 0o755,
+    "usr/bin/readom": 0o755,
 }
 file_xattrs = {
     "usr/bin/wodim": {

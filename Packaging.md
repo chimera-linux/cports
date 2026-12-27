@@ -858,13 +858,12 @@ Keep in mind that default values may be overridden by build styles.
   the program to wrap, while the second element is the wrapper name. You
   can use this to e.g. use `gsed` as `sed` by wrapping `/usr/bin/gsed`, in
   case it is too much trouble to patch the build system.
-* `file_modes` *(dict)* A dictionary of strings to 3-tuples or 4-tuples,
-  where the string keys are file paths (relative to the package, e.g.
-  `usr/foo`) and the tuples contain user name, group name, permissions
-  and optionally the recursive flag (`True` or `False`). The third field
-  is a regular permissions integer, e.g. `0o755`. This can be used when
-  the package creates a new group or user and needs to have files that
-  are owned by that. The permissions are applied in the order the
+* `file_modes` *(dict)* A dictionary of strings to mode integers or 2-tuples
+  of mode integer and optional recursive flag (`True` or `False`), where the
+  string keys are file paths (relative to the package, e.g. `usr/foo`).
+  The mode integer is a regular permissions integer, e.g. `0o755`. This can
+  be used when the package creates a new group or user and needs to have files
+  that are owned by that. The permissions are applied in the order the
   fields are added in the dictionary. Note that all setuid/setgid files
   as well as files with xattrs in the security namespace must have an
   explicit mode set here, otherwise they will not be allowed. That means
@@ -872,11 +871,8 @@ Keep in mind that default values may be overridden by build styles.
   its mode is forbidden; the primary purpose is to make sure the packager
   knows what kind of mode it needs to have. This field can also be used
   to create empty directories in the package (bypassing the cleanup system),
-  by specifying the path as starting with a plus (`+`). The mode and owner
-  is still applied to the directory. If you require a user/group that does
-  not exist in the environment by default, you can ensure it is created by
-  putting a file called `sysusers.conf` in the template directory, containing
-  configuration with the `sysusers(5)` syntax.
+  by specifying the path as starting with a plus (`+`). The mode is still
+  applied to the directory.
 * `file_xattrs` *(dict)* A dictionary of strings to dictionaries, where
   the string keys are file paths (relative to the package, e.g. `usr/foo`)
   and the dicts contain mappings of extended attribute names to values.

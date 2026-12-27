@@ -25,10 +25,10 @@ url = "https://github.com/linux-pam/linux-pam"
 source = f"{url}/releases/download/v{pkgver}/Linux-PAM-{pkgver}.tar.xz"
 sha256 = "3d86b6383fb5fd9eb9578d2cd47d92801191f4bf3f9bc61419bfefc8aa1e531a"
 file_modes = {
-    "usr/bin/unix_chkpwd": ("root", "root", 0o4755),
+    "usr/bin/unix_chkpwd": 0o4755,
     # other stuff in there is owned by the package so...
-    "+usr/share/pam/security/limits.d": ("root", "root", 0o755),
-    "+usr/share/pam/security/namespace.d": ("root", "root", 0o755),
+    "+usr/share/pam/security/limits.d": 0o755,
+    "+usr/share/pam/security/namespace.d": 0o755,
 }
 options = ["linkundefver"]
 

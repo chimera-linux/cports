@@ -36,8 +36,8 @@ source = (
 )
 sha256 = "6edb06bf1448e49e428f9597a97af6a05d62146dd0b58f86eeaebcee3f5ecfaa"
 file_modes = {
-    "usr/lib/polkit-1/polkit-agent-helper-1": ("root", "root", 0o4755),
-    "usr/bin/pkexec": ("root", "root", 0o4755),
+    "usr/lib/polkit-1/polkit-agent-helper-1": 0o4755,
+    "usr/bin/pkexec": 0o4755,
 }
 # tests are broken on musl
 options = ["!check", "!cross"]

@@ -170,7 +170,7 @@ def _(self):
         "xserver-abi-video=25.2",
     ]
     self.dynamic_shlibs = ["libEGL.so.1"]
-    self.file_modes = {"usr/lib/Xorg.wrap": ("root", "root", 0o4755)}
+    self.file_modes = {"usr/lib/Xorg.wrap": 0o4755}
 
     return [
         "usr/bin/X",

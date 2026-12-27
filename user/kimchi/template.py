@@ -11,7 +11,7 @@ url = "https://codeberg.org/emersion/kimchi"
 source = f"{url}/archive/v{pkgver}.tar.gz"
 sha256 = "cb05e57ea7bbe2a53768f2af773f62852693dbcbbd520e0a8d911b1a0ceb66bc"
 file_modes = {
-    "usr/bin/kimchi": ("root", "root", 0o755),
+    "usr/bin/kimchi": 0o755,
 }
 file_xattrs = {
     "usr/bin/kimchi": {"security.capability": "cap_net_bind_service+ep"},

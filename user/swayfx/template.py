@@ -26,7 +26,7 @@ url = "https://github.com/WillPower3309/swayfx"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
 sha256 = "854f9d1468b8706718210e026d0bb0ddbc8370f750345fbbdd163f130c1b922d"
 file_modes = {
-    "usr/bin/sway": ("root", "root", 0o755),
+    "usr/bin/sway": 0o755,
 }
 file_xattrs = {
     "usr/bin/sway": {

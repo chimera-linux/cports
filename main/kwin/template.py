@@ -124,7 +124,7 @@ url = "https://invent.kde.org/plasma/kwin"
 source = f"$(KDE_SITE)/plasma/{'.'.join(pkgver.split('.')[0:3])}/kwin-{pkgver}.tar.xz"
 sha256 = "f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b"
 file_modes = {
-    "usr/bin/kwin_wayland": ("root", "root", 0o755),
+    "usr/bin/kwin_wayland": 0o755,
 }
 file_xattrs = {
     "usr/bin/kwin_wayland": {

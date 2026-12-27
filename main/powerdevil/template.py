@@ -60,7 +60,7 @@ url = "https://invent.kde.org/plasma/powerdevil"
 source = f"$(KDE_SITE)/plasma/{pkgver}/powerdevil-{pkgver}.tar.xz"
 sha256 = "a36bac1adc9819a93b8a5dcdb89e9b377c89af95be52012c4c4345a80addb224"
 file_modes = {
-    "usr/lib/org_kde_powerdevil": ("root", "root", 0o755),
+    "usr/lib/org_kde_powerdevil": 0o755,
 }
 file_xattrs = {
     "usr/lib/org_kde_powerdevil": {

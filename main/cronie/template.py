@@ -17,7 +17,7 @@ url = "https://github.com/cronie-crond/cronie"
 source = f"{url}/releases/download/cronie-{pkgver}/cronie-{pkgver}.tar.gz"
 sha256 = "f1da374a15ba7605cf378347f96bc8b678d3d7c0765269c8242cfe5b0789c571"
 tool_flags = {"LDFLAGS": ["-lobstack"]}
-file_modes = {"usr/bin/crontab": ("root", "root", 0o4755)}
+file_modes = {"usr/bin/crontab": 0o4755}
 hardening = ["vis", "cfi"]
 options = ["etcfiles"]
 

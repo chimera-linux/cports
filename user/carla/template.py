@@ -22,7 +22,7 @@ source = f"https://github.com/falkTX/Carla/archive/refs/tags/v{pkgver}.tar.gz"
 sha256 = "ae2835b12081f7271a6b0b25d34b87d36b022c40370028ca4a10f90fcedfa661"
 tool_flags = {"LDFLAGS": ["-lfts"]}
 # needs to exist, even if empty
-file_modes = {"+usr/share/carla/resources": ("root", "root", 0o755, True)}
+file_modes = {"+usr/share/carla/resources": (0o755, True)}
 # check: no proper test suite
 options = ["!check"]
 

@@ -13,8 +13,8 @@ url = "http://xmlcatmgr.sourceforge.net"
 source = f"$(SOURCEFORGE_SITE)/xmlcatmgr/xmlcatmgr-{pkgver}.tar.gz"
 sha256 = "ea1142b6aef40fbd624fc3e2130cf10cf081b5fa88e5229c92b8f515779d6fdc"
 file_modes = {
-    "+usr/share/xml/catalogs": ("root", "root", 0o755, True),
-    "+usr/share/sgml/catalogs": ("root", "root", 0o755, True),
+    "+usr/share/xml/catalogs": (0o755, True),
+    "+usr/share/sgml/catalogs": (0o755, True),
 }
 # ld: error: undefined symbol: setprogname
 options = ["!lto"]

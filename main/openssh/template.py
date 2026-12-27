@@ -44,7 +44,7 @@ license = "SSH-OpenSSH"
 url = "https://www.openssh.com"
 source = f"https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-{pkgver.replace('_', '')}.tar.gz"
 sha256 = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
-file_modes = {"usr/lib/ssh-keysign": ("root", "root", 0o4755)}
+file_modes = {"usr/lib/ssh-keysign": 0o4755}
 # CFI: does not work; maybe make testsuite work first
 hardening = ["vis", "!cfi"]
 # portable openssh is not very portable

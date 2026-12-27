@@ -18,7 +18,7 @@ url = "https://soju.im"
 source = f"https://codeberg.org/emersion/soju/archive/v{pkgver}.tar.gz"
 sha256 = "42f0b422267fb039ae598d34122f89857fe0cb590baf7136032bf46a244b00eb"
 file_modes = {
-    "usr/bin/soju": ("root", "root", 0o755),
+    "usr/bin/soju": 0o755,
 }
 file_xattrs = {
     "usr/bin/soju": {"security.capability": "cap_net_bind_service+ep"},
