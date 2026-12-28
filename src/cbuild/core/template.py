@@ -1424,6 +1424,22 @@ class Template(Package):
 
         self.validate_spdx()
 
+        def validate_pathlist(listn):
+            for p in getattr(self, listn):
+                if p.startswith("/"):
+                    self.error(
+                        f"list '{listn}' must not contain absolute paths"
+                    )
+
+        for fld in [
+            "nostrip_files",
+            "nopie_files",
+            "broken_symlinks",
+            "skip_providers",
+            "skip_dependencies",
+        ]:
+            validate_pathlist(fld)
+
         # validate other stuff
         if not self.options["lint"]:
             return
