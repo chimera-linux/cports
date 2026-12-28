@@ -1,0 +1,13 @@
+diff --git a/deps/crates/cargo_build.py b/deps/crates/cargo_build.py
+index eaac737..a93c007 100644
+--- a/deps/crates/cargo_build.py
++++ b/deps/crates/cargo_build.py
+@@ -43,7 +43,7 @@ def main():
+         print(f'Unsupported platform: {platform}', file=sys.stderr)
+         sys.exit(1)
+ 
+-    cmd = [cargo, 'rustc', '--target', rust_target, '--target-dir', output_dir] + cargo_args
++    cmd = [cargo, 'auditable', 'rustc', '--target', rust_target, '--target-dir', output_dir] + cargo_args
+     ret = subprocess.call(cmd)
+     if ret != 0:
+         sys.exit(ret)

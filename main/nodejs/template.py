@@ -1,6 +1,6 @@
 pkgname = "nodejs"
 pkgver = "26.15.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "configure"
 configure_args = [
     "--ninja",
@@ -16,6 +16,7 @@ configure_args = [
 ]
 make_check_target = "test-only"
 hostmakedepends = [
+    "cargo-auditable",
     "ninja",
     "pkgconf",
     "python",
@@ -29,6 +30,7 @@ makedepends = [
     "linux-headers",
     "nghttp2-devel",
     "openssl4-devel",
+    "rust-std",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["procps"]
@@ -65,6 +67,12 @@ def post_extract(self):
 
     self.mkdir("deps/openssl")
     self.mv("nodejs-openssl.cnf", "deps/openssl")
+
+
+def init_configure(self):
+    from cbuild.util import cargo
+
+    self.env.update(cargo.get_environment(self))
 
 
 def post_install(self):
