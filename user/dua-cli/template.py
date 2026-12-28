@@ -1,19 +1,14 @@
 pkgname = "dua-cli"
-pkgver = "2.46.0"
+pkgver = "3.2.0"
 pkgrel = 0
 build_style = "cargo"
-make_check_args = [
-    "--",
-    "--skip=interactive::app::tests::unit::it_can_handle_ending_traversal_reaching_top_but_skipping_levels",
-    "--skip=interactive::app::tests::unit::it_can_handle_ending_traversal_without_reaching_the_top",
-]
 hostmakedepends = ["cargo-auditable"]
 makedepends = ["rust-std"]
 pkgdesc = "TUI disk usage analyzer"
 license = "MIT"
 url = "https://github.com/Byron/dua-cli"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "321e06440a8ba5dd05ecfd78904a127c9ffa556a40d886ab5862a9fe9aa9bd21"
+sha256 = "d7ad7bb2c70ce81ec4758e1076c27a33fce0ceaf3cc03278f821572cd2763c34"
 # Generates completions using host binary
 options = ["!cross"]
 
