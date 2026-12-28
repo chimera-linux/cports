@@ -1,5 +1,5 @@
 pkgname = "bottom"
-pkgver = "0.15.0"
+pkgver = "0.16.1"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable"]
@@ -18,9 +18,9 @@ source_paths = [
     "man",
 ]
 sha256 = [
-    "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d",
-    "a257001464e30b51c426b24f371f94fa6dd7f8b35ad66fa04b7203122bf24cdb",
-    "25b5df33a5c91ef885c8ea4f1e4890d0e6dcb3240cf36e5de3cc77aedc679159",
+    "01dc61db74b9ad9d202ec8d095c6a8cb8fcdc56bdd3eef79e271d67de9a9c72f",
+    "ef156f52b3df6df0150bbf08ee40034e17bdd3e33a9fb918d58814af376d5be0",
+    "c4a4ebff98bfbf985ea73ebd8f8044d6b441e6856bb77fa0c1417e79349f7bce",
 ]
 
 
