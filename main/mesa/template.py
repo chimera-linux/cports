@@ -1,5 +1,5 @@
 pkgname = "mesa"
-pkgver = "26.3.2"
+pkgver = "26.3.3"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -72,7 +72,7 @@ pkgdesc = "Mesa 3D Graphics Library"
 license = "MIT"
 url = "https://www.mesa3d.org"
 source = f"https://archive.mesa3d.org/mesa-{pkgver.replace('_', '-')}.tar.xz"
-sha256 = "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d"
+sha256 = "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025"
 # lots of issues in swrast and so on
 hardening = ["!int"]
 # cba to deal with cross patching nonsense
