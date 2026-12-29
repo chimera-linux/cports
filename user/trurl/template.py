@@ -1,5 +1,5 @@
 pkgname = "trurl"
-pkgver = "0.16.1"
+pkgver = "0.16.2"
 pkgrel = 0
 build_style = "makefile"
 make_check_target = "test"
@@ -9,11 +9,8 @@ pkgdesc = "Command line tool for URL parsing and manipulation"
 license = "curl"
 url = "https://curl.se/trurl"
 source = f"{url}/dl/trurl-{pkgver}.tar.gz"
-sha256 = "aac947d4fb421a58abc19a3771e87942cd4721b8f855c433478c94c11a8203ba"
+sha256 = "b07ef059eb1655a88bf964046a6c7205613b04492c510c8ec87528e2d12d616f"
 hardening = ["vis", "cfi"]
-# 14 test failures; all due to case mismatches
-# upstream: https://github.com/curl/trurl/issues/440
-options = ["!check"]
 
 
 def post_install(self):
