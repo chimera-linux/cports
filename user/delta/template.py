@@ -1,20 +1,20 @@
 pkgname = "delta"
-pkgver = "0.20.1"
+pkgver = "0.26.1"
 pkgrel = 0
 build_style = "cargo"
-prepare_after_patch = True
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "libgit2-devel",
     "oniguruma-devel",
     "rust-std",
+    "sqlite-devel",
 ]
 checkdepends = ["git"]
 pkgdesc = "Syntax-highlighting pager for git, diff, and grep output"
 license = "MIT"
 url = "https://github.com/dandavison/delta"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "d9d502396e3595ee8fd926f1ed2e54ac9935baabd3569a3753efab36304f90fa"
+sha256 = "f0c866b10388d726955b25ba5009e6244cfaa40fd3ed91896de6ed537459116c"
 # generates completions with host binary
 options = ["!cross"]
 
