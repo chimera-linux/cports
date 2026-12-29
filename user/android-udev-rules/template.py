@@ -1,11 +1,11 @@
 pkgname = "android-udev-rules"
-pkgver = "20260922"
+pkgver = "20261223"
 pkgrel = 0
 pkgdesc = "Comprehensive Android udev rules collection"
 license = "GPL-3.0-or-later"
 url = "https://github.com/M0Rf30/android-udev-rules"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "3cc14f34142e71837eb073cc10b09eb48a9f7282b7c9ade9259e7809eec5062e"
+sha256 = "53ab824907345df52c0aef0a6d96e383035db8c321158dff94bca8545a50451a"
 options = ["!splitudev"]
 
 
