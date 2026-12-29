@@ -1,0 +1,16 @@
+--- Makefile.orig	2026-12-29 15:52:28.022427688 +0000
++++ Makefile	2026-12-29 15:52:44.694164808 +0000
+@@ -7,11 +7,12 @@
+ SRCS =	xmalloc.c node.c parse.c reorg.c macro.c docbook2mdoc.c tree.c main.c
+ OBJS =	xmalloc.o node.o parse.o reorg.o macro.o docbook2mdoc.o tree.o main.o
+ DISTFILES = Makefile NEWS docbook2mdoc.1
++LDFLAGS = 
+ 
+ all: docbook2mdoc
+ 
+ docbook2mdoc: $(OBJS)
+-	$(CC) -g -o $@ $(OBJS)
++	$(CC) $(LDFLAGS) -g -o $@ $(OBJS)
+ 
+ statistics: statistics.o xmalloc.o
+ 	$(CC) -g -o $@ statistics.o xmalloc.o

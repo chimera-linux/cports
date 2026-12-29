@@ -1,0 +1,14 @@
+--- Makefile.orig	2026-12-29 11:05:26.033841121 -0500
++++ Makefile	2026-12-29 11:05:52.235892703 -0500
+@@ -21,9 +21,9 @@
+ 
+ install: all
+ 	mkdir -p $(DESTDIR)$(PREFIX)/bin
+-	mkdir -p $(DESTDIR)$(PREFIX)/man/man1
++	mkdir -p $(DESTDIR)$(PREFIX)/share/man/man1
+ 	install -m 0755 docbook2mdoc $(DESTDIR)$(PREFIX)/bin
+-	install -m 0444 docbook2mdoc.1 $(DESTDIR)$(PREFIX)/man/man1
++	install -m 0444 docbook2mdoc.1 $(DESTDIR)$(PREFIX)/share/man/man1
+ 
+ installwww: www
+ 	mkdir -p $(WWWPREFIX)/snapshots
