@@ -1,6 +1,6 @@
 pkgname = "github-cli"
-pkgver = "2.107.0"
-pkgrel = 1
+pkgver = "2.108.0"
+pkgrel = 0
 build_style = "go"
 make_build_args = [
     f"-ldflags=-X github.com/cli/cli/v2/internal/build.Version=v{pkgver}",
@@ -14,7 +14,7 @@ pkgdesc = "GitHub CLI tool"
 license = "MIT"
 url = "https://cli.github.com"
 source = f"https://github.com/cli/cli/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "ad3c9d7e9c307940753d0c7121563e33e5c1f7d5912f3a6cdba97c2cbce9b2b6"
+sha256 = "930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99"
 hardening = []
 # cross: uses native binary to generate completions
 # check: needs network access
