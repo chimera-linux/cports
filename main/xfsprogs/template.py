@@ -1,5 +1,5 @@
 pkgname = "xfsprogs"
-pkgver = "7.2.1"
+pkgver = "7.3.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -27,7 +27,7 @@ pkgdesc = "XFS file system utilities"
 license = "LGPL-2.1-or-later"
 url = "http://xfs.org/index.php/Main_Page"
 source = f"$(KERNEL_SITE)/utils/fs/xfs/xfsprogs/xfsprogs-{pkgver}.tar.xz"
-sha256 = "c45f5fd81fdebcdae61938fcfdff86c9960b39fc89a06df633730d93876cd27d"
+sha256 = "310c11e9e1d336064921cc123de5c84a331d5abe3c3b82aeadb89a191d34b449"
 tool_flags = {"CFLAGS": ["-DOVERRIDE_SYSTEM_STATX"]}
 # no check target
 options = ["!check"]
