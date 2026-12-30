@@ -1,13 +1,13 @@
 # the vimrc is shared with vim-classic, rebuild that too if you change it
 pkgname = "vim"
 pkgver = "9.2.1245"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
     "--enable-gui=no",
+    "--enable-luainterp=yes",
     # dynamically loaded so the language runtimes don't need to be installed
-    "--enable-luainterp=dynamic",
     "--enable-rubyinterp=dynamic",
     "--enable-python3interp=dynamic",
     "--with-compiledby=Chimera Linux",
@@ -18,17 +18,20 @@ make_dir = "."
 # install targets race each other for directories
 make_install_args = ["-j1"]
 make_check_target = "test"
-hostmakedepends = ["automake"]
-_luaver = "5.4"
+hostmakedepends = ["automake", "pkgconf"]
 makedepends = [
     "acl-devel",
     "libsodium-devel",
-    f"lua{_luaver}-devel",
+    "lua5.4-devel",
     "ncurses-devel",
     "python-devel",
     "ruby-devel",
 ]
-depends = [self.with_pkgver("vim-xxd")]
+# depend on python recommends so it gets included in staging rebuilds
+depends = [
+    "virtual:python-python3.15-meta!python",
+    self.with_pkgver("vim-xxd"),
+]
 pkgdesc = "Vi-style text editor"
 license = "Vim"
 url = "https://www.vim.org"
@@ -37,7 +40,6 @@ sha256 = "4238a92338251c1ef9da0a2e0d3ebfa21e723038687d75878e964d64ff51e13d"
 tool_flags = {
     "CFLAGS": [
         '-DSYS_VIMRC_FILE="/usr/share/vim/vimrc"',
-        f'-DDYNAMIC_LUA_DLL="liblua{_luaver}.so.{_luaver}"',
     ]
 }
 # require a million system-specific fixes

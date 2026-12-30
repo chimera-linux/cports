@@ -1,0 +1,12 @@
+diff --git a/src/configure.ac b/src/configure.ac
+index d7fcb2f..0d5ad50 100644
+--- a/src/configure.ac
++++ b/src/configure.ac
+@@ -3401,6 +3401,7 @@ if test "$enable_libsodium" = "yes"; then
+   CFLAGS="$CFLAGS $libsodium_cflags"
+   LIBS="$LIBS $libsodium_lib"
+   AC_TRY_LINK([
++  # include <stdio.h>
+   # include <sodium.h>
+       ], [
+      printf("%d", sodium_init()); ],

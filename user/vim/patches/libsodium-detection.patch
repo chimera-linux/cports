@@ -1,0 +1,12 @@
+diff --git a/src/configure.ac b/src/configure.ac
+index c23b830..d2710c6 100644
+--- a/src/configure.ac
++++ b/src/configure.ac
+@@ -4112,6 +4112,7 @@ if test "$enable_libsodium" = "yes"; then
+   LIBS="$LIBS $libsodium_lib"
+   AC_LINK_IFELSE([AC_LANG_PROGRAM([
+   # include <sodium.h>
++  # include <stdio.h>
+       ], [
+      printf("%d", sodium_init()); ])],
+        AC_MSG_RESULT(yes); AC_DEFINE(HAVE_SODIUM),

@@ -1,12 +1,12 @@
 pkgname = "vim-classic"
 pkgver = "8.3.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
     "--enable-gui=no",
+    "--enable-luainterp=yes",
     # dynamically loaded so the language runtimes don't need to be installed
-    "--enable-luainterp=dynamic",
     "--enable-rubyinterp=dynamic",
     "--enable-python3interp=dynamic",
     "--with-compiledby=Chimera Linux",
@@ -17,17 +17,20 @@ make_dir = "."
 # install targets race each other for directories
 make_install_args = ["-j1"]
 make_check_target = "test"
-hostmakedepends = ["automake"]
-_luaver = "5.4"
+hostmakedepends = ["automake", "pkgconf"]
 makedepends = [
     "acl-devel",
     "libsodium-devel",
-    f"lua{_luaver}-devel",
+    "lua5.4-devel",
     "ncurses-devel",
     "python-devel",
     "ruby-devel",
 ]
-depends = [self.with_pkgver("vim-classic-xxd")]
+# depend on python recommends so it gets included in staging rebuilds
+depends = [
+    "virtual:python-python3.15-meta!python",
+    self.with_pkgver("vim-classic-xxd"),
+]
 provides = ["vim=8.2.0148"]
 pkgdesc = "Vim Classic is a fork of Vim 8.x for long-term maintenance"
 license = "Vim"
@@ -37,7 +40,6 @@ sha256 = "1d9baef8dab6751145b7c4460e85c0af1f4c432bf8ff03d8db13b977fca31e8c"
 tool_flags = {
     "CFLAGS": [
         '-DSYS_VIMRC_FILE="/usr/share/vim/vimrc"',
-        f'-DDYNAMIC_LUA_DLL="liblua{_luaver}.so.{_luaver}"',
     ]
 }
 # require a million system-specific fixes
