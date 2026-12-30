@@ -1,6 +1,6 @@
 pkgname = "vim-classic"
 pkgver = "8.3.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
@@ -31,7 +31,7 @@ depends = [self.with_pkgver("vim-classic-xxd")]
 provides = ["vim=8.2.0148"]
 pkgdesc = "Vim Classic is a fork of Vim 8.x for long-term maintenance"
 license = "Vim"
-url = "https://www.vim-classic.org"
+url = "https://vim-classic.org"
 source = f"https://git.sr.ht/~sircmpwn/vim-classic/archive/v{pkgver}.tar.gz"
 sha256 = "1d9baef8dab6751145b7c4460e85c0af1f4c432bf8ff03d8db13b977fca31e8c"
 tool_flags = {

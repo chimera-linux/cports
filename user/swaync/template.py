@@ -1,5 +1,5 @@
 pkgname = "swaync"
-pkgver = "0.12.6"
+pkgver = "0.12.7"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dsystemd-service=false"]
@@ -30,7 +30,7 @@ pkgdesc = "Notification daemon for sway"
 license = "GPL-3.0-or-later"
 url = "https://github.com/ErikReider/SwayNotificationCenter"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "0c844eb5c9524f924495bd4145e5db575096de36f3ec87fb37e4c1ed6eacb897"
+sha256 = "eb9bf1a6731815431faa4a1745242a6fb86db880bbae74c32daf58a787e22009"
 hardening = ["vis"]
 options = ["etcfiles"]
 
