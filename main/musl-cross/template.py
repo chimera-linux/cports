@@ -1,6 +1,6 @@
 pkgname = "musl-cross"
 pkgver = "1.2.6"
-pkgrel = 5
+pkgrel = 6
 _commit = "9fa28ece75d8a2191de7c5bb53bed224c5947417"
 _mimalloc_ver = "2.5.5"
 _llvmver = 23
