@@ -1,0 +1,10 @@
+--- a/docs/Makefile.am
++++ b/docs/Makefile.am
+@@ -1,5 +1,5 @@
+ XSLTPROC=xsltproc
+-MAN_STYLESHEET=http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl
++MAN_STYLESHEET=/usr/share/xsl/docbook/manpages/docbook.xsl
+ 
+ man_MANS = partclone.info.8 partclone.chkimg.8 partclone.dd.8 partclone.restore.8 partclone.8 partclone.imager.8
+
+ 
