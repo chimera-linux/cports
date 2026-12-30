@@ -1,12 +1,8 @@
 diff --git a/bin/symbols-check.py b/bin/symbols-check.py
-index 947105f..a323cfa 100644
+index 812c3d5..a323cfa 100644
 --- a/bin/symbols-check.py
 +++ b/bin/symbols-check.py
-@@ -7,9 +7,13 @@ import subprocess
- 
- # This list contains symbols that _might_ be exported for some platforms
- PLATFORM_SYMBOLS = [
-+    '_GLOBAL_OFFSET_TABLE_',
+@@ -11,6 +11,9 @@ PLATFORM_SYMBOLS = [
      '__bss_end__',
      '__bss_start__',
      '__bss_start',
