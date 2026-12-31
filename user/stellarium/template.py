@@ -1,5 +1,5 @@
 pkgname = "stellarium"
-pkgver = "26.3"
+pkgver = "26.4"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -37,4 +37,4 @@ pkgdesc = "Desktop planetarium"
 license = "GPL-2.0-or-later"
 url = "https://stellarium.org"
 source = f"https://github.com/Stellarium/stellarium/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "979716e89df588eb0a7df33c414c22c0d3c0ead0a455bdfe87ae827cafd8e254"
+sha256 = "cbe7cfcb8151b2afcb81e2ab67f8c4b6d5f7653f4e5aec08b26e77da85f61363"
