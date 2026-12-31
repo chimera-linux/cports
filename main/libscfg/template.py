@@ -1,5 +1,5 @@
 pkgname = "libscfg"
-pkgver = "0.1.1"
+pkgver = "0.2.0"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -8,9 +8,9 @@ hostmakedepends = [
 ]
 pkgdesc = "C implementation of the scfg config format"
 license = "MIT"
-url = "https://git.sr.ht/~emersion/libscfg"
-source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "621a91bf233176e0052e9444f0a42696ad1bfda24b25c027c99cb6e693f273d7"
+url = "https://codeberg.org/emersion/libscfg"
+source = f"{url}/releases/download/v{pkgver}/libscfg-{pkgver}.tar.gz"
+sha256 = "18bf24666aa77b12347b6dffeec32b2e7d24719698041c372ab27da80d16150c"
 
 
 def post_install(self):
