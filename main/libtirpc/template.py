@@ -1,7 +1,8 @@
 pkgname = "libtirpc"
 pkgver = "1.3.8"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
+configure_args = ["--enable-rpcdb"]
 hostmakedepends = [
     "automake",
     "libtool",
