@@ -1,6 +1,6 @@
 pkgname = "nemo"
-pkgver = "6.4.5"
-pkgrel = 1
+pkgver = "6.8.7"
+pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dgtk_doc=true", "-Dtracker=true"]
 hostmakedepends = [
@@ -14,6 +14,8 @@ makedepends = [
     "cinnamon-desktop-devel",
     "exempi-devel",
     "glib-devel",
+    "gst-plugins-base-devel",
+    "gstreamer-devel",
     "gtk+3-devel",
     "json-glib-devel",
     "libexif-devel",
@@ -34,7 +36,7 @@ pkgdesc = "File browser for Cinnamon"
 license = "GPL-2.0-or-later AND GFDL-1.1-or-later AND LGPL-2.0-or-later"
 url = "https://projects.linuxmint.com/cinnamon"
 source = f"https://github.com/linuxmint/nemo/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "06dc3c7884dc0ec8ce4d55ed48f0cd77cbf7bd6be5dba9ed883d49a43118ebdf"
+sha256 = "da4eddc71f5e0cb747cb5da629cd0c850daf65694e006d916010eedf0f671669"
 # Tests require its own GSettings schemas to be installed
 options = ["!check", "!cross"]
 
