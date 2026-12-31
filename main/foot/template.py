@@ -1,5 +1,5 @@
 pkgname = "foot"
-pkgver = "1.28.0"
+pkgver = "1.29.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dterminfo-base-name=foot-extra"]
@@ -28,7 +28,7 @@ pkgdesc = "Wayland terminal emulator"
 license = "MIT"
 url = "https://codeberg.org/dnkl/foot"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "4296be402b5684d049534598e69db92b918f92beac9dab76b585207045f0b037"
+sha256 = "52020beae63a66e747d8712e07d5dbf36c2133b04b7153dc53e1366f085a4e38"
 hardening = ["vis", "cfi"]
 options = ["etcfiles"]
 
