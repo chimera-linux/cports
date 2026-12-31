@@ -1,6 +1,6 @@
 pkgname = "waypipe"
 pkgver = "0.11.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dwith_dmabuf=enabled",
@@ -31,7 +31,7 @@ makedepends = [
     "wayland-protocols",
     "zstd-devel",
 ]
-dynamic_shlibs = ["libavcodec.so.62", "libgbm.so.1"]
+dynamic_shlibs = ["libavcodec.so.63", "libgbm.so.1"]
 pkgdesc = "Proxy for wayland clients"
 license = "GPL-3.0-or-later"
 url = "https://gitlab.freedesktop.org/mstoeckl/waypipe"

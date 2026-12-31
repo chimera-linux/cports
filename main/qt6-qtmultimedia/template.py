@@ -1,6 +1,6 @@
 pkgname = "qt6-qtmultimedia"
 pkgver = "6.12.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 # these install /usr/lib/qt6/plugins/multimedia/libmockmultimediaplugin.a which
 # then has to exist for the -devel to work, but not splitting static keeps around
@@ -61,6 +61,7 @@ def init_check(self):
 
 
 def post_install(self):
+    self.install_license("LICENSES/Qt-GPL-exception-1.0.txt")
     # disabled above, so no uninstall
     self.rm(self.destdir / "usr/tests", recursive=True, force=True)
 

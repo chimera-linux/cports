@@ -1,6 +1,6 @@
 pkgname = "scrcpy"
 pkgver = "5.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dcompile_server=false",

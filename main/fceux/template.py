@@ -1,6 +1,6 @@
 pkgname = "fceux"
 pkgver = "2.8.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DGLVND=ON",
