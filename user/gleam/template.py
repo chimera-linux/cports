@@ -1,5 +1,5 @@
 pkgname = "gleam"
-pkgver = "1.19.2"
+pkgver = "1.20.0"
 pkgrel = 0
 build_style = "cargo"
 make_check_args = [
@@ -10,8 +10,18 @@ make_check_args = [
     "--skip=tests::all_files_have_copyright_notice",
     # tries to access network to fetch dependency
     "--skip=tests::escript_success_with_dependency",
+    # tries to use network to fetch gleam_stdlib
+    "--skip=tests::publish_default_main",
     # tries to access network to choose version of gleam_stdlib
     "--skip=tests::output::echo_dict",
+    # tries to access network to choose version of gleam_stdlib
+    "--skip=tests::gleam_run_and_test_inside_newly_created_project",
+    # tries to access network to choose version of gleam_stdlib
+    "--skip=tests::gleam_docs_build",
+    # tries to access network to choose version of gleam_stdlib
+    "--skip=tests::root_package_is_not_compiled_when_running_a_dependency_module",
+    # needs deno
+    "--skip=tests::test_deno_specific_configuration",
 ]
 hostmakedepends = ["cargo-auditable"]
 checkdepends = ["erlang", "git", "nodejs"]
@@ -22,13 +32,7 @@ url = "https://gleam.run"
 source = (
     f"https://github.com/gleam-lang/gleam/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "d8796325dad02802dccc91568a90a00e43247cad1d87ddbd9779a99d3c435d61"
-
-
-def post_patch(self):
-    from cbuild.util import cargo
-
-    cargo.clear_vendor_checksums(self, "aws-lc-sys-0.44.0")
+sha256 = "cf0478f158bf724638497f04bc1fe533793f67b7c799d9f39f683263b4b91a39"
 
 
 def install(self):
