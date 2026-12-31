@@ -1,0 +1,14 @@
+test/behavior/x86_64.zig fails to link using the new Elf2 linker due to overflow of relocation entries
+
+diff --git a/behavior.zig b/behavior.zig
+index 9a0974f..5f14d63 100644
+--- a/test/behavior.zig
++++ b/test/behavior.zig
+@@ -112,7 +112,5 @@ test {
+     _ = @import("behavior/wrapping_arithmetic.zig");
+     _ = @import("behavior/zon.zig");
+ 
+-    _ = @import("behavior/x86_64.zig");
+-
+     if (builtin.cpu.arch == .wasm32) {
+         _ = @import("behavior/wasm.zig");

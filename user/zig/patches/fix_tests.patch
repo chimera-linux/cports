@@ -1,0 +1,55 @@
+stack traces expect lib/std but we have lib/zig/std, so patch the regex
+don't execute a test binary if the target abi doesn't match host abi
+
+diff --git a/Runner.zig b/Runner.zig
+index 3cad76e..92af64f 100644
+--- a/test/Runner.zig
++++ b/test/Runner.zig
+@@ -1947,6 +1947,11 @@ fn handleCommand(
+                                         .{ '/', '/' },
+                                         .{ '\\', '\\' },
+                                     } },
++                                    .{ .literal = "zig" },
++                                    .{ .any = &.{
++                                        .{ '/', '/' },
++                                        .{ '\\', '\\' },
++                                    } },
+                                     .{ .literal = "std" },
+                                     .{ .any = &.{
+                                         .{ '/', '/' },
+@@ -1998,6 +2003,11 @@ fn handleCommand(
+                                     .{ '/', '/' },
+                                     .{ '\\', '\\' },
+                                 } },
++                                .{ .literal = "zig" },
++                                .{ .any = &.{
++                                    .{ '/', '/' },
++                                    .{ '\\', '\\' },
++                                } },
+                                 .{ .literal = "std" },
+                                 .{ .any = &.{
+                                     .{ '/', '/' },
+@@ -2774,7 +2784,10 @@ const Compiler = struct {
+                 });
+                 return;
+             },
+-            .native => false,
++            .native => if (target.abi != runner.host.abi)
++                continue :use_executor .bad_os_or_cpu
++            else
++                false,
+             .darling => |executor| if (runner.args.enable_darling) {
+                 argv.appendAssumeCapacity(executor);
+                 break :use_executor true;
+@@ -3026,6 +3039,11 @@ const Compiler = struct {
+                             .{ '/', '/' },
+                             .{ '\\', '\\' },
+                         } },
++                        .{ .literal = "zig" },
++                        .{ .any = &.{
++                            .{ '/', '/' },
++                            .{ '\\', '\\' },
++                        } },
+                         .{ .literal = "std" },
+                         .{ .any = &.{
+                             .{ '/', '/' },

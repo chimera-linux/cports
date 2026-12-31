@@ -1,10 +1,11 @@
 pkgname = "zig"
-pkgver = "0.15.2"
+pkgver = "0.18.0.1813"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
     # dodge -Dstrip
     "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+    "-DZIG_EXTRA_BUILD_ARGS=-Dno-langref;-Dno-build-docs",
     "-DZIG_PIE=ON",
     "-DZIG_SHARED_LLVM=ON",
     "-DZIG_TARGET_MCPU=baseline",
@@ -14,24 +15,26 @@ hostmakedepends = [
     "ninja",
 ]
 makedepends = [
-    "clang-devel",
+    "libxml2-devel",
     "linux-headers",
-    "lld-devel",
-    "llvm-devel",
+    "llvm23-clang-devel",
+    "llvm23-devel",
+    "llvm23-lld-devel",
     "ncurses-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
 pkgdesc = "Zig programming language toolchain"
 license = "MIT"
-url = "https://github.com/ziglang/zig"
-source = f"https://ziglang.org/download/{pkgver}/zig-{pkgver}.tar.xz"
-sha256 = "d9b30c7aa983fcff5eed2084d54ae83eaafe7ff3a84d8fb754d854165a6e521c"
+url = "https://ziglang.org"
+source = "https://ziglang.org/builds/zig-0.18.0-dev.1813+f034c7617.tar.xz"
+# source = f"https://ziglang.org/download/{pkgver}/zig-{pkgver}.tar.xz"
+sha256 = "e60fc90ca5658ea5ae4b569c4532de9b18115827d1b3c8de34d6b01a36aa681c"
 # lighten up the build, only applies to bootstrap and just slows down the build
 tool_flags = {"CFLAGS": ["-U_FORTIFY_SOURCE"]}
+env = {"ZIG_GLOBAL_CACHE_DIR": "/cbuild_cache/zig"}
 hardening = ["!int", "!scp", "!ssp", "!var-init"]
 options = ["!lto"]
-restricted = "work in progress (needs to either not need llvm or for us to multiversion llvm)"
 
 match self.profile.arch:
     case "x86_64" | "aarch64":
@@ -46,13 +49,9 @@ def check(self):
         self.make_dir + "/stage3/bin/zig",
         "build",
         "test",
-        "--summary",
-        "all",
-        "-Dcpu=baseline",
-        "-Dskip-debug",
         "-Dskip-non-native",
-        "-Dskip-release-safe",
-        "-Dskip-release-small",
+        "-Dversion-string=0.18.0",
+        # f"-Dversion-string={self.pkgver}",
     )
 
 
