@@ -1,5 +1,5 @@
 pkgname = "racket"
-pkgver = "9.3"
+pkgver = "9.4"
 pkgrel = 0
 build_wrksrc = "src"
 build_style = "configure"
@@ -26,7 +26,7 @@ pkgdesc = "Language-oriented programming language"
 license = "MIT OR Apache-2.0"
 url = "https://racket-lang.org"
 source = f"https://download.racket-lang.org/installers/{pkgver}/racket-{pkgver}-src-builtpkgs.tgz"
-sha256 = "a962b38893662fde4bfc07d859dcd7278017d485f89467729e32dfa5c9904d23"
+sha256 = "96a1b72522b2da0d94b40ed749e8e288d037a3d919770354ab56d94e874daeef"
 # no tests, cross requires chezscheme version to match exactly
 options = ["etcfiles", "!check", "!cross"]
 
