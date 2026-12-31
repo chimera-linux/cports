@@ -1,6 +1,6 @@
 pkgname = "zathura-cb"
 pkgver = "2026.07.18"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "meson",

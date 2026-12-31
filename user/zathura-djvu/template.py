@@ -1,5 +1,5 @@
 pkgname = "zathura-djvu"
-pkgver = "2026.07.18"
+pkgver = "2026.12.22"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -15,7 +15,7 @@ pkgdesc = "Djvu support for zathura"
 license = "Zlib"
 url = "https://pwmt.org/projects/zathura-djvu"
 source = f"{url}/download/zathura-djvu-{pkgver}.tar.xz"
-sha256 = "451ac83ff99bbcf1e8231abbace77b65793f4ff2bb06e70df053410d454d36a5"
+sha256 = "df154f95eaee70249eca41a7f61fdd45576e4c57571c8f5bc1680fc14e6023c5"
 
 
 def post_install(self):
