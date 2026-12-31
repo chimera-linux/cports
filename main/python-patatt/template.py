@@ -9,13 +9,15 @@ hostmakedepends = [
     "python-wheel",
 ]
 depends = ["python-pynacl"]
+checkdepends = ["git", "gnupg", "openssh", "python-pytest", *depends]
 pkgdesc = "Library that adds cryptographic attestation to e-mail patches"
 license = "MIT-0"
 url = "https://git.kernel.org/pub/scm/utils/patatt/patatt.git"
-source = f"$(PYPI_SITE)/p/patatt/patatt-{pkgver}.tar.gz"
-sha256 = "c226b5e7e449a4981b827c48e2586a928fa45b690af19a3892b9279b334f2551"
-# no tests
-options = ["!check"]
+# pypi doesn't ship the required sample files for the tests
+source = (
+    f"https://www.kernel.org/pub/software/devel/patatt/patatt-{pkgver}.tar.xz"
+)
+sha256 = "80daf0eea4e3f6ce3d53585c5f3f37d7205f0b273ccada375954d42487836adc"
 
 
 def post_install(self):
