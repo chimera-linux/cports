@@ -1,5 +1,5 @@
 pkgname = "niri"
-pkgver = "26.04"
+pkgver = "26.12"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = [
@@ -34,7 +34,7 @@ pkgdesc = "Scrollable-tiling wayland compositor"
 license = "GPL-3.0-or-later"
 url = "https://github.com/niri-wm/niri"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "134c602d8e0d53413a52d6cd58f9ce7e79a07d03288ee0a51ba1abd5db1b1ad9"
+sha256 = "5f569b775f50b1962c910d24009886977ee53cfd71b484a9cf43fe7ae59e1faf"
 # cross: generates completions using host binary
 options = ["!cross"]
 
@@ -66,6 +66,13 @@ def install(self):
     self.install_file("resources/niri.desktop", "usr/share/wayland-sessions")
     self.install_file(
         "resources/niri-portals.conf", "usr/share/xdg-desktop-portal"
+    )
+    # NOTE: remember we can't use `niri-session` or niri's dinit scripts here; see https://github.com/chimera-linux/cports/pull/5494
+    self.install_file(
+        "resources/niri.png", "usr/share/icons/hicolor/256x256/apps"
+    )
+    self.install_file(
+        "resources/niri.svg", "usr/share/icons/hicolor/scalable/apps"
     )
     for shell in ["bash", "fish", "zsh"]:
         self.install_completion(f"niri.{shell}", shell, "niri")
