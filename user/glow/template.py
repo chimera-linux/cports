@@ -1,6 +1,6 @@
 pkgname = "glow"
-pkgver = "3.0.0"
-pkgrel = 2
+pkgver = "3.1.1"
+pkgrel = 0
 build_style = "go"
 # needs net
 make_check_args = ["-skip", "TestGlowSources", "./..."]
@@ -9,7 +9,7 @@ pkgdesc = "Render markdown on the CLI"
 license = "MIT"
 url = "https://github.com/charmbracelet/glow"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464"
+sha256 = "fd911d7b81962914c8ee47d0a861a3b99bd246a4acfec523b4a6169f89d92499"
 # uses binary for completions
 options = ["!cross"]
 
