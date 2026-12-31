@@ -1,6 +1,6 @@
 pkgname = "musl"
 pkgver = "1.2.6"
-pkgrel = 6
+pkgrel = 7
 _commit = "9fa28ece75d8a2191de7c5bb53bed224c5947417"
 _mimalloc_ver = "2.5.5"
 build_style = "gnu_configure"
