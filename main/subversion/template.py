@@ -1,7 +1,7 @@
 # TODO: service
 pkgname = "subversion"
-pkgver = "1.14.5"
-pkgrel = 2
+pkgver = "1.15.0"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--config-cache",
@@ -48,9 +48,14 @@ url = "https://subversion.apache.org"
 source = (
     f"https://archive.apache.org/dist/subversion/subversion-{pkgver}.tar.gz"
 )
-sha256 = "cd143fe8fdb1cd506c438eef1c772a2e87e1519e6b0be3fcd54a8c59e9022390"
+sha256 = "7ebc2e781aeb8dabe8fe2b9f2bdfca589ae32e8870fde829393f2194271ccd3d"
 # not even once also nobody cares L
 options = ["!cross", "!check"]
+
+
+def post_patch(self):
+    for f in (self.cwd / "subversion/bindings/swig/proxy").glob("*.swg"):
+        f.unlink()
 
 
 def post_build(self):
@@ -107,7 +112,6 @@ def _(self):
         "usr/bin/svn-*",
         "usr/bin/svnauthz*",
         "usr/bin/svnconflict",
-        "usr/bin/svnmover",
         "usr/bin/svnraisetreeconflict",
         "usr/bin/x509-parser",
     ]
