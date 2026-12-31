@@ -1,0 +1,35 @@
+Patch for OpenSSL 4 difference in accessing certificate subject names
+
+Following upstream master's current implementation for OpenSSL 4:
+* hunk 1: https://github.com/contour-terminal/contour/blob/30fa404bab7b62225f1f5774da7f4d4fc1e2a5ad/vendor/core-cpp/src/core/net/Tls.cpp#L81
+* hunk 2: https://github.com/contour-terminal/contour/blob/30fa404bab7b62225f1f5774da7f4d4fc1e2a5ad/vendor/core-cpp/src/core/net/Tls.cpp#L1881-1895 
+
+--- a/vendor/core-cpp/src/core/net/Tls.cpp
++++ b/vendor/core-cpp/src/core/net/Tls.cpp
+@@ -69,5 +69,6 @@
+     using BignumPtr = std::unique_ptr<BIGNUM, decltype(&BN_free)>;
+     using Asn1OctetStringPtr = std::unique_ptr<ASN1_OCTET_STRING, decltype(&ASN1_OCTET_STRING_free)>;
++    using X509NamePtr = std::unique_ptr<X509_NAME, decltype(&X509_NAME_free)>;
+
+     [[nodiscard]] BioPtr memBio(std::string_view pem)
+     {
+@@ -1175,11 +1176,15 @@
+-    auto* const subject = X509_get_subject_name(cert.get());
+-    if (X509_NAME_add_entry_by_txt(subject,
++    // Built apart and copied in by both setters: OpenSSL 4 returns the certificate's own subject as const,
++    // so it can no longer be written through X509_get_subject_name().
++    auto const subject = X509NamePtr { X509_NAME_new(), &X509_NAME_free };
++    if (!subject
++        || X509_NAME_add_entry_by_txt(subject.get(),
+                                    "CN",
+                                    MBSTRING_UTF8,
+                                    reinterpret_cast<unsigned char const*>(options.commonName.c_str()),
+                                    -1,
+                                    -1,
+                                    0)
+-            != 1
+-        || X509_set_issuer_name(cert.get(), subject) != 1) // self-signed: issuer == subject
++               != 1
++        || X509_set_subject_name(cert.get(), subject.get()) != 1
++        || X509_set_issuer_name(cert.get(), subject.get()) != 1)  // self-signed: issuer == subject
+         return std::unexpected("setting the certificate subject: " + opensslError());
