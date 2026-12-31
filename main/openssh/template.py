@@ -1,6 +1,6 @@
 pkgname = "openssh"
-pkgver = "10.6_p2"
-pkgrel = 2
+pkgver = "10.7_p2"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--datadir=/usr/share/ssh",
@@ -43,7 +43,7 @@ pkgdesc = "OpenSSH free Secure Shell (SSH) client and server implementation"
 license = "SSH-OpenSSH"
 url = "https://www.openssh.com"
 source = f"https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-{pkgver.replace('_', '')}.tar.gz"
-sha256 = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
+sha256 = "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460"
 file_modes = {"usr/lib/ssh-keysign": 0o4755}
 # CFI: does not work; maybe make testsuite work first
 hardening = ["vis", "!cfi"]
@@ -73,3 +73,4 @@ def post_install(self):
 
     self.install_service(self.files_path / "ssh-keygen")
     self.install_service(self.files_path / "sshd")
+    self.install_service(self.files_path / "ssh-agent.user")
