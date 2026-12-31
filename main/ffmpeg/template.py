@@ -1,6 +1,6 @@
 pkgname = "ffmpeg"
-pkgver = "8.1.3"
-pkgrel = 5
+pkgver = "8.1.4"
+pkgrel = 0
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -144,7 +144,7 @@ pkgdesc = "Decoding, encoding and streaming software"
 license = "GPL-3.0-or-later"
 url = "https://ffmpeg.org"
 source = f"{url}/releases/ffmpeg-{pkgver}.tar.xz"
-sha256 = "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
+sha256 = "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
 # some conf checks like for some pthread functions don't detect interfaces
 # without it
 tool_flags = {
