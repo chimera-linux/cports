@@ -1,7 +1,7 @@
 # keep in sync with main/wine
 pkgname = "wine-staging"
 pkgver = "11.22"
-pkgrel = 0
+pkgrel = 1
 archs = ["aarch64", "x86_64"]
 build_style = "gnu_configure"
 configure_args = [

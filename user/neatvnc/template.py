@@ -1,6 +1,6 @@
 pkgname = "neatvnc"
 pkgver = "1.0.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
 makedepends = [

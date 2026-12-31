@@ -1,6 +1,6 @@
 pkgname = "timg"
 pkgver = "1.6.3"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DTIMG_VERSION_FROM_GIT=OFF",

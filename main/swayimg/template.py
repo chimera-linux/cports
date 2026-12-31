@@ -1,6 +1,6 @@
 pkgname = "swayimg"
 pkgver = "5.7"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     f"-Dversion={pkgver}",

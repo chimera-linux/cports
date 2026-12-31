@@ -1,0 +1,14 @@
+diff --git a/Engine/Core/Loader.cpp b/Engine/Core/Loader.cpp
+index 99f3614..6a3c7d7 100644
+--- a/Engine/Core/Loader.cpp
++++ b/Engine/Core/Loader.cpp
+@@ -30,6 +30,9 @@ void *__wrap_SDL_LoadObject(const char *sofile);
+ 
+ #include <cstdio>
+ 
++#include <exception>   // std::terminate
++#include <new>         // std::set_new_handler
++
+ ControllerCollection ctrl;
+ 
+ static void initFileIO() {

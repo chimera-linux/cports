@@ -1,6 +1,6 @@
 pkgname = "aubio"
 pkgver = "0.4.9"
-pkgrel = 2
+pkgrel = 3
 build_style = "waf"
 hostmakedepends = [
     "doxygen",

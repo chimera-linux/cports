@@ -1,5 +1,5 @@
 pkgname = "wl-screenrec"
-pkgver = "0.2.0"
+pkgver = "0.3.3"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = [
@@ -16,7 +16,7 @@ pkgdesc = "Screen recorder for wlroots"
 license = "Apache-2.0"
 url = "https://github.com/russelltg/wl-screenrec"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "214cbd9c74a57f980eacb6623743dea94f20b2f3fcea4705cec2b865b5f84fbb"
+sha256 = "d530b886c297d96a58128da91ec6c29771d38bc5ccff8087e631ca772d21a838"
 hardening = ["vis", "cfi"]
 # checks require a wayland compositor to be running
 options = ["!check", "!cross"]
@@ -39,6 +39,5 @@ def install(self):
     from cbuild.util import cargo
 
     self.install_bin(cargo.target_path(self, "wl-screenrec"))
-    self.install_license("LICENSE")
     for shell in ["bash", "fish", "zsh"]:
         self.install_completion(f"wl-screenrec.{shell}", shell, "wl-screenrec")

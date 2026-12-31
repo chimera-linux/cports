@@ -1,6 +1,6 @@
 pkgname = "fooyin"
 pkgver = "0.16.2"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = ["-DBUILD_ALSA=OFF"]
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}

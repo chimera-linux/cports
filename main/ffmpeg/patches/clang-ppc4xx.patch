@@ -1,10 +1,12 @@
 The ppc4xx support breaks with our toolchain and we don't want it anyway.
-
+---
+diff --git a/configure b/configure
+index f5e1fbb71b..b8d42e6fdc 100755
 --- a/configure
 +++ b/configure
-@@ -5939,7 +5939,7 @@ elif enabled ppc; then
+@@ -6672,7 +6672,7 @@ elif enabled ppc; then
  
-     check_inline_asm dcbzl     '"dcbzl 0, %0" :: "r"(0)'
+     disabled dcbzl || check_inline_asm dcbzl '"dcbzl 0, %0" :: "r"(0)'
      check_inline_asm ibm_asm   '"add 0, 0, 0"'
 -    check_inline_asm ppc4xx    '"maclhw r10, r11, r12"'
 +    disable ppc4xx
