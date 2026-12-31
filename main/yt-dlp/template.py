@@ -1,4 +1,6 @@
 pkgname = "yt-dlp"
+# when updating, also update yt-dlp-ejs to match the version specified in pyproject.toml
+# https://github.com/yt-dlp/yt-dlp/wiki/EJS#option-1-install-the-yt-dlp-ejs-python-package
 pkgver = "2026.12.12"
 pkgrel = 1
 build_style = "python_pep517"

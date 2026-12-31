@@ -1,11 +1,12 @@
 pkgname = "yt-dlp-ejs"
 # the version must match the version specified in yt-dlp's pyproject.toml
 # https://github.com/yt-dlp/yt-dlp/wiki/EJS#option-1-install-the-yt-dlp-ejs-python-package
-pkgver = "0.8.0"
-pkgrel = 1
+pkgver = "0.9.0"
+pkgrel = 0
 build_style = "python_pep517"
-prepare_after_patch = True
+make_build_env = {"EJS_BUILD_SKIP_INSTALL": "1"}
 hostmakedepends = [
+    "esbuild",
     "nodejs",
     "python-build",
     "python-hatch_vcs",
@@ -16,18 +17,8 @@ checkdepends = ["python-pytest"]
 pkgdesc = "External JavaScript for yt-dlp"
 license = "Unlicense"
 url = "https://github.com/yt-dlp/ejs"
-source = [
-    f"$(PYPI_SITE)/y/yt_dlp_ejs/yt_dlp_ejs-{pkgver}.tar.gz",
-    "https://registry.npmjs.org/@rollup/wasm-node/-/wasm-node-4.52.5.tgz",
-]
-source_paths = [".", "rollup"]
-sha256 = [
-    "d5fa1639f63b5c4af8d932495f60689d5370f1a095782c944f7f62a303eb104e",
-    "c680032206d76f70c586c2373d564d81e520ae84dc433062345ec5734afda0e1",
-]
-
-if self.profile.endian == "big":
-    broken = "rollup fails with unknown node type: 1207959552"
+source = f"$(PYPI_SITE)/y/yt_dlp_ejs/yt_dlp_ejs-{pkgver}.tar.gz"
+sha256 = "2a2c83c142f2db31bb088bbd40eb29ea3cd4740d501d7d4d895a7d29f3582561"
 
 
 def prepare(self):
@@ -38,9 +29,6 @@ def prepare(self):
         "src/yt/solver/test/download.ts",
         allow_network=True,
     )
-    # avoid non-portable rollup binaries
-    self.rm("node_modules/rollup", recursive=True)
-    self.mv("rollup", "node_modules")
 
 
 def check(self):
