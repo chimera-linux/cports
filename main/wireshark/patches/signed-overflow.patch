@@ -1,3 +1,18 @@
+diff --git a/epan/ftypes/ftype-integer.c b/epan/ftypes/ftype-integer.c
+index f28fa44625..facd814f52 100644
+--- a/epan/ftypes/ftype-integer.c
++++ b/epan/ftypes/ftype-integer.c
+@@ -515,7 +515,7 @@ sinteger64_to_repr(wmem_allocator_t *scope, const fvalue_t *fv, ftrepr_t rtype _
+ 
+ 	if (fv->value.sinteger64 < 0) {
+ 		*buf++ = '-';
+-		val = -fv->value.sinteger64;
++		val = -(uint64_t)fv->value.sinteger64;
+ 	}
+ 	else {
+ 		val = fv->value.sinteger64;
+diff --git a/epan/wslua/wslua_int64.c b/epan/wslua/wslua_int64.c
+index 6c38dccbfc..037da9dabc 100644
 --- a/epan/wslua/wslua_int64.c
 +++ b/epan/wslua/wslua_int64.c
 @@ -348,26 +348,26 @@ WSLUA_METAMETHOD Int64__unm(lua_State* L) {
