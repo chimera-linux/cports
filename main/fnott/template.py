@@ -1,6 +1,6 @@
 pkgname = "fnott"
-pkgver = "1.8.0"
-pkgrel = 1
+pkgver = "1.9.0"
+pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
     "meson",
@@ -25,7 +25,7 @@ pkgdesc = "Keyboard driven wayland notification daemon"
 license = "MIT"
 url = "https://codeberg.org/dnkl/fnott"
 source = f"{url}/archive/{pkgver}.tar.gz"
-sha256 = "7e784133bec7cc197bbeed18daf92192f297f7c60d1c25cce318ae09f70ab0e1"
+sha256 = "2921afc53fc12aafbe108bcd069e32fc3d4fc2950b25235bceeae27d985c7aa9"
 hardening = ["vis", "cfi"]
 options = ["etcfiles"]
 
