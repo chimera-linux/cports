@@ -1,0 +1,12 @@
+diff --git a/src/dolphin/Arm64Emitter.cpp b/src/dolphin/Arm64Emitter.cpp
+index c42d4d44..c3ef131e 100644
+--- a/src/dolphin/Arm64Emitter.cpp
++++ b/src/dolphin/Arm64Emitter.cpp
+@@ -5,6 +5,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <cinttypes>
++#include <cmath>
+ #include <cstring>
+ #include <vector>
+ #include <limits>
