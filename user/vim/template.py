@@ -1,7 +1,7 @@
 # the vimrc is shared with vim-classic, rebuild that too if you change it
 pkgname = "vim"
-pkgver = "9.2.1245"
-pkgrel = 1
+pkgver = "9.2.1608"
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
@@ -36,7 +36,7 @@ pkgdesc = "Vi-style text editor"
 license = "Vim"
 url = "https://www.vim.org"
 source = f"https://github.com/vim/vim/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "4238a92338251c1ef9da0a2e0d3ebfa21e723038687d75878e964d64ff51e13d"
+sha256 = "c7b27f342d7fe0798a90f4a8cd9293285c5a1cd72cd0a9c7653814a45b00b45e"
 tool_flags = {
     "CFLAGS": [
         '-DSYS_VIMRC_FILE="/usr/share/vim/vimrc"',

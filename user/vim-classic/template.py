@@ -1,6 +1,6 @@
 pkgname = "vim-classic"
 pkgver = "8.3.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
