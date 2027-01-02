@@ -1,6 +1,6 @@
 pkgname = "mangohud"
 pkgver = "0.8.4"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dappend_libdir_mangohud=false",
