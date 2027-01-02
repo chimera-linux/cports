@@ -1,12 +1,14 @@
 diff --git a/src/configure.ac b/src/configure.ac
-index c23b830..d2710c6 100644
+index 5ce0863..c854506 100644
 --- a/src/configure.ac
 +++ b/src/configure.ac
-@@ -4112,6 +4112,7 @@ if test "$enable_libsodium" = "yes"; then
+@@ -4095,7 +4095,8 @@ if test "$enable_libsodium" = "yes"; then
+   CFLAGS="$CFLAGS $libsodium_cflags"
    LIBS="$LIBS $libsodium_lib"
    AC_LINK_IFELSE([AC_LANG_PROGRAM([
-   # include <sodium.h>
-+  # include <stdio.h>
-       ], [
-      printf("%d", sodium_init()); ])],
+-	# include <sodium.h>],[
++	# include <sodium.h>
++	# include <stdio.h>],[
+ 	return sodium_init() == -1 ? 1 : 0;])],
         AC_MSG_RESULT(yes); AC_DEFINE(HAVE_SODIUM),
+        AC_MSG_RESULT(no; try installing libsodium-dev); CFLAGS="$ac_save_CFLAGS"; LIBS="$ac_save_LIBS"; CPPFLAGS="$ac_save_CPPFLAGS")
