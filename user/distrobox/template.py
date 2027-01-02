@@ -13,8 +13,9 @@ license = "GPL-3.0-only"
 url = "https://distrobox.it"
 source = f"https://github.com/89luca89/distrobox/archive/{pkgver}.tar.gz"
 sha256 = "5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff"
-# Check skipped as it requires dash
-options = ["!lintcomp", "!check"]  # zsh _distrobox_running_containers
+options = ["!lintcomp"]  # zsh _distrobox_running_containers
+# Dash is required during the check phase
+exec_wrappers = [("/usr/bin/sh", "dash")]
 
 
 def install(self):
