@@ -1,1 +1,1 @@
-pattern = r"v([0-9.]+)"
+url = "https://codeberg.org/opentmux/opentmux/releases"
