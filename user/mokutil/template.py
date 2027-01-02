@@ -1,0 +1,11 @@
+pkgname = "mokutil"
+pkgver = "0.7.3"
+pkgrel = 0
+build_style = "gnu_configure"
+hostmakedepends = ["automake", "pkgconf"]
+makedepends = ["efivar-devel", "keyutils-devel", "openssl4-devel"]
+pkgdesc = "Shim machine owner key management tool"
+license = "GPL-3.0-or-later"
+url = "https://github.com/lcp/mokutil"
+source = f"https://github.com/lcp/mokutil/archive/refs/tags/{pkgver}.tar.gz"
+sha256 = "c741db1ffe48f59ce31ce49186886422957c57bef69b5b0e2c18a80406d946da"
